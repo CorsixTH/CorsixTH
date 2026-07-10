@@ -284,6 +284,13 @@ enable_insurance_blue_banknote = true
 enable_extra_awards = true
 
 -------------------------------------------------------------------------------
+-- Doctors have an attention to detail attribute. It affects the quality
+-- of their actions as a secondary measure of skill. By default, it is hidden.
+-- If you would like to see this attribute, change this option to true.
+--
+enable_attention_display = false
+
+-------------------------------------------------------------------------------
 -- By default, the game autosaves every in-game month. If you would like to
 -- autosave more often, every week or every day, change this setting to 2 or 3.
 -- Please note that a typical save can take up to 1 megabyte or even more.

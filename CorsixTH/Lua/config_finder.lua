@@ -168,6 +168,7 @@ local function new_config_defaults()
     enable_announcer_subtitles = false,
     enable_insurance_blue_banknote = true,
     enable_extra_awards = true,
+    enable_attention_display = false,
     autosave_frequency = 1,
     midi_api = nil,
     midi_port = nil,
@@ -590,6 +591,13 @@ param(config_values, 'enable_insurance_blue_banknote') .. [=[
 -- with the awards available in Theme Hospital, change this option to false.
 --]=] .. '\n' ..
 param(config_values, 'enable_extra_awards') .. [=[
+
+-------------------------------------------------------------------------------
+-- Doctors have an attention to detail attribute. It affects the quality
+-- of their actions as a secondary measure of skill. By default, it is hidden.
+-- If you would like to see this attribute, change this option to true.
+--]=] .. '\n' ..
+param(config_values, 'enable_attention_display') .. [=[
 
 -------------------------------------------------------------------------------
 -- By default, the game autosaves every in-game month. If you would like to

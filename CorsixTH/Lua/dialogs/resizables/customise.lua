@@ -63,6 +63,8 @@ function UICustomise:UICustomise(ui, mode)
     { name = "enable_insurance_blue_banknote" },
     -- Allow extra awards and trophies
     { name = "enable_extra_awards" },
+    -- Show a staff member's attention to detail
+    { name = "enable_attention_display" },
   }
 
   self:buildDialog()
