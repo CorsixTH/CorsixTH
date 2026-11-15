@@ -219,6 +219,7 @@ function Graphics:loadFontFile()
 
   local font = io.open(font_file, "rb")
   if font then
+    self.cache.language_fonts = {} -- Clear font cache for new font
     self.ttf_font_data = font:read("*a")
     font:close()
     if self.ttf_font_data and config_path ~= font_file then
