@@ -37,14 +37,53 @@ local col = {
   textbox        = Colours.Textbox,
 }
 
+---Determine if given resolution would result in integer scaling on fullscreen
+---@param width integer resolution width
+---@param height integer resolution height
+---@return boolean
+local best_override_resolution = function(width, height)
+  local dw, dh = TheApp.video:getDisplayRenderSize()
+  local sw = dw / width
+  local sh = dh / height
+
+  if sw == math.floor(sw) then
+    -- Exactly matches integer scale ratio
+    if sw == sh then
+      return true
+    end
+
+    -- letter boxes with integer scale ratio
+    if height * sw < dh then
+      return true
+    end
+  end
+
+  if sh == math.floor(sh) then
+    -- pillar boxes with integer scale ratio
+    if width * sh < dw then
+      return true
+    end
+  end
+
+  return false
+end
+
 local available_override_resolutions = function()
-  return {
+  local opts = {
     {text = _S.graphics_window.option_off },
     {text = "640x480 (4:3)",     width = 640,  height = 480  },
+    {text = "720x540 (4:3)",     width = 720,  height = 540  },
     {text = "800x600 (4:3)",     width = 800,  height = 600  },
     {text = "720x480 (3:2)",     width = 720,  height = 480  },
+    {text = "960x540 (16:9)",    width = 960,  height = 540  },
     {text = "1280x720 (16:9)",   width = 1280, height = 720  },
   }
+  for _, v in ipairs(opts) do
+    if v.width and best_override_resolution(v.width, v.height) then
+      v.text = v.text .. "*"
+    end
+  end
+  return opts
 end
 
 -- Generate predefined window sizes the player can choose from; as well as

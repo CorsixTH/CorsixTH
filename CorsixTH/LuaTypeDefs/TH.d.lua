@@ -317,6 +317,12 @@ function THRenderTarget:popClip() end
 ---@return integer height target height in render pixels
 function THRenderTarget:getRenderSize() end
 
+---Get the resolution of the current window's display (monitor) in render
+---pixels.
+---@return integer width display width in render pixels
+---@return integer height display height in render pixels
+function THRenderTarget:getDisplayRenderSize() end
+
 ---@return integer width width of target in window pixels
 ---@return integer height height of target in window pixels
 function THRenderTarget:getWindowSize() end
