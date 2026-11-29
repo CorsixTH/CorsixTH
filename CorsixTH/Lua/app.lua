@@ -103,6 +103,21 @@ function App:getFullPath(folders, trailing_slash)
   return debug.getinfo(1, "S").source:sub(2, -12) .. table.concat(folders, pathsep) .. ending
 end
 
+function App:_initDiseases()
+  local res = {}
+  local diseases = cth_require('diseases.all')
+  local diagnosis = cth_require('diagnosis.all')
+  for _, v in ipairs(diseases) do
+    res[#res + 1] = v
+    res[v.id] = v
+  end
+  for _, v in ipairs(diagnosis) do
+    res[#res + 1] = v
+    res[v.id] = v
+  end
+  self.diseases = res
+end
+
 function App:init()
   -- App initialisation 1st goal: Get the loading screen up
 
@@ -363,11 +378,8 @@ function App:init()
 
     cth_require("room")
     self.rooms = self:loadLuaFolder("rooms")
-
     self.humanoid_actions = cth_require("humanoid_actions.all")
-
-    local diseases = self:loadLuaFolder("diseases")
-    self.diseases = self:loadLuaFolder("diagnosis", nil, diseases)
+    self:_initDiseases()
 
     -- Load world before UI
     cth_require("world")
