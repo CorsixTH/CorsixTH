@@ -615,7 +615,7 @@ render_target::render_target(const render_target_creation_params& params)
   if (params.override_resolution) {
     SDL_SetRenderLogicalPresentation(renderer, params.resolution.width,
                                      params.resolution.height,
-                                     SDL_LOGICAL_PRESENTATION_LETTERBOX);
+                                     SDL_LOGICAL_PRESENTATION_INTEGER_SCALE);
   }
 
   // Workaround for https://github.com/libsdl-org/SDL/issues/13920 on MacOS
@@ -673,7 +673,7 @@ bool render_target::update(const render_target_creation_params& params) {
   if (params.override_resolution) {
     SDL_SetRenderLogicalPresentation(renderer, params.resolution.width,
                                      params.resolution.height,
-                                     SDL_LOGICAL_PRESENTATION_LETTERBOX);
+                                     SDL_LOGICAL_PRESENTATION_INTEGER_SCALE);
   } else {
     SDL_SetRenderLogicalPresentation(renderer, params.resolution.width,
                                      params.resolution.height,
