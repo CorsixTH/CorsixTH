@@ -1162,9 +1162,7 @@ static uint64_t highlight_clock_ms() {
   return static_cast<uint64_t>(SDL_GetTicks());
 }
 
-void animation_base::set_highlight(highlight_mode mode) {
-  highlight = mode;
-}
+void animation_base::set_highlight(highlight_mode mode) { highlight = mode; }
 
 uint64_t animation_base::highlight_level_at(uint64_t now_ms) const {
   /* Which step of the current cycle this instant falls on, from 0 (fully

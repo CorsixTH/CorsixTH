@@ -128,10 +128,10 @@ TEST_CASE("nothing is faded when there is no highlight", "[highlight]") {
 }
 
 TEST_CASE("a highlight never touches the drawable's own flags", "[highlight]") {
-  /* Why get_highlight_flags() is separate from get_flags(): animation::hit_test()
-     refuses anything carrying both alpha bits, so a highlight stored in flags
-     would make a fading sprite impossible to click. Pinned at every level of
-     the fade ladder, not just the first. */
+  /* Why get_highlight_flags() is separate from get_flags():
+     animation::hit_test() refuses anything carrying both alpha bits, so a
+     highlight stored in flags would make a fading sprite impossible to click.
+     Pinned at every level of the fade ladder, not just the first. */
   animation anim = makeAnimation();
   const uint32_t original = static_cast<uint32_t>(thdf_flip_horizontal);
   anim.set_flags(original);
