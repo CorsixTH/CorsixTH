@@ -132,7 +132,11 @@ end
 function PlayerHospital:warnPatientNotPaying(treatment_name)
     if not self.adviser_data.last_patient_not_paying_month then
       self.adviser_data.last_patient_not_paying_month = true
-      self:giveAdvice({_A.warnings.patient_not_paying:format(treatment_name)})
+      local refusal_advice = {
+        _A.information.patient_leaving_too_expensive:format(treatment_name),
+        _A.warnings.patient_not_paying:format(treatment_name),
+      }
+      self:giveAdvice(refusal_advice)
     end
 end
 
