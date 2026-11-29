@@ -472,10 +472,10 @@ options_window = {
   folder = "Klasörler",
   autosave_frequency = "Otomatik Kayıt Sıklığı",
   accessibility = "Erişilebilirlik",
-  option_disabled = "Devre Dışı",
+  check_for_updates_off = "Devre Dışı",
   customise = "Özelleştir",
   cancel = "İptal",
-  option_enabled = "Etkin",
+  check_for_updates_on = "Etkin",
   language = "Oyun Dili",
 }
 accessibility_window = {
