@@ -41,7 +41,7 @@ local available_override_resolutions = function()
   return {
     {text = _S.graphics_window.option_off },
     {text = "640x480 (4:3)",     width = 640,  height = 480  },
-    {text = "720x540 (4:3)",    width = 720,  height = 540  },
+    {text = "720x540 (4:3)",     width = 720,  height = 540  },
     {text = "800x600 (4:3)",     width = 800,  height = 600  },
     {text = "720x480 (3:2)",     width = 720,  height = 480  },
     {text = "960x540 (16:9)",    width = 960,  height = 540  },
