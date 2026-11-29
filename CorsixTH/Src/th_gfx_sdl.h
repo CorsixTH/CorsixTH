@@ -330,6 +330,9 @@ class render_target {
   //! Get the height of the render target adjusted by the current scale factor
   int get_scaled_height() const;
 
+  //! Get the dimensions of the active screen (in pixels)
+  render_size get_display_size() const;
+
   //! Get the current window size (in window coordinates)
   window_size get_window_size() const;
 

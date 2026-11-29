@@ -869,6 +869,18 @@ int render_target::get_scaled_height() const {
   return static_cast<int>(h / draw_scale());
 }
 
+render_size render_target::get_display_size() const {
+  const SDL_DisplayID display = SDL_GetDisplayForWindow(window);
+  const SDL_DisplayMode* dm = SDL_GetDesktopDisplayMode(display);
+
+  float pd = dm->pixel_density;
+  if (pd == 0.0) {
+    pd = 1.0f;
+  }
+  return {static_cast<int>(std::round(static_cast<float>(dm->w) * pd)),
+          static_cast<int>(std::round(static_cast<float>(dm->h) * pd))};
+}
+
 window_size render_target::get_window_size() const {
   int w;
   int h;
