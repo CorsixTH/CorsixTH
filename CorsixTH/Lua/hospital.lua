@@ -936,7 +936,7 @@ function Hospital:_countActiveRats()
   return count
 end
 
---! Check a hospital has at least two ratholes to complete a route
+--- Check a hospital has at least two ratholes to complete a route
 function Hospital:_hasRatholeRoute()
   local first = self.ratholes[1]
   if not first then return false end
@@ -954,7 +954,7 @@ local base_rat_spawn_chance = 0.05 -- daily chance in a clean hospital
 local litter_rat_spawn_chance = 0.5 -- extra chance at full litter
 local tiles_per_rat = 200 -- hospital tiles allowed per simultaneous rat
 
---! Daily update of spawned rats (if any)
+--- Daily update of spawned rats (if any)
 function Hospital:_dailyUpdateRats()
   local max_rats = math.max(1, math.floor(self:getOwnedTileCount() / tiles_per_rat))
   if self:_countActiveRats() >= max_rats then return end
