@@ -47,7 +47,7 @@ room.handyman_call_sound = "maint014.wav"
 class "FractureRoom" (Room)
 
 ---@class FractureRoom: Room
----@overload fun(integer, integer, integer, integer, any, any, World, Object, Object?): FractureRoom
+---@overload fun(x: integer, y: integer, w: integer, h: integer, id: any, room_info: any, world: World, door: Object, door2: Object?): FractureRoom
 local FractureRoom = _G["FractureRoom"] ---@type FractureRoom
 
 ---@param x integer X position of the base corner of the room.

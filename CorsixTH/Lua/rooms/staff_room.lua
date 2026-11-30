@@ -42,7 +42,7 @@ room.has_no_queue_dialog = true
 class "StaffRoom" (Room)
 
 ---@class StaffRoom: Room
----@overload fun(integer, integer, integer, integer, any, any, World, Object, Object?): StaffRoom
+---@overload fun(x: integer, y: integer, w: integer, h: integer, id: any, room_info: any, world: World, door: Object, door2: Object?): StaffRoom
 local StaffRoom = _G["StaffRoom"] ---@type StaffRoom
 
 ---@param x integer X position of the base corner of the room.

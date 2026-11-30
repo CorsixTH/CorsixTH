@@ -47,7 +47,7 @@ room.handyman_call_sound = "maint004.wav"
 class "SlackTongueRoom" (Room)
 
 ---@class SlackTongueRoom: Room
----@overload fun(integer, integer, integer, integer, any, any, World, Object, Object?): SlackTongueRoom
+---@overload fun(x: integer, y: integer, w: integer, h: integer, id: any, room_info: any, world: World, door: Object, door2: Object?): SlackTongueRoom
 local SlackTongueRoom = _G["SlackTongueRoom"] ---@type SlackTongueRoom
 
 ---@param x integer X position of the base corner of the room.

@@ -49,7 +49,7 @@ room.call_sound = "reqd002.wav"
 class "ScannerRoom" (Room)
 
 ---@class ScannerRoom: Room
----@overload fun(integer, integer, integer, integer, any, any, World, Object, Object?): ScannerRoom
+---@overload fun(x: integer, y: integer, w: integer, h: integer, id: any, room_info: any, world: World, door: Object, door2: Object?): ScannerRoom
 local ScannerRoom = _G["ScannerRoom"] ---@type ScannerRoom
 
 ---@param x integer X position of the base corner of the room.

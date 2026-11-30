@@ -47,7 +47,7 @@ room.handyman_call_sound = "maint010.wav"
 class "CardiogramRoom" (Room)
 
 ---@class CardiogramRoom: Room
----@overload fun(integer, integer, integer, integer, any, any, World, Object, Object?): CardiogramRoom
+---@overload fun(x: integer, y: integer, w: integer, h: integer, id: any, room_info: any, world: World, door: Object, door2: Object?): CardiogramRoom
 local CardiogramRoom = _G["CardiogramRoom"] ---@type CardiogramRoom
 
 ---@param x integer X position of the base corner of the room.

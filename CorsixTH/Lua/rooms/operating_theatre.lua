@@ -53,7 +53,7 @@ room.call_sound = "reqd010.wav" -- TODO: There is also an unused sound
 class "OperatingTheatreRoom" (Room)
 
 ---@class OperatingTheatreRoom: Room
----@overload fun(integer, integer, integer, integer, any, any, World, Object, Object?): OperatingTheatreRoom
+---@overload fun(x: integer, y: integer, w: integer, h: integer, id: any, room_info: any, world: World, door: Object, door2: Object?): OperatingTheatreRoom
 local OperatingTheatreRoom = _G["OperatingTheatreRoom"] ---@type OperatingTheatreRoom
 
 ---@param x integer X position of the base corner of the room.
