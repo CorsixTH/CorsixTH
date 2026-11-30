@@ -41,7 +41,7 @@ cth_require("entity_map")
 local Date = cth_require("date")
 cth_require("announcer")
 local EndConditions = cth_require("endconditions")
-cth_require("earthquake")
+local Earthquake = cth_require("earthquake")
 
 --- Manages entities, rooms, and the date.
 class "World"
@@ -57,7 +57,6 @@ function World:World(app, free_build_mode)
   local EntityMap = _G["EntityMap"] ---@type EntityMap
   local PlayerHospital = _G["PlayerHospital"] ---@type PlayerHospital
   local AIHospital = _G["AIHospital"] ---@type AIHospital
-  local Earthquake = _G["Earthquake"] ---@type Earthquake
 
   self.app = app
   self.free_build_mode = free_build_mode
@@ -2914,7 +2913,6 @@ function World:afterLoad(old, new)
   end
   if old < 189 then
     -- Move existing and future earthquakes to the Earthquake class
-    local Earthquake = _G["Earthquake"] ---@type Earthquake
     self.earthquake = Earthquake(self, true)
   end
   if old < 208 then -- Adjust game speed and tick rates

@@ -248,3 +248,5 @@ function Earthquake:afterLoad(old, new) -- luacheck: ignore 212 keep params from
     end
   end
 end
+
+return Earthquake
