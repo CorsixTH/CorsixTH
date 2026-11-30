@@ -119,17 +119,17 @@
  </tr>
  <tr>
  <td class="n">report</td>
- <td class="t">boolean</td>
- <td class="d"> Whether a report table will be returned.</td>
+ <td class="t">?</td>
+ <td class="d">? (boolean) Whether a report table will be returned.</td>
  </tr>
  <tr>
  <td class="n">baseline_start</td>
- <td class="t">boolean</td>
- <td class="d"> Use the start attribute for calculating progress, not boundary</td>
+ <td class="t">?</td>
+ <td class="d">? (boolean) Use the start attribute for calculating progress, not boundary</td>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/endconditions.lua#L185">line 185 of Lua/endconditions.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/endconditions.lua#L184">line 184 of Lua/endconditions.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -151,19 +151,6 @@
  <td class="n">win_table</td>
  <td class="t">table</td>
  <td class="d"> A group of win conditions from level_config</td>
- </tr>
- </table>
- <strong>&nbsp;Returns:</strong>
- <table class="return">
- <tr>
- <th class="n"></th>
- <th class="t">Type</th>
- <th>Description</th>
- </tr>
- <tr>
- <td class="n"></td>
- <td class="t">number 0-1</td>
- <td class="d">The score of this group. 0 is no goals met, 1 is all met</td>
  </tr>
  </table>
  </p><p>
@@ -265,25 +252,12 @@ ie more groups of conditions that lead to loss than win.<br/><br/>
  </tr>
  <tr>
  <td class="n">hospital</td>
- <td class="t">hospital</td>
- <td class="d"> The player's hospital</td>
- </tr>
- </table>
- <strong>&nbsp;Returns:</strong>
- <table class="return">
- <tr>
- <th class="n"></th>
- <th class="t">Type</th>
- <th>Description</th>
- </tr>
- <tr>
- <td class="n"></td>
- <td class="t">table</td>
- <td class="d">All high priority and relevant advice</td>
+ <td class="t">?</td>
+ <td class="d">Hospital # The player's hospital</td>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/endconditions.lua#L341">line 341 of Lua/endconditions.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/endconditions.lua#L345">line 345 of Lua/endconditions.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -308,8 +282,23 @@ ie more groups of conditions that lead to loss than win.<br/><br/>
  <td class="d"> Use the start attribute for calculating progress, not boundary</td>
  </tr>
  </table>
+ <strong>&nbsp;Returns:</strong>
+ <table class="return">
+ <tr>
+ <th class="n"></th>
+ <th class="t">Type</th>
+ <th>Description</th>
+ </tr>
+ <tr>
+ <td class="n"></td>
+ <td class="t">table</td>
+ <td class="d"># Maximum five fields (unless baseline_start) of
+lose criteria with the smallest gap between current value and boundary,
+then fill up to five (unlimited when baseline_start is true) with win criteria in the best group.</td>
+ </tr>
+ </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/endconditions.lua#L136">line 136 of Lua/endconditions.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/endconditions.lua#L135">line 135 of Lua/endconditions.lua</a>.
  </p>
  </div>
  <div class="method">
