@@ -280,6 +280,8 @@ function Hospital:Hospital(world, avail_rooms, name)
         build_cost = not self.free_build_mode and avail_room.build_cost or 0,
       }
   end
+  -- Measure staff for a trophy at the end of the year
+  self.staff_happiness = {}
 end
 
 --! Checks if a room has been discovered
@@ -546,6 +548,9 @@ function Hospital:afterLoad(old, new)
     end
     self.reputation = nil
     self:updateReputation()
+  end
+  if old < 274 then
+    self.staff_happiness = {}
   end
 
   -- Update other objects in the hospital (added in version 106).
@@ -1059,6 +1064,7 @@ function Hospital:onEndMonth()
   self.money_in = 0
   self.money_out = 0
   self.next_month_start = true
+  self.staff_happiness[self.world:date():monthOfGame()] = self:getAverageStaffAttribute("happiness", 0)
 end
 
 --! Returns whether this hospital is controlled by a real person or not.

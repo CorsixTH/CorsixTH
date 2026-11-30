@@ -222,6 +222,20 @@ function UIAnnualReport:checkTrophiesAndAwards(world)
     self:addTrophy(_S.trophy_room.many_cured.trophies[math.random(1, 3)], "money", prices.TrophyCuresBonus)
     self.won_amount = self.won_amount + prices.TrophyCuresBonus
   end
+  -- Staff happiness
+  local sh_count, sh_total, sh_score = 0, 0, 0
+  for _, month in pairs(hosp.staff_happiness) do
+    if month > 0 then
+       sh_count = sh_count + 1
+       sh_total = sh_total + month
+    end
+  end
+  if sh_count > 0 then sh_score = sh_total / sh_count * 100
+    if sh_score > prices.TrophyStaffHappiness then
+      self:addTrophy(_S.trophy_room.happy_staff.trophies[math.random(1, 3)], "money", prices.TrophyStaffHappinessBonus)
+      self.won_amount = self.won_amount + prices.TrophyStaffHappinessBonus
+    end
+  end
 
   -------------------- Certificate Awards or Penalties ---------------------
   -- Reputation
@@ -290,6 +304,18 @@ function UIAnnualReport:checkTrophiesAndAwards(world)
     -- Penalty
     self:addAward(_S.trophy_room.curesvdeaths.penalty[1], "money", prices.CuresVDeathsPenalty)
     self.award_won_amount = self.award_won_amount + prices.CuresVDeathsPenalty
+  end
+
+  -- Happiness
+  -- Staff happiness
+  if sh_total > 0 then
+    if sh_score > prices.StaffHappinessAward then
+      self:addTrophy(_S.trophy_room.happy_staff.awards[math.random(1, 2)], "money", prices.AwardStaffHappinessBonus)
+      self.won_amount = self.won_amount + prices.AwardStaffHappinessBonus
+    elseif sh_score < prices.StaffHappinessPoor then
+      self:addTrophy(_S.trophy_room.happy_staff.penalty[1], "money", prices.AwardStaffHappinessPenalty)
+      self.won_amount = self.won_amount + prices.AwardStaffHappinessPenalty
+    end
   end
 end
 
