@@ -18,27 +18,24 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE. --]]
 
---! Manages all earthquakes in the world
+--- Manages all earthquakes in the world
 class "Earthquake"
 
 ---@class Earthquake
----@operator call: Earthquake
+---@overload fun(): Earthquake
 local Earthquake = _G["Earthquake"] ---@type Earthquake
-
---[[
-All fields relating to the current or next earthquake:
-  active (boolean) If there is a current earthquake, after start_day of start_month
-    has passed, during the warning_length, warning_period or damage timers
-  next_planned (boolean) If the next earthquake has been planned/generated
-  start_month (integer) The month the earthquake warning is triggered (1-12)
-  start_day (integer) The day of the month the earthquake warning is triggered (1-31)
-  size (integer) The amount of damage the earthquake causes (1-9)
-  remaining_damage (integer) The amount of damage this earthquake has yet to inflict (1-9)
-  damage_timer (integer) The number of hours until the earthquake next inflicts damage if active (0-16)
-  warning_timer (integer) The number of hours left until the real damaging earthquake begins (0-600)
-  current_map_earthquake (integer) The number of earthquakes that have happened on this map so far
-  disabled (boolean) If earthquakes have been disabled by the cheat menu
---]]
+---@field active boolean If there is a current earthquake, after start_day of start_month
+--- has passed, during the warning_length, warning_period or damage timers
+---@field next_planned boolean If the next earthquake has been planned/generated
+---@field start_month integer The month the earthquake warning is triggered (1-12)
+---@field start_day integer The day of the month the earthquake warning is triggered (1-31)
+---@field size integer The amount of damage the earthquake causes (1-9)
+---@field remaining_damage integer The amount of damage this earthquake has yet to inflict (1-9)
+---@field damage_timer integer The number of hours until the earthquake next inflicts damage if active (0-16)
+---@field warning_timer integer The number of hours left until the real damaging earthquake begins (0-600)
+---@field current_map_earthquake integer The number of earthquakes that have happened on this map so far
+---@field disabled boolean If earthquakes have been disabled by the cheat menu
+---@field world World Owned by this world
 
 local damage_time = 16 -- Hours between each damage caused by an earthquake
 local warning_period = 600 -- Hours between warning and main quakes
@@ -59,9 +56,9 @@ local month_length = {
   31, -- Dec
 }
 
---! Track earthquakes in the world
---!param world (table) Owned by this world
---!param convert (boolean) If true, world is upgraded from before this Earthquake class
+--- Track earthquakes in the world
+---@param world (World) Owned by this world
+---@param convert (boolean) If true, world is upgraded from before this Earthquake class
 function Earthquake:Earthquake(world, convert)
   self.world = world
   if not convert then
@@ -70,7 +67,7 @@ function Earthquake:Earthquake(world, convert)
   end
 end
 
---! Perform actions to simulate an active earthquake.
+--- Perform actions to simulate an active earthquake.
 function Earthquake:tick()
   if not self.active or self.disabled then return end
   local hosp = self.world:getLocalPlayerHospital()
@@ -156,7 +153,7 @@ function Earthquake:tick()
   end
 end
 
---! Check if it's time for an earthquake
+--- Check if it's time for an earthquake
 function Earthquake:onEndDay()
   if self.world.game_date:monthOfGame() == self.start_month and
       self.world.game_date:dayOfMonth() == self.start_day and
@@ -166,7 +163,7 @@ function Earthquake:onEndDay()
   end
 end
 
---! Called when it is time to have another earthquake
+--- Called when it is time to have another earthquake
 function Earthquake:nextEarthquake()
   self.active = false
 
@@ -193,7 +190,7 @@ function Earthquake:nextEarthquake()
   end
 end
 
---! Create a small or medium quake now for the "Create Earthquake" cheat
+--- Create a small or medium quake now for the "Create Earthquake" cheat
 function Earthquake:createEarthquake()
   -- Make sure an earthquake isn't already happening, or are disabled
   if self.active or self.disabled then return false end
@@ -209,15 +206,15 @@ function Earthquake:createEarthquake()
   end
 end
 
---! Check if there is a current earthquake
---!return (boolean) True if there is a current earthquake
+--- Check if there is a current earthquake
+---@return boolean # True if there is a current earthquake
 function Earthquake:isActive()
   return self.active
 end
 
---! Afterload sections before 189 were taken from World
---!param old (integer) The old version of the save game.
---!param new (integer) The current version of the save game format.
+--- Afterload sections before 189 were taken from World
+---@param old (integer) The old version of the save game.
+---@param new (integer) The current version of the save game format.
 function Earthquake:afterLoad(old, new) -- luacheck: ignore 212 keep params from parent function
   local old_quake = self.world.next_earthquake
   if old < 115 then
