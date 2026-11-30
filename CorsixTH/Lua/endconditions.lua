@@ -26,7 +26,7 @@ local ReputationAccount = cth_require("reputation")
 --   Icon, icon_file, formats and two_tooltips are used in the progress report dialog.
 local local_criteria_variable = {
   {name = "reputation",       icon = 10, formats = 2},
-  {name = "balance",          icon = 11, formats = 2},
+  {name = "balance",          icon = 11, formats = 2, two_tooltips = true},
   {name = "percentage_cured", icon = 12, formats = 2},
   {name = "num_cured" ,       icon = 13, formats = 2},
   {name = "percentage_killed",icon = 14, formats = 2},
