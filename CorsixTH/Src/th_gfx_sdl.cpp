@@ -733,54 +733,59 @@ bool render_target::set_scale_factor(double fScale, scaled_items eWhatToScale) {
   zoom_buffer.reset();
   scale_bitmaps = false;
 
-  if (fScale <= 0.000) {
-    return false;
-  } else if (0.999 <= fScale && fScale <= 1.001) {
-    if (eWhatToScale == scaled_items::all) {
-      global_scale_factor = 1.0;
-    }
+  bool no_zoom = fScale >= 0.999 && fScale <= 1.001;
+  if (no_zoom) {
+    fScale = 1.0;
+  }
+
+  if (eWhatToScale == scaled_items::bitmaps) {
+    scale_bitmaps = true;
+    bitmap_scale_factor = fScale;
     return true;
-  } else if (eWhatToScale == scaled_items::all && direct_zoom) {
-    global_scale_factor = fScale;
-    if ((SDL_GetWindowFlags(window) & SDL_WINDOW_FULLSCREEN) ==
-        SDL_WINDOW_FULLSCREEN) {
-      // Drawing to an intermediate screen sized buffer when fullscreen results
-      // in noticeably better text rendering quality.
+  }
+
+  if (fScale <= 0.000 || eWhatToScale != scaled_items::all) {
+    return false;
+  }
+
+  // no zoom case
+  if (direct_zoom || no_zoom) {
+    if (supports_target_textures && override_resolution &&
+        override_resolution_scale_mode == linear) {
+      // Even when not using zoom textures, we need to draw to a full screen
+      // texture to support linear scaling.
       auto [width, height] = get_size();
       zoom_buffer =
           std::make_unique<scoped_target_texture>(this, 0, 0, width, height,
                                                   /* bScale = */ true);
     }
-    return true;
-  } else if (eWhatToScale == scaled_items::all && supports_target_textures) {
-    // Draw everything from now until the next scale to zoom_texture
-    // with the appropriate virtual size, which will be copied scaled to
-    // fit the window.
-    auto [width, height] = get_size();
-    int virtWidth = static_cast<int>(width / fScale);
-    int virtHeight = static_cast<int>(height / fScale);
-
-    zoom_buffer = std::make_unique<scoped_target_texture>(
-        this, 0, 0, virtWidth, virtHeight, /* bScale = */ false);
-    if (!zoom_buffer->is_target()) {
-      global_scale_factor = 1.0;
-      std::cout << "Warning: Could not render to zoom texture - "
-                << SDL_GetError() << "\n";
-
-      return false;
-    }
-
-    // When zoom_buffer is allocated with bScale = false, this is only used for
-    // the scale to commit the zoom buffer back to the screen at.
     global_scale_factor = fScale;
     return true;
-  } else if (eWhatToScale == scaled_items::bitmaps) {
-    scale_bitmaps = true;
-    bitmap_scale_factor = fScale;
-
-    return true;
   }
-  return false;
+
+  // without target textures we cannot zoom
+  if (!supports_target_textures) {
+    return false;
+  }
+
+  // Draw everything from now until the next scale to zoom_texture
+  // with the appropriate virtual size, which will be copied scaled to
+  // fit the window.
+  auto [width, height] = get_size();
+  int virtWidth = static_cast<int>(width / fScale);
+  int virtHeight = static_cast<int>(height / fScale);
+
+  zoom_buffer = std::make_unique<scoped_target_texture>(
+      this, 0, 0, virtWidth, virtHeight, /* bScale = */ false);
+  if (!zoom_buffer->is_target()) {
+    std::cout << "Warning: Could not render to zoom texture - "
+              << SDL_GetError() << "\n";
+
+    return false;
+  }
+
+  global_scale_factor = fScale;
+  return true;
 }
 
 void render_target::set_caption(const char* sCaption) {
