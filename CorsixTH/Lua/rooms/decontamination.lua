@@ -47,11 +47,21 @@ room.handyman_call_sound = "maint012.wav"
 class "DecontaminationRoom" (Room)
 
 ---@class DecontaminationRoom: Room
----@operator call: DecontaminationRoom
+---@overload fun(x: integer, y: integer, w: integer, h: integer, id: any, room_info: any, world: World, door: Object, door2: Object?): DecontaminationRoom
 local DecontaminationRoom = _G["DecontaminationRoom"] ---@type DecontaminationRoom
 
-function DecontaminationRoom:DecontaminationRoom(...)
-  self:Room(...)
+---@param x integer X position of the base corner of the room.
+---@param y integer Y Position of the base corner of the room.
+---@param w integer Width of the room.
+---@param h integer Height of the room.
+---@param id any ID of the room.
+---@param room_info any
+---@param world World World object
+---@param hospital Hospital Hospital owning the room.
+---@param door Object  Primary door for room
+---@param door2 Object? Optional secondary door (e.g. swing doors)
+function DecontaminationRoom:DecontaminationRoom(x, y, w, h, id, room_info, world, hospital, door, door2)
+  self:Room(x, y, w, h, id, room_info, world, hospital, door, door2)
 end
 
 function DecontaminationRoom:commandEnteringStaff(staff)

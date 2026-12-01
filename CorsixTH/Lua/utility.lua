@@ -248,7 +248,30 @@ AnimationEffect.None = 0
 AnimationEffect.Glowing = 1
 AnimationEffect.Jelly = 2
 
--- Predefined colours
+--- @class Colours Predefined colours
+--- @field PanelDefault THRgba
+--- @field Disabled THRgba
+--- @field Setting THRgba
+--- @field SettingHover THRgba
+--- @field SettingActive THRgba
+--- @field HotkeyBox THRgba
+--- @field HotkeyBoxActive THRgba
+--- @field Textbox THRgba
+--- @field Scrollbar THRgba
+--- @field Title THRgba
+--- @field Caption THRgba
+--- @field AdviserPanelBackground THRgba
+--- @field AdviserPanelHighlight THRgba
+--- @field AdviserPanelShadow THRgba
+--- @field AdviserPanelDeleteButton THRgba
+--- @field White THRgba
+--- @field Black THRgba
+--- @field Red THRgba
+--- @field Green THRgba
+--- @field Blue THRgba
+--- @field Magenta THRgba
+--- @field Cyan THRgba
+--- @field Yellow THRgba
 Colours = {}
 Colours.PanelDefault = { -- CorsixTH's default panel colour (pale purple)
   red = 154, green = 146, blue = 198
