@@ -234,7 +234,7 @@ function UIFurnishCorridor:draw(canvas, x, y)
   end
 
   self.preview_anim:setScaleFactor(s)
-  self.preview_anim:draw(canvas, x + 72 * s, y + 57 * s)
+  self.preview_anim:draw(canvas, math.floor(x + 72 * s), math.floor(y + 57 * s))
 end
 
 function UIFurnishCorridor:onMouseMove(x, y, dx, dy)
