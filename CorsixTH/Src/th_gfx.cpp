@@ -926,7 +926,7 @@ void animation_manager::draw_frame(render_target* pCanvas, size_t iFrame,
     return;
   }
 
-  /* The alpha bits were dropped here, so they could not be used on any
+  /* The alpha bits are passed through here, so they can be used on any
      animation drawn through this path despite being part of the public
      draw_flags enum. Nothing changes for existing content: every caller that
      sets them sets both, and both makes animation::draw() return before

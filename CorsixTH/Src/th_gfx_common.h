@@ -54,11 +54,7 @@ enum class highlight_mode {
   fade,
 };
 
-/*! How long one full highlight cycle lasts, in milliseconds.
-
-  A preference rather than a measurement: the clip attached to the issue shows
-  no blink to compare against, and the original timing has never been measured
-  precisely. This is the one number most likely to want adjusting. */
+/*! How long one full highlight cycle lasts, in milliseconds. */
 constexpr uint64_t highlight_cycle_ms = 300;
 
 //! How many distinct visual states one cycle steps through.

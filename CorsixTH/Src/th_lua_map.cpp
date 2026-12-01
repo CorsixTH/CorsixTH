@@ -258,7 +258,7 @@ int l_map_updateblueprint(lua_State* L) {
   const unsigned int iWallAnimTopCorner = 124;
   const unsigned int iWallAnim = 120;
   // The palette an invalid blueprint is drawn in. A valid one uses the default.
-  const unsigned short iWallInvalidFlags = thdf_alt_palette;
+  const uint16_t iWallInvalidFlags = thdf_alt_palette;
 
   level_map* pMap = luaT_testuserdata<level_map>(L);
   int iOldX = static_cast<int>(luaL_checkinteger(L, 2)) - 1;
@@ -279,6 +279,8 @@ int l_map_updateblueprint(lua_State* L) {
   // Walls only: draw the wall animations of a room that already exists and
   // touch nothing else. Used to preview a room under the edit-mode cursor,
   // where the floor must keep its own appearance.
+  // Called from Lua with walls_only=true to outline an existing room without
+  // affecting its floor tiles.
   bool walls_only = lua_toboolean(L, 14) != 0;
 
   if (iOldX < 0 || iOldY < 0 || (iOldX + iOldW) > pMap->get_width() ||
@@ -344,7 +346,7 @@ int l_map_updateblueprint(lua_State* L) {
   // already exists, so it must not be treated as obstructed: is_valid rejects
   // any tile with flags.room set, which every tile of an existing room has,
   // so without this the preview would use the invalid palette.
-  auto wall_flags = [&](const map_tile* pNode) -> unsigned short {
+  auto wall_flags = [&](const map_tile* pNode) -> uint16_t {
     if (walls_only || is_valid(entire_invalid, pNode, pMap, player_id)) {
       return 0;
     }

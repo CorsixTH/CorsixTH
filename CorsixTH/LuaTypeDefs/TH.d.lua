@@ -888,6 +888,16 @@ function THAnimation:draw(canvas, x, y) end
 ---@param effect AnimationEffect
 function THAnimation:setPatientEffect(effect) end
 
+--- Enable or disable highlighting of the animation.
+--- The animation cycles through solid, 50%, and 75% opacity.
+---@param mode integer? # highlight mode, defaults to fade
+---@return THAnimation # self
+function THAnimation:setHighlight(mode) end
+
+--- Disable highlighting of the animation.
+---@return THAnimation # self
+function THAnimation:clearHighlight() end
+
 ---@class THSpriteRenderList
 ---@overload fun(): THSpriteRenderList
 local THSpriteRenderList = {}
