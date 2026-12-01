@@ -2222,6 +2222,7 @@ function App:getVideoOptions(overrides)
       modes = overrides.modes or self.modes,
       resolution_width = overrides.override_resolution_width or self.config.override_resolution_width,
       resolution_height = overrides.override_resolution_height or self.config.override_resolution_height,
+      resolution_scale_mode = overrides.override_resolution_scale_mode or self.config.override_resolution_scale_mode,
     }
 end
 

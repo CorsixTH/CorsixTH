@@ -290,6 +290,47 @@ void apply_letterbox(SDL_Renderer* renderer, bool apply_aspect_4_3) {
   SDL_SetRenderViewport(renderer, &viewport);
 }
 
+/**
+ * Applies or removes letterboxing while preserving 1:1 pixel output
+ * with the renderer for crisp output.
+ *
+ * It is assumed that no existing viewport is applied when this function is
+ * called.
+ *
+ * \param renderer - The SDL_Renderer to apply to
+ * \param size - The target area to letterbox
+ */
+void apply_letterbox_for_target_size(SDL_Renderer* renderer, render_size size) {
+  int w;
+  int h;
+  // Get the true render size (without any letterbox/logical voodoo)
+  SDL_GetRenderOutputSize(renderer, &w, &h);
+
+  SDL_Rect viewport = {(w - size.width) / 2, (h - size.height) / 2, size.width,
+                       size.height};
+  SDL_SetRenderViewport(renderer, &viewport);
+}
+
+void apply_resolution_override(SDL_Renderer* renderer, render_size size,
+                               scale_mode scale_mode) {
+  switch (scale_mode) {
+    case none:
+      SDL_SetRenderLogicalPresentation(renderer, size.width, size.height,
+                                       SDL_LOGICAL_PRESENTATION_DISABLED);
+      apply_letterbox_for_target_size(renderer, size);
+      break;
+    case integer:
+      SDL_SetRenderLogicalPresentation(renderer, size.width, size.height,
+                                       SDL_LOGICAL_PRESENTATION_INTEGER_SCALE);
+      break;
+    case nearest:
+    case linear:
+      SDL_SetRenderLogicalPresentation(renderer, size.width, size.height,
+                                       SDL_LOGICAL_PRESENTATION_LETTERBOX);
+      break;
+  }
+}
+
 }  // namespace
 
 void trigger_mouse_motion() {
@@ -546,7 +587,8 @@ render_target::scoped_target_texture::~scoped_target_texture() {
 render_target::render_target(const render_target_creation_params& params)
     : direct_zoom{params.direct_zoom},
       aspect_ratio_4_3{params.aspect_ratio_4_3 && !params.override_resolution},
-      override_resolution{params.override_resolution} {
+      override_resolution{params.override_resolution},
+      override_resolution_scale_mode{params.resolution_scale_mode} {
   pixel_format = SDL_GetPixelFormatDetails(SDL_PIXELFORMAT_ABGR8888);
 
   SDL_PropertiesID winProps = SDL_CreateProperties();
@@ -613,9 +655,8 @@ render_target::render_target(const render_target_creation_params& params)
   apply_letterbox(renderer, aspect_ratio_4_3);
 
   if (params.override_resolution) {
-    SDL_SetRenderLogicalPresentation(renderer, params.resolution.width,
-                                     params.resolution.height,
-                                     SDL_LOGICAL_PRESENTATION_LETTERBOX);
+    apply_resolution_override(renderer, params.resolution,
+                              override_resolution_scale_mode);
   }
 
   // Workaround for https://github.com/libsdl-org/SDL/issues/13920 on MacOS
@@ -644,6 +685,7 @@ bool render_target::update(const render_target_creation_params& params) {
   this->aspect_ratio_4_3 =
       params.aspect_ratio_4_3 && !params.override_resolution;
   this->override_resolution = params.override_resolution;
+  this->override_resolution_scale_mode = params.resolution_scale_mode;
   bool bIsFullscreen = ((SDL_GetWindowFlags(window) & SDL_WINDOW_FULLSCREEN) ==
                         SDL_WINDOW_FULLSCREEN);
   if (bIsFullscreen != params.fullscreen) {
@@ -671,9 +713,8 @@ bool render_target::update(const render_target_creation_params& params) {
 
   apply_letterbox(renderer, aspect_ratio_4_3);
   if (params.override_resolution) {
-    SDL_SetRenderLogicalPresentation(renderer, params.resolution.width,
-                                     params.resolution.height,
-                                     SDL_LOGICAL_PRESENTATION_LETTERBOX);
+    apply_resolution_override(renderer, params.resolution,
+                              override_resolution_scale_mode);
   } else {
     SDL_SetRenderLogicalPresentation(renderer, params.resolution.width,
                                      params.resolution.height,

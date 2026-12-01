@@ -816,6 +816,25 @@ render_target_creation_params l_surface_creation_params(lua_State* L,
   lua_pop(L, 2);
   params.resolution = resolution;
 
+  lua_getfield(L, iArgStart, "resolution_scale_mode");
+  switch (luaL_optinteger(L, -1, 0)) {
+    case 0:
+      params.resolution_scale_mode = none;
+      break;
+    case 1:
+      params.resolution_scale_mode = integer;
+      break;
+    case 2:
+      params.resolution_scale_mode = nearest;
+      break;
+    case 3:
+      params.resolution_scale_mode = linear;
+      break;
+    default:
+      luaL_error(L, "Invalid value for resolution_scale_mode");
+  }
+  lua_pop(L, 1);
+
   // Parse the modes
   lua_getfield(L, iArgStart, "modes");
   int modes_idx = iArgStart + 1;

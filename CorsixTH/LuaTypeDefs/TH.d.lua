@@ -238,6 +238,9 @@ function THCursor:use(canvas) end
 ---@return boolean success
 function THCursor.setPosition(canvas, x, y) end
 
+---@enum THResolutionScaleMode
+local THResolutionScaleMode = { none = 0, integer = 1, nearest = 2, linear = 3 }
+
 ---@class THRenderTargetCreationParams
 ---@field width? integer Window width (window pixels)
 ---@field height? integer Window height (window pixels)
@@ -245,6 +248,7 @@ function THCursor.setPosition(canvas, x, y) end
 ---@field min_height? integer Minimum window height (window pixels)
 ---@field resolution_width? integer Render width (resolution pixels)
 ---@field resolution_height? integer Render height (resolution pixels)
+---@field resolution_scale_mode? THResolutionScaleMode scale mode
 ---@field modes? {[string]: boolean} Display mode options
 local THRenderTargetCreationParams = {}
 
