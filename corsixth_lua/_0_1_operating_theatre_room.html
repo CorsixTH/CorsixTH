@@ -324,7 +324,7 @@ room.handyman_call_sound = "maint007.wav" TODO: No sound for this room?</h3>
 </div>
 <div class="methods">
  <div class="method">
- <h5><a name="_0_1_operating_theatre_room_1_operating_theatre_room">function OperatingTheatreRoom:OperatingTheatreRoom(<span class="p">...</span>)</a></h5>
+ <h5><a name="_0_1_operating_theatre_room_1_operating_theatre_room">function OperatingTheatreRoom:OperatingTheatreRoom(<span class="p">x</span>, <span class="p">y</span>, <span class="p">w</span>, <span class="p">h</span>, <span class="p">id</span>, <span class="p">room_info</span>, <span class="p">world</span>, <span class="p">hospital</span>, <span class="p">door</span>, <span class="p">door2</span>)</a></h5>
  <p>
  <strong>Parameters:</strong>
  <table class="params">
@@ -334,9 +334,54 @@ room.handyman_call_sound = "maint007.wav" TODO: No sound for this room?</h3>
  <th>Description</th>
  </tr>
  <tr>
- <td class="n">...</td>
+ <td class="n">x</td>
  <td class="t">?</td>
- <td class="d">?</td>
+ <td class="d">integer X position of the base corner of the room.</td>
+ </tr>
+ <tr>
+ <td class="n">y</td>
+ <td class="t">?</td>
+ <td class="d">integer Y Position of the base corner of the room.</td>
+ </tr>
+ <tr>
+ <td class="n">w</td>
+ <td class="t">?</td>
+ <td class="d">integer Width of the room.</td>
+ </tr>
+ <tr>
+ <td class="n">h</td>
+ <td class="t">?</td>
+ <td class="d">integer Height of the room.</td>
+ </tr>
+ <tr>
+ <td class="n">id</td>
+ <td class="t">?</td>
+ <td class="d">any ID of the room.</td>
+ </tr>
+ <tr>
+ <td class="n">room_info</td>
+ <td class="t">?</td>
+ <td class="d">any</td>
+ </tr>
+ <tr>
+ <td class="n">world</td>
+ <td class="t">?</td>
+ <td class="d">World World object</td>
+ </tr>
+ <tr>
+ <td class="n">hospital</td>
+ <td class="t">?</td>
+ <td class="d">Hospital Hospital owning the room.</td>
+ </tr>
+ <tr>
+ <td class="n">door</td>
+ <td class="t">?</td>
+ <td class="d">Object Primary door for room</td>
+ </tr>
+ <tr>
+ <td class="n">door2</td>
+ <td class="t">?</td>
+ <td class="d">Object? Optional secondary door (e.g. swing doors)</td>
  </tr>
  </table>
  </p><p>
@@ -371,7 +416,7 @@ room.handyman_call_sound = "maint007.wav" TODO: No sound for this room?</h3>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/rooms/operating_theatre.lua#L169">line 169 of Lua/rooms/operating_theatre.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/rooms/operating_theatre.lua#L179">line 179 of Lua/rooms/operating_theatre.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -398,7 +443,7 @@ room.handyman_call_sound = "maint007.wav" TODO: No sound for this room?</h3>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/rooms/operating_theatre.lua#L101">line 101 of Lua/rooms/operating_theatre.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/rooms/operating_theatre.lua#L111">line 111 of Lua/rooms/operating_theatre.lua</a>.
  <br/><strong>Note:</strong> Is a function rather than a method. 
  </p>
  </div>
@@ -420,7 +465,7 @@ room.handyman_call_sound = "maint007.wav" TODO: No sound for this room?</h3>
  </table>
  </p><p>
  <strong>Overrides:</strong> <a href="_0_1_room.html#_0_1_room_1can_humanoid_enter">Room:canHumanoidEnter</a>.<br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/rooms/operating_theatre.lua#L369">line 369 of Lua/rooms/operating_theatre.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/rooms/operating_theatre.lua#L379">line 379 of Lua/rooms/operating_theatre.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -441,7 +486,7 @@ room.handyman_call_sound = "maint007.wav" TODO: No sound for this room?</h3>
  </table>
  </p><p>
  <strong>Overrides:</strong> <a href="_0_1_room.html#_0_1_room_1command_entering_patient">Room:commandEnteringPatient</a>.<br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/rooms/operating_theatre.lua#L234">line 234 of Lua/rooms/operating_theatre.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/rooms/operating_theatre.lua#L244">line 244 of Lua/rooms/operating_theatre.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -462,7 +507,7 @@ room.handyman_call_sound = "maint007.wav" TODO: No sound for this room?</h3>
  </table>
  </p><p>
  <strong>Overrides:</strong> <a href="_0_1_room.html#_0_1_room_1command_entering_staff">Room:commandEnteringStaff</a>.<br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/rooms/operating_theatre.lua#L132">line 132 of Lua/rooms/operating_theatre.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/rooms/operating_theatre.lua#L142">line 142 of Lua/rooms/operating_theatre.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -483,7 +528,7 @@ room.handyman_call_sound = "maint007.wav" TODO: No sound for this room?</h3>
  </table>
  </p><p>
  <strong>Overrides:</strong> <a href="_0_1_room.html#_0_1_room_1on_humanoid_leave">Room:onHumanoidLeave</a>.<br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/rooms/operating_theatre.lua#L349">line 349 of Lua/rooms/operating_theatre.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/rooms/operating_theatre.lua#L359">line 359 of Lua/rooms/operating_theatre.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -510,14 +555,14 @@ room.handyman_call_sound = "maint007.wav" TODO: No sound for this room?</h3>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/rooms/operating_theatre.lua#L198">line 198 of Lua/rooms/operating_theatre.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/rooms/operating_theatre.lua#L208">line 208 of Lua/rooms/operating_theatre.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_operating_theatre_room_1room_finished">function OperatingTheatreRoom:roomFinished()</a></h5>
  <p>
  <strong>Overrides:</strong> <a href="_0_1_room.html#_0_1_room_1room_finished">Room:roomFinished</a>.<br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/rooms/operating_theatre.lua#L64">line 64 of Lua/rooms/operating_theatre.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/rooms/operating_theatre.lua#L74">line 74 of Lua/rooms/operating_theatre.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -543,7 +588,7 @@ room.handyman_call_sound = "maint007.wav" TODO: No sound for this room?</h3>
  </table>
  </p><p>
  <strong>Overrides:</strong> <a href="_0_1_room.html#_0_1_room_1set_staff_members_attribute">Room:setStaffMembersAttribute</a>.<br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/rooms/operating_theatre.lua#L163">line 163 of Lua/rooms/operating_theatre.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/rooms/operating_theatre.lua#L173">line 173 of Lua/rooms/operating_theatre.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -564,7 +609,7 @@ room.handyman_call_sound = "maint007.wav" TODO: No sound for this room?</h3>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/rooms/operating_theatre.lua#L226">line 226 of Lua/rooms/operating_theatre.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/rooms/operating_theatre.lua#L236">line 236 of Lua/rooms/operating_theatre.lua</a>.
  </p>
  </div>
 </div>

@@ -312,7 +312,7 @@
 </div>
 <div class="methods">
  <div class="method">
- <h5><a name="_0_1_research_room_1_research_room">function ResearchRoom:ResearchRoom(<span class="p">...</span>)</a></h5>
+ <h5><a name="_0_1_research_room_1_research_room">function ResearchRoom:ResearchRoom(<span class="p">x</span>, <span class="p">y</span>, <span class="p">w</span>, <span class="p">h</span>, <span class="p">id</span>, <span class="p">room_info</span>, <span class="p">world</span>, <span class="p">hospital</span>, <span class="p">door</span>, <span class="p">door2</span>)</a></h5>
  <p>
  <strong>Parameters:</strong>
  <table class="params">
@@ -322,9 +322,54 @@
  <th>Description</th>
  </tr>
  <tr>
- <td class="n">...</td>
+ <td class="n">x</td>
  <td class="t">?</td>
- <td class="d">?</td>
+ <td class="d">integer X position of the base corner of the room.</td>
+ </tr>
+ <tr>
+ <td class="n">y</td>
+ <td class="t">?</td>
+ <td class="d">integer Y Position of the base corner of the room.</td>
+ </tr>
+ <tr>
+ <td class="n">w</td>
+ <td class="t">?</td>
+ <td class="d">integer Width of the room.</td>
+ </tr>
+ <tr>
+ <td class="n">h</td>
+ <td class="t">?</td>
+ <td class="d">integer Height of the room.</td>
+ </tr>
+ <tr>
+ <td class="n">id</td>
+ <td class="t">?</td>
+ <td class="d">any ID of the room.</td>
+ </tr>
+ <tr>
+ <td class="n">room_info</td>
+ <td class="t">?</td>
+ <td class="d">any</td>
+ </tr>
+ <tr>
+ <td class="n">world</td>
+ <td class="t">?</td>
+ <td class="d">World World object</td>
+ </tr>
+ <tr>
+ <td class="n">hospital</td>
+ <td class="t">?</td>
+ <td class="d">Hospital Hospital owning the room.</td>
+ </tr>
+ <tr>
+ <td class="n">door</td>
+ <td class="t">?</td>
+ <td class="d">Object Primary door for room</td>
+ </tr>
+ <tr>
+ <td class="n">door2</td>
+ <td class="t">?</td>
+ <td class="d">Object? Optional secondary door (e.g. swing doors)</td>
  </tr>
  </table>
  </p><p>
@@ -354,7 +399,7 @@
  </table>
  </p><p>
  <strong>Overrides:</strong> <a href="_0_1_room.html#_0_1_room_1after_load">Room:afterLoad</a>.<br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/rooms/research.lua#L213">line 213 of Lua/rooms/research.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/rooms/research.lua#L223">line 223 of Lua/rooms/research.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -375,7 +420,7 @@
  </table>
  </p><p>
  <strong>Overrides:</strong> <a href="_0_1_room.html#_0_1_room_1command_entering_patient">Room:commandEnteringPatient</a>.<br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/rooms/research.lua#L159">line 159 of Lua/rooms/research.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/rooms/research.lua#L169">line 169 of Lua/rooms/research.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -396,7 +441,7 @@
  </table>
  </p><p>
  <strong>Overrides:</strong> <a href="_0_1_room.html#_0_1_room_1command_entering_staff">Room:commandEnteringStaff</a>.<br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/rooms/research.lua#L153">line 153 of Lua/rooms/research.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/rooms/research.lua#L163">line 163 of Lua/rooms/research.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -421,14 +466,14 @@
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/rooms/research.lua#L74">line 74 of Lua/rooms/research.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/rooms/research.lua#L84">line 84 of Lua/rooms/research.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_research_room_1get_maximum_staff_criteria">function ResearchRoom:getMaximumStaffCriteria()</a></h5>
  <p>
  <strong>Overrides:</strong> <a href="_0_1_room.html#_0_1_room_1get_maximum_staff_criteria">Room:getMaximumStaffCriteria</a>.<br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/rooms/research.lua#L149">line 149 of Lua/rooms/research.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/rooms/research.lua#L159">line 159 of Lua/rooms/research.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -449,14 +494,14 @@
  </table>
  </p><p>
  <strong>Overrides:</strong> <a href="_0_1_room.html#_0_1_room_1on_humanoid_leave">Room:onHumanoidLeave</a>.<br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/rooms/research.lua#L208">line 208 of Lua/rooms/research.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/rooms/research.lua#L218">line 218 of Lua/rooms/research.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_research_room_1room_finished">function ResearchRoom:roomFinished()</a></h5>
  <p>
  <strong>Overrides:</strong> <a href="_0_1_room.html#_0_1_room_1room_finished">Room:roomFinished</a>.<br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/rooms/research.lua#L122">line 122 of Lua/rooms/research.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/rooms/research.lua#L132">line 132 of Lua/rooms/research.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -477,7 +522,7 @@
  </table>
  </p><p>
  <strong>Overrides:</strong> <a href="_0_1_room.html#_0_1_room_1set_staff_member">Room:setStaffMember</a>.<br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/rooms/research.lua#L198">line 198 of Lua/rooms/research.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/rooms/research.lua#L208">line 208 of Lua/rooms/research.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -503,7 +548,7 @@
  </table>
  </p><p>
  <strong>Overrides:</strong> <a href="_0_1_room.html#_0_1_room_1set_staff_members_attribute">Room:setStaffMembersAttribute</a>.<br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/rooms/research.lua#L202">line 202 of Lua/rooms/research.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/rooms/research.lua#L212">line 212 of Lua/rooms/research.lua</a>.
  </p>
  </div>
 </div>

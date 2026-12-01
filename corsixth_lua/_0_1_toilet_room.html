@@ -306,7 +306,7 @@
 </div>
 <div class="methods">
  <div class="method">
- <h5><a name="_0_1_toilet_room_1_toilet_room">function ToiletRoom:ToiletRoom(<span class="p">...</span>)</a></h5>
+ <h5><a name="_0_1_toilet_room_1_toilet_room">function ToiletRoom:ToiletRoom(<span class="p">x</span>, <span class="p">y</span>, <span class="p">w</span>, <span class="p">h</span>, <span class="p">id</span>, <span class="p">room_info</span>, <span class="p">world</span>, <span class="p">hospital</span>, <span class="p">door</span>, <span class="p">door2</span>)</a></h5>
  <p>
  <strong>Parameters:</strong>
  <table class="params">
@@ -316,9 +316,54 @@
  <th>Description</th>
  </tr>
  <tr>
- <td class="n">...</td>
+ <td class="n">x</td>
  <td class="t">?</td>
- <td class="d">?</td>
+ <td class="d">integer X position of the base corner of the room.</td>
+ </tr>
+ <tr>
+ <td class="n">y</td>
+ <td class="t">?</td>
+ <td class="d">integer Y Position of the base corner of the room.</td>
+ </tr>
+ <tr>
+ <td class="n">w</td>
+ <td class="t">?</td>
+ <td class="d">integer Width of the room.</td>
+ </tr>
+ <tr>
+ <td class="n">h</td>
+ <td class="t">?</td>
+ <td class="d">integer Height of the room.</td>
+ </tr>
+ <tr>
+ <td class="n">id</td>
+ <td class="t">?</td>
+ <td class="d">any ID of the room.</td>
+ </tr>
+ <tr>
+ <td class="n">room_info</td>
+ <td class="t">?</td>
+ <td class="d">any</td>
+ </tr>
+ <tr>
+ <td class="n">world</td>
+ <td class="t">?</td>
+ <td class="d">World World object</td>
+ </tr>
+ <tr>
+ <td class="n">hospital</td>
+ <td class="t">?</td>
+ <td class="d">Hospital Hospital owning the room.</td>
+ </tr>
+ <tr>
+ <td class="n">door</td>
+ <td class="t">?</td>
+ <td class="d">Object Primary door for room</td>
+ </tr>
+ <tr>
+ <td class="n">door2</td>
+ <td class="t">?</td>
+ <td class="d">Object? Optional secondary door (e.g. swing doors)</td>
  </tr>
  </table>
  </p><p>
@@ -348,7 +393,7 @@
  </table>
  </p><p>
  <strong>Overrides:</strong> <a href="_0_1_room.html#_0_1_room_1after_load">Room:afterLoad</a>.<br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/rooms/toilets.lua#L173">line 173 of Lua/rooms/toilets.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/rooms/toilets.lua#L183">line 183 of Lua/rooms/toilets.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -369,7 +414,7 @@
  </table>
  </p><p>
  <strong>Overrides:</strong> <a href="_0_1_room.html#_0_1_room_1dealt_with_patient">Room:dealtWithPatient</a>.<br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/rooms/toilets.lua#L65">line 65 of Lua/rooms/toilets.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/rooms/toilets.lua#L75">line 75 of Lua/rooms/toilets.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -379,7 +424,7 @@
 that some of them may not be using the loo, allowing others to enter the room earlier than normal;
 but not if there is only one loo in the room, then it becomes a private toilet with only one person at a time.<br/><br/>
  <strong>Overrides:</strong> <a href="_0_1_room.html#_0_1_room_1get_patient_count">Room:getPatientCount</a>.<br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/rooms/toilets.lua#L149">line 149 of Lua/rooms/toilets.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/rooms/toilets.lua#L159">line 159 of Lua/rooms/toilets.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -400,14 +445,14 @@ but not if there is only one loo in the room, then it becomes a private toilet w
  </table>
  </p><p>
  <strong>Overrides:</strong> <a href="_0_1_room.html#_0_1_room_1on_humanoid_enter">Room:onHumanoidEnter</a>.<br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/rooms/toilets.lua#L75">line 75 of Lua/rooms/toilets.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/rooms/toilets.lua#L85">line 85 of Lua/rooms/toilets.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_toilet_room_1room_finished">function ToiletRoom:roomFinished()</a></h5>
  <p>
  <strong>Overrides:</strong> <a href="_0_1_room.html#_0_1_room_1room_finished">Room:roomFinished</a>.<br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/rooms/toilets.lua#L52">line 52 of Lua/rooms/toilets.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/rooms/toilets.lua#L62">line 62 of Lua/rooms/toilets.lua</a>.
  </p>
  </div>
 </div>

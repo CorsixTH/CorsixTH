@@ -247,52 +247,52 @@
  <tr>
  <td class="n">x</td>
  <td class="t">?</td>
- <td class="d">?</td>
+ <td class="d">integer X position of the base corner of the room.</td>
  </tr>
  <tr>
  <td class="n">y</td>
  <td class="t">?</td>
- <td class="d">?</td>
+ <td class="d">integer Y Position of the base corner of the room.</td>
  </tr>
  <tr>
  <td class="n">w</td>
  <td class="t">?</td>
- <td class="d">?</td>
+ <td class="d">integer Width of the room.</td>
  </tr>
  <tr>
  <td class="n">h</td>
  <td class="t">?</td>
- <td class="d">?</td>
+ <td class="d">integer Height of the room.</td>
  </tr>
  <tr>
  <td class="n">id</td>
  <td class="t">?</td>
- <td class="d">?</td>
+ <td class="d">any ID of the room.</td>
  </tr>
  <tr>
  <td class="n">room_info</td>
  <td class="t">?</td>
- <td class="d">?</td>
+ <td class="d">any</td>
  </tr>
  <tr>
  <td class="n">world</td>
  <td class="t">?</td>
- <td class="d">?</td>
+ <td class="d">World World object</td>
  </tr>
  <tr>
  <td class="n">hospital</td>
  <td class="t">?</td>
- <td class="d">?</td>
+ <td class="d">Hospital Hospital owning the room.</td>
  </tr>
  <tr>
  <td class="n">door</td>
  <td class="t">?</td>
- <td class="d">?</td>
+ <td class="d">Object Primary door for room</td>
  </tr>
  <tr>
  <td class="n">door2</td>
  <td class="t">?</td>
- <td class="d">?</td>
+ <td class="d">Object? Optional secondary door (e.g. swing doors)</td>
  </tr>
  </table>
  </p><p>
@@ -304,7 +304,7 @@
  <p>
  Private function to check for any patients outside the door queueing,
 or about to come in<br/><br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/room.lua#L747">line 747 of Lua/room.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/room.lua#L757">line 757 of Lua/room.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -312,7 +312,7 @@ or about to come in<br/><br/>
  <p>
  Check the target room for a staff wait toggle is not staff room/training/toilets,
 and the front humanoid is a patient.<br/><br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/room.lua#L536">line 536 of Lua/room.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/room.lua#L546">line 546 of Lua/room.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -334,7 +334,7 @@ and dynamic info text<br/><br/>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/room.lua#L507">line 507 of Lua/room.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/room.lua#L517">line 517 of Lua/room.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -360,21 +360,21 @@ and dynamic info text<br/><br/>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/room.lua#L1046">line 1046 of Lua/room.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/room.lua#L1056">line 1056 of Lua/room.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_room_1calculate_happiness_factor">function Room:calculateHappinessFactor()</a></h5>
  <p>
  Calculate the effect the room has on humanoid happiness<br/><br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/room.lua#L1180">line 1180 of Lua/room.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/room.lua#L1190">line 1190 of Lua/room.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_room_1calculate_removal_cost">function Room:calculateRemovalCost()</a></h5>
  <p>
  Get the removal cost<br/><br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/room.lua#L1163">line 1163 of Lua/room.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/room.lua#L1173">line 1173 of Lua/room.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -394,7 +394,7 @@ and dynamic info text<br/><br/>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/room.lua#L700">line 700 of Lua/room.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/room.lua#L710">line 710 of Lua/room.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -416,7 +416,7 @@ To be extended in derived classes.<br/><br/>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/room.lua#L543">line 543 of Lua/room.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/room.lua#L553">line 553 of Lua/room.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -443,21 +443,21 @@ Can be extended in derived classes.<br/><br/>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/room.lua#L489">line 489 of Lua/room.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/room.lua#L499">line 499 of Lua/room.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_room_1count_windows">function Room:countWindows()</a></h5>
  <p>
  Count the number of windows in the room<br/><br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/room.lua#L1149">line 1149 of Lua/room.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/room.lua#L1159">line 1159 of Lua/room.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_room_1crash_room">function Room:crashRoom()</a></h5>
  <p>
  Explode the room.<br/><br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/room.lua#L860">line 860 of Lua/room.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/room.lua#L870">line 870 of Lua/room.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -482,21 +482,21 @@ Can be extended in derived classes.<br/><br/>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/room.lua#L118">line 118 of Lua/room.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/room.lua#L128">line 128 of Lua/room.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_room_1create_leave_action">function Room:createLeaveAction()</a></h5>
  <p>
  Construct a 'walk' action to the tile next to the door, just outside the room.<br/><br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/room.lua#L111">line 111 of Lua/room.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/room.lua#L121">line 121 of Lua/room.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_room_1deactivate">function Room:deactivate()</a></h5>
  <p>
  Deactivate the room from the world.<br/><br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/room.lua#L1003">line 1003 of Lua/room.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/room.lua#L1013">line 1013 of Lua/room.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -516,13 +516,13 @@ Can be extended in derived classes.<br/><br/>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/room.lua#L196">line 196 of Lua/room.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/room.lua#L206">line 206 of Lua/room.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_room_1enter_edit_mode">function Room:enterEditMode()</a></h5>
  <p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/room.lua#L664">line 664 of Lua/room.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/room.lua#L674">line 674 of Lua/room.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -556,7 +556,7 @@ Can be extended in derived classes.<br/><br/>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/room.lua#L94">line 94 of Lua/room.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/room.lua#L104">line 104 of Lua/room.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -564,7 +564,7 @@ Can be extended in derived classes.<br/><br/>
  <p>
  Constant denoting 'no staff at all' in a room.
 Get the type and number of maximum staff for the room.<br/><br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/room.lua#L305">line 305 of Lua/room.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/room.lua#L315">line 315 of Lua/room.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -585,21 +585,21 @@ Get the type and number of maximum staff for the room.<br/><br/>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/room.lua#L250">line 250 of Lua/room.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/room.lua#L260">line 260 of Lua/room.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_room_1get_patient">function Room:getPatient()</a></h5>
  <p>
  Get any patient in the room.<br/><br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/room.lua#L166">line 166 of Lua/room.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/room.lua#L176">line 176 of Lua/room.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_room_1get_patient_count">function Room:getPatientCount()</a></h5>
  <p>
  Count the number of patients in the room.<br/><br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/room.lua#L176">line 176 of Lua/room.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/room.lua#L186">line 186 of Lua/room.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -608,21 +608,21 @@ Get the type and number of maximum staff for the room.<br/><br/>
  Get a table of all patients using the room.
 A room usually only has one patient, however in the ward can have multiple
 patients at once.<br/><br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/room.lua#L150">line 150 of Lua/room.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/room.lua#L160">line 160 of Lua/room.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_room_1get_required_staff_criteria">function Room:getRequiredStaffCriteria()</a></h5>
  <p>
  Get the type and number of required staff for the room.<br/><br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/room.lua#L315">line 315 of Lua/room.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/room.lua#L325">line 325 of Lua/room.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_room_1get_room_machine">function Room:getRoomMachine()</a></h5>
  <p>
  Get this room machine, if it there<br/><br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/room.lua#L1203">line 1203 of Lua/room.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/room.lua#L1213">line 1213 of Lua/room.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -630,14 +630,14 @@ patients at once.<br/><br/>
  <p>
  Get the current staff member.
 In multi-occupancy rooms this returns the staff member with the minimum service quality<br/><br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/room.lua#L443">line 443 of Lua/room.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/room.lua#L453">line 453 of Lua/room.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_room_1get_staff_service_quality">function Room:getStaffServiceQuality()</a></h5>
  <p>
  Get the average service quality of the staff members in the room.<br/><br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/room.lua#L1125">line 1125 of Lua/room.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/room.lua#L1135">line 1135 of Lua/room.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -645,13 +645,13 @@ In multi-occupancy rooms this returns the staff member with the minimum service 
  <p>
  how many tiles further are we willing to walk if the room has all the required staff
 Score function to decide how desirable a room is for a patient.<br/><br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/room.lua#L682">line 682 of Lua/room.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/room.lua#L692">line 692 of Lua/room.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_room_1has_queue_dialog">function Room:hasQueueDialog()</a></h5>
  <p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/room.lua#L1042">line 1042 of Lua/room.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/room.lua#L1052">line 1052 of Lua/room.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -699,7 +699,7 @@ we can just reinit it by calling this, not make a new one.<br/><br/>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/room.lua#L46">line 46 of Lua/room.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/room.lua#L56">line 56 of Lua/room.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -735,7 +735,7 @@ rooms of a patient may change.<br/><br/>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/room.lua#L1099">line 1099 of Lua/room.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/room.lua#L1109">line 1109 of Lua/room.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -744,7 +744,7 @@ rooms of a patient may change.<br/><br/>
  Check if a room is actively required by patients
 A room is deemed in demand should any patient be in a state of using, or
 wanting to use the room.<br/><br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/room.lua#L757">line 757 of Lua/room.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/room.lua#L767">line 767 of Lua/room.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -778,14 +778,14 @@ wanting to use the room.<br/><br/>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/room.lua#L1117">line 1117 of Lua/room.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/room.lua#L1127">line 1127 of Lua/room.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_room_1lock_room_on_repair">function Room:lockRoomOnRepair()</a></h5>
  <p>
  Locks the room to prevent patient from entering due to repair in room.<br/><br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/room.lua#L1214">line 1214 of Lua/room.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/room.lua#L1224">line 1224 of Lua/room.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -805,7 +805,7 @@ wanting to use the room.<br/><br/>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/room.lua#L974">line 974 of Lua/room.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/room.lua#L984">line 984 of Lua/room.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -827,7 +827,7 @@ handling, e.g. if the humanoid needs to change before leaving the room.<br/><br/
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/room.lua#L967">line 967 of Lua/room.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/room.lua#L977">line 977 of Lua/room.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -847,7 +847,7 @@ handling, e.g. if the humanoid needs to change before leaving the room.<br/><br/
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/room.lua#L321">line 321 of Lua/room.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/room.lua#L331">line 331 of Lua/room.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -868,7 +868,7 @@ handling, e.g. if the humanoid needs to change before leaving the room.<br/><br/
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/room.lua#L571">line 571 of Lua/room.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/room.lua#L581">line 581 of Lua/room.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -876,7 +876,7 @@ handling, e.g. if the humanoid needs to change before leaving the room.<br/><br/
  <p>
  Function stub for rooms to implement. Called when the final confirm
 button has been pressed when building/editing a room.<br/><br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/room.lua#L718">line 718 of Lua/room.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/room.lua#L728">line 728 of Lua/room.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -897,7 +897,7 @@ button has been pressed when building/editing a room.<br/><br/>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/room.lua#L460">line 460 of Lua/room.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/room.lua#L470">line 470 of Lua/room.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -924,7 +924,7 @@ Should be overridden for rooms that have more than one staff member.<br/><br/>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/room.lua#L188">line 188 of Lua/room.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/room.lua#L198">line 198 of Lua/room.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -944,7 +944,7 @@ Should be overridden for rooms that have more than one staff member.<br/><br/>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/room.lua#L677">line 677 of Lua/room.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/room.lua#L687">line 687 of Lua/room.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -980,7 +980,7 @@ Otherwise returns true.<br/><br/>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/room.lua#L466">line 466 of Lua/room.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/room.lua#L476">line 476 of Lua/room.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -1001,7 +1001,7 @@ Otherwise returns true.<br/><br/>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/room.lua#L478">line 478 of Lua/room.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/room.lua#L488">line 488 of Lua/room.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -1026,33 +1026,33 @@ Otherwise returns true.<br/><br/>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/room.lua#L275">line 275 of Lua/room.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/room.lua#L285">line 285 of Lua/room.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_room_1try_advance_queue">function Room:tryAdvanceQueue()</a></h5>
  <p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/room.lua#L553">line 553 of Lua/room.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/room.lua#L563">line 563 of Lua/room.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_room_1try_to_edit">function Room:tryToEdit()</a></h5>
  <p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/room.lua#L1016">line 1016 of Lua/room.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/room.lua#L1026">line 1026 of Lua/room.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_room_1try_to_find_nearby_patients">function Room:tryToFindNearbyPatients()</a></h5>
  <p>
  Try to find new patients for this room by 'stealing' them from other rooms nearby.<br/><br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/room.lua#L837">line 837 of Lua/room.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/room.lua#L847">line 847 of Lua/room.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_room_1unlock_room_on_repair">function Room:unlockRoomOnRepair()</a></h5>
  <p>
  Unlocks the room so repair no longer prevents patients from enter the room.<br/><br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/room.lua#L1219">line 1219 of Lua/room.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/room.lua#L1229">line 1229 of Lua/room.lua</a>.
  </p>
  </div>
 </div>
