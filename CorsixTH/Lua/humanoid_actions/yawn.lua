@@ -23,7 +23,7 @@ local HumanoidAction = cth_require("humanoid_action")
 class "YawnAction" (HumanoidAction)
 
 ---@class YawnAction: HumanoidAction
----@operator call: YawnAction
+---@overload fun(): YawnAction
 local YawnAction = _G["YawnAction"] ---@type YawnAction
 
 function YawnAction:YawnAction()

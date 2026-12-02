@@ -23,7 +23,7 @@ local HumanoidAction = cth_require("humanoid_action")
 class "MeanderAction" (HumanoidAction)
 
 ---@class MeanderAction: HumanoidAction
----@operator call: MeanderAction
+---@overload fun(): MeanderAction
 local MeanderAction = _G["MeanderAction"] ---@type MeanderAction
 
 function MeanderAction:MeanderAction()
