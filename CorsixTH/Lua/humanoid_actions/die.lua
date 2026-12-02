@@ -23,7 +23,7 @@ local HumanoidAction = cth_require("humanoid_action")
 class "DieAction" (HumanoidAction)
 
 ---@class DieAction: HumanoidAction
----@operator call: DieAction
+---@overload fun(): DieAction
 local DieAction = _G["DieAction"] ---@type DieAction
 
 function DieAction:DieAction()

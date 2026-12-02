@@ -23,7 +23,7 @@ local HumanoidAction = cth_require("humanoid_action")
 class "QueueAction" (HumanoidAction)
 
 ---@class QueueAction: HumanoidAction
----@operator call: QueueAction
+---@overload fun(x: integer, y: integer, queue: Queue): QueueAction
 local QueueAction = _G["QueueAction"] ---@type QueueAction
 
 --- Queue for something (door or reception desk).

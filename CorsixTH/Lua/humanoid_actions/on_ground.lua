@@ -23,7 +23,7 @@ local HumanoidAction = cth_require("humanoid_action")
 class "OnGroundAction" (HumanoidAction)
 
 ---@class OnGroundAction: HumanoidAction
----@operator call: OnGroundAction
+---@overload fun(): OnGroundAction
 local OnGroundAction = _G["OnGroundAction"] ---@type OnGroundAction
 
 function OnGroundAction:OnGroundAction()

@@ -23,7 +23,7 @@ local HumanoidAction = cth_require("humanoid_action")
 class "AnswerCallAction" (HumanoidAction)
 
 ---@class AnswerCallAction: HumanoidAction
----@operator call: AnswerCallAction
+---@overload fun(action: AnswerCallAction, humanoid: Humanoid): AnswerCallAction
 local AnswerCallAction = _G["AnswerCallAction"] ---@type AnswerCallAction
 
 function AnswerCallAction:AnswerCallAction()
