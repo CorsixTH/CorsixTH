@@ -317,6 +317,26 @@ function UIAnnualReport:checkTrophiesAndAwards(world)
       self.won_amount = self.won_amount + prices.AwardStaffHappinessPenalty
     end
   end
+  -- Patient happiness is measured on despawn, on death, and all current patients
+  local ph_count, ph_total = 0, 0
+  for _, measure in pairs(hosp.patient_happiness) do
+    ph_count = ph_count + 1
+    ph_total = ph_total + measure
+  end
+  for _, p in pairs(hosp.patients) do
+    ph_count = ph_count + 1
+    ph_total = ph_total + p:getAttribute("happiness")
+  end
+  if ph_count > 0 then
+    local ph_score = ph_total / ph_count * 100
+    if ph_score > prices.PeepHappinessAward then
+      self:addTrophy(_S.trophy_room.happy_patients.awards[math.random(1, 2)], "money", prices.PeepHappinessBonus)
+      self.won_amount = self.won_amount + prices.PeepHappinessBonus
+    elseif ph_score < prices.PeepHappinessPoor then
+      self:addTrophy(_S.trophy_room.happy_patients.penalty[math.random(1, 2)], "money", prices.PeepHappinessPenalty)
+      self.won_amount = self.won_amount + prices.PeepHappinessPenalty
+    end
+  end
 end
 
 function UIAnnualReport:updateAwards()

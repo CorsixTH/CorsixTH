@@ -280,8 +280,9 @@ function Hospital:Hospital(world, avail_rooms, name)
         build_cost = not self.free_build_mode and avail_room.build_cost or 0,
       }
   end
-  -- Measure staff for a trophy at the end of the year
+  -- Measure staff and patient happiness for a trophy at the end of the year
   self.staff_happiness = {}
+  self.patient_happiness = {}
 end
 
 --! Checks if a room has been discovered
@@ -551,6 +552,7 @@ function Hospital:afterLoad(old, new)
   end
   if old < 274 then
     self.staff_happiness = {}
+    self.patient_happiness = {}
   end
 
   -- Update other objects in the hospital (added in version 106).
@@ -1113,6 +1115,7 @@ function Hospital:onEndYear()
   self.not_cured_ty = 0
   self.num_visitors_ty = 0
   self.num_deaths_this_year = 0
+  self.patient_happiness = {}
 
   self.has_impressive_reputation = true
   self:updateReputation() -- Reset self.has_impressive_reputation
@@ -1834,6 +1837,7 @@ end
 --  Also if a debug patient, they are also removed from the debug list.
 --!param patient (Patient) Patient to remove.
 function Hospital:removePatient(patient)
+  self.patient_happiness[#self.patient_happiness + 1] = patient:getAttribute("happiness")
   if patient.is_debug then self:removeDebugPatient(patient) end
   RemoveByValue(self.patients, patient)
 end
