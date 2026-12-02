@@ -132,7 +132,7 @@ local function new_config_defaults()
     override_resolution = false,
     override_resolution_width = 640,
     override_resolution_height = 480,
-    override_resolution_scale_mode = 1,
+    override_resolution_scale_mode = 3,
     ui_scale = 0,
     cursor_scale = 0,
     language = [[English]],

@@ -90,7 +90,7 @@ override_resolution_height = 480
 --      scaling.
 --  3 - Linear: the game will draw to fill the window using linear scale mode.
 --
-override_resolution_scale_mode = 1
+override_resolution_scale_mode = 3
 
 -- UI Scale
 --  Pixel ratio to draw UI elements; decimals unsupported. 0 for automatic.
