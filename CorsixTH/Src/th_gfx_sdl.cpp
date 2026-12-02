@@ -314,17 +314,17 @@ void apply_letterbox_for_target_size(SDL_Renderer* renderer, render_size size) {
 void apply_resolution_override(SDL_Renderer* renderer, render_size size,
                                scale_mode scale_mode) {
   switch (scale_mode) {
-    case none:
+    case scale_mode::none:
       SDL_SetRenderLogicalPresentation(renderer, size.width, size.height,
                                        SDL_LOGICAL_PRESENTATION_DISABLED);
       apply_letterbox_for_target_size(renderer, size);
       break;
-    case integer:
+    case scale_mode::integer:
       SDL_SetRenderLogicalPresentation(renderer, size.width, size.height,
                                        SDL_LOGICAL_PRESENTATION_INTEGER_SCALE);
       break;
-    case nearest:
-    case linear:
+    case scale_mode::nearest:
+    case scale_mode::linear:
       SDL_SetRenderLogicalPresentation(renderer, size.width, size.height,
                                        SDL_LOGICAL_PRESENTATION_LETTERBOX);
       break;
@@ -751,7 +751,7 @@ bool render_target::set_scale_factor(double fScale, scaled_items eWhatToScale) {
   // no zoom case
   if (direct_zoom || no_zoom) {
     if (supports_target_textures && override_resolution &&
-        override_resolution_scale_mode == linear) {
+        override_resolution_scale_mode == scale_mode::linear) {
       // Even when not using zoom textures, we need to draw to a full screen
       // texture to support linear scaling.
       auto [width, height] = get_size();

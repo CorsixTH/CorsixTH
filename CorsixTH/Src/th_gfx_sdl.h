@@ -63,7 +63,7 @@ struct render_size {
   int height;
 };
 
-enum scale_mode { none = 0, integer = 2, nearest = 3, linear = 4 };
+enum class scale_mode { none, integer, nearest, linear };
 
 /** Helper structure with parameters to create a #render_target. */
 struct render_target_creation_params {

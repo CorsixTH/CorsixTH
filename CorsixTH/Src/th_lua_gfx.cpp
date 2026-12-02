@@ -819,16 +819,16 @@ render_target_creation_params l_surface_creation_params(lua_State* L,
   lua_getfield(L, iArgStart, "resolution_scale_mode");
   switch (luaL_optinteger(L, -1, 0)) {
     case 0:
-      params.resolution_scale_mode = none;
+      params.resolution_scale_mode = scale_mode::none;
       break;
     case 1:
-      params.resolution_scale_mode = integer;
+      params.resolution_scale_mode = scale_mode::integer;
       break;
     case 2:
-      params.resolution_scale_mode = nearest;
+      params.resolution_scale_mode = scale_mode::nearest;
       break;
     case 3:
-      params.resolution_scale_mode = linear;
+      params.resolution_scale_mode = scale_mode::linear;
       break;
     default:
       luaL_error(L, "Invalid value for resolution_scale_mode");
