@@ -117,6 +117,9 @@
  <a href="_0_1_world.html#_0_1_world_1game_log">gameLog</a>(<span class="p">message</span>)
  </li>
  <li class="self">
+ <a href="_0_1_world.html#_0_1_world_1get_all_litter">getAllLitter</a>(<span class="p">hospital</span>)
+ </li>
+ <li class="self">
  <a href="_0_1_world.html#_0_1_world_1get_available_rooms">getAvailableRooms</a>()
  </li>
  <li class="self">
@@ -755,7 +758,7 @@ the hospitals, entities and rooms in that order.<br/><br/>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/world.lua#L2574">line 2574 of Lua/world.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/world.lua#L2589">line 2589 of Lua/world.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -896,7 +899,7 @@ For example, when searching for a suitable placement for "gates_to_hell".
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/world.lua#L3152">line 3152 of Lua/world.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/world.lua#L3167">line 3167 of Lua/world.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -965,7 +968,7 @@ For example, when searching for a suitable placement for "gates_to_hell".
  <h5><a name="_0_1_world_1date">function World:date()</a></h5>
  <p>
  Get todays date.<br/><br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/world.lua#L3092">line 3092 of Lua/world.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/world.lua#L3107">line 3107 of Lua/world.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -1021,7 +1024,7 @@ For example, when searching for a suitable placement for "gates_to_hell".
  <p>
  Dump the contents of the game log into a file.
 This is automatically done on each error.<br/><br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/world.lua#L2509">line 2509 of Lua/world.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/world.lua#L2524">line 2524 of Lua/world.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -1218,7 +1221,28 @@ The `mode` parameter can be:
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/world.lua#L2499">line 2499 of Lua/world.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/world.lua#L2514">line 2514 of Lua/world.lua</a>.
+ </p>
+ </div>
+ <div class="method">
+ <h5><a name="_0_1_world_1get_all_litter">function World:getAllLitter(<span class="p">hospital</span>)</a></h5>
+ <p>
+ Retrieve all litter from a hospital<br/><br/>
+ <strong>Parameters:</strong>
+ <table class="params">
+ <tr>
+ <th class="n">Name</th>
+ <th class="t">Type</th>
+ <th>Description</th>
+ </tr>
+ <tr>
+ <td class="n">hospital</td>
+ <td class="t">?</td>
+ <td class="d">Hospital # The hospital to query litter for</td>
+ </tr>
+ </table>
+ </p><p>
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/world.lua#L2374">line 2374 of Lua/world.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -1232,7 +1256,7 @@ The `mode` parameter can be:
  <h5><a name="_0_1_world_1get_campaign_data">function World:getCampaignData()</a></h5>
  <p>
  Collect the settings that should be reused in the next world<br/><br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/world.lua#L3098">line 3098 of Lua/world.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/world.lua#L3113">line 3113 of Lua/world.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -1332,7 +1356,7 @@ has, and whether it is the "return_to_main_menu" choice or the "accept_new_level
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/world.lua#L2449">line 2449 of Lua/world.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/world.lua#L2464">line 2464 of Lua/world.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -1382,7 +1406,7 @@ has, and whether it is the "return_to_main_menu" choice or the "accept_new_level
  <h5><a name="_0_1_world_1get_new_patient_disease">function World:getNewPatientDisease()</a></h5>
  <p>
  Find a valid disease that a patient can use<br/><br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/world.lua#L3130">line 3130 of Lua/world.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/world.lua#L3145">line 3145 of Lua/world.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -1576,7 +1600,7 @@ with (x2, y2) has no effect on the result) if both tiles are passable.<br/><br/>
  <h5><a name="_0_1_world_1get_player_machines">function World:getPlayerMachines()</a></h5>
  <p>
  Gets a list of all the machines in the player's hospital.<br/><br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/world.lua#L2480">line 2480 of Lua/world.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/world.lua#L2495">line 2495 of Lua/world.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -1615,7 +1639,7 @@ with (x2, y2) has no effect on the result) if both tiles are passable.<br/><br/>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/world.lua#L2441">line 2441 of Lua/world.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/world.lua#L2456">line 2456 of Lua/world.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -1637,7 +1661,7 @@ and localized name of staff required.<br/><br/>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/world.lua#L2461">line 2461 of Lua/world.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/world.lua#L2476">line 2476 of Lua/world.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -1736,7 +1760,7 @@ and localized name of staff required.<br/><br/>
  <h5><a name="_0_1_world_1is_campaign">function World:isCampaign()</a></h5>
  <p>
  Returns whether the level being played is part of a campaign or not<br/><br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/world.lua#L3199">line 3199 of Lua/world.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/world.lua#L3214">line 3214 of Lua/world.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -1862,7 +1886,7 @@ scurries.<br/><br/>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/world.lua#L3208">line 3208 of Lua/world.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/world.lua#L3223">line 3223 of Lua/world.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -1956,7 +1980,7 @@ passable tiles (the norm for most objects)<br/><br/>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/world.lua#L3062">line 3062 of Lua/world.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/world.lua#L3077">line 3077 of Lua/world.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -2030,7 +2054,7 @@ from the seed (generated here or in staff_profile.lua)<br/><br/>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/world.lua#L2560">line 2560 of Lua/world.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/world.lua#L2575">line 2575 of Lua/world.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -2229,7 +2253,7 @@ already on that tile.<br/><br/>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/world.lua#L2390">line 2390 of Lua/world.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/world.lua#L2405">line 2405 of Lua/world.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -2488,7 +2512,7 @@ on the current speed of the game. There are 50 hours in a TH day.<br/><br/>
  <div class="method">
  <h5><a name="_0_1_world_1play_loaded_entity_sounds">function World:playLoadedEntitySounds()</a></h5>
  <p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/world.lua#L3042">line 3042 of Lua/world.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/world.lua#L3057">line 3057 of Lua/world.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -2519,7 +2543,7 @@ on the current speed of the game. There are 50 hours in a TH day.<br/><br/>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/world.lua#L2408">line 2408 of Lua/world.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/world.lua#L2423">line 2423 of Lua/world.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -2555,7 +2579,7 @@ on the current speed of the game. There are 50 hours in a TH day.<br/><br/>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/world.lua#L2423">line 2423 of Lua/world.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/world.lua#L2438">line 2438 of Lua/world.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -2608,7 +2632,7 @@ on the current speed of the game. There are 50 hours in a TH day.<br/><br/>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/world.lua#L2374">line 2374 of Lua/world.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/world.lua#L2389">line 2389 of Lua/world.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -2648,7 +2672,7 @@ See also `World:addObjectToTile`<br/><br/>
  <p>
  Because the save file only saves one thob per tile if they are more that information
 will be lost. To solve this after a load we need to set again all the thobs on each tile.<br/><br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/world.lua#L2523">line 2523 of Lua/world.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/world.lua#L2538">line 2538 of Lua/world.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -2658,7 +2682,7 @@ will be lost. To solve this after a load we need to set again all the thobs on e
 (travelNorth, travelSouth etc.) in the corridor, a workaround is calling this function
 after the room was edited so that all edge only objects, that set partial passable flags set
 those flags again<br/><br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/world.lua#L3048">line 3048 of Lua/world.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/world.lua#L3063">line 3063 of Lua/world.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -2706,7 +2730,7 @@ those flags again<br/><br/>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/world.lua#L3109">line 3109 of Lua/world.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/world.lua#L3124">line 3124 of Lua/world.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -2927,7 +2951,7 @@ Available speeds are "Pause", "Slowest", "Slower", "Normal",
  <h5><a name="_0_1_world_1update_initials_cache">function World:updateInitialsCache()</a></h5>
  <p>
  Refresh cache of letters in current language to be used for staff member's initials<br/><br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/world.lua#L2548">line 2548 of Lua/world.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/world.lua#L2563">line 2563 of Lua/world.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -2956,7 +2980,7 @@ blue filter<br/><br/>
  <h5><a name="_0_1_world_1validate_map">function World:validateMap()</a></h5>
  <p>
  Perform validity tests on the map in world<br/><br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/world.lua#L3118">line 3118 of Lua/world.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/world.lua#L3133">line 3133 of Lua/world.lua</a>.
  </p>
  </div>
  <div class="method">

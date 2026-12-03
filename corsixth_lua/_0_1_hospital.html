@@ -30,10 +30,28 @@
  <h4>Method Index</h4>
  <ul>
  <li class="self">
+ <a href="_0_1_hospital.html#_0_1_hospital_1__count_active_rats">_countActiveRats</a>()
+ </li>
+ <li class="self">
+ <a href="_0_1_hospital.html#_0_1_hospital_1__daily_update_ratholes">_dailyUpdateRatholes</a>(<span class="p">minimum_holes</span>)
+ </li>
+ <li class="self">
+ <a href="_0_1_hospital.html#_0_1_hospital_1__daily_update_rats">_dailyUpdateRats</a>()
+ </li>
+ <li class="self">
+ <a href="_0_1_hospital.html#_0_1_hospital_1__find_tiles_for_ratholes_nearest_viewport">_findTilesForRatholesNearestViewport</a>(<span class="p">count</span>, <span class="p">left</span>, <span class="p">top</span>, <span class="p">right</span>, <span class="p">bottom</span>)
+ </li>
+ <li class="self">
  <a href="_0_1_hospital.html#_0_1_hospital_1__fix_boiler">_fixBoiler</a>()
  </li>
  <li class="self">
  <a href="_0_1_hospital.html#_0_1_hospital_1__get_average_humanoids_attribute">_getAverageHumanoidsAttribute</a>(<span class="p">humanoids</span>, <span class="p">attribute</span>, <span class="p">default_value</span>, <span class="p">min_count</span>)
+ </li>
+ <li class="self">
+ <a href="_0_1_hospital.html#_0_1_hospital_1__get_wall_tiles_without_rathole">_getWallTilesWithoutRathole</a>(<span class="p">visible_only</span>, <span class="p">start_x</span>, <span class="p">start_y</span>, <span class="p">look_distance</span>)
+ </li>
+ <li class="self">
+ <a href="_0_1_hospital.html#_0_1_hospital_1__has_rathole_route">_hasRatholeRoute</a>()
  </li>
  <li class="self">
  <a href="_0_1_hospital.html#_0_1_hospital_1add_handyman_task">addHandymanTask</a>(<span class="p">object</span>, <span class="p">taskType</span>, <span class="p">priority</span>, <span class="p">x</span>, <span class="p">y</span>, <span class="p">call</span>)
@@ -168,9 +186,6 @@
  <a href="_0_1_hospital.html#_0_1_hospital_1find_handyman_task_subtable">findHandymanTaskSubtable</a>(<span class="p">taskType</span>)
  </li>
  <li class="self">
- <a href="_0_1_hospital.html#_0_1_hospital_1find_rathole_tiles">findRatholeTiles</a>(<span class="p">count</span>, <span class="p">left</span>, <span class="p">top</span>, <span class="p">right</span>, <span class="p">bottom</span>)
- </li>
- <li class="self">
  <a href="_0_1_hospital.html#_0_1_hospital_1get_average_patient_attribute">getAveragePatientAttribute</a>(<span class="p">attribute</span>, <span class="p">default_value</span>, <span class="p">min_count</span>)
  </li>
  <li class="self">
@@ -217,6 +232,9 @@
  </li>
  <li class="self">
  <a href="_0_1_hospital.html#_0_1_hospital_1get_treatment_price">getTreatmentPrice</a>(<span class="p">disease</span>)
+ </li>
+ <li class="self">
+ <a href="_0_1_hospital.html#_0_1_hospital_1get_wall_tiles">getWallTiles</a>(<span class="p">visible_wall</span>, <span class="p">start_x</span>, <span class="p">start_y</span>, <span class="p">look_distance</span>)
  </li>
  <li class="self">
  <a href="_0_1_hospital.html#_0_1_hospital_1get_walls_around">getWallsAround</a>(<span class="p">x</span>, <span class="p">y</span>)
@@ -671,6 +689,85 @@
  </p>
  </div>
  <div class="method">
+ <h5><a name="_0_1_hospital_1__count_active_rats">function Hospital:_countActiveRats()</a></h5>
+ <p>
+ Retrieve how many rats are currently in the hospital<br/><br/>
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L958">line 958 of Lua/hospital.lua</a>.
+ </p>
+ </div>
+ <div class="method">
+ <h5><a name="_0_1_hospital_1__daily_update_ratholes">function Hospital:_dailyUpdateRatholes(<span class="p">minimum_holes</span>)</a></h5>
+ <p>
+ Daily update of the ratholes.
+Each day, the maximum of one rathole will be spawned.<br/><br/>
+ <strong>Parameters:</strong>
+ <table class="params">
+ <tr>
+ <th class="n">Name</th>
+ <th class="t">Type</th>
+ <th>Description</th>
+ </tr>
+ <tr>
+ <td class="n">minimum_holes</td>
+ <td class="t">?</td>
+ <td class="d">number # Number of holes requested to exist</td>
+ </tr>
+ </table>
+ </p><p>
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L1005">line 1005 of Lua/hospital.lua</a>.
+ </p>
+ </div>
+ <div class="method">
+ <h5><a name="_0_1_hospital_1__daily_update_rats">function Hospital:_dailyUpdateRats()</a></h5>
+ <p>
+ hospital tiles allowed per simultaneous rat
+Daily update of spawned rats (if any)<br/><br/>
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L984">line 984 of Lua/hospital.lua</a>.
+ </p>
+ </div>
+ <div class="method">
+ <h5><a name="_0_1_hospital_1__find_tiles_for_ratholes_nearest_viewport">function Hospital:_findTilesForRatholesNearestViewport(<span class="p">count</span>, <span class="p">left</span>, <span class="p">top</span>, <span class="p">right</span>, <span class="p">bottom</span>)</a></h5>
+ <p>
+ Find visible corridor wall tiles inside the hospital that are suitable for
+ratholes, nearest to the centre of the current view first.<br/><br/>
+ <strong>Parameters:</strong>
+ <table class="params">
+ <tr>
+ <th class="n">Name</th>
+ <th class="t">Type</th>
+ <th>Description</th>
+ </tr>
+ <tr>
+ <td class="n">count</td>
+ <td class="t">?</td>
+ <td class="d">integer # Maximum number of tiles to return.</td>
+ </tr>
+ <tr>
+ <td class="n">left</td>
+ <td class="t">?</td>
+ <td class="d">number # Left edge of the current view in map screen coordinates.</td>
+ </tr>
+ <tr>
+ <td class="n">top</td>
+ <td class="t">?</td>
+ <td class="d">number # Top edge of the current view in map screen coordinates.</td>
+ </tr>
+ <tr>
+ <td class="n">right</td>
+ <td class="t">?</td>
+ <td class="d">number # Right edge of the current view in map screen coordinates.</td>
+ </tr>
+ <tr>
+ <td class="n">bottom</td>
+ <td class="t">?</td>
+ <td class="d">number # Bottom edge of the current view in map screen coordinates.</td>
+ </tr>
+ </table>
+ </p><p>
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L877">line 877 of Lua/hospital.lua</a>.
+ </p>
+ </div>
+ <div class="method">
  <h5><a name="_0_1_hospital_1__fix_boiler">function Hospital:_fixBoiler()</a></h5>
  <p>
  Boiler broke down and work is done to get it fixed.<br/><br/>
@@ -713,7 +810,51 @@ possible. Use 1 as min_count to avoid compensating.</td>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L1964">line 1964 of Lua/hospital.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L2069">line 2069 of Lua/hospital.lua</a>.
+ </p>
+ </div>
+ <div class="method">
+ <h5><a name="_0_1_hospital_1__get_wall_tiles_without_rathole">function Hospital:_getWallTilesWithoutRathole(<span class="p">visible_only</span>, <span class="p">start_x</span>, <span class="p">start_y</span>, <span class="p">look_distance</span>)</a></h5>
+ <p>
+ Retrieve all wall tiles not containing a rathole from a given starting
+point using Manhattan distance or all wall tiles if no distance is specified<br/><br/>
+ <strong>Parameters:</strong>
+ <table class="params">
+ <tr>
+ <th class="n">Name</th>
+ <th class="t">Type</th>
+ <th>Description</th>
+ </tr>
+ <tr>
+ <td class="n">visible_only</td>
+ <td class="t">?</td>
+ <td class="d">boolean # If true, get visible walls faces only</td>
+ </tr>
+ <tr>
+ <td class="n">start_x</td>
+ <td class="t">?</td>
+ <td class="d">number # Starting x co-ordinate</td>
+ </tr>
+ <tr>
+ <td class="n">start_y</td>
+ <td class="t">?</td>
+ <td class="d">number # Starting y co-ordinate</td>
+ </tr>
+ <tr>
+ <td class="n">look_distance</td>
+ <td class="t">?</td>
+ <td class="d">? number # How many tiles to look from starting point</td>
+ </tr>
+ </table>
+ </p><p>
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L844">line 844 of Lua/hospital.lua</a>.
+ </p>
+ </div>
+ <div class="method">
+ <h5><a name="_0_1_hospital_1__has_rathole_route">function Hospital:_hasRatholeRoute()</a></h5>
+ <p>
+ Check a hospital has at least two ratholes to complete a route<br/><br/>
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L968">line 968 of Lua/hospital.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -759,7 +900,7 @@ possible. Use 1 as min_count to avoid compensating.</td>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L2157">line 2157 of Lua/hospital.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L2262">line 2262 of Lua/hospital.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -784,7 +925,7 @@ possible. Use 1 as min_count to avoid compensating.</td>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L1496">line 1496 of Lua/hospital.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L1601">line 1601 of Lua/hospital.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -804,7 +945,7 @@ possible. Use 1 as min_count to avoid compensating.</td>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L1636">line 1636 of Lua/hospital.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L1741">line 1741 of Lua/hospital.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -840,7 +981,7 @@ possible. Use 1 as min_count to avoid compensating.</td>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L2111">line 2111 of Lua/hospital.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L2216">line 2216 of Lua/hospital.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -860,7 +1001,7 @@ possible. Use 1 as min_count to avoid compensating.</td>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L1606">line 1606 of Lua/hospital.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L1711">line 1711 of Lua/hospital.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -882,7 +1023,7 @@ possible. Use 1 as min_count to avoid compensating.</td>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L1716">line 1716 of Lua/hospital.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L1821">line 1821 of Lua/hospital.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -907,7 +1048,7 @@ possible. Use 1 as min_count to avoid compensating.</td>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L1335">line 1335 of Lua/hospital.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L1440">line 1440 of Lua/hospital.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -928,14 +1069,14 @@ possible. Use 1 as min_count to avoid compensating.</td>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L2566">line 2566 of Lua/hospital.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L2671">line 2671 of Lua/hospital.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_hospital_1advise_cannot_afford_plot">function Hospital:adviseCannotAffordPlot()</a></h5>
  <p>
  Give visual warning that player doesn't have enough $ to build<br/><br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L2577">line 2577 of Lua/hospital.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L2682">line 2682 of Lua/hospital.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -955,14 +1096,14 @@ possible. Use 1 as min_count to avoid compensating.</td>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L2563">line 2563 of Lua/hospital.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L2668">line 2668 of Lua/hospital.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_hospital_1advise_no_g_p_office">function Hospital:adviseNoGPOffice()</a></h5>
  <p>
  Give advice that a patient is waiting for the player to build a GP's office<br/><br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L2651">line 2651 of Lua/hospital.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L2756">line 2756 of Lua/hospital.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -983,7 +1124,7 @@ possible. Use 1 as min_count to avoid compensating.</td>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L2543">line 2543 of Lua/hospital.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L2648">line 2648 of Lua/hospital.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -1009,7 +1150,7 @@ possible. Use 1 as min_count to avoid compensating.</td>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L2581">line 2581 of Lua/hospital.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L2686">line 2686 of Lua/hospital.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -1056,7 +1197,7 @@ possible. Use 1 as min_count to avoid compensating.</td>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L2570">line 2570 of Lua/hospital.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L2675">line 2675 of Lua/hospital.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -1077,7 +1218,7 @@ possible. Use 1 as min_count to avoid compensating.</td>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L2589">line 2589 of Lua/hospital.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L2694">line 2694 of Lua/hospital.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -1107,7 +1248,7 @@ possible. Use 1 as min_count to avoid compensating.</td>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L2225">line 2225 of Lua/hospital.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L2330">line 2330 of Lua/hospital.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -1135,14 +1276,14 @@ possible. Use 1 as min_count to avoid compensating.</td>
  <h5><a name="_0_1_hospital_1build_reception_desks_cache">function Hospital:buildReceptionDesksCache()</a></h5>
  <p>
  Collect the reception desks in the hospital into a list for the above function<br/><br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L1083">line 1083 of Lua/hospital.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L1188">line 1188 of Lua/hospital.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_hospital_1can_accept_patients">function Hospital:canAcceptPatients()</a></h5>
  <p>
  Check if the hospital is ready to accept patients<br/><br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L2512">line 2512 of Lua/hospital.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L2617">line 2617 of Lua/hospital.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -1163,7 +1304,7 @@ possible. Use 1 as min_count to avoid compensating.</td>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L2392">line 2392 of Lua/hospital.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L2497">line 2497 of Lua/hospital.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -1185,7 +1326,7 @@ will be cancelled.</td>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L1284">line 1284 of Lua/hospital.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L1389">line 1389 of Lua/hospital.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -1207,7 +1348,7 @@ will be cancelled.</td>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L1867">line 1867 of Lua/hospital.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L1972">line 1972 of Lua/hospital.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -1228,7 +1369,7 @@ will be cancelled.</td>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L2459">line 2459 of Lua/hospital.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L2564">line 2564 of Lua/hospital.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -1249,7 +1390,7 @@ will be cancelled.</td>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L2006">line 2006 of Lua/hospital.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L2111">line 2111 of Lua/hospital.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -1257,7 +1398,7 @@ will be cancelled.</td>
  <p>
  Determine if all of the patients in the emergency have been cured or killed.<br/><br/>
  If they have end the emergency timer.<br/><br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L1187">line 1187 of Lua/hospital.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L1292">line 1292 of Lua/hospital.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -1284,33 +1425,33 @@ will be cancelled.</td>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L2424">line 2424 of Lua/hospital.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L2529">line 2529 of Lua/hospital.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_hospital_1count_epidemics">function Hospital:countEpidemics()</a></h5>
  <p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L1243">line 1243 of Lua/hospital.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L1348">line 1348 of Lua/hospital.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_hospital_1count_fire_extinguishers">function Hospital:countFireExtinguishers()</a></h5>
  <p>
  Get the number of fire extinguishers in the hospital.<br/><br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L1754">line 1754 of Lua/hospital.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L1859">line 1859 of Lua/hospital.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_hospital_1count_general_objects">function Hospital:countGeneralObjects()</a></h5>
  <p>
  Get the number of general objects in the hospital.<br/><br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L1760">line 1760 of Lua/hospital.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L1865">line 1865 of Lua/hospital.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_hospital_1count_new_patient">function Hospital:countNewPatient()</a></h5>
  <p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L1643">line 1643 of Lua/hospital.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L1748">line 1748 of Lua/hospital.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -1338,21 +1479,21 @@ will be cancelled.</td>
  <h5><a name="_0_1_hospital_1count_plants">function Hospital:countPlants()</a></h5>
  <p>
  Get the number of plants in the hospital.<br/><br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L1748">line 1748 of Lua/hospital.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L1853">line 1853 of Lua/hospital.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_hospital_1count_radiators">function Hospital:countRadiators()</a></h5>
  <p>
  Get the number of radiators in the hospital.<br/><br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L1742">line 1742 of Lua/hospital.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L1847">line 1847 of Lua/hospital.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_hospital_1count_reception_desks">function Hospital:countReceptionDesks()</a></h5>
  <p>
  Get the number of reception desks in the hospital.<br/><br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L1736">line 1736 of Lua/hospital.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L1841">line 1841 of Lua/hospital.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -1378,7 +1519,7 @@ will be cancelled.</td>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L1700">line 1700 of Lua/hospital.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L1805">line 1805 of Lua/hospital.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -1411,7 +1552,7 @@ will be cancelled.</td>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L1683">line 1683 of Lua/hospital.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L1788">line 1788 of Lua/hospital.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -1446,14 +1587,14 @@ to cure them and the fax.<br/><br/>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L1124">line 1124 of Lua/hospital.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L1229">line 1229 of Lua/hospital.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_hospital_1create_vip">function Hospital:createVip()</a></h5>
  <p>
  Makes the fax which may spawn a VIP<br/><br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L2609">line 2609 of Lua/hospital.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L2714">line 2714 of Lua/hospital.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -1483,7 +1624,7 @@ to cure them and the fax.<br/><br/>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L1308">line 1308 of Lua/hospital.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L1413">line 1413 of Lua/hospital.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -1504,7 +1645,7 @@ to cure them and the fax.<br/><br/>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L2210">line 2210 of Lua/hospital.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L2315">line 2315 of Lua/hospital.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -1524,62 +1665,7 @@ to cure them and the fax.<br/><br/>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L2200">line 2200 of Lua/hospital.lua</a>.
- </p>
- </div>
- <div class="method">
- <h5><a name="_0_1_hospital_1find_rathole_tiles">function Hospital:findRatholeTiles(<span class="p">count</span>, <span class="p">left</span>, <span class="p">top</span>, <span class="p">right</span>, <span class="p">bottom</span>)</a></h5>
- <p>
- Find visible corridor wall tiles inside the hospital that are suitable for
-ratholes, nearest to the centre of the current view first.<br/><br/>
- <strong>Parameters:</strong>
- <table class="params">
- <tr>
- <th class="n">Name</th>
- <th class="t">Type</th>
- <th>Description</th>
- </tr>
- <tr>
- <td class="n">count</td>
- <td class="t">integer</td>
- <td class="d"> Maximum number of tiles to return.</td>
- </tr>
- <tr>
- <td class="n">left</td>
- <td class="t">number</td>
- <td class="d"> Left edge of the current view in map screen coordinates.</td>
- </tr>
- <tr>
- <td class="n">top</td>
- <td class="t">number</td>
- <td class="d"> Top edge of the current view in map screen coordinates.</td>
- </tr>
- <tr>
- <td class="n">right</td>
- <td class="t">number</td>
- <td class="d"> Right edge of the current view in map screen coordinates.</td>
- </tr>
- <tr>
- <td class="n">bottom</td>
- <td class="t">number</td>
- <td class="d"> Bottom edge of the current view in map screen coordinates.</td>
- </tr>
- </table>
- <strong>&nbsp;Returns:</strong>
- <table class="return">
- <tr>
- <th class="n"></th>
- <th class="t">Type</th>
- <th>Description</th>
- </tr>
- <tr>
- <td class="n"></td>
- <td class="t">list of {x, y, wall, parcel}</td>
- <td class="d">Up to `count` suitable tiles.</td>
- </tr>
- </table>
- </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L762">line 762 of Lua/hospital.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L2305">line 2305 of Lua/hospital.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -1610,7 +1696,7 @@ ratholes, nearest to the centre of the current view first.<br/><br/>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L1943">line 1943 of Lua/hospital.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L2048">line 2048 of Lua/hospital.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -1636,20 +1722,20 @@ ratholes, nearest to the centre of the current view first.<br/><br/>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L1956">line 1956 of Lua/hospital.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L2061">line 2061 of Lua/hospital.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_hospital_1get_campaign_data">function Hospital:getCampaignData()</a></h5>
  <p>
  Collect the hospital level settings relevant for the next hospital<br/><br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L2465">line 2465 of Lua/hospital.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L2570">line 2570 of Lua/hospital.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_hospital_1get_debug_patient">function Hospital:getDebugPatient()</a></h5>
  <p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L1375">line 1375 of Lua/hospital.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L1480">line 1480 of Lua/hospital.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -1671,7 +1757,7 @@ ratholes, nearest to the centre of the current view first.<br/><br/>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L2625">line 2625 of Lua/hospital.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L2730">line 2730 of Lua/hospital.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -1705,7 +1791,7 @@ ratholes, nearest to the centre of the current view first.<br/><br/>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L2638">line 2638 of Lua/hospital.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L2743">line 2743 of Lua/hospital.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -1731,7 +1817,7 @@ ratholes, nearest to the centre of the current view first.<br/><br/>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L2170">line 2170 of Lua/hospital.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L2275">line 2275 of Lua/hospital.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -1781,7 +1867,7 @@ ratholes, nearest to the centre of the current view first.<br/><br/>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L2343">line 2343 of Lua/hospital.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L2448">line 2448 of Lua/hospital.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -1803,16 +1889,15 @@ may be affected by research progress.<br/><br/>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L1384">line 1384 of Lua/hospital.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L1489">line 1489 of Lua/hospital.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_hospital_1get_owned_tile_count">function Hospital:getOwnedTileCount()</a></h5>
  <p>
- hospital tiles allowed per simultaneous rat<br/><br/>
  Total number of tiles across the hospital's owned plots, used to scale rat
 activity with hospital size.<br/><br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L894">line 894 of Lua/hospital.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L946">line 946 of Lua/hospital.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -1825,7 +1910,7 @@ activity with hospital size.<br/><br/>
  <h5><a name="_0_1_hospital_1get_random_busy_room">function Hospital:getRandomBusyRoom()</a></h5>
  <p>
  Finds a random room with significantly long queues<br/><br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L2487">line 2487 of Lua/hospital.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L2592">line 2592 of Lua/hospital.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -1859,7 +1944,7 @@ activity with hospital size.<br/><br/>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L1076">line 1076 of Lua/hospital.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L1181">line 1181 of Lua/hospital.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -1881,7 +1966,44 @@ Treatment charge should never be less than the starting price if reputation fall
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L1482">line 1482 of Lua/hospital.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L1587">line 1587 of Lua/hospital.lua</a>.
+ </p>
+ </div>
+ <div class="method">
+ <h5><a name="_0_1_hospital_1get_wall_tiles">function Hospital:getWallTiles(<span class="p">visible_wall</span>, <span class="p">start_x</span>, <span class="p">start_y</span>, <span class="p">look_distance</span>)</a></h5>
+ <p>
+ Retrieve all wall tiles from a given starting point using Manhattan distance
+or all wall tiles if no distance is specified<br/><br/>
+ <strong>Parameters:</strong>
+ <table class="params">
+ <tr>
+ <th class="n">Name</th>
+ <th class="t">Type</th>
+ <th>Description</th>
+ </tr>
+ <tr>
+ <td class="n">visible_wall</td>
+ <td class="t">?</td>
+ <td class="d">boolean # If true, get visible walls faces only</td>
+ </tr>
+ <tr>
+ <td class="n">start_x</td>
+ <td class="t">?</td>
+ <td class="d">number # Starting x co-ordinate</td>
+ </tr>
+ <tr>
+ <td class="n">start_y</td>
+ <td class="t">?</td>
+ <td class="d">number # Starting y co-ordinate</td>
+ </tr>
+ <tr>
+ <td class="n">look_distance</td>
+ <td class="t">?</td>
+ <td class="d">? number # How many tiles to look from starting point</td>
+ </tr>
+ </table>
+ </p><p>
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L769">line 769 of Lua/hospital.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -1920,7 +2042,7 @@ Treatment charge should never be less than the starting price if reputation fall
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L2039">line 2039 of Lua/hospital.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L2144">line 2144 of Lua/hospital.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -1951,14 +2073,14 @@ Treatment charge should never be less than the starting price if reputation fall
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L2551">line 2551 of Lua/hospital.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L2656">line 2656 of Lua/hospital.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_hospital_1had_patients">function Hospital:hadPatients()</a></h5>
  <p>
  Has this hospital received any patients yet?<br/><br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L2517">line 2517 of Lua/hospital.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L2622">line 2622 of Lua/hospital.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -1992,7 +2114,7 @@ Treatment charge should never be less than the starting price if reputation fall
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L1069">line 1069 of Lua/hospital.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L1174">line 1174 of Lua/hospital.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -2013,21 +2135,21 @@ Treatment charge should never be less than the starting price if reputation fall
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L1650">line 1650 of Lua/hospital.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L1755">line 1755 of Lua/hospital.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_hospital_1init_owned_plots">function Hospital:initOwnedPlots()</a></h5>
  <p>
  Afterload function to initialize the owned plots.<br/><br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L2359">line 2359 of Lua/hospital.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L2464">line 2464 of Lua/hospital.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_hospital_1init_staff">function Hospital:initStaff()</a></h5>
  <p>
  Initialize hospital staff from the level config.<br/><br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L1530">line 1530 of Lua/hospital.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L1635">line 1635 of Lua/hospital.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -2060,7 +2182,7 @@ Treatment charge should never be less than the starting price if reputation fall
  <h5><a name="_0_1_hospital_1is_player_hospital">function Hospital:isPlayerHospital()</a></h5>
  <p>
  Returns whether this hospital is controlled by a real person or not.<br/><br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L1064">line 1064 of Lua/hospital.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L1169">line 1169 of Lua/hospital.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -2116,7 +2238,7 @@ at least one of the following integer fields: `spend`, `receive`.</td>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L1516">line 1516 of Lua/hospital.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L1621">line 1621 of Lua/hospital.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -2132,27 +2254,27 @@ at least one of the following integer fields: `spend`, `receive`.</td>
  </tr>
  <tr>
  <td class="n">left</td>
- <td class="t">number</td>
- <td class="d"> Left edge of the current view in map screen coordinates.</td>
+ <td class="t">?</td>
+ <td class="d">number # Left edge of the current view in map screen coordinates.</td>
  </tr>
  <tr>
  <td class="n">top</td>
- <td class="t">number</td>
- <td class="d"> Top edge of the current view in map screen coordinates.</td>
+ <td class="t">?</td>
+ <td class="d">number # Top edge of the current view in map screen coordinates.</td>
  </tr>
  <tr>
  <td class="n">right</td>
- <td class="t">number</td>
- <td class="d"> Right edge of the current view in map screen coordinates.</td>
+ <td class="t">?</td>
+ <td class="d">number # Right edge of the current view in map screen coordinates.</td>
  </tr>
  <tr>
  <td class="n">bottom</td>
- <td class="t">number</td>
- <td class="d"> Bottom edge of the current view in map screen coordinates.</td>
+ <td class="t">?</td>
+ <td class="d">number # Bottom edge of the current view in map screen coordinates.</td>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L817">line 817 of Lua/hospital.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L918">line 918 of Lua/hospital.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -2188,14 +2310,14 @@ at least one of the following integer fields: `spend`, `receive`.</td>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L2605">line 2605 of Lua/hospital.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L2710">line 2710 of Lua/hospital.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_hospital_1make_emergency_start_fax">function Hospital:makeEmergencyStartFax()</a></h5>
  <p>
  Makes the fax at the start of an emergency<br/><br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L2601">line 2601 of Lua/hospital.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L2706">line 2706 of Lua/hospital.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -2216,7 +2338,7 @@ at least one of the following integer fields: `spend`, `receive`.</td>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L2597">line 2597 of Lua/hospital.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L2702">line 2702 of Lua/hospital.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -2237,7 +2359,7 @@ at least one of the following integer fields: `spend`, `receive`.</td>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L2593">line 2593 of Lua/hospital.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L2698">line 2698 of Lua/hospital.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -2263,7 +2385,7 @@ at least one of the following integer fields: `spend`, `receive`.</td>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L2585">line 2585 of Lua/hospital.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L2690">line 2690 of Lua/hospital.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -2299,7 +2421,7 @@ at least one of the following integer fields: `spend`, `receive`.</td>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L2617">line 2617 of Lua/hospital.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L2722">line 2722 of Lua/hospital.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -2310,7 +2432,7 @@ is no current epidemic determines if any epidemic in the pool of future
 epidemics can become the active one. Also removes any epidemics from the
 future pool which have no infected patients and thus, will have no effect on
 the hospital.<br/><br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L1250">line 1250 of Lua/hospital.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L1355">line 1355 of Lua/hospital.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -2340,28 +2462,28 @@ the hospital.<br/><br/>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L2179">line 2179 of Lua/hospital.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L2284">line 2284 of Lua/hospital.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_hospital_1msg_cured">function Hospital:msgCured()</a></h5>
  <p>
  Give the user possibly a message about a cured patient.<br/><br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L2555">line 2555 of Lua/hospital.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L2660">line 2660 of Lua/hospital.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_hospital_1msg_killed">function Hospital:msgKilled()</a></h5>
  <p>
  Give the user possibly a message about a dead patient.<br/><br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L2559">line 2559 of Lua/hospital.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L2664">line 2664 of Lua/hospital.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_hospital_1msg_multi_reception_desks">function Hospital:msgMultiReceptionDesks()</a></h5>
  <p>
  Give advice about having more desks.<br/><br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L2539">line 2539 of Lua/hospital.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L2644">line 2644 of Lua/hospital.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -2369,14 +2491,14 @@ the hospital.<br/><br/>
  <p>
  - Stubs section - these functions have nothing to do here, are overridden in a derived class.<br/><br/>
  Give advice to the user about the need to buy the first reception desk.<br/><br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L2529">line 2529 of Lua/hospital.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L2634">line 2634 of Lua/hospital.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_hospital_1msg_reception_desk">function Hospital:msgReceptionDesk()</a></h5>
  <p>
  Give advice to the user about having bought a reception desk.<br/><br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L2535">line 2535 of Lua/hospital.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L2640">line 2640 of Lua/hospital.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -2397,7 +2519,7 @@ the hospital.<br/><br/>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L2451">line 2451 of Lua/hospital.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L2556">line 2556 of Lua/hospital.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -2423,41 +2545,41 @@ the hospital.<br/><br/>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L1766">line 1766 of Lua/hospital.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L1871">line 1871 of Lua/hospital.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_hospital_1on_end_day">function Hospital:onEndDay()</a></h5>
  <p>
  Called at the end of each day.<br/><br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L944">line 944 of Lua/hospital.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L1049">line 1049 of Lua/hospital.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_hospital_1on_end_month">function Hospital:onEndMonth()</a></h5>
  <p>
  Called at the end of each month.<br/><br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L986">line 986 of Lua/hospital.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L1091">line 1091 of Lua/hospital.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_hospital_1on_end_year">function Hospital:onEndYear()</a></h5>
  <p>
  Called at the end of each year<br/><br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L1101">line 1101 of Lua/hospital.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L1206">line 1206 of Lua/hospital.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_hospital_1on_spawn_v_i_p">function Hospital:onSpawnVIP()</a></h5>
  <p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L2574">line 2574 of Lua/hospital.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L2679">line 2679 of Lua/hospital.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_hospital_1open">function Hospital:open()</a></h5>
  <p>
  Open the hospital<br/><br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L2507">line 2507 of Lua/hospital.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L2612">line 2612 of Lua/hospital.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -2478,7 +2600,7 @@ the hospital.<br/><br/>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L1506">line 1506 of Lua/hospital.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L1611">line 1611 of Lua/hospital.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -2499,7 +2621,7 @@ the hospital.<br/><br/>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L2621">line 2621 of Lua/hospital.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L2726">line 2726 of Lua/hospital.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -2551,7 +2673,7 @@ in _S.transactions.</td>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L1423">line 1423 of Lua/hospital.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L1528">line 1528 of Lua/hospital.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -2581,7 +2703,7 @@ in _S.transactions.</td>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L1501">line 1501 of Lua/hospital.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L1606">line 1606 of Lua/hospital.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -2602,7 +2724,7 @@ in _S.transactions.</td>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L1441">line 1441 of Lua/hospital.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L1546">line 1546 of Lua/hospital.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -2624,7 +2746,7 @@ in _S.transactions.</td>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L1624">line 1624 of Lua/hospital.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L1729">line 1729 of Lua/hospital.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -2646,7 +2768,7 @@ in _S.transactions.</td>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L1614">line 1614 of Lua/hospital.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L1719">line 1719 of Lua/hospital.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -2667,7 +2789,7 @@ in _S.transactions.</td>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L1835">line 1835 of Lua/hospital.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L1940">line 1940 of Lua/hospital.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -2692,7 +2814,7 @@ in _S.transactions.</td>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L2186">line 2186 of Lua/hospital.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L2291">line 2291 of Lua/hospital.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -2713,7 +2835,7 @@ in _S.transactions.</td>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L2613">line 2613 of Lua/hospital.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L2718">line 2718 of Lua/hospital.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -2735,7 +2857,7 @@ Also if a debug patient, they are also removed from the debug list.<br/><br/>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L1827">line 1827 of Lua/hospital.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L1932">line 1932 of Lua/hospital.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -2756,7 +2878,7 @@ Also if a debug patient, they are also removed from the debug list.<br/><br/>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L2129">line 2129 of Lua/hospital.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L2234">line 2234 of Lua/hospital.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -2782,7 +2904,7 @@ Also if a debug patient, they are also removed from the debug list.<br/><br/>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L2144">line 2144 of Lua/hospital.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L2249">line 2249 of Lua/hospital.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -2803,7 +2925,7 @@ Also if a debug patient, they are also removed from the debug list.<br/><br/>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L2097">line 2097 of Lua/hospital.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L2202">line 2202 of Lua/hospital.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -2824,7 +2946,7 @@ Also if a debug patient, they are also removed from the debug list.<br/><br/>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L1819">line 1819 of Lua/hospital.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L1924">line 1924 of Lua/hospital.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -2846,7 +2968,7 @@ Also if a debug patient, they are also removed from the debug list.<br/><br/>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L1726">line 1726 of Lua/hospital.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L1831">line 1831 of Lua/hospital.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -2878,21 +3000,21 @@ Also if a debug patient, they are also removed from the debug list.<br/><br/>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L1841">line 1841 of Lua/hospital.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L1946">line 1946 of Lua/hospital.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_hospital_1reset_death_count">function Hospital:resetDeathCount()</a></h5>
  <p>
  Reset the death counts. This is used by a cheat to reset key lose conditions.<br/><br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L2522">line 2522 of Lua/hospital.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L2627">line 2627 of Lua/hospital.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_hospital_1resolve_emergency">function Hospital:resolveEmergency()</a></h5>
  <p>
  Called when the timer runs out during an emergency or when all emergency patients are cured or dead.<br/><br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L1156">line 1156 of Lua/hospital.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L1261">line 1261 of Lua/hospital.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -2914,7 +3036,7 @@ Also if a debug patient, they are also removed from the debug list.<br/><br/>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L2379">line 2379 of Lua/hospital.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L2484">line 2484 of Lua/hospital.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -2940,7 +3062,7 @@ Also if a debug patient, they are also removed from the debug list.<br/><br/>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L2240">line 2240 of Lua/hospital.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L2345">line 2345 of Lua/hospital.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -2961,7 +3083,7 @@ Also if a debug patient, they are also removed from the debug list.<br/><br/>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L1474">line 1474 of Lua/hospital.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L1579">line 1579 of Lua/hospital.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -2982,7 +3104,7 @@ Also if a debug patient, they are also removed from the debug list.<br/><br/>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L2479">line 2479 of Lua/hospital.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L2584">line 2584 of Lua/hospital.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -3003,7 +3125,7 @@ Also if a debug patient, they are also removed from the debug list.<br/><br/>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L2547">line 2547 of Lua/hospital.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L2652">line 2652 of Lua/hospital.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -3012,13 +3134,13 @@ Also if a debug patient, they are also removed from the debug list.<br/><br/>
  Creates a new epidemic by creating a new contagious patient with
  a random disease - this is NOT typically how epidemics are started (mainly for cheat use)
  see @Hospital:determineIfContagious() to see how epidemics are typically started<br/><br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L1200">line 1200 of Lua/hospital.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L1305">line 1305 of Lua/hospital.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_hospital_1spawn_patient">function Hospital:spawnPatient()</a></h5>
  <p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L1370">line 1370 of Lua/hospital.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L1475">line 1475 of Lua/hospital.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -3084,7 +3206,7 @@ in _S.transactions.</td>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L1405">line 1405 of Lua/hospital.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L1510">line 1510 of Lua/hospital.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -3113,7 +3235,7 @@ in _S.transactions.</td>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L2647">line 2647 of Lua/hospital.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L2752">line 2752 of Lua/hospital.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -3134,7 +3256,7 @@ in _S.transactions.</td>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L1674">line 1674 of Lua/hospital.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L1779">line 1779 of Lua/hospital.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -3155,7 +3277,7 @@ in _S.transactions.</td>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L1894">line 1894 of Lua/hospital.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L1999">line 1999 of Lua/hospital.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -3181,13 +3303,13 @@ in _S.transactions.</td>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L1914">line 1914 of Lua/hospital.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L2019">line 2019 of Lua/hospital.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_hospital_1update_percentages">function Hospital:updatePercentages()</a></h5>
  <p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L1936">line 1936 of Lua/hospital.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L2041">line 2041 of Lua/hospital.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -3195,7 +3317,7 @@ in _S.transactions.</td>
  <p>
  Refresh the derived rating, and the trophy check that hangs off it.<br/><br/>
  The rating is calculated, never stored. `self.reputation` is a copy of it.<br/><br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L1877">line 1877 of Lua/hospital.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L1982">line 1982 of Lua/hospital.lua</a>.
  </p>
  </div>
 </div>
