@@ -74,9 +74,13 @@ local available_override_resolutions = function()
     {text = "640x480 (4:3)",     width = 640,  height = 480  },
     {text = "720x540 (4:3)",     width = 720,  height = 540  },
     {text = "800x600 (4:3)",     width = 800,  height = 600  },
+    {text = "960x720 (4:3)",     width = 800,  height = 600  },
     {text = "720x480 (3:2)",     width = 720,  height = 480  },
+    {text = "640x512 (5:4)",     width = 640,  height = 512  },
     {text = "960x540 (16:9)",    width = 960,  height = 540  },
     {text = "1280x720 (16:9)",   width = 1280, height = 720  },
+    {text = "960x600 (16:10)",   width = 960,  height = 600  },
+    {text = "1280x800 (16:10)",  width = 1280, height = 800  },
   }
   for _, v in ipairs(opts) do
     if v.width and best_override_resolution(v.width, v.height) then
