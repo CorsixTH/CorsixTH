@@ -28,6 +28,7 @@ class "StaffProfile"
 ---@field is_junior boolean
 ---@field is_consultant boolean
 ---@field skill number Fraction [0.0, 1.0] representing the skill of the staff member.
+---@overload fun(world: World, humanoid_class: any, local_string: THStringProxy): StaffProfile
 local StaffProfile = _G["StaffProfile"] ---@type StaffProfile
 
 function StaffProfile:StaffProfile(world, humanoid_class, local_string)
