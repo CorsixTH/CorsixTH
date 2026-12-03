@@ -27,10 +27,15 @@ local math_floor
 --! Dialog for purchasing `Object`s (for the corridor or for rooms).
 class "UIFurnishCorridor" (Window)
 
+---@alias CorridorObjects Object[]
+
 ---@class UIFurnishCorridor: Window
----@operator call: UIFurnishCorridor
+---@overload fun(ui: UI, objects: CorridorObjects, edit_dialog: Window): UIFurnishCorridor
 local UIFurnishCorridor = _G["UIFurnishCorridor"] ---@type UIFurnishCorridor
 
+---@param ui UI
+---@param objects CorridorObjects
+---@param edit_dialog Window
 function UIFurnishCorridor:UIFurnishCorridor(ui, objects, edit_dialog)
   self:Window()
 

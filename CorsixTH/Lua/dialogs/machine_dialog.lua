@@ -24,9 +24,12 @@ local Window = cth_require("window")
 class "UIMachine" (Window)
 
 ---@class UIMachine: Window
----@operator call: UIMachine
+---@overload fun(ui: UI, machine: Machine, room: Room): UIMachine
 local UIMachine = _G["UIMachine"] ---@type UIMachine
 
+---@param ui UI
+---@param machine Machine
+---@param room Room
 function UIMachine:UIMachine(ui, machine, room)
   self:Window()
 

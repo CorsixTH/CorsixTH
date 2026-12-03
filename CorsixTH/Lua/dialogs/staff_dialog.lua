@@ -32,7 +32,7 @@ end
 class "UIStaff" (Window)
 
 ---@class UIStaff: Window
----@operator call: UIStaff
+---@overload fun(ui: UI, staff: Staff): UIStaff
 local UIStaff = _G["UIStaff"] ---@type UIStaff
 
 --! Callback function for handyman to change his parcel.
@@ -62,6 +62,8 @@ function UIStaff:getParcelText()
   end
 end
 
+---@param ui UI
+---@param staff Staff
 function UIStaff:UIStaff(ui, staff)
   local Handyman = cth_require("entities.humanoids.staff.handyman")
   local Doctor = cth_require("entities.humanoids.staff.doctor")

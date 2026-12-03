@@ -25,9 +25,12 @@ local UIPlaceObjects = cth_require("dialogs.place_objects")
 class "UIEditRoom" (UIPlaceObjects)
 
 ---@class UIEditRoom: UIPlaceObjects
----@operator call: UIEditRoom
+---@overload fun(ui: UI, room_type: table): UIEditRoom
 local UIEditRoom = _G["UIEditRoom"] ---@type UIEditRoom
 
+---Constructor of the UIEditRoom class.
+---@param ui UI
+---@param room_type table
 function UIEditRoom:UIEditRoom(ui, room_type)
 
   -- NB: UIEditRoom:onCursorWorldPositionChange is called by the UIPlaceObjects

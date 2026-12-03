@@ -188,6 +188,9 @@ function GameUI:setupGlobalKeyHandlers()
   end
 end
 
+---@param scr_w integer
+---@param scr_h integer
+---@return { ["x"]: integer, ["y"]: integer, ["w"]: integer, ["h"]: integer}
 function GameUI:makeVisibleDiamond(scr_w, scr_h)
   local map_w = self.app.map.width
   local map_h = self.app.map.height

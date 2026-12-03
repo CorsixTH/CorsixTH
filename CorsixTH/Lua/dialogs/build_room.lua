@@ -24,9 +24,10 @@ local Window = cth_require("window")
 class "UIBuildRoom" (Window)
 
 ---@class UIBuildRoom: Window
----@operator call: UIBuildRoom
+---@overload fun(ui: UI): UIBuildRoom
 local UIBuildRoom = _G["UIBuildRoom"] ---@type UIBuildRoom
 
+---@param ui UI
 function UIBuildRoom:UIBuildRoom(ui)
   self:Window()
 
