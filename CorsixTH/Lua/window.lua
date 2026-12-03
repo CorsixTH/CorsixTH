@@ -2155,6 +2155,8 @@ function Window:stopButtonBlinking()
   end
 end
 
+---@alias TooltipRegion {text: string?, callback: function?, x: number, y: number, r: number, b: number, tooltip_x: number, tooltip_y: number}
+
 --- Create a static (non-changeable) tooltip to be displayed in a certain region.
 --- tooltip_x and tooltip_y are optional; if not specified, it will default to top center of region.
 ---@param text (string) The string to display.
@@ -2164,7 +2166,7 @@ end
 ---@param b (integer) The bottom (Y + height) coordinate relative to the top-left corner.
 ---@param tooltip_x (integer?) The X coordinate to display the tooltip at.
 ---@param tooltip_y (integer?) The Y coordinate to display the tooltip at.
----@return {text: string, x: number, y: number, r: number, b: number, tooltip_x: number, tooltip_y: number} region
+---@return TooltipRegion region
 function Window:makeTooltip(text, x, y, r, b, tooltip_x, tooltip_y, apply_ui_scale)
   local region = {
     text = text, x = x, y = y, r = r, b = b,
@@ -2184,7 +2186,7 @@ end
 ---@param b (integer) The bottom (Y + height) coordinate relative to the top-left corner.
 ---@param tooltip_x (integer?) The X coordinate to display the tooltip at.
 ---@param tooltip_y (integer?) The Y coordinate to display the tooltip at.
----@return {callback: function, x: number, y: number, r: number, b: number, tooltip_x: number, tooltip_y: number} region
+---@return TooltipRegion region
 function Window:makeDynamicTooltip(callback, x, y, r, b, tooltip_x, tooltip_y)
   local region = {
     callback = callback, x = x, y = y, r = r, b = b,
@@ -2198,7 +2200,7 @@ end
 --- Grab tooltip for specified window element.
 --- An 'element' can either be a panel, a button, or a tooltip region.
 ---@see Window:getTooltipAt
----@param elem (Panel|Button|table) A panel, button, or tooltip region
+---@param elem (Panel|Button|TooltipRegion) A panel, button, or tooltip region
 ---@param x (number) co-ordinate
 ---@param y (number) co-ordinate
 ---@return {text: string, x: number, y: number} # contains tooltip text, and position
