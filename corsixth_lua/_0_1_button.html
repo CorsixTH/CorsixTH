@@ -48,7 +48,7 @@
  <a href="_0_1_button.html#_0_1_button_1set_disabled_sprite">setDisabledSprite</a>(<span class="p">index</span>)
  </li>
  <li class="self">
- <a href="_0_1_button.html#_0_1_button_1set_dynamic_tooltip">setDynamicTooltip</a>(<span class="p">callback</span>, <span class="p">x</span>, <span class="p">y</span>)
+ <a href="_0_1_button.html#_0_1_button_1set_dynamic_tooltip">setDynamicTooltip</a>(<span class="p">callback</span>, <span class="p">x?</span>, <span class="p">y?</span>)
  </li>
  <li class="self">
  <a href="_0_1_button.html#_0_1_button_1set_label">setLabel</a>(<span class="p">label</span>, <span class="p">font</span>, <span class="p">align</span>)
@@ -66,7 +66,7 @@
  <a href="_0_1_button.html#_0_1_button_1set_toggle_state">setToggleState</a>(<span class="p">state</span>)
  </li>
  <li class="self">
- <a href="_0_1_button.html#_0_1_button_1set_tooltip">setTooltip</a>(<span class="p">tooltip</span>, <span class="p">x</span>, <span class="p">y</span>)
+ <a href="_0_1_button.html#_0_1_button_1set_tooltip">setTooltip</a>(<span class="p">tooltip</span>, <span class="p">x?</span>, <span class="p">y?</span>)
  </li>
  <li class="self">
  <a href="_0_1_button.html#_0_1_button_1set_visible">setVisible</a>(<span class="p">visibility</span>)
@@ -142,7 +142,20 @@
  <tr>
  <td class="n">enable</td>
  <td class="t">boolean</td>
- <td class="d"> Whether to enable (true) or disable (false) the button.</td>
+ <td class="d">Whether to enable (true) or disable (false) the button.</td>
+ </tr>
+ </table>
+ <strong>&nbsp;Returns:</strong>
+ <table class="return">
+ <tr>
+ <th class="n"></th>
+ <th class="t">Type</th>
+ <th>Description</th>
+ </tr>
+ <tr>
+ <td class="n"></td>
+ <td class="t">Button</td>
+ <td class="d"></td>
  </tr>
  </table>
  </p><p>
@@ -166,7 +179,7 @@ a short delay, repeatedly.<br/><br/>
  <tr>
  <td class="n">mouse_button</td>
  <td class="t">string</td>
- <td class="d"> either "left" or "right"</td>
+ <td class="d">either "left" or "right"</td>
  </tr>
  </table>
  </p><p>
@@ -207,7 +220,20 @@ a short delay, repeatedly.<br/><br/>
  <tr>
  <td class="n">index</td>
  <td class="t">integer</td>
- <td class="d"> position on the spritesheet in use</td>
+ <td class="d">position on the spritesheet in use</td>
+ </tr>
+ </table>
+ <strong>&nbsp;Returns:</strong>
+ <table class="return">
+ <tr>
+ <th class="n"></th>
+ <th class="t">Type</th>
+ <th>Description</th>
+ </tr>
+ <tr>
+ <td class="n"></td>
+ <td class="t">Button</td>
+ <td class="d"></td>
  </tr>
  </table>
  </p><p>
@@ -215,7 +241,7 @@ a short delay, repeatedly.<br/><br/>
  </p>
  </div>
  <div class="method">
- <h5><a name="_0_1_button_1set_dynamic_tooltip">function Button:setDynamicTooltip(<span class="p">callback</span>, <span class="p">x</span>, <span class="p">y</span>)</a></h5>
+ <h5><a name="_0_1_button_1set_dynamic_tooltip">function Button:setDynamicTooltip(<span class="p">callback</span>, <span class="p">x?</span>, <span class="p">y?</span>)</a></h5>
  <p>
  Specify a dynamic tooltip to be displayed when hovering this button.
 Coordinate set position of bottom left of the tooltip; otherwise
@@ -233,14 +259,27 @@ defaults to the top centre of the button.<br/><br/>
  <td class="d">?</td>
  </tr>
  <tr>
- <td class="n">x</td>
- <td class="t">?</td>
- <td class="d">? (number) co-ordinate position</td>
+ <td class="n">x?</td>
+ <td class="t">number</td>
+ <td class="d">co-ordinate position</td>
  </tr>
  <tr>
- <td class="n">y</td>
- <td class="t">?</td>
- <td class="d">? (number) co-ordinate position</td>
+ <td class="n">y?</td>
+ <td class="t">number</td>
+ <td class="d">co-ordinate position</td>
+ </tr>
+ </table>
+ <strong>&nbsp;Returns:</strong>
+ <table class="return">
+ <tr>
+ <th class="n"></th>
+ <th class="t">Type</th>
+ <th>Description</th>
+ </tr>
+ <tr>
+ <td class="n"></td>
+ <td class="t">Button</td>
+ <td class="d"></td>
  </tr>
  </table>
  </p><p>
@@ -292,12 +331,12 @@ defaults to the top centre of the button.<br/><br/>
  <tr>
  <td class="n">x</td>
  <td class="t">integer</td>
- <td class="d"> New horizontal position of the button.</td>
+ <td class="d">New horizontal position of the button.</td>
  </tr>
  <tr>
  <td class="n">y</td>
  <td class="t">integer</td>
- <td class="d"> New vertical position of the button.</td>
+ <td class="d">New vertical position of the button.</td>
  </tr>
  </table>
  </p><p>
@@ -318,12 +357,12 @@ defaults to the top centre of the button.<br/><br/>
  <tr>
  <td class="n">width</td>
  <td class="t">integer</td>
- <td class="d"> New width of the button.</td>
+ <td class="d">New width of the button.</td>
  </tr>
  <tr>
  <td class="n">height</td>
  <td class="t">integer</td>
- <td class="d"> New height of the button.</td>
+ <td class="d">New height of the button.</td>
  </tr>
  </table>
  </p><p>
@@ -344,7 +383,20 @@ defaults to the top centre of the button.<br/><br/>
  <tr>
  <td class="n">name</td>
  <td class="t">string</td>
- <td class="d"> soundfile with extension (e.g. .wav)</td>
+ <td class="d">soundfile with extension (e.g. .wav)</td>
+ </tr>
+ </table>
+ <strong>&nbsp;Returns:</strong>
+ <table class="return">
+ <tr>
+ <th class="n"></th>
+ <th class="t">Type</th>
+ <th>Description</th>
+ </tr>
+ <tr>
+ <td class="n"></td>
+ <td class="t">Button</td>
+ <td class="d"></td>
  </tr>
  </table>
  </p><p>
@@ -365,7 +417,20 @@ defaults to the top centre of the button.<br/><br/>
  <tr>
  <td class="n">state</td>
  <td class="t">boolean</td>
- <td class="d"> Desired state of the toggle button.</td>
+ <td class="d">Desired state of the toggle button.</td>
+ </tr>
+ </table>
+ <strong>&nbsp;Returns:</strong>
+ <table class="return">
+ <tr>
+ <th class="n"></th>
+ <th class="t">Type</th>
+ <th>Description</th>
+ </tr>
+ <tr>
+ <td class="n"></td>
+ <td class="t">Button</td>
+ <td class="d"></td>
  </tr>
  </table>
  </p><p>
@@ -373,7 +438,7 @@ defaults to the top centre of the button.<br/><br/>
  </p>
  </div>
  <div class="method">
- <h5><a name="_0_1_button_1set_tooltip">function Button:setTooltip(<span class="p">tooltip</span>, <span class="p">x</span>, <span class="p">y</span>)</a></h5>
+ <h5><a name="_0_1_button_1set_tooltip">function Button:setTooltip(<span class="p">tooltip</span>, <span class="p">x?</span>, <span class="p">y?</span>)</a></h5>
  <p>
  Specify a tooltip to be displayed when hovering this button.
 Coordinate set position of bottom left of the tooltip; otherwise
@@ -391,14 +456,27 @@ defaults to the top centre of the button.<br/><br/>
  <td class="d">?</td>
  </tr>
  <tr>
- <td class="n">x</td>
- <td class="t">?</td>
- <td class="d">? (number) co-ordinate position</td>
+ <td class="n">x?</td>
+ <td class="t">number</td>
+ <td class="d">co-ordinate position</td>
  </tr>
  <tr>
- <td class="n">y</td>
- <td class="t">?</td>
- <td class="d">? (number) co-ordinate position</td>
+ <td class="n">y?</td>
+ <td class="t">number</td>
+ <td class="d">co-ordinate position</td>
+ </tr>
+ </table>
+ <strong>&nbsp;Returns:</strong>
+ <table class="return">
+ <tr>
+ <th class="n"></th>
+ <th class="t">Type</th>
+ <th>Description</th>
+ </tr>
+ <tr>
+ <td class="n"></td>
+ <td class="t">Button</td>
+ <td class="d"></td>
  </tr>
  </table>
  </p><p>
@@ -419,7 +497,20 @@ defaults to the top centre of the button.<br/><br/>
  <tr>
  <td class="n">visibility</td>
  <td class="t">boolean</td>
- <td class="d"> New visibility of the button.</td>
+ <td class="d">New visibility of the button.</td>
+ </tr>
+ </table>
+ <strong>&nbsp;Returns:</strong>
+ <table class="return">
+ <tr>
+ <th class="n"></th>
+ <th class="t">Type</th>
+ <th>Description</th>
+ </tr>
+ <tr>
+ <td class="n"></td>
+ <td class="t">Button</td>
+ <td class="d"></td>
  </tr>
  </table>
  </p><p>

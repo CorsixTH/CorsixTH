@@ -50,11 +50,11 @@
  (inherited from <a href="_0_1_u_i_resizable.html">UIResizable</a>)
  </li>
  <li class="inherited">
- <a href="_0_1_window.html#_0_1_window_1add_bevel_panel">addBevelPanel</a>(<span class="p">x</span>, <span class="p">y</span>, <span class="p">w</span>, <span class="p">h</span>, <span class="p">colour</span>, <span class="p">highlight_colour</span>, <span class="p">shadow_colour</span>, <span class="p">disabled_colour</span>, <span class="p">lowered_colour</span>, <span class="p">apply_ui_scale</span>)
+ <a href="_0_1_window.html#_0_1_window_1add_bevel_panel">addBevelPanel</a>(<span class="p">x</span>, <span class="p">y</span>, <span class="p">w</span>, <span class="p">h</span>, <span class="p">colour?</span>, <span class="p">highlight_colour?</span>, <span class="p">shadow_colour?</span>, <span class="p">disabled_colour?</span>, <span class="p">lowered_colour?</span>, <span class="p">apply_ui_scale?</span>)
  (inherited from <a href="_0_1_window.html">Window</a>)
  </li>
  <li class="inherited">
- <a href="_0_1_window.html#_0_1_window_1add_colour_panel">addColourPanel</a>(<span class="p">x</span>, <span class="p">y</span>, <span class="p">w</span>, <span class="p">h</span>, <span class="p">r</span>, <span class="p">g</span>, <span class="p">b</span>, <span class="p">apply_ui_scale</span>)
+ <a href="_0_1_window.html#_0_1_window_1add_colour_panel">addColourPanel</a>(<span class="p">x</span>, <span class="p">y</span>, <span class="p">w</span>, <span class="p">h</span>, <span class="p">r</span>, <span class="p">g</span>, <span class="p">b</span>, <span class="p">apply_ui_scale?</span>)
  (inherited from <a href="_0_1_window.html">Window</a>)
  </li>
  <li class="inherited">
@@ -465,33 +465,33 @@
  <tr>
  <td class="n">ui</td>
  <td class="t">UI</td>
- <td class="d"> The active ui.</td>
+ <td class="d">The active ui.</td>
  </tr>
  <tr>
  <td class="n">mode</td>
  <td class="t">string</td>
- <td class="d"> Either "menu" or "game" depending on which mode the game is in right now.</td>
+ <td class="d">Either "menu" or "game" depending on which mode the game is in right now.</td>
  </tr>
  <tr>
  <td class="n">title</td>
  <td class="t">string</td>
- <td class="d"> The desired title of the dialog.</td>
+ <td class="d">The desired title of the dialog.</td>
  </tr>
  <tr>
  <td class="n">items</td>
  <td class="t">table</td>
- <td class="d"> A list of items to include in the list. Each listing should be a table with
+ <td class="d">A list of items to include in the list. Each listing should be a table with
 keys "name" and "tooltip" with the corresponding values.</td>
  </tr>
  <tr>
  <td class="n">num_rows</td>
  <td class="t">integer</td>
- <td class="d"> The number of rows displayed at a given time. Default is 10.</td>
+ <td class="d">The number of rows displayed at a given time. Default is 10.</td>
  </tr>
  <tr>
  <td class="n">extra_beside_list</td>
  <td class="t">integer</td>
- <td class="d"> How much space, if any, the dialog will need to the right of the list, e.g. information space.</td>
+ <td class="d">How much space, if any, the dialog will need to the right of the list, e.g. information space.</td>
  </tr>
  </table>
  </p><p>
@@ -519,7 +519,7 @@ keys "name" and "tooltip" with the corresponding values.</td>
  <tr>
  <td class="n">num</td>
  <td class="t">integer</td>
- <td class="d"> Number of the button pressed.</td>
+ <td class="d">Number of the button pressed.</td>
  </tr>
  </table>
  </p><p>

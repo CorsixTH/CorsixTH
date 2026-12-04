@@ -32,11 +32,11 @@
  <h4>Method Index</h4>
  <ul>
  <li class="inherited">
- <a href="_0_1_window.html#_0_1_window_1add_bevel_panel">addBevelPanel</a>(<span class="p">x</span>, <span class="p">y</span>, <span class="p">w</span>, <span class="p">h</span>, <span class="p">colour</span>, <span class="p">highlight_colour</span>, <span class="p">shadow_colour</span>, <span class="p">disabled_colour</span>, <span class="p">lowered_colour</span>, <span class="p">apply_ui_scale</span>)
+ <a href="_0_1_window.html#_0_1_window_1add_bevel_panel">addBevelPanel</a>(<span class="p">x</span>, <span class="p">y</span>, <span class="p">w</span>, <span class="p">h</span>, <span class="p">colour?</span>, <span class="p">highlight_colour?</span>, <span class="p">shadow_colour?</span>, <span class="p">disabled_colour?</span>, <span class="p">lowered_colour?</span>, <span class="p">apply_ui_scale?</span>)
  (inherited from <a href="_0_1_window.html">Window</a>)
  </li>
  <li class="inherited">
- <a href="_0_1_window.html#_0_1_window_1add_colour_panel">addColourPanel</a>(<span class="p">x</span>, <span class="p">y</span>, <span class="p">w</span>, <span class="p">h</span>, <span class="p">r</span>, <span class="p">g</span>, <span class="p">b</span>, <span class="p">apply_ui_scale</span>)
+ <a href="_0_1_window.html#_0_1_window_1add_colour_panel">addColourPanel</a>(<span class="p">x</span>, <span class="p">y</span>, <span class="p">w</span>, <span class="p">h</span>, <span class="p">r</span>, <span class="p">g</span>, <span class="p">b</span>, <span class="p">apply_ui_scale?</span>)
  (inherited from <a href="_0_1_window.html">Window</a>)
  </li>
  <li class="inherited">
@@ -224,7 +224,7 @@
  (inherited from <a href="_0_1_window.html">Window</a>)
  </li>
  <li class="inherited">
- <a href="_0_1_window.html#_0_1_window_1set_size">setSize</a>(<span class="p">width</span>, <span class="p">height</span>, <span class="p">apply_ui_scale</span>)
+ <a href="_0_1_window.html#_0_1_window_1set_size">setSize</a>(<span class="p">width</span>, <span class="p">height</span>, <span class="p">apply_ui_scale?</span>)
  (inherited from <a href="_0_1_window.html">Window</a>)
  </li>
  <li class="inherited">
@@ -461,33 +461,33 @@
  </tr>
  <tr>
  <td class="n">canvas</td>
- <td class="t">?</td>
- <td class="d">Canvas to draw at.</td>
+ <td class="t">Canvas</td>
+ <td class="d">to draw at.</td>
  </tr>
  <tr>
  <td class="n">sprite</td>
- <td class="t">?</td>
- <td class="d">The sprite to draw</td>
+ <td class="t">The</td>
+ <td class="d">sprite to draw</td>
  </tr>
  <tr>
  <td class="n">ybase</td>
- <td class="t">?</td>
- <td class="d">Vertical base position.</td>
+ <td class="t">Vertical</td>
+ <td class="d">base position.</td>
  </tr>
  <tr>
  <td class="n">xpos</td>
- <td class="t">?</td>
- <td class="d">Horizontal offset.</td>
+ <td class="t">Horizontal</td>
+ <td class="d">offset.</td>
  </tr>
  <tr>
  <td class="n">ypos</td>
- <td class="t">?</td>
- <td class="d">Vertical offset.</td>
+ <td class="t">Vertical</td>
+ <td class="d">offset.</td>
  </tr>
  <tr>
  <td class="n">value</td>
- <td class="t">?</td>
- <td class="d">Fraction to draw.</td>
+ <td class="t">Fraction</td>
+ <td class="d">to draw.</td>
  </tr>
  </table>
  </p><p>
@@ -507,18 +507,18 @@
  </tr>
  <tr>
  <td class="n">canvas</td>
- <td class="t">?</td>
- <td class="d">Destination to draw on.</td>
+ <td class="t">Destination</td>
+ <td class="d">to draw on.</td>
  </tr>
  <tr>
  <td class="n">x</td>
  <td class="t">int</td>
- <td class="d"> X position of the top-left of the graph.</td>
+ <td class="d">X position of the top-left of the graph.</td>
  </tr>
  <tr>
  <td class="n">y</td>
  <td class="t">int</td>
- <td class="d"> Y position of the top-left of the graph.</td>
+ <td class="d">Y position of the top-left of the graph.</td>
  </tr>
  </table>
  </p><p>
@@ -539,18 +539,18 @@ This text is always capitalised.<br/><br/>
  </tr>
  <tr>
  <td class="n">canvas</td>
- <td class="t">?</td>
- <td class="d">Destination to draw on.</td>
+ <td class="t">Destination</td>
+ <td class="d">to draw on.</td>
  </tr>
  <tr>
  <td class="n">x</td>
  <td class="t">int</td>
- <td class="d"> X position of the top of the list.</td>
+ <td class="d">X position of the top of the list.</td>
  </tr>
  <tr>
  <td class="n">y</td>
  <td class="t">int</td>
- <td class="d"> Y position of the top of the list.</td>
+ <td class="d">Y position of the top of the list.</td>
  </tr>
  </table>
  </p><p>
@@ -608,8 +608,8 @@ This text is always capitalised.<br/><br/>
  </tr>
  <tr>
  <td class="n">warmth</td>
- <td class="t">number&nbsp;or&nbsp;or&nbsp;or&nbsp;nil</td>
- <td class="d"> If given, the fraction of warmth of the patient.</td>
+ <td class="t">number or nil</td>
+ <td class="d">If given, the fraction of warmth of the patient.</td>
  </tr>
  </table>
  <strong>&nbsp;Returns:</strong>

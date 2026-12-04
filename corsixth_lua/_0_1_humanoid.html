@@ -439,8 +439,8 @@
  </tr>
  <tr>
  <td class="n">...</td>
- <td class="t">?</td>
- <td class="d">Arguments for base class constructor.</td>
+ <td class="t">Arguments</td>
+ <td class="d">for base class constructor.</td>
  </tr>
  </table>
  </p><p>
@@ -495,12 +495,12 @@
  <tr>
  <td class="n">attribute</td>
  <td class="t">string</td>
- <td class="d"> One of: "happiness", "thirst", "toilet_need", "warmth".</td>
+ <td class="d">One of: "happiness", "thirst", "toilet_need", "warmth".</td>
  </tr>
  <tr>
  <td class="n">amount</td>
  <td class="t">number</td>
- <td class="d"> This amount is added to the existing value for the attribute,
+ <td class="d">This amount is added to the existing value for the attribute,
 and is then capped to be between 0 and 1.</td>
  </tr>
  </table>
@@ -535,14 +535,14 @@ and is then capped to be between 0 and 1.</td>
  <tr>
  <td class="n">size</td>
  <td class="t">int</td>
- <td class="d"> Size of the square to be searched, as number of rows/columns
+ <td class="d">Size of the square to be searched, as number of rows/columns
 around the humanoid. Size 0 only searches the tile of the humanoid, size 1
 adds the 8 tiles around the humanoid (one tile in all directions), and so on.</td>
  </tr>
  <tr>
  <td class="n">object_spec</td>
- <td class="t">str&nbsp;or&nbsp;or&nbsp;or&nbsp;array&nbsp;or&nbsp;str</td>
- <td class="d"> Name(s) of objects to find.</td>
+ <td class="t">str or array str</td>
+ <td class="d">Name(s) of objects to find.</td>
  </tr>
  </table>
  <strong>&nbsp;Returns:</strong>
@@ -603,7 +603,7 @@ object names to array of objects.</td>
  <tr>
  <td class="n">default_value</td>
  <td class="t">float</td>
- <td class="d"> Number to return if none found. If neither are present, 0 is returned</td>
+ <td class="d">Number to return if none found. If neither are present, 0 is returned</td>
  </tr>
  </table>
  <strong>&nbsp;Returns:</strong>
@@ -786,22 +786,22 @@ Example input parameters: (50, 55, 60, 65).<br/><br/>
  <tr>
  <td class="n">x1</td>
  <td class="t">int</td>
- <td class="d"> north-west X position of target area.</td>
+ <td class="d">north-west X position of target area.</td>
  </tr>
  <tr>
  <td class="n">x2</td>
  <td class="t">int</td>
- <td class="d"> south-east X position of target area.</td>
+ <td class="d">south-east X position of target area.</td>
  </tr>
  <tr>
  <td class="n">y1</td>
  <td class="t">int</td>
- <td class="d"> north-west Y position of target area.</td>
+ <td class="d">north-west Y position of target area.</td>
  </tr>
  <tr>
  <td class="n">y2</td>
  <td class="t">int</td>
- <td class="d"> south-east Y position of target area.</td>
+ <td class="d">south-east Y position of target area.</td>
  </tr>
  </table>
  <strong>&nbsp;Returns:</strong>
@@ -905,12 +905,12 @@ to be left is already marked with the `avoidTile` tile flag.<br/><br/>
  <tr>
  <td class="n">ui</td>
  <td class="t">GameUI</td>
- <td class="d"> The UI which the user in question is using.</td>
+ <td class="d">The UI which the user in question is using.</td>
  </tr>
  <tr>
  <td class="n">button</td>
  <td class="t">string</td>
- <td class="d"> One of: "left", "middle", "right".</td>
+ <td class="d">One of: "left", "middle", "right".</td>
  </tr>
  </table>
  </p><p>
@@ -964,7 +964,7 @@ to be left is already marked with the `avoidTile` tile flag.<br/><br/>
  <tr>
  <td class="n">callback</td>
  <td class="t">function</td>
- <td class="d"> The callback to call when a room has been built.</td>
+ <td class="d">The callback to call when a room has been built.</td>
  </tr>
  </table>
  </p><p>
@@ -985,7 +985,7 @@ to be left is already marked with the `avoidTile` tile flag.<br/><br/>
  <tr>
  <td class="n">callback</td>
  <td class="t">function</td>
- <td class="d"> The callback to call when a room has been removed.</td>
+ <td class="d">The callback to call when a room has been removed.</td>
  </tr>
  </table>
  </p><p>
@@ -1006,7 +1006,7 @@ to be left is already marked with the `avoidTile` tile flag.<br/><br/>
  <tr>
  <td class="n">callback</td>
  <td class="t">function</td>
- <td class="d"> The callback to call when a staff member has been hired or fired</td>
+ <td class="d">The callback to call when a staff member has been hired or fired</td>
  </tr>
  </table>
  </p><p>
@@ -1035,7 +1035,7 @@ important in multiplayer games.<br/><br/>
  <tr>
  <td class="n">hospital</td>
  <td class="t">Hospital</td>
- <td class="d"> The `Hospital` which should be responsible
+ <td class="d">The `Hospital` which should be responsible
 for the `Humanoid`.</td>
  </tr>
  </table>
@@ -1183,7 +1183,7 @@ but also defined here, so we can just call it on any humanoid<br/><br/>
  <tr>
  <td class="n">dest_room</td>
  <td class="t">Room</td>
- <td class="d"> The room the humanoid maybe expected at</td>
+ <td class="d">The room the humanoid maybe expected at</td>
  </tr>
  </table>
  </p><p>
@@ -1212,7 +1212,7 @@ further actions taken as a result of a callback<br/><br/>
  <tr>
  <td class="n">callback</td>
  <td class="t">function</td>
- <td class="d"> The callback to remove.</td>
+ <td class="d">The callback to remove.</td>
  </tr>
  </table>
  </p><p>
@@ -1233,7 +1233,7 @@ further actions taken as a result of a callback<br/><br/>
  <tr>
  <td class="n">callback</td>
  <td class="t">function</td>
- <td class="d"> The callback to remove.</td>
+ <td class="d">The callback to remove.</td>
  </tr>
  </table>
  </p><p>
@@ -1254,7 +1254,7 @@ further actions taken as a result of a callback<br/><br/>
  <tr>
  <td class="n">callback</td>
  <td class="t">function</td>
- <td class="d"> The callback to remove.</td>
+ <td class="d">The callback to remove.</td>
  </tr>
  </table>
  </p><p>
@@ -1303,19 +1303,19 @@ action.<br/><br/>
  <tr>
  <td class="n">tile_x</td>
  <td class="t">integer</td>
- <td class="d"> The X-component of the Lua tile coordinates of the
+ <td class="d">The X-component of the Lua tile coordinates of the
 tile to walk to.</td>
  </tr>
  <tr>
  <td class="n">tile_y</td>
  <td class="t">integer</td>
- <td class="d"> The Y-component of the Lua tile coordinates of the
+ <td class="d">The Y-component of the Lua tile coordinates of the
 tile to walk to.</td>
  </tr>
  <tr>
  <td class="n">must_happen</td>
  <td class="t">boolean&nbsp;or&nbsp;nil</td>
- <td class="d"> If true, then the walk action will not be
+ <td class="d">If true, then the walk action will not be
 interrupted.</td>
  </tr>
  </table>

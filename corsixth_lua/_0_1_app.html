@@ -405,7 +405,7 @@
  <tr>
  <td class="n">test_file</td>
  <td class="t">string</td>
- <td class="d"> A full path or a filename of a level or map file</td>
+ <td class="d">A full path or a filename of a level or map file</td>
  </tr>
  <tr>
  <td class="n">campaign_dir</td>
@@ -451,38 +451,38 @@ Loads the specified level.<br/><br/>
  <tr>
  <td class="n">level</td>
  <td class="t">string</td>
- <td class="d"> Full path of a custom level, name of a TH level, or nil for mapeditor</td>
+ <td class="d">Full path of a custom level, name of a TH level, or nil for mapeditor</td>
  </tr>
  <tr>
  <td class="n">difficulty</td>
  <td class="t">string</td>
- <td class="d"> One of "easy, full, hard", or nil for custom levels</td>
+ <td class="d">One of "easy, full, hard", or nil for custom levels</td>
  </tr>
  <tr>
  <td class="n">level_name</td>
  <td class="t">string</td>
- <td class="d"> Display name of the level</td>
+ <td class="d">Display name of the level</td>
  </tr>
  <tr>
  <td class="n">level_file</td>
  <td class="t">string</td>
- <td class="d"> Full path of a custom map, name of a TH level,
+ <td class="d">Full path of a custom map, name of a TH level,
 or nil for TH campaign or mapeditor</td>
  </tr>
  <tr>
  <td class="n">level_intro</td>
  <td class="t">string</td>
- <td class="d"> Introduction text displayed to the player</td>
+ <td class="d">Introduction text displayed to the player</td>
  </tr>
  <tr>
  <td class="n">map_editor</td>
  <td class="t">boolean</td>
- <td class="d"> True for opening the map editor</td>
+ <td class="d">True for opening the map editor</td>
  </tr>
  <tr>
  <td class="n">campaign_info</td>
- <td class="t">string</td>
- <td class="d"> Information about campaign in case loading level
+ <td class="t">string[]</td>
+ <td class="d">Information about campaign in case loading level
 is a part of a campaign. if not part of a campaign then campaign_info is nil.</td>
  </tr>
  </table>
@@ -523,7 +523,20 @@ is a part of a campaign. if not part of a campaign then campaign_info is nil.</t
  <tr>
  <td class="n">gfx_set</td>
  <td class="t">string</td>
- <td class="d"> What graphics set is used</td>
+ <td class="d">What graphics set is used</td>
+ </tr>
+ </table>
+ <strong>&nbsp;Returns:</strong>
+ <table class="return">
+ <tr>
+ <th class="n"></th>
+ <th class="t">Type</th>
+ <th>Description</th>
+ </tr>
+ <tr>
+ <td class="n"></td>
+ <td class="t">boolean</td>
+ <td class="d">is_compatible</td>
  </tr>
  </table>
  </p><p>
@@ -564,12 +577,12 @@ This will give translators an idea which strings are missing in their translatio
  <tr>
  <td class="n">dir</td>
  <td class="t">string</td>
- <td class="d"> The directory where the file to write to should be.</td>
+ <td class="d">The directory where the file to write to should be.</td>
  </tr>
  <tr>
  <td class="n">language</td>
  <td class="t">string</td>
- <td class="d"> The language to check against.</td>
+ <td class="d">The language to check against.</td>
  </tr>
  </table>
  </p><p>
@@ -594,18 +607,31 @@ the release method.
  </tr>
  <tr>
  <td class="n">version_a</td>
- <td class="t">number&nbsp;or&nbsp;table</td>
- <td class="d"> The first (usually newer) version to test</td>
+ <td class="t">number | table</td>
+ <td class="d">The first (usually newer) version to test</td>
  </tr>
  <tr>
  <td class="n">version_b</td>
- <td class="t">number&nbsp;or&nbsp;table</td>
- <td class="d"> The second (usually older) version to test</td>
+ <td class="t">number | table</td>
+ <td class="d">The second (usually older) version to test</td>
  </tr>
  <tr>
  <td class="n">method</td>
  <td class="t">string</td>
- <td class="d"> What method to compare by</td>
+ <td class="d">What method to compare by</td>
+ </tr>
+ </table>
+ <strong>&nbsp;Returns:</strong>
+ <table class="return">
+ <tr>
+ <th class="n"></th>
+ <th class="t">Type</th>
+ <th>Description</th>
+ </tr>
+ <tr>
+ <td class="n"></td>
+ <td class="t">integer</td>
+ <td class="d"># The step difference between release a and release b for release method or The raw savegame version difference for version method</td>
  </tr>
  </table>
  </p><p>
@@ -697,12 +723,12 @@ the release method.
  <tr>
  <td class="n">search_paths</td>
  <td class="t">table</td>
- <td class="d"> List of folders (strings) to look through</td>
+ <td class="d">List of folders (strings) to look through</td>
  </tr>
  <tr>
  <td class="n">filename</td>
  <td class="t">string</td>
- <td class="d"> Filename to search for.</td>
+ <td class="d">Filename to search for.</td>
  </tr>
  </table>
  <strong>&nbsp;Returns:</strong>
@@ -805,13 +831,13 @@ the release method.
  </tr>
  <tr>
  <td class="n">folders</td>
- <td class="t">string&nbsp;or&nbsp;table</td>
- <td class="d"> A string of one segment or an set of many segments of the path</td>
+ <td class="t">string | table</td>
+ <td class="d">A string of one segment or an set of many segments of the path</td>
  </tr>
  <tr>
  <td class="n">trailing_slash</td>
  <td class="t">boolean</td>
- <td class="d"> Whether the path needs to end with a local path separator</td>
+ <td class="d">Whether the path needs to end with a local path separator</td>
  </tr>
  </table>
  <strong>&nbsp;Returns:</strong>
@@ -844,8 +870,22 @@ the release method.
  </tr>
  <tr>
  <td class="n">savegame_version</td>
- <td class="t">number</td>
- <td class="d"> What to lookup, uses application version if blank</td>
+ <td class="t">number?</td>
+ <td class="d">What to lookup, uses application version if blank</td>
+ </tr>
+ </table>
+ <strong>&nbsp;Returns:</strong>
+ <table class="return">
+ <tr>
+ <th class="n"></th>
+ <th class="t">Type</th>
+ <th>Description</th>
+ </tr>
+ <tr>
+ <td class="n"></td>
+ <td class="t">{ major: integer, minor: integer, release: integer, path: integer? }</td>
+ <td class="d">If no releases match it returns the base release with the savegame version
+inserted</td>
  </tr>
  </table>
  </p><p>
@@ -865,8 +905,21 @@ the release method.
  </tr>
  <tr>
  <td class="n">savegame_version</td>
- <td class="t">number</td>
- <td class="d"> The version to look up</td>
+ <td class="t">number?</td>
+ <td class="d">The version to look up</td>
+ </tr>
+ </table>
+ <strong>&nbsp;Returns:</strong>
+ <table class="return">
+ <tr>
+ <th class="n"></th>
+ <th class="t">Type</th>
+ <th>Description</th>
+ </tr>
+ <tr>
+ <td class="n"></td>
+ <td class="t">string</td>
+ <td class="d"># A string in the format `v<major>.<minor>.<revision>[patch]`. The `patch` is for development versions.</td>
  </tr>
  </table>
  </p><p>
@@ -1010,7 +1063,7 @@ to be able to progress through that campaign.<br/><br/>
  <tr>
  <td class="n">campaign_file</td>
  <td class="t">string</td>
- <td class="d"> Full path of a CorsixTH Campaign definition Lua file.</td>
+ <td class="d">Full path of a CorsixTH Campaign definition Lua file.</td>
  </tr>
  </table>
  </p><p>
@@ -1063,7 +1116,7 @@ error to the player<br/><br/>
  <tr>
  <td class="n">error_prefix</td>
  <td class="t">string</td>
- <td class="d"> (Optional) Prefixes the error relevant to what was loaded
+ <td class="d">(Optional) Prefixes the error relevant to what was loaded
 return (boolean) The outcome of the pcall</td>
  </tr>
  <tr>
@@ -1120,7 +1173,7 @@ return (boolean) The outcome of the pcall</td>
  <tr>
  <td class="n">message</td>
  <td class="t">string</td>
- <td class="d"> Something to display to the user</td>
+ <td class="d">Something to display to the user</td>
  </tr>
  </table>
  </p><p>
@@ -1596,7 +1649,7 @@ Call the UI to report the new window mode<br/><br/>
  <tr>
  <td class="n">filename</td>
  <td class="t">string</td>
- <td class="d"> Name of the file to load.</td>
+ <td class="d">Name of the file to load.</td>
  </tr>
  </table>
  <strong>&nbsp;Returns:</strong>
@@ -1631,7 +1684,7 @@ A correct campaign definition contains "name", "description", "levels", and "win
  <tr>
  <td class="n">campaign_file</td>
  <td class="t">string</td>
- <td class="d"> Full path of the file to read.</td>
+ <td class="d">Full path of the file to read.</td>
  </tr>
  </table>
  <strong>&nbsp;Returns:</strong>
@@ -1665,12 +1718,12 @@ A correct campaign definition contains "name", "description", "levels", and "win
  <tr>
  <td class="n">dir</td>
  <td class="t">string</td>
- <td class="d"> Directory to read from. "Bitmap" and "Levels" are meta-directories, and get resolved to real directories in the function.</td>
+ <td class="d">Directory to read from. "Bitmap" and "Levels" are meta-directories, and get resolved to real directories in the function.</td>
  </tr>
  <tr>
  <td class="n">filename</td>
- <td class="t">string</td>
- <td class="d"> If specified, the file to load. If 'nil', the dir' parameter is the filename in the "Data" directory.</td>
+ <td class="t">string?</td>
+ <td class="d">If specified, the file to load. If 'nil', the dir' parameter is the filename in the "Data" directory.</td>
  </tr>
  </table>
  </p><p>
@@ -1692,12 +1745,12 @@ Values in the returned table: "path", "level_file", "name", "map_file", "briefin
  <tr>
  <td class="n">level</td>
  <td class="t">string</td>
- <td class="d"> Full path or name of the file to read.</td>
+ <td class="d">Full path or name of the file to read.</td>
  </tr>
  <tr>
  <td class="n">campaign_dir</td>
  <td class="t">string</td>
- <td class="d"> Folder of the parent campaign file</td>
+ <td class="d">Folder of the parent campaign file</td>
  </tr>
  </table>
  <strong>&nbsp;Returns:</strong>
@@ -1731,7 +1784,20 @@ Values in the returned table: "path", "level_file", "name", "map_file", "briefin
  <tr>
  <td class="n">path</td>
  <td class="t">string</td>
- <td class="d"> Full path of the level file, or a Theme Hospital level filename</td>
+ <td class="d">Full path of the level file, or a Theme Hospital level filename</td>
+ </tr>
+ </table>
+ <strong>&nbsp;Returns:</strong>
+ <table class="return">
+ <tr>
+ <th class="n"></th>
+ <th class="t">Type</th>
+ <th>Description</th>
+ </tr>
+ <tr>
+ <td class="n"></td>
+ <td class="t">string?</td>
+ <td class="d"># An error description in case the file could not be found.</td>
  </tr>
  </table>
  </p><p>
@@ -1765,7 +1831,7 @@ Values in the returned table: "path", "level_file", "name", "map_file", "briefin
  <tr>
  <td class="n">message</td>
  <td class="t">string</td>
- <td class="d"> Optional message to the player</td>
+ <td class="d">Optional message to the player</td>
  </tr>
  </table>
  </p><p>
@@ -1864,8 +1930,21 @@ Values in the returned table: "path", "level_file", "name", "map_file", "briefin
  </tr>
  <tr>
  <td class="n">path</td>
- <td class="t">?</td>
- <td class="d">Optional directory to check instead of configuration value</td>
+ <td class="t">Optional</td>
+ <td class="d">directory to check instead of configuration value</td>
+ </tr>
+ </table>
+ <strong>&nbsp;Returns:</strong>
+ <table class="return">
+ <tr>
+ <th class="n"></th>
+ <th class="t">Type</th>
+ <th>Description</th>
+ </tr>
+ <tr>
+ <td class="n"></td>
+ <td class="t">whether</td>
+ <td class="d">music folder is valid, and additional error message if not</td>
  </tr>
  </table>
  </p><p>
@@ -1893,12 +1972,25 @@ Returns the file handler, and true if it was written to the intended file.<br/><
  <tr>
  <td class="n">file</td>
  <td class="t">string</td>
- <td class="d"> The full path of the intended file</td>
+ <td class="d">The full path of the intended file</td>
  </tr>
  <tr>
  <td class="n">mode</td>
  <td class="t">string</td>
- <td class="d"> The mode in which the file is opened, defaults to write</td>
+ <td class="d">The mode in which the file is opened, defaults to write</td>
+ </tr>
+ </table>
+ <strong>&nbsp;Returns:</strong>
+ <table class="return">
+ <tr>
+ <th class="n"></th>
+ <th class="t">Type</th>
+ <th>Description</th>
+ </tr>
+ <tr>
+ <td class="n"></td>
+ <td class="t">boolean</td>
+ <td class="d">handle_is_valid</td>
  </tr>
  </table>
  </p><p>

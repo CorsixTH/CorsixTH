@@ -31,10 +31,10 @@
  <h4>Method Index</h4>
  <ul>
  <li class="self">
- <a href="_0_1_window.html#_0_1_window_1add_bevel_panel">addBevelPanel</a>(<span class="p">x</span>, <span class="p">y</span>, <span class="p">w</span>, <span class="p">h</span>, <span class="p">colour</span>, <span class="p">highlight_colour</span>, <span class="p">shadow_colour</span>, <span class="p">disabled_colour</span>, <span class="p">lowered_colour</span>, <span class="p">apply_ui_scale</span>)
+ <a href="_0_1_window.html#_0_1_window_1add_bevel_panel">addBevelPanel</a>(<span class="p">x</span>, <span class="p">y</span>, <span class="p">w</span>, <span class="p">h</span>, <span class="p">colour?</span>, <span class="p">highlight_colour?</span>, <span class="p">shadow_colour?</span>, <span class="p">disabled_colour?</span>, <span class="p">lowered_colour?</span>, <span class="p">apply_ui_scale?</span>)
  </li>
  <li class="self">
- <a href="_0_1_window.html#_0_1_window_1add_colour_panel">addColourPanel</a>(<span class="p">x</span>, <span class="p">y</span>, <span class="p">w</span>, <span class="p">h</span>, <span class="p">r</span>, <span class="p">g</span>, <span class="p">b</span>, <span class="p">apply_ui_scale</span>)
+ <a href="_0_1_window.html#_0_1_window_1add_colour_panel">addColourPanel</a>(<span class="p">x</span>, <span class="p">y</span>, <span class="p">w</span>, <span class="p">h</span>, <span class="p">r</span>, <span class="p">g</span>, <span class="p">b</span>, <span class="p">apply_ui_scale?</span>)
  </li>
  <li class="self">
  <a href="_0_1_window.html#_0_1_window_1add_key_handler">addKeyHandler</a>(<span class="p">key</span>, <span class="p">handler</span>, <span class="p">...</span>)
@@ -157,7 +157,7 @@
  <a href="_0_1_window.html#_0_1_window_1set_position">setPosition</a>(<span class="p">x</span>, <span class="p">y</span>)
  </li>
  <li class="self">
- <a href="_0_1_window.html#_0_1_window_1set_size">setSize</a>(<span class="p">width</span>, <span class="p">height</span>, <span class="p">apply_ui_scale</span>)
+ <a href="_0_1_window.html#_0_1_window_1set_size">setSize</a>(<span class="p">width</span>, <span class="p">height</span>, <span class="p">apply_ui_scale?</span>)
  </li>
  <li class="self">
  <a href="_0_1_window.html#_0_1_window_1start_button_blinking">startButtonBlinking</a>(<span class="p">button_index</span>)
@@ -242,7 +242,7 @@
  </p>
  </div>
  <div class="method">
- <h5><a name="_0_1_window_1add_bevel_panel">function Window:addBevelPanel(<span class="p">x</span>, <span class="p">y</span>, <span class="p">w</span>, <span class="p">h</span>, <span class="p">colour</span>, <span class="p">highlight_colour</span>, <span class="p">shadow_colour</span>, <span class="p">disabled_colour</span>, <span class="p">lowered_colour</span>, <span class="p">apply_ui_scale</span>)</a></h5>
+ <h5><a name="_0_1_window_1add_bevel_panel">function Window:addBevelPanel(<span class="p">x</span>, <span class="p">y</span>, <span class="p">w</span>, <span class="p">h</span>, <span class="p">colour?</span>, <span class="p">highlight_colour?</span>, <span class="p">shadow_colour?</span>, <span class="p">disabled_colour?</span>, <span class="p">lowered_colour?</span>, <span class="p">apply_ui_scale?</span>)</a></h5>
  <p>
  Add a beveled `Panel` to the window.
 A bevel panel is similar to a solid colour panel, except that it
@@ -259,52 +259,65 @@ Colours are passed as table of {red = x, green = y, blue = z}<br/><br/>
  <tr>
  <td class="n">x</td>
  <td class="t">integer</td>
- <td class="d"> The X pixel position to start the panel at.</td>
+ <td class="d">The X pixel position to start the panel at.</td>
  </tr>
  <tr>
  <td class="n">y</td>
  <td class="t">integer</td>
- <td class="d"> The Y pixel position to start the panel at.</td>
+ <td class="d">The Y pixel position to start the panel at.</td>
  </tr>
  <tr>
  <td class="n">w</td>
  <td class="t">integer</td>
- <td class="d"> The width of the panel, in pixels.</td>
+ <td class="d">The width of the panel, in pixels.</td>
  </tr>
  <tr>
  <td class="n">h</td>
  <td class="t">integer</td>
- <td class="d"> The height of the panel, in pixels.</td>
+ <td class="d">The height of the panel, in pixels.</td>
  </tr>
  <tr>
- <td class="n">colour</td>
- <td class="t">?</td>
- <td class="d">? (THRgba) The colour for the panel in for .red, .green, and .blue.</td>
+ <td class="n">colour?</td>
+ <td class="t">THRgba</td>
+ <td class="d">The colour for the panel in for .red, .green, and .blue.</td>
  </tr>
  <tr>
- <td class="n">highlight_colour</td>
- <td class="t">?</td>
- <td class="d">? (THRgba) The colour for the highlight.</td>
+ <td class="n">highlight_colour?</td>
+ <td class="t">THRgba</td>
+ <td class="d">The colour for the highlight.</td>
  </tr>
  <tr>
- <td class="n">shadow_colour</td>
- <td class="t">?</td>
- <td class="d">? (THRgba) The colour for the shadow.</td>
+ <td class="n">shadow_colour?</td>
+ <td class="t">THRgba</td>
+ <td class="d">The colour for the shadow.</td>
  </tr>
  <tr>
- <td class="n">disabled_colour</td>
- <td class="t">?</td>
- <td class="d">? (THRgba) The colour for the disabled panel.</td>
+ <td class="n">disabled_colour?</td>
+ <td class="t">THRgba</td>
+ <td class="d">The colour for the disabled panel.</td>
  </tr>
  <tr>
- <td class="n">lowered_colour</td>
- <td class="t">?</td>
- <td class="d">? (THRgba) The colour for the lowered (toggled) panel.</td>
+ <td class="n">lowered_colour?</td>
+ <td class="t">THRgba</td>
+ <td class="d">The colour for the lowered (toggled) panel.</td>
  </tr>
  <tr>
- <td class="n">apply_ui_scale</td>
- <td class="t">?</td>
- <td class="d">? (boolean) If true, will adjust based on set scaling level</td>
+ <td class="n">apply_ui_scale?</td>
+ <td class="t">boolean</td>
+ <td class="d">If true, will adjust based on set scaling level</td>
+ </tr>
+ </table>
+ <strong>&nbsp;Returns:</strong>
+ <table class="return">
+ <tr>
+ <th class="n"></th>
+ <th class="t">Type</th>
+ <th>Description</th>
+ </tr>
+ <tr>
+ <td class="n"></td>
+ <td class="t">Panel</td>
+ <td class="d"></td>
  </tr>
  </table>
  </p><p>
@@ -312,7 +325,7 @@ Colours are passed as table of {red = x, green = y, blue = z}<br/><br/>
  </p>
  </div>
  <div class="method">
- <h5><a name="_0_1_window_1add_colour_panel">function Window:addColourPanel(<span class="p">x</span>, <span class="p">y</span>, <span class="p">w</span>, <span class="p">h</span>, <span class="p">r</span>, <span class="p">g</span>, <span class="p">b</span>, <span class="p">apply_ui_scale</span>)</a></h5>
+ <h5><a name="_0_1_window_1add_colour_panel">function Window:addColourPanel(<span class="p">x</span>, <span class="p">y</span>, <span class="p">w</span>, <span class="p">h</span>, <span class="p">r</span>, <span class="p">g</span>, <span class="p">b</span>, <span class="p">apply_ui_scale?</span>)</a></h5>
  <p>
  Add a solid-colour 'Panel' to the window.
 A solid-colour panel is like a normal panel, expect it displays a solid
@@ -327,42 +340,55 @@ colour rather than a bitmap.<br/><br/>
  <tr>
  <td class="n">x</td>
  <td class="t">integer</td>
- <td class="d"> The X pixel position to start the panel at.</td>
+ <td class="d">The X pixel position to start the panel at.</td>
  </tr>
  <tr>
  <td class="n">y</td>
  <td class="t">integer</td>
- <td class="d"> The Y pixel position to start the panel at.</td>
+ <td class="d">The Y pixel position to start the panel at.</td>
  </tr>
  <tr>
  <td class="n">w</td>
  <td class="t">integer</td>
- <td class="d"> The width of the panel, in pixels.</td>
+ <td class="d">The width of the panel, in pixels.</td>
  </tr>
  <tr>
  <td class="n">h</td>
  <td class="t">integer</td>
- <td class="d"> The height of the panel, in pixels.</td>
+ <td class="d">The height of the panel, in pixels.</td>
  </tr>
  <tr>
  <td class="n">r</td>
  <td class="t">integer</td>
- <td class="d"> Value in [0, 255] giving the red component of the colour.</td>
+ <td class="d">Value in [0, 255] giving the red component of the colour.</td>
  </tr>
  <tr>
  <td class="n">g</td>
  <td class="t">integer</td>
- <td class="d"> Value in [0, 255] giving the green component of the colour.</td>
+ <td class="d">Value in [0, 255] giving the green component of the colour.</td>
  </tr>
  <tr>
  <td class="n">b</td>
  <td class="t">integer</td>
- <td class="d"> Value in [0, 255] giving the blue component of the colour.</td>
+ <td class="d">Value in [0, 255] giving the blue component of the colour.</td>
  </tr>
  <tr>
- <td class="n">apply_ui_scale</td>
- <td class="t">?</td>
- <td class="d">? (boolean) Whether to apply UI scale to position and size. Default is to match window.</td>
+ <td class="n">apply_ui_scale?</td>
+ <td class="t">boolean</td>
+ <td class="d">Whether to apply UI scale to position and size. Default is to match window.</td>
+ </tr>
+ </table>
+ <strong>&nbsp;Returns:</strong>
+ <table class="return">
+ <tr>
+ <th class="n"></th>
+ <th class="t">Type</th>
+ <th>Description</th>
+ </tr>
+ <tr>
+ <td class="n"></td>
+ <td class="t">Panel</td>
+ <td class="d"></td>
  </tr>
  </table>
  </p><p>
@@ -383,7 +409,7 @@ colour rather than a bitmap.<br/><br/>
  <tr>
  <td class="n">key</td>
  <td class="t">table</td>
- <td class="d"> Each key to press as a string in an array</td>
+ <td class="d">Each key to press as a string in an array</td>
  </tr>
  <tr>
  <td class="n">handler</td>
@@ -419,37 +445,50 @@ reducing the amount of code required elsewhere.<br/><br/>
  <tr>
  <td class="n">sprite_index</td>
  <td class="t">integer</td>
- <td class="d"> Index into the window's sprite table of the bitmap to be displayed.</td>
+ <td class="d">Index into the window's sprite table of the bitmap to be displayed.</td>
  </tr>
  <tr>
  <td class="n">x</td>
  <td class="t">integer</td>
- <td class="d"> The X pixel position to display the bitmap at.</td>
+ <td class="d">The X pixel position to display the bitmap at.</td>
  </tr>
  <tr>
  <td class="n">y</td>
  <td class="t">integer</td>
- <td class="d"> The Y pixel position to display the bitmap at.</td>
+ <td class="d">The Y pixel position to display the bitmap at.</td>
  </tr>
  <tr>
  <td class="n">w</td>
- <td class="t">integer</td>
- <td class="d"> If the panel is totally opaque, and the width of the panel (in pixels) is known, it should be specified here to speed up hit-tests.</td>
+ <td class="t">integer?</td>
+ <td class="d">If the panel is totally opaque, and the width of the panel (in pixels) is known, it should be specified here to speed up hit-tests.</td>
  </tr>
  <tr>
  <td class="n">h</td>
- <td class="t">integer</td>
- <td class="d"> If the panel is totally opaque, and the height of the panel (in pixels) is known, it should be specified here to speed up hit-tests.</td>
+ <td class="t">integer?</td>
+ <td class="d">If the panel is totally opaque, and the height of the panel (in pixels) is known, it should be specified here to speed up hit-tests.</td>
  </tr>
  <tr>
  <td class="n">apply_ui_scale</td>
- <td class="t">boolean</td>
- <td class="d"> If true apply the ui_scale to the dimensions when doing the draw and hit test. If nil then apply_ui_scale if enabled for the parent window.</td>
+ <td class="t">boolean?</td>
+ <td class="d">If true apply the ui_scale to the dimensions when doing the draw and hit test. If nil then apply_ui_scale if enabled for the parent window.</td>
  </tr>
  <tr>
  <td class="n">draw_flags</td>
- <td class="t">integer</td>
- <td class="d"> Draw flags to apply to the sprite</td>
+ <td class="t">integer?</td>
+ <td class="d">Draw flags to apply to the sprite</td>
+ </tr>
+ </table>
+ <strong>&nbsp;Returns:</strong>
+ <table class="return">
+ <tr>
+ <th class="n"></th>
+ <th class="t">Type</th>
+ <th>Description</th>
+ </tr>
+ <tr>
+ <td class="n"></td>
+ <td class="t">Panel</td>
+ <td class="d"></td>
  </tr>
  </table>
  </p><p>
@@ -516,13 +555,26 @@ reducing the amount of code required elsewhere.<br/><br/>
  </tr>
  <tr>
  <td class="n">x</td>
- <td class="t">?</td>
- <td class="d">The X position of the cursor in window coordinates.</td>
+ <td class="t">The</td>
+ <td class="d">X position of the cursor in window coordinates.</td>
  </tr>
  <tr>
  <td class="n">y</td>
- <td class="t">?</td>
- <td class="d">The Y position of the cursor in window coordinates.</td>
+ <td class="t">The</td>
+ <td class="d">Y position of the cursor in window coordinates.</td>
+ </tr>
+ </table>
+ <strong>&nbsp;Returns:</strong>
+ <table class="return">
+ <tr>
+ <th class="n"></th>
+ <th class="t">Type</th>
+ <th>Description</th>
+ </tr>
+ <tr>
+ <td class="n"></td>
+ <td class="t">boolean?</td>
+ <td class="d"># False if drag not possible</td>
  </tr>
  </table>
  </p><p>
@@ -610,12 +662,25 @@ Returns tooltip in form of { text = .. , x = .. , y = .. } or nil for no tooltip
  <tr>
  <td class="n">x</td>
  <td class="t">integer</td>
- <td class="d"> The X coordinate relative to the top-left corner.</td>
+ <td class="d">The X coordinate relative to the top-left corner.</td>
  </tr>
  <tr>
  <td class="n">y</td>
  <td class="t">integer</td>
- <td class="d"> The Y coordinate relative to the top-left corner.</td>
+ <td class="d">The Y coordinate relative to the top-left corner.</td>
+ </tr>
+ </table>
+ <strong>&nbsp;Returns:</strong>
+ <table class="return">
+ <tr>
+ <th class="n"></th>
+ <th class="t">Type</th>
+ <th>Description</th>
+ </tr>
+ <tr>
+ <td class="n"></td>
+ <td class="t">{text: string, x: number, y: number}</td>
+ <td class="d">?</td>
  </tr>
  </table>
  </p><p>
@@ -636,18 +701,31 @@ An 'element' can either be a panel, a button, or a tooltip region.<br/><br/>
  </tr>
  <tr>
  <td class="n">elem</td>
- <td class="t">Panel&nbsp;or&nbsp;Button&nbsp;or&nbsp;TooltipRegion</td>
- <td class="d"> A panel, button, or tooltip region</td>
+ <td class="t">Panel|Button|TooltipRegion</td>
+ <td class="d">A panel, button, or tooltip region</td>
  </tr>
  <tr>
  <td class="n">x</td>
  <td class="t">number</td>
- <td class="d"> co-ordinate</td>
+ <td class="d">co-ordinate</td>
  </tr>
  <tr>
  <td class="n">y</td>
  <td class="t">number</td>
- <td class="d"> co-ordinate</td>
+ <td class="d">co-ordinate</td>
+ </tr>
+ </table>
+ <strong>&nbsp;Returns:</strong>
+ <table class="return">
+ <tr>
+ <th class="n"></th>
+ <th class="t">Type</th>
+ <th>Description</th>
+ </tr>
+ <tr>
+ <td class="n"></td>
+ <td class="t">{text: string, x: number, y: number}</td>
+ <td class="d"># contains tooltip text, and position</td>
  </tr>
  </table>
  </p><p>
@@ -669,7 +747,20 @@ one (or nil if there weren't any at all).<br/><br/>
  <tr>
  <td class="n">window_class</td>
  <td class="t">any</td>
- <td class="d"> The class of window to search for.</td>
+ <td class="d">The class of window to search for.</td>
+ </tr>
+ </table>
+ <strong>&nbsp;Returns:</strong>
+ <table class="return">
+ <tr>
+ <th class="n"></th>
+ <th class="t">Type</th>
+ <th>Description</th>
+ </tr>
+ <tr>
+ <td class="n"></td>
+ <td class="t">Window?</td>
+ <td class="d"># Found window, or nil if none exist</td>
  </tr>
  </table>
  </p><p>
@@ -691,7 +782,20 @@ a (potentially empty) list of matching windows.<br/><br/>
  <tr>
  <td class="n">window_class</td>
  <td class="t">any</td>
- <td class="d"> The class of window to search for.</td>
+ <td class="d">The class of window to search for.</td>
+ </tr>
+ </table>
+ <strong>&nbsp;Returns:</strong>
+ <table class="return">
+ <tr>
+ <th class="n"></th>
+ <th class="t">Type</th>
+ <th>Description</th>
+ </tr>
+ <tr>
+ <td class="n"></td>
+ <td class="t">table</td>
+ <td class="d">matching_windows # A list of found windows (can be empty)</td>
  </tr>
  </table>
  </p><p>
@@ -712,12 +816,25 @@ a (potentially empty) list of matching windows.<br/><br/>
  <tr>
  <td class="n">x</td>
  <td class="t">integer</td>
- <td class="d"> The X coordinate of the pixel to test, relative to the top-left corner of the window.</td>
+ <td class="d">The X coordinate of the pixel to test, relative to the top-left corner of the window.</td>
  </tr>
  <tr>
  <td class="n">y</td>
  <td class="t">integer</td>
- <td class="d"> The Y coordinate of the pixel to test, relative to the top-left corner of the window.</td>
+ <td class="d">The Y coordinate of the pixel to test, relative to the top-left corner of the window.</td>
+ </tr>
+ </table>
+ <strong>&nbsp;Returns:</strong>
+ <table class="return">
+ <tr>
+ <th class="n"></th>
+ <th class="t">Type</th>
+ <th>Description</th>
+ </tr>
+ <tr>
+ <td class="n"></td>
+ <td class="t">boolean</td>
+ <td class="d"># Hit result</td>
  </tr>
  </table>
  </p><p>
@@ -738,17 +855,30 @@ a (potentially empty) list of matching windows.<br/><br/>
  <tr>
  <td class="n">x</td>
  <td class="t">integer</td>
- <td class="d"> co-ordinate relative to entire window</td>
+ <td class="d">co-ordinate relative to entire window</td>
  </tr>
  <tr>
  <td class="n">y</td>
  <td class="t">integer</td>
- <td class="d"> co-ordinate relative to entire window</td>
+ <td class="d">co-ordinate relative to entire window</td>
  </tr>
  <tr>
  <td class="n">panel</td>
  <td class="t">Panel</td>
- <td class="d"> Panel to be checked</td>
+ <td class="d">Panel to be checked</td>
+ </tr>
+ </table>
+ <strong>&nbsp;Returns:</strong>
+ <table class="return">
+ <tr>
+ <th class="n"></th>
+ <th class="t">Type</th>
+ <th>Description</th>
+ </tr>
+ <tr>
+ <td class="n"></td>
+ <td class="t">boolean</td>
+ <td class="d"># True if hit</td>
  </tr>
  </table>
  </p><p>
@@ -769,37 +899,50 @@ a (potentially empty) list of matching windows.<br/><br/>
  <tr>
  <td class="n">active_hover</td>
  <td class="t">boolean</td>
- <td class="d"> Is cursor already hovers over it?</td>
+ <td class="d">Is cursor already hovers over it?</td>
  </tr>
  <tr>
  <td class="n">mouse_x</td>
  <td class="t">integer</td>
- <td class="d"> Mouse X coordinate</td>
+ <td class="d">Mouse X coordinate</td>
  </tr>
  <tr>
  <td class="n">mouse_y</td>
  <td class="t">integer</td>
- <td class="d"> Mouse Y coordinate</td>
+ <td class="d">Mouse Y coordinate</td>
  </tr>
  <tr>
  <td class="n">min_x</td>
  <td class="t">integer</td>
- <td class="d"> Minimum X area</td>
+ <td class="d">Minimum X area</td>
  </tr>
  <tr>
  <td class="n">max_x</td>
  <td class="t">integer</td>
- <td class="d"> Maximum X area</td>
+ <td class="d">Maximum X area</td>
  </tr>
  <tr>
  <td class="n">min_y</td>
  <td class="t">integer</td>
- <td class="d"> Minimum Y area</td>
+ <td class="d">Minimum Y area</td>
  </tr>
  <tr>
  <td class="n">max_y</td>
  <td class="t">integer</td>
- <td class="d"> Maximum Y area</td>
+ <td class="d">Maximum Y area</td>
+ </tr>
+ </table>
+ <strong>&nbsp;Returns:</strong>
+ <table class="return">
+ <tr>
+ <th class="n"></th>
+ <th class="t">Type</th>
+ <th>Description</th>
+ </tr>
+ <tr>
+ <td class="n"></td>
+ <td class="t">boolean</td>
+ <td class="d"># True if hovering in area</td>
  </tr>
  </table>
  </p><p>
@@ -820,47 +963,60 @@ a (potentially empty) list of matching windows.<br/><br/>
  <tr>
  <td class="n">panel</td>
  <td class="t">Panel</td>
- <td class="d"> The panel to convert into a button.</td>
+ <td class="d">The panel to convert into a button.</td>
  </tr>
  <tr>
  <td class="n">x</td>
  <td class="t">integer</td>
- <td class="d"> The X coordinate of the clickable rectangle on the panel.</td>
+ <td class="d">The X coordinate of the clickable rectangle on the panel.</td>
  </tr>
  <tr>
  <td class="n">y</td>
  <td class="t">integer</td>
- <td class="d"> The Y coordinate of the clickable rectangle on the panel.</td>
+ <td class="d">The Y coordinate of the clickable rectangle on the panel.</td>
  </tr>
  <tr>
  <td class="n">w</td>
  <td class="t">integer</td>
- <td class="d"> The width of the clickable rectangle on the panel.</td>
+ <td class="d">The width of the clickable rectangle on the panel.</td>
  </tr>
  <tr>
  <td class="n">h</td>
  <td class="t">integer</td>
- <td class="d"> The height of the clickable rectangle on the panel.</td>
+ <td class="d">The height of the clickable rectangle on the panel.</td>
  </tr>
  <tr>
  <td class="n">sprite</td>
  <td class="t">integer</td>
- <td class="d"> An index into the window's sprite sheet. The panel will display this sprite when the button is being pressed.</td>
+ <td class="d">An index into the window's sprite sheet. The panel will display this sprite when the button is being pressed.</td>
  </tr>
  <tr>
  <td class="n">on_click</td>
  <td class="t">function</td>
- <td class="d"> The function to be run when the user left-clicks the button. Takes three arguments: 'on_click_self', the toggle state (nil for normal buttons, true/false for toggle buttons), the button itself.</td>
+ <td class="d">The function to be run when the user left-clicks the button. Takes three arguments: 'on_click_self', the toggle state (nil for normal buttons, true/false for toggle buttons), the button itself.</td>
  </tr>
  <tr>
  <td class="n">on_click_self</td>
- <td class="t">function</td>
- <td class="d"> The first value to pass to 'on_click'. If nil or not given, then the window is passed as the first argument.</td>
+ <td class="t">function?</td>
+ <td class="d">The first value to pass to 'on_click'. If nil or not given, then the window is passed as the first argument.</td>
  </tr>
  <tr>
  <td class="n">on_rightclick</td>
- <td class="t">function</td>
- <td class="d"> The function to be called when the user right-clicks the button.</td>
+ <td class="t">function?</td>
+ <td class="d">The function to be called when the user right-clicks the button.</td>
+ </tr>
+ </table>
+ <strong>&nbsp;Returns:</strong>
+ <table class="return">
+ <tr>
+ <th class="n"></th>
+ <th class="t">Type</th>
+ <th>Description</th>
+ </tr>
+ <tr>
+ <td class="n"></td>
+ <td class="t">Button</td>
+ <td class="d"></td>
  </tr>
  </table>
  </p><p>
@@ -882,37 +1038,50 @@ tooltip_x and tooltip_y are optional; if not specified, it will default to top c
  <tr>
  <td class="n">callback</td>
  <td class="t">function</td>
- <td class="d"> A function that returns the string to display or nil for no tooltip.</td>
+ <td class="d">A function that returns the string to display or nil for no tooltip.</td>
  </tr>
  <tr>
  <td class="n">x</td>
  <td class="t">integer</td>
- <td class="d"> The X coordinate relative to the top-left corner.</td>
+ <td class="d">The X coordinate relative to the top-left corner.</td>
  </tr>
  <tr>
  <td class="n">y</td>
  <td class="t">integer</td>
- <td class="d"> The Y coordinate relative to the top-left corner.</td>
+ <td class="d">The Y coordinate relative to the top-left corner.</td>
  </tr>
  <tr>
  <td class="n">r</td>
  <td class="t">integer</td>
- <td class="d"> The right (X + width) coordinate relative to the top-left corner.</td>
+ <td class="d">The right (X + width) coordinate relative to the top-left corner.</td>
  </tr>
  <tr>
  <td class="n">b</td>
  <td class="t">integer</td>
- <td class="d"> The bottom (Y + height) coordinate relative to the top-left corner.</td>
+ <td class="d">The bottom (Y + height) coordinate relative to the top-left corner.</td>
  </tr>
  <tr>
  <td class="n">tooltip_x</td>
- <td class="t">integer</td>
- <td class="d"> The X coordinate to display the tooltip at.</td>
+ <td class="t">integer?</td>
+ <td class="d">The X coordinate to display the tooltip at.</td>
  </tr>
  <tr>
  <td class="n">tooltip_y</td>
- <td class="t">integer</td>
- <td class="d"> The Y coordinate to display the tooltip at.</td>
+ <td class="t">integer?</td>
+ <td class="d">The Y coordinate to display the tooltip at.</td>
+ </tr>
+ </table>
+ <strong>&nbsp;Returns:</strong>
+ <table class="return">
+ <tr>
+ <th class="n"></th>
+ <th class="t">Type</th>
+ <th>Description</th>
+ </tr>
+ <tr>
+ <td class="n"></td>
+ <td class="t">TooltipRegion</td>
+ <td class="d">region</td>
  </tr>
  </table>
  </p><p>
@@ -935,17 +1104,30 @@ ToggleButton automatically, and handle keyboard input while active.<br/><br/>
  <tr>
  <td class="n">panel</td>
  <td class="t">Panel</td>
- <td class="d"> The panel that will serve as the hotkeybox base.</td>
+ <td class="d">The panel that will serve as the hotkeybox base.</td>
  </tr>
  <tr>
  <td class="n">confirm_callback</td>
  <td class="t">function</td>
- <td class="d"> The function to call when text is confirmed.</td>
+ <td class="d">The function to call when text is confirmed.</td>
  </tr>
  <tr>
  <td class="n">abort_callback</td>
  <td class="t">function</td>
- <td class="d"> The function to call when entering is aborted.</td>
+ <td class="d">The function to call when entering is aborted.</td>
+ </tr>
+ </table>
+ <strong>&nbsp;Returns:</strong>
+ <table class="return">
+ <tr>
+ <th class="n"></th>
+ <th class="t">Type</th>
+ <th>Description</th>
+ </tr>
+ <tr>
+ <td class="n"></td>
+ <td class="t">HotkeyBox</td>
+ <td class="d"></td>
  </tr>
  </table>
  </p><p>
@@ -968,37 +1150,37 @@ and an additional slider panel (automatically created BevelPanel).<br/><br/>
  <tr>
  <td class="n">panel</td>
  <td class="t">Panel</td>
- <td class="d"> The panel that will serve as the scrollbar base.</td>
+ <td class="d">The panel that will serve as the scrollbar base.</td>
  </tr>
  <tr>
  <td class="n">slider_colour</td>
  <td class="t">table</td>
- <td class="d"> Colour of slider in form .red, .green, and .blue</td>
+ <td class="d">Colour of slider in form .red, .green, and .blue</td>
  </tr>
  <tr>
  <td class="n">callback</td>
  <td class="t">function</td>
- <td class="d"> Function that is called whenever the slider position changes.</td>
+ <td class="d">Function that is called whenever the slider position changes.</td>
  </tr>
  <tr>
  <td class="n">min_value</td>
  <td class="t">integer</td>
- <td class="d"> The minimum value the scrollbar can represent.</td>
+ <td class="d">The minimum value the scrollbar can represent.</td>
  </tr>
  <tr>
  <td class="n">max_value</td>
  <td class="t">integer</td>
- <td class="d"> The maximum value the scrollbar can represent.</td>
+ <td class="d">The maximum value the scrollbar can represent.</td>
  </tr>
  <tr>
  <td class="n">page_size</td>
  <td class="t">integer</td>
- <td class="d"> The amount of objects represented on one page.</td>
+ <td class="d">The amount of objects represented on one page.</td>
  </tr>
  <tr>
  <td class="n">value</td>
- <td class="t">integer</td>
- <td class="d"> The current value, or min_value if not specified.</td>
+ <td class="t">integer?</td>
+ <td class="d">The current value, or min_value if not specified.</td>
  </tr>
  </table>
  </p><p>
@@ -1021,17 +1203,30 @@ ToggleButton automatically, and handle keyboard input while active.<br/><br/>
  <tr>
  <td class="n">panel</td>
  <td class="t">Panel</td>
- <td class="d"> The panel that will serve as the textbox base.</td>
+ <td class="d">The panel that will serve as the textbox base.</td>
  </tr>
  <tr>
  <td class="n">confirm_callback</td>
  <td class="t">function</td>
- <td class="d"> The function to call when text is confirmed.</td>
+ <td class="d">The function to call when text is confirmed.</td>
  </tr>
  <tr>
  <td class="n">abort_callback</td>
  <td class="t">function</td>
- <td class="d"> The function to call when entering is aborted.</td>
+ <td class="d">The function to call when entering is aborted.</td>
+ </tr>
+ </table>
+ <strong>&nbsp;Returns:</strong>
+ <table class="return">
+ <tr>
+ <th class="n"></th>
+ <th class="t">Type</th>
+ <th>Description</th>
+ </tr>
+ <tr>
+ <td class="n"></td>
+ <td class="t">Textbox</td>
+ <td class="d"></td>
  </tr>
  </table>
  </p><p>
@@ -1053,42 +1248,55 @@ tooltip_x and tooltip_y are optional; if not specified, it will default to top c
  <tr>
  <td class="n">text</td>
  <td class="t">string</td>
- <td class="d"> The string to display.</td>
+ <td class="d">The string to display.</td>
  </tr>
  <tr>
  <td class="n">x</td>
  <td class="t">integer</td>
- <td class="d"> The X coordinate relative to the top-left corner.</td>
+ <td class="d">The X coordinate relative to the top-left corner.</td>
  </tr>
  <tr>
  <td class="n">y</td>
  <td class="t">integer</td>
- <td class="d"> The Y coordinate relative to the top-left corner.</td>
+ <td class="d">The Y coordinate relative to the top-left corner.</td>
  </tr>
  <tr>
  <td class="n">r</td>
  <td class="t">integer</td>
- <td class="d"> The right (X + width) coordinate relative to the top-left corner.</td>
+ <td class="d">The right (X + width) coordinate relative to the top-left corner.</td>
  </tr>
  <tr>
  <td class="n">b</td>
  <td class="t">integer</td>
- <td class="d"> The bottom (Y + height) coordinate relative to the top-left corner.</td>
+ <td class="d">The bottom (Y + height) coordinate relative to the top-left corner.</td>
  </tr>
  <tr>
  <td class="n">tooltip_x</td>
- <td class="t">integer</td>
- <td class="d"> The X coordinate to display the tooltip at.</td>
+ <td class="t">integer?</td>
+ <td class="d">The X coordinate to display the tooltip at.</td>
  </tr>
  <tr>
  <td class="n">tooltip_y</td>
- <td class="t">integer</td>
- <td class="d"> The Y coordinate to display the tooltip at.</td>
+ <td class="t">integer?</td>
+ <td class="d">The Y coordinate to display the tooltip at.</td>
  </tr>
  <tr>
  <td class="n">apply_ui_scale</td>
  <td class="t">?</td>
  <td class="d">?</td>
+ </tr>
+ </table>
+ <strong>&nbsp;Returns:</strong>
+ <table class="return">
+ <tr>
+ <th class="n"></th>
+ <th class="t">Type</th>
+ <th>Description</th>
+ </tr>
+ <tr>
+ <td class="n"></td>
+ <td class="t">TooltipRegion</td>
+ <td class="d">region</td>
  </tr>
  </table>
  </p><p>
@@ -1131,12 +1339,25 @@ Most windows don't pause the game. Specific windows: fax, annual report, staff r
  <tr>
  <td class="n">x</td>
  <td class="t">integer</td>
- <td class="d"> co-ordinate</td>
+ <td class="d">co-ordinate</td>
  </tr>
  <tr>
  <td class="n">y</td>
  <td class="t">integer</td>
- <td class="d"> co-ordinate</td>
+ <td class="d">co-ordinate</td>
+ </tr>
+ </table>
+ <strong>&nbsp;Returns:</strong>
+ <table class="return">
+ <tr>
+ <th class="n"></th>
+ <th class="t">Type</th>
+ <th>Description</th>
+ </tr>
+ <tr>
+ <td class="n"></td>
+ <td class="t">boolean</td>
+ <td class="d">repaint # Where true, a repaint occurs</td>
  </tr>
  </table>
  </p><p>
@@ -1157,17 +1378,30 @@ Most windows don't pause the game. Specific windows: fax, annual report, staff r
  <tr>
  <td class="n">button</td>
  <td class="t">string</td>
- <td class="d"> Whether it is a left or right click</td>
+ <td class="d">Whether it is a left or right click</td>
  </tr>
  <tr>
  <td class="n">x</td>
  <td class="t">integer</td>
- <td class="d"> co-ordinate of click</td>
+ <td class="d">co-ordinate of click</td>
  </tr>
  <tr>
  <td class="n">y</td>
  <td class="t">integer</td>
- <td class="d"> co-ordinate of click</td>
+ <td class="d">co-ordinate of click</td>
+ </tr>
+ </table>
+ <strong>&nbsp;Returns:</strong>
+ <table class="return">
+ <tr>
+ <th class="n"></th>
+ <th class="t">Type</th>
+ <th>Description</th>
+ </tr>
+ <tr>
+ <td class="n"></td>
+ <td class="t">boolean</td>
+ <td class="d">repaint # Specifies ia repaint is required</td>
  </tr>
  </table>
  </p><p>
@@ -1188,22 +1422,35 @@ Most windows don't pause the game. Specific windows: fax, annual report, staff r
  <tr>
  <td class="n">x</td>
  <td class="t">integer</td>
- <td class="d"> The new X coordinate of the cursor, relative to the top-left corner of the window.</td>
+ <td class="d">The new X coordinate of the cursor, relative to the top-left corner of the window.</td>
  </tr>
  <tr>
  <td class="n">y</td>
  <td class="t">integer</td>
- <td class="d"> The new Y coordinate of the cursor, relative to the top-left corner of the window.</td>
+ <td class="d">The new Y coordinate of the cursor, relative to the top-left corner of the window.</td>
  </tr>
  <tr>
  <td class="n">dx</td>
  <td class="t">integer</td>
- <td class="d"> The number of pixels which the cursor moved horizontally.</td>
+ <td class="d">The number of pixels which the cursor moved horizontally.</td>
  </tr>
  <tr>
  <td class="n">dy</td>
  <td class="t">integer</td>
- <td class="d"> The number of pixels which the cursor moved vertically.</td>
+ <td class="d">The number of pixels which the cursor moved vertically.</td>
+ </tr>
+ </table>
+ <strong>&nbsp;Returns:</strong>
+ <table class="return">
+ <tr>
+ <th class="n"></th>
+ <th class="t">Type</th>
+ <th>Description</th>
+ </tr>
+ <tr>
+ <td class="n"></td>
+ <td class="t">boolean</td>
+ <td class="d">repaint # if screen is to be redrawn.</td>
  </tr>
  </table>
  </p><p>
@@ -1224,17 +1471,30 @@ Most windows don't pause the game. Specific windows: fax, annual report, staff r
  <tr>
  <td class="n">button</td>
  <td class="t">string</td>
- <td class="d"> Whether it is a left or right click</td>
+ <td class="d">Whether it is a left or right click</td>
  </tr>
  <tr>
  <td class="n">x</td>
  <td class="t">integer</td>
- <td class="d"> co-ordinate of click</td>
+ <td class="d">co-ordinate of click</td>
  </tr>
  <tr>
  <td class="n">y</td>
  <td class="t">integer</td>
- <td class="d"> co-ordinate of click</td>
+ <td class="d">co-ordinate of click</td>
+ </tr>
+ </table>
+ <strong>&nbsp;Returns:</strong>
+ <table class="return">
+ <tr>
+ <th class="n"></th>
+ <th class="t">Type</th>
+ <th>Description</th>
+ </tr>
+ <tr>
+ <td class="n"></td>
+ <td class="t">boolean</td>
+ <td class="d">repaint # Specifies ia repaint is required</td>
  </tr>
  </table>
  </p><p>
@@ -1257,12 +1517,25 @@ on this event.<br/><br/>
  <tr>
  <td class="n">x</td>
  <td class="t">int</td>
- <td class="d"> Mousewheel has moved on the horizontal axis (-1 is leftward movement, +1 is rightward movement)</td>
+ <td class="d">Mousewheel has moved on the horizontal axis (-1 is leftward movement, +1 is rightward movement)</td>
  </tr>
  <tr>
  <td class="n">y</td>
  <td class="t">int</td>
- <td class="d"> Mousewheel has moved on the vertical axis (-1 is downward movement, +1 is upward movement)</td>
+ <td class="d">Mousewheel has moved on the vertical axis (-1 is downward movement, +1 is upward movement)</td>
+ </tr>
+ </table>
+ <strong>&nbsp;Returns:</strong>
+ <table class="return">
+ <tr>
+ <th class="n"></th>
+ <th class="t">Type</th>
+ <th>Description</th>
+ </tr>
+ <tr>
+ <td class="n"></td>
+ <td class="t">boolean</td>
+ <td class="d">repaint # if screen is to be redrawn.</td>
  </tr>
  </table>
  </p><p>
@@ -1303,8 +1576,8 @@ on this event.<br/><br/>
  </tr>
  <tr>
  <td class="n">keys</td>
- <td class="t">string&nbsp;or&nbsp;table</td>
- <td class="d"> The key or a list containing the key and its modifiers</td>
+ <td class="t">string|table</td>
+ <td class="d">The key or a list containing the key and its modifiers</td>
  </tr>
  </table>
  </p><p>
@@ -1325,7 +1598,20 @@ on this event.<br/><br/>
  <tr>
  <td class="n">window</td>
  <td class="t">Window</td>
- <td class="d"> The window to remove</td>
+ <td class="d">The window to remove</td>
+ </tr>
+ </table>
+ <strong>&nbsp;Returns:</strong>
+ <table class="return">
+ <tr>
+ <th class="n"></th>
+ <th class="t">Type</th>
+ <th>Description</th>
+ </tr>
+ <tr>
+ <td class="n"></td>
+ <td class="t">boolean</td>
+ <td class="d"># Whether removal was successful</td>
  </tr>
  </table>
  </p><p>
@@ -1392,12 +1678,12 @@ that previous position, otherwise it sets it to the default position.<br/><br/>
  <tr>
  <td class="n">x</td>
  <td class="t">number</td>
- <td class="d"> co-ordinate</td>
+ <td class="d">co-ordinate</td>
  </tr>
  <tr>
  <td class="n">y</td>
  <td class="t">number</td>
- <td class="d"> co-ordinate</td>
+ <td class="d">co-ordinate</td>
  </tr>
  </table>
  </p><p>
@@ -1423,12 +1709,12 @@ Reals in [0, 1]<br/><br/>
  <tr>
  <td class="n">x</td>
  <td class="t">number</td>
- <td class="d"> co-ordinate</td>
+ <td class="d">co-ordinate</td>
  </tr>
  <tr>
  <td class="n">y</td>
  <td class="t">number</td>
- <td class="d"> co-ordinate</td>
+ <td class="d">co-ordinate</td>
  </tr>
  </table>
  </p><p>
@@ -1436,7 +1722,7 @@ Reals in [0, 1]<br/><br/>
  </p>
  </div>
  <div class="method">
- <h5><a name="_0_1_window_1set_size">function Window:setSize(<span class="p">width</span>, <span class="p">height</span>, <span class="p">apply_ui_scale</span>)</a></h5>
+ <h5><a name="_0_1_window_1set_size">function Window:setSize(<span class="p">width</span>, <span class="p">height</span>, <span class="p">apply_ui_scale?</span>)</a></h5>
  <p>
  Set the size of the window.
 Width and height may be exact pixel sizes, unless apply_ui_scale applies
@@ -1453,17 +1739,17 @@ of 2.<br/><br/>
  <tr>
  <td class="n">width</td>
  <td class="t">integer</td>
- <td class="d"> in pixels</td>
+ <td class="d">in pixels</td>
  </tr>
  <tr>
  <td class="n">height</td>
  <td class="t">integer</td>
- <td class="d"> in pixels</td>
+ <td class="d">in pixels</td>
  </tr>
  <tr>
- <td class="n">apply_ui_scale</td>
- <td class="t">?</td>
- <td class="d">? (boolean) If true, will adjust based on set scaling level</td>
+ <td class="n">apply_ui_scale?</td>
+ <td class="t">boolean</td>
+ <td class="d">If true, will adjust based on set scaling level</td>
  </tr>
  </table>
  </p><p>

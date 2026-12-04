@@ -129,12 +129,24 @@ For types, it is one of, or an table of any number of input types<br/><br/>
  </tr>
  <tr>
  <td class="n">types</td>
- <td class="t">string&nbsp;or&nbsp;table</td>
- <td class="d">
-|"alpha" # Letters (lower and uppercase)
+ <td class="t">string|table</td>
+ <td class="d">|"alpha" # Letters (lower and uppercase)
 |"numbers" # 0-9
 |"misc" # other characters, currently space and hyphen
 |"all" # experimental category that allows, theoretically, all input</td>
+ </tr>
+ </table>
+ <strong>&nbsp;Returns:</strong>
+ <table class="return">
+ <tr>
+ <th class="n"></th>
+ <th class="t">Type</th>
+ <th>Description</th>
+ </tr>
+ <tr>
+ <td class="n"></td>
+ <td class="t">Textbox</td>
+ <td class="d"></td>
  </tr>
  </table>
  </p><p>
@@ -154,8 +166,21 @@ For types, it is one of, or an table of any number of input types<br/><br/>
  </tr>
  <tr>
  <td class="n">limit</td>
- <td class="t">integer</td>
- <td class="d"> Number of characters until the textbox will stop accepting input, or nil to deactivate limit.</td>
+ <td class="t">integer?</td>
+ <td class="d">Number of characters until the textbox will stop accepting input, or nil to deactivate limit.</td>
+ </tr>
+ </table>
+ <strong>&nbsp;Returns:</strong>
+ <table class="return">
+ <tr>
+ <th class="n"></th>
+ <th class="t">Type</th>
+ <th>Description</th>
+ </tr>
+ <tr>
+ <td class="n"></td>
+ <td class="t">Textbox</td>
+ <td class="d"></td>
  </tr>
  </table>
  </p><p>
@@ -196,12 +221,12 @@ mode, or complete the edit.<br/><br/>
  <tr>
  <td class="n">x</td>
  <td class="t">integer</td>
- <td class="d"> co-ordinate</td>
+ <td class="d">co-ordinate</td>
  </tr>
  <tr>
  <td class="n">y</td>
  <td class="t">integer</td>
- <td class="d"> co-ordinate</td>
+ <td class="d">co-ordinate</td>
  </tr>
  </table>
  </p><p>
@@ -223,12 +248,25 @@ Note though that this function still returns true if it appears to be a characte
  <tr>
  <td class="n">char</td>
  <td class="t">string</td>
- <td class="d"> The key pressed</td>
+ <td class="d">The key pressed</td>
  </tr>
  <tr>
  <td class="n">rawchar</td>
  <td class="t">string</td>
  <td class="d"></td>
+ </tr>
+ </table>
+ <strong>&nbsp;Returns:</strong>
+ <table class="return">
+ <tr>
+ <th class="n"></th>
+ <th class="t">Type</th>
+ <th>Description</th>
+ </tr>
+ <tr>
+ <td class="n"></td>
+ <td class="t">boolean</td>
+ <td class="d">handled # True if keypress has been dealt with</td>
  </tr>
  </table>
  </p><p>
@@ -258,7 +296,7 @@ handle blinking cursor, keyboard repeat on/off, set button state accordingly<br/
  <tr>
  <td class="n">active</td>
  <td class="t">boolean</td>
- <td class="d"> whether to activate (true) or deactivate (false) the box</td>
+ <td class="d">whether to activate (true) or deactivate (false) the box</td>
  </tr>
  </table>
  </p><p>
@@ -279,12 +317,12 @@ handle blinking cursor, keyboard repeat on/off, set button state accordingly<br/
  <tr>
  <td class="n">x</td>
  <td class="t">integer</td>
- <td class="d"> co-ordinate</td>
+ <td class="d">co-ordinate</td>
  </tr>
  <tr>
  <td class="n">y</td>
  <td class="t">integer</td>
- <td class="d"> co-ordinate</td>
+ <td class="d">co-ordinate</td>
  </tr>
  </table>
  </p><p>
@@ -305,12 +343,12 @@ handle blinking cursor, keyboard repeat on/off, set button state accordingly<br/
  <tr>
  <td class="n">width</td>
  <td class="t">number</td>
- <td class="d"> pixels</td>
+ <td class="d">pixels</td>
  </tr>
  <tr>
  <td class="n">height</td>
  <td class="t">number</td>
- <td class="d"> pixels</td>
+ <td class="d">pixels</td>
  </tr>
  </table>
  </p><p>
@@ -332,8 +370,21 @@ Use table with empty string {""} to make it a multiline textbox.<br/><br/>
  </tr>
  <tr>
  <td class="n">text</td>
- <td class="t">string&nbsp;or&nbsp;table</td>
- <td class="d"> The string or list of strings the textbox should contain.</td>
+ <td class="t">string|table</td>
+ <td class="d">The string or list of strings the textbox should contain.</td>
+ </tr>
+ </table>
+ <strong>&nbsp;Returns:</strong>
+ <table class="return">
+ <tr>
+ <th class="n"></th>
+ <th class="t">Type</th>
+ <th>Description</th>
+ </tr>
+ <tr>
+ <td class="n"></td>
+ <td class="t">Textbox</td>
+ <td class="d"></td>
  </tr>
  </table>
  </p><p>
@@ -353,8 +404,8 @@ Use table with empty string {""} to make it a multiline textbox.<br/><br/>
  </tr>
  <tr>
  <td class="n">text</td>
- <td class="t">string&nbsp;or&nbsp;table</td>
- <td class="d"> Text entered, or a table to set cursor position</td>
+ <td class="t">string|table</td>
+ <td class="d">Text entered, or a table to set cursor position</td>
  </tr>
  </table>
  </p><p>

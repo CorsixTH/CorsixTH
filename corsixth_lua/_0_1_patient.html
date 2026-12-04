@@ -774,17 +774,17 @@ NB: Check diagnosed status as some illnesses use Psych for diagnosis and treatme
  <tr>
  <td class="n">machine</td>
  <td class="t">object</td>
- <td class="d"> The drinks machine to target</td>
+ <td class="d">The drinks machine to target</td>
  </tr>
  <tr>
  <td class="n">lx</td>
  <td class="t">int</td>
- <td class="d"> X usage coordinate of the drinks machine</td>
+ <td class="d">X usage coordinate of the drinks machine</td>
  </tr>
  <tr>
  <td class="n">ly</td>
  <td class="t">int</td>
- <td class="d"> Y usage coordinate of the drinks machine</td>
+ <td class="d">Y usage coordinate of the drinks machine</td>
  </tr>
  </table>
  </p><p>
@@ -915,8 +915,21 @@ action that needs a fully empty tile in the hospital.<br/><br/>
  </tr>
  <tr>
  <td class="n">cur_action</td>
- <td class="t">?</td>
- <td class="d">Current action of the patient.</td>
+ <td class="t">Current</td>
+ <td class="d">action of the patient.</td>
+ </tr>
+ </table>
+ <strong>&nbsp;Returns:</strong>
+ <table class="return">
+ <tr>
+ <th class="n"></th>
+ <th class="t">Type</th>
+ <th>Description</th>
+ </tr>
+ <tr>
+ <td class="n"></td>
+ <td class="t">Whether</td>
+ <td class="d">the tile can be used for inserting an action.</td>
  </tr>
  </table>
  </p><p>
@@ -1007,7 +1020,7 @@ called when they are done using a diagnosis room<br/><br/>
  <tr>
  <td class="n">player_init</td>
  <td class="t">bool</td>
- <td class="d"> if true, player triggered the fall</td>
+ <td class="d">if true, player triggered the fall</td>
  </tr>
  </table>
  </p><p>
@@ -1127,17 +1140,17 @@ param disease_id (string): When the reason is "over_priced" this is the id of th
  <tr>
  <td class="n">current_action</td>
  <td class="t">string</td>
- <td class="d"> Action being interrupted</td>
+ <td class="d">Action being interrupted</td>
  </tr>
  <tr>
  <td class="n">queue_pos</td>
  <td class="t">int</td>
- <td class="d"> Position to insert resumed action in queue</td>
+ <td class="d">Position to insert resumed action in queue</td>
  </tr>
  <tr>
  <td class="n">meander_before_resume</td>
  <td class="t">bool</td>
- <td class="d"> Indicator to insert an additional action before resuming.</td>
+ <td class="d">Indicator to insert an additional action before resuming.</td>
  </tr>
  </table>
  </p><p>
@@ -1310,7 +1323,7 @@ in the vicinity through this function.<br/><br/>
  <tr>
  <td class="n">action_string</td>
  <td class="t">string</td>
- <td class="d"> What text to say in dynamic text</td>
+ <td class="d">What text to say in dynamic text</td>
  </tr>
  </table>
  </p><p>
@@ -1448,7 +1461,7 @@ tries to find a drinks machine nearby.<br/><br/>
  <tr>
  <td class="n">choice</td>
  <td class="t">string</td>
- <td class="d"> The choice that needs updating (currently "research" or "guess_cure").</td>
+ <td class="d">The choice that needs updating (currently "research" or "guess_cure").</td>
  </tr>
  </table>
  </p><p>

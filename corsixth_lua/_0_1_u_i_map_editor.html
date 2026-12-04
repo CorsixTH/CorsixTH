@@ -48,11 +48,11 @@
  (inherited from <a href="_0_1_u_i_resizable.html">UIResizable</a>)
  </li>
  <li class="inherited">
- <a href="_0_1_window.html#_0_1_window_1add_bevel_panel">addBevelPanel</a>(<span class="p">x</span>, <span class="p">y</span>, <span class="p">w</span>, <span class="p">h</span>, <span class="p">colour</span>, <span class="p">highlight_colour</span>, <span class="p">shadow_colour</span>, <span class="p">disabled_colour</span>, <span class="p">lowered_colour</span>, <span class="p">apply_ui_scale</span>)
+ <a href="_0_1_window.html#_0_1_window_1add_bevel_panel">addBevelPanel</a>(<span class="p">x</span>, <span class="p">y</span>, <span class="p">w</span>, <span class="p">h</span>, <span class="p">colour?</span>, <span class="p">highlight_colour?</span>, <span class="p">shadow_colour?</span>, <span class="p">disabled_colour?</span>, <span class="p">lowered_colour?</span>, <span class="p">apply_ui_scale?</span>)
  (inherited from <a href="_0_1_window.html">Window</a>)
  </li>
  <li class="inherited">
- <a href="_0_1_window.html#_0_1_window_1add_colour_panel">addColourPanel</a>(<span class="p">x</span>, <span class="p">y</span>, <span class="p">w</span>, <span class="p">h</span>, <span class="p">r</span>, <span class="p">g</span>, <span class="p">b</span>, <span class="p">apply_ui_scale</span>)
+ <a href="_0_1_window.html#_0_1_window_1add_colour_panel">addColourPanel</a>(<span class="p">x</span>, <span class="p">y</span>, <span class="p">w</span>, <span class="p">h</span>, <span class="p">r</span>, <span class="p">g</span>, <span class="p">b</span>, <span class="p">apply_ui_scale?</span>)
  (inherited from <a href="_0_1_window.html">Window</a>)
  </li>
  <li class="inherited">
@@ -550,22 +550,22 @@
  <tr>
  <td class="n">xpos</td>
  <td class="t">int</td>
- <td class="d"> Horizontal base position.</td>
+ <td class="d">Horizontal base position.</td>
  </tr>
  <tr>
  <td class="n">ypos</td>
  <td class="t">int</td>
- <td class="d"> Vertical base position.</td>
+ <td class="d">Vertical base position.</td>
  </tr>
  <tr>
  <td class="n">xsize</td>
  <td class="t">int</td>
- <td class="d"> Horizontal size.</td>
+ <td class="d">Horizontal size.</td>
  </tr>
  <tr>
  <td class="n">ysize</td>
  <td class="t">int</td>
- <td class="d"> Vertical size.</td>
+ <td class="d">Vertical size.</td>
  </tr>
  </table>
  <strong>&nbsp;Returns:</strong>
@@ -599,8 +599,8 @@
  </tr>
  <tr>
  <td class="n">num</td>
- <td class="t">?</td>
- <td class="d">Index block number.</td>
+ <td class="t">Index</td>
+ <td class="d">block number.</td>
  </tr>
  </table>
  </p><p>
@@ -643,27 +643,27 @@ If they exist, return them or delete them.<br/><br/>
  <tr>
  <td class="n">obj_type</td>
  <td class="t">str</td>
- <td class="d"> Type of object ("entrance_door")</td>
+ <td class="d">Type of object ("entrance_door")</td>
  </tr>
  <tr>
  <td class="n">xpos</td>
  <td class="t">int</td>
- <td class="d"> Desired x position of the new object.</td>
+ <td class="d">Desired x position of the new object.</td>
  </tr>
  <tr>
  <td class="n">ypos</td>
  <td class="t">int</td>
- <td class="d"> Desired y position of the new object.</td>
+ <td class="d">Desired y position of the new object.</td>
  </tr>
  <tr>
  <td class="n">direction</td>
  <td class="t">str</td>
- <td class="d"> Direction of the new object ("north" or "west").</td>
+ <td class="d">Direction of the new object ("north" or "west").</td>
  </tr>
  <tr>
  <td class="n">remove</td>
  <td class="t">bool</td>
- <td class="d"> If set, remove the found objects.</td>
+ <td class="d">If set, remove the found objects.</td>
  </tr>
  </table>
  <strong>&nbsp;Returns:</strong>
@@ -703,8 +703,8 @@ If they exist, return them or delete them.<br/><br/>
  </tr>
  <tr>
  <td class="n">coords</td>
- <td class="t">array&nbsp;or&nbsp;or&nbsp;or&nbsp;xpos&nbsp;or&nbsp;ypos&nbsp;or&nbsp;tables</td>
- <td class="d"> Coordinates to remove the walls.</td>
+ <td class="t">array or {xpos&nbsp;or&nbsp;ypos} tables</td>
+ <td class="d">Coordinates to remove the walls.</td>
  </tr>
  </table>
  </p><p>
@@ -724,8 +724,8 @@ If they exist, return them or delete them.<br/><br/>
  </tr>
  <tr>
  <td class="n">canvas</td>
- <td class="t">draw&nbsp;or&nbsp;object</td>
- <td class="d"> Canvas to draw on.</td>
+ <td class="t">draw object</td>
+ <td class="d">Canvas to draw on.</td>
  </tr>
  <tr>
  <td class="n">...</td>
@@ -751,8 +751,8 @@ If they exist, return them or delete them.<br/><br/>
  </tr>
  <tr>
  <td class="n">coords</td>
- <td class="t">array&nbsp;or&nbsp;or&nbsp;or&nbsp;xpos&nbsp;or&nbsp;ypos&nbsp;or&nbsp;tables</td>
- <td class="d"> Coordinates to draw the selected sprite.</td>
+ <td class="t">array or {xpos&nbsp;or&nbsp;ypos} tables</td>
+ <td class="d">Coordinates to draw the selected sprite.</td>
  </tr>
  </table>
  </p><p>
@@ -773,22 +773,22 @@ If they exist, return them or delete them.<br/><br/>
  <tr>
  <td class="n">obj_type</td>
  <td class="t">str</td>
- <td class="d"> Type of object ("entrance_door")</td>
+ <td class="d">Type of object ("entrance_door")</td>
  </tr>
  <tr>
  <td class="n">xpos</td>
  <td class="t">int</td>
- <td class="d"> Desired x position of the new object.</td>
+ <td class="d">Desired x position of the new object.</td>
  </tr>
  <tr>
  <td class="n">ypos</td>
  <td class="t">int</td>
- <td class="d"> Desired y position of the new object.</td>
+ <td class="d">Desired y position of the new object.</td>
  </tr>
  <tr>
  <td class="n">direction</td>
  <td class="t">str</td>
- <td class="d"> Direction of the new object ("north" or "west").</td>
+ <td class="d">Direction of the new object ("north" or "west").</td>
  </tr>
  </table>
  </p><p>
@@ -809,28 +809,28 @@ the area is completely inside the world boundaries.<br/><br/>
  </tr>
  <tr>
  <td class="n">canvas</td>
- <td class="t">?</td>
- <td class="d">Canvas to draw at.</td>
+ <td class="t">Canvas</td>
+ <td class="d">to draw at.</td>
  </tr>
  <tr>
  <td class="n">xpos</td>
  <td class="t">int</td>
- <td class="d"> Horizontal base tile position (of the top corner).</td>
+ <td class="d">Horizontal base tile position (of the top corner).</td>
  </tr>
  <tr>
  <td class="n">ypos</td>
  <td class="t">int</td>
- <td class="d"> Vertical base tile position (of the top corner).</td>
+ <td class="d">Vertical base tile position (of the top corner).</td>
  </tr>
  <tr>
  <td class="n">xsize</td>
  <td class="t">int</td>
- <td class="d"> Horizontal size in tiles.</td>
+ <td class="d">Horizontal size in tiles.</td>
  </tr>
  <tr>
  <td class="n">ysize</td>
  <td class="t">int</td>
- <td class="d"> Vertical size in tiles.</td>
+ <td class="d">Vertical size in tiles.</td>
  </tr>
  </table>
  </p><p>
@@ -851,17 +851,17 @@ the area is completely inside the world boundaries.<br/><br/>
  <tr>
  <td class="n">minx</td>
  <td class="t">int</td>
- <td class="d"> Base horizontal position (objects should be put relative to it).</td>
+ <td class="d">Base horizontal position (objects should be put relative to it).</td>
  </tr>
  <tr>
  <td class="n">miny</td>
  <td class="t">int</td>
- <td class="d"> Base vertical position (objects should be put relative to it).</td>
+ <td class="d">Base vertical position (objects should be put relative to it).</td>
  </tr>
  <tr>
  <td class="n">thobdir_positions</td>
- <td class="t">table&nbsp;or&nbsp;xy&nbsp;or&nbsp;to&nbsp;or&nbsp;thob&nbsp;or&nbsp;tallWest</td>
- <td class="d"> Found thobs.</td>
+ <td class="t">table xy to {thob&nbsp;or&nbsp;tallWest}</td>
+ <td class="d">Found thobs.</td>
  </tr>
  </table>
  <strong>&nbsp;Returns:</strong>
@@ -910,12 +910,12 @@ the area is completely inside the world boundaries.<br/><br/>
  <tr>
  <td class="n">mx</td>
  <td class="t">int</td>
- <td class="d"> Mouse X screen coordinate.</td>
+ <td class="d">Mouse X screen coordinate.</td>
  </tr>
  <tr>
  <td class="n">my</td>
  <td class="t">int</td>
- <td class="d"> Mouse y screen coordinate.</td>
+ <td class="d">Mouse y screen coordinate.</td>
  </tr>
  </table>
  <strong>&nbsp;Returns:</strong>
@@ -949,17 +949,17 @@ the area is completely inside the world boundaries.<br/><br/>
  <tr>
  <td class="n">button</td>
  <td class="t">string</td>
- <td class="d"> Mouse button being pressed.</td>
+ <td class="d">Mouse button being pressed.</td>
  </tr>
  <tr>
  <td class="n">xpos</td>
  <td class="t">int</td>
- <td class="d"> Horizontal position of the mouse at the time of the mouse button press.</td>
+ <td class="d">Horizontal position of the mouse at the time of the mouse button press.</td>
  </tr>
  <tr>
  <td class="n">ypos</td>
  <td class="t">int</td>
- <td class="d"> Vertical position of the mouse at the time of the mouse button press.</td>
+ <td class="d">Vertical position of the mouse at the time of the mouse button press.</td>
  </tr>
  </table>
  <strong>&nbsp;Returns:</strong>
@@ -994,22 +994,22 @@ the area is completely inside the world boundaries.<br/><br/>
  <tr>
  <td class="n">x</td>
  <td class="t">int</td>
- <td class="d"> New horizontal position of the mouse at the screen.</td>
+ <td class="d">New horizontal position of the mouse at the screen.</td>
  </tr>
  <tr>
  <td class="n">y</td>
  <td class="t">int</td>
- <td class="d"> New vertical position of the mouse at the screen.</td>
+ <td class="d">New vertical position of the mouse at the screen.</td>
  </tr>
  <tr>
  <td class="n">dx</td>
  <td class="t">int</td>
- <td class="d"> Horizontal shift in position of the mouse at the screen.</td>
+ <td class="d">Horizontal shift in position of the mouse at the screen.</td>
  </tr>
  <tr>
  <td class="n">dy</td>
  <td class="t">int</td>
- <td class="d"> Vertical shift in position of the mouse at the screen.</td>
+ <td class="d">Vertical shift in position of the mouse at the screen.</td>
  </tr>
  </table>
  </p><p>
@@ -1031,17 +1031,17 @@ the area is completely inside the world boundaries.<br/><br/>
  <tr>
  <td class="n">button</td>
  <td class="t">string</td>
- <td class="d"> Mouse button being released.</td>
+ <td class="d">Mouse button being released.</td>
  </tr>
  <tr>
  <td class="n">x</td>
  <td class="t">int</td>
- <td class="d"> Horizontal position of the mouse at the time of the mouse button release.</td>
+ <td class="d">Horizontal position of the mouse at the time of the mouse button release.</td>
  </tr>
  <tr>
  <td class="n">y</td>
  <td class="t">int</td>
- <td class="d"> Vertical position of the mouse at the time of the mouse button release.</td>
+ <td class="d">Vertical position of the mouse at the time of the mouse button release.</td>
  </tr>
  </table>
  <strong>&nbsp;Returns:</strong>
@@ -1094,7 +1094,7 @@ the area is completely inside the world boundaries.<br/><br/>
  <tr>
  <td class="n">name</td>
  <td class="t">string</td>
- <td class="d"> Name of the clicked page.</td>
+ <td class="d">Name of the clicked page.</td>
  </tr>
  </table>
  </p><p>
@@ -1127,8 +1127,8 @@ the area is completely inside the world boundaries.<br/><br/>
  </tr>
  <tr>
  <td class="n">door</td>
- <td class="t">?</td>
- <td class="d">Entrance door to remove.</td>
+ <td class="t">Entrance</td>
+ <td class="d">door to remove.</td>
  </tr>
  </table>
  </p><p>
@@ -1154,13 +1154,13 @@ the area is completely inside the world boundaries.<br/><br/>
  </tr>
  <tr>
  <td class="n">coords</td>
- <td class="t">array&nbsp;or&nbsp;or&nbsp;or&nbsp;xpos&nbsp;or&nbsp;ypos&nbsp;or&nbsp;tables</td>
- <td class="d"> Coordinates to set parcel.</td>
+ <td class="t">array or {xpos&nbsp;or&nbsp;ypos} tables</td>
+ <td class="d">Coordinates to set parcel.</td>
  </tr>
  <tr>
  <td class="n">parcel_num</td>
  <td class="t">int</td>
- <td class="d"> Parcel number to set.</td>
+ <td class="d">Parcel number to set.</td>
  </tr>
  </table>
  </p><p>

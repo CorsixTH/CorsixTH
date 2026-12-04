@@ -579,8 +579,8 @@
  </tr>
  <tr>
  <td class="n">object</td>
- <td class="t">?</td>
- <td class="d">Object to place.</td>
+ <td class="t">Object</td>
+ <td class="d">to place.</td>
  </tr>
  </table>
  </p><p>
@@ -609,12 +609,12 @@ If the "Autosaves" folder does not exist, folder will be created.<br/><br/>
  <tr>
  <td class="n">staffed_desks</td>
  <td class="t">table</td>
- <td class="d"> All staffed reception desks</td>
+ <td class="d">All staffed reception desks</td>
  </tr>
  <tr>
  <td class="n">spawns</td>
  <td class="t">table</td>
- <td class="d"> All available spawn points</td>
+ <td class="d">All available spawn points</td>
  </tr>
  </table>
  <strong>&nbsp;Returns:</strong>
@@ -665,7 +665,7 @@ Note: it is important we ensure this date always is in the future<br/><br/>
  <tr>
  <td class="n">first_game_month</td>
  <td class="t">boolean</td>
- <td class="d"> Is that the very first date distribution at the level
+ <td class="d">Is that the very first date distribution at the level
 TODO: Requires adjustment for AIHospital spawns; see PR 1986 for progress.</td>
  </tr>
  </table>
@@ -694,17 +694,17 @@ See also `World:removeObjectFromTile`<br/><br/>
  <tr>
  <td class="n">object</td>
  <td class="t">Object</td>
- <td class="d"> The object being placed</td>
+ <td class="d">The object being placed</td>
  </tr>
  <tr>
  <td class="n">x</td>
  <td class="t">integer</td>
- <td class="d"> The X-coordinate of the tile being placed upon</td>
+ <td class="d">The X-coordinate of the tile being placed upon</td>
  </tr>
  <tr>
  <td class="n">y</td>
  <td class="t">integer</td>
- <td class="d"> The Y-coordinate of the tile being placed upon</td>
+ <td class="d">The Y-coordinate of the tile being placed upon</td>
  </tr>
  </table>
  </p><p>
@@ -749,12 +749,12 @@ the hospitals, entities and rooms in that order.<br/><br/>
  <tr>
  <td class="n">old</td>
  <td class="t">integer</td>
- <td class="d"> The old version of the save game.</td>
+ <td class="d">The old version of the save game.</td>
  </tr>
  <tr>
  <td class="n">new</td>
  <td class="t">integer</td>
- <td class="d"> The current version of the save game format.</td>
+ <td class="d">The current version of the save game format.</td>
  </tr>
  </table>
  </p><p>
@@ -775,12 +775,12 @@ the hospitals, entities and rooms in that order.<br/><br/>
  <tr>
  <td class="n">x</td>
  <td class="t">integer</td>
- <td class="d"> the queried tile's x coordinate.</td>
+ <td class="d">the queried tile's x coordinate.</td>
  </tr>
  <tr>
  <td class="n">y</td>
  <td class="t">integer</td>
- <td class="d"> the queried tile's y coordinate.</td>
+ <td class="d">the queried tile's y coordinate.</td>
  </tr>
  </table>
  <strong>&nbsp;Returns:</strong>
@@ -882,7 +882,7 @@ For example, when searching for a suitable placement for "gates_to_hell".
  <tr>
  <td class="n">disease</td>
  <td class="t">table</td>
- <td class="d"> - the disease assigned to this patient</td>
+ <td class="d">- the disease assigned to this patient</td>
  </tr>
  </table>
  <strong>&nbsp;Returns:</strong>
@@ -922,8 +922,8 @@ For example, when searching for a suitable placement for "gates_to_hell".
  </tr>
  <tr>
  <td class="n">emergency</td>
- <td class="t">?</td>
- <td class="d">The next scheduled emergency to take place</td>
+ <td class="t">The</td>
+ <td class="d">next scheduled emergency to take place</td>
  </tr>
  </table>
  <strong>&nbsp;Returns:</strong>
@@ -956,8 +956,8 @@ For example, when searching for a suitable placement for "gates_to_hell".
  </tr>
  <tr>
  <td class="n">objects</td>
- <td class="t">Object</td>
- <td class="d"> Objects to place.</td>
+ <td class="t">Object[]</td>
+ <td class="d">Objects to place.</td>
  </tr>
  </table>
  </p><p>
@@ -985,7 +985,7 @@ For example, when searching for a suitable placement for "gates_to_hell".
  <tr>
  <td class="n">mode</td>
  <td class="t">boolean</td>
- <td class="d"> If true, do not create salary raise events.</td>
+ <td class="d">If true, do not create salary raise events.</td>
  </tr>
  </table>
  </p><p>
@@ -1041,22 +1041,35 @@ This is automatically done on each error.<br/><br/>
  <tr>
  <td class="n">x</td>
  <td class="t">integer</td>
- <td class="d"> The x-coordinate at which to originate the search</td>
+ <td class="d">The x-coordinate at which to originate the search</td>
  </tr>
  <tr>
  <td class="n">y</td>
  <td class="t">integer</td>
- <td class="d"> The y-coordinate</td>
+ <td class="d">The y-coordinate</td>
  </tr>
  <tr>
  <td class="n">distance</td>
  <td class="t">integer</td>
- <td class="d"> The number of tiles away from the origin to search</td>
+ <td class="d">The number of tiles away from the origin to search</td>
  </tr>
  <tr>
  <td class="n">object_type_name</td>
  <td class="t">string</td>
- <td class="d"> The name of the objects that are being searched for</td>
+ <td class="d">The name of the objects that are being searched for</td>
+ </tr>
+ </table>
+ <strong>&nbsp;Returns:</strong>
+ <table class="return">
+ <tr>
+ <th class="n"></th>
+ <th class="t">Type</th>
+ <th>Description</th>
+ </tr>
+ <tr>
+ <td class="n"></td>
+ <td class="t">Object[]</td>
+ <td class="d"># The found objects.</td>
  </tr>
  </table>
  </p><p>
@@ -1082,22 +1095,22 @@ the second nearest with 25%, and so on.
  <tr>
  <td class="n">humanoid</td>
  <td class="t">Humanoid</td>
- <td class="d"> The humanoid to search around</td>
+ <td class="d">The humanoid to search around</td>
  </tr>
  <tr>
  <td class="n">object_type_name</td>
  <td class="t">string</td>
- <td class="d"> The name of the objects to search for</td>
+ <td class="d">The name of the objects to search for</td>
  </tr>
  <tr>
  <td class="n">which</td>
- <td class="t">string&nbsp;or&nbsp;nil&nbsp;or&nbsp;boolean</td>
- <td class="d"> What to search for.</td>
+ <td class="t">string|nil|boolean</td>
+ <td class="d">What to search for.</td>
  </tr>
  <tr>
  <td class="n">current_object</td>
- <td class="t">Object</td>
- <td class="d"> Object to ignore in the search.</td>
+ <td class="t">Object?</td>
+ <td class="d">Object to ignore in the search.</td>
  </tr>
  </table>
  </p><p>
@@ -1124,27 +1137,27 @@ then call findFreeObjectNearToUse instead.<br/><br/>
  <tr>
  <td class="n">humanoid</td>
  <td class="t">Humanoid</td>
- <td class="d"> The humanoid to search around</td>
+ <td class="d">The humanoid to search around</td>
  </tr>
  <tr>
  <td class="n">object_type_name</td>
  <td class="t">string</td>
- <td class="d"> The objects to search for</td>
+ <td class="d">The objects to search for</td>
  </tr>
  <tr>
  <td class="n">distance</td>
  <td class="t">integer</td>
- <td class="d"> Maximum L1 distance to search from humanoid. If nil then everywhere in range will be searched.</td>
+ <td class="d">Maximum L1 distance to search from humanoid. If nil then everywhere in range will be searched.</td>
  </tr>
  <tr>
  <td class="n">only_usable</td>
  <td class="t">boolean</td>
- <td class="d"> If true the object must be permitted for use</td>
+ <td class="d">If true the object must be permitted for use</td>
  </tr>
  <tr>
  <td class="n">callback</td>
  <td class="t">function</td>
- <td class="d"> Function to call for each result. If it returns true then the search will be ended.</td>
+ <td class="d">Function to call for each result. If it returns true then the search will be ended.</td>
  </tr>
  </table>
  </p><p>
@@ -1168,22 +1181,22 @@ The `mode` parameter can be:
  <tr>
  <td class="n">humanoid</td>
  <td class="t">Humanoid</td>
- <td class="d"> The queried NPC (start point)</td>
+ <td class="d">The queried NPC (start point)</td>
  </tr>
  <tr>
  <td class="n">room_type_id</td>
  <td class="t">string</td>
- <td class="d"> The room we are looking for</td>
+ <td class="d">The room we are looking for</td>
  </tr>
  <tr>
  <td class="n">max_distance</td>
  <td class="t">number</td>
- <td class="d"> The maximum distance away a room will be considered from the humanoid</td>
+ <td class="d">The maximum distance away a room will be considered from the humanoid</td>
  </tr>
  <tr>
  <td class="n">mode</td>
  <td class="t">string</td>
- <td class="d"> How to select a room.</td>
+ <td class="d">How to select a room.</td>
  </tr>
  </table>
  <strong>&nbsp;Returns:</strong>
@@ -1217,7 +1230,7 @@ The `mode` parameter can be:
  <tr>
  <td class="n">message</td>
  <td class="t">string</td>
- <td class="d"> The message to add.</td>
+ <td class="d">The message to add.</td>
  </tr>
  </table>
  </p><p>
@@ -1237,8 +1250,21 @@ The `mode` parameter can be:
  </tr>
  <tr>
  <td class="n">hospital</td>
- <td class="t">?</td>
- <td class="d">Hospital # The hospital to query litter for</td>
+ <td class="t">Hospital</td>
+ <td class="d"># The hospital to query litter for</td>
+ </tr>
+ </table>
+ <strong>&nbsp;Returns:</strong>
+ <table class="return">
+ <tr>
+ <th class="n"></th>
+ <th class="t">Type</th>
+ <th>Description</th>
+ </tr>
+ <tr>
+ <td class="n"></td>
+ <td class="t">table</td>
+ <td class="d">hospital_litter # Found litter entries</td>
  </tr>
  </table>
  </p><p>
@@ -1276,7 +1302,20 @@ has, and whether it is the "return_to_main_menu" choice or the "accept_new_level
  <tr>
  <td class="n">player_no</td>
  <td class="t">integer</td>
- <td class="d"> Which player that will see the message.</td>
+ <td class="d">Which player that will see the message.</td>
+ </tr>
+ </table>
+ <strong>&nbsp;Returns:</strong>
+ <table class="return">
+ <tr>
+ <th class="n"></th>
+ <th class="t">Type</th>
+ <th>Description</th>
+ </tr>
+ <tr>
+ <td class="n"></td>
+ <td class="t">string</td>
+ <td class="d">next_name The name of what to do next.</td>
  </tr>
  </table>
  </p><p>
@@ -1334,12 +1373,12 @@ has, and whether it is the "return_to_main_menu" choice or the "accept_new_level
  <tr>
  <td class="n">x</td>
  <td class="t">integer</td>
- <td class="d"> X position of the queried tile.</td>
+ <td class="d">X position of the queried tile.</td>
  </tr>
  <tr>
  <td class="n">y</td>
  <td class="t">integer</td>
- <td class="d"> Y position of the queried tile.</td>
+ <td class="d">Y position of the queried tile.</td>
  </tr>
  </table>
  <strong>&nbsp;Returns:</strong>
@@ -1372,23 +1411,36 @@ has, and whether it is the "return_to_main_menu" choice or the "accept_new_level
  </tr>
  <tr>
  <td class="n">x</td>
- <td class="t">?</td>
- <td class="d">X coordinate of the queue position.</td>
+ <td class="t">X</td>
+ <td class="d">coordinate of the queue position.</td>
  </tr>
  <tr>
  <td class="n">y</td>
- <td class="t">?</td>
- <td class="d">Y coordinate of the queue position.</td>
+ <td class="t">Y</td>
+ <td class="d">coordinate of the queue position.</td>
  </tr>
  <tr>
  <td class="n">idx</td>
  <td class="t">integer</td>
- <td class="d"> Randomization factor for the idle tile, returns Nth candidate tile.</td>
+ <td class="d">Randomization factor for the idle tile, returns Nth candidate tile.</td>
  </tr>
  <tr>
  <td class="n">parcel_id</td>
- <td class="t">integer</td>
- <td class="d"> Optional parcel of the indoor returned idling tile.</td>
+ <td class="t">integer?</td>
+ <td class="d">Optional parcel of the indoor returned idling tile.</td>
+ </tr>
+ </table>
+ <strong>&nbsp;Returns:</strong>
+ <table class="return">
+ <tr>
+ <th class="n"></th>
+ <th class="t">Type</th>
+ <th>Description</th>
+ </tr>
+ <tr>
+ <td class="n"></td>
+ <td class="t">{x: integer, y: integer}</td>
+ <td class="d"># Position of an idle tile if it exists.</td>
  </tr>
  </table>
  </p><p>
@@ -1423,22 +1475,22 @@ has, and whether it is the "return_to_main_menu" choice or the "accept_new_level
  <tr>
  <td class="n">x</td>
  <td class="t">integer</td>
- <td class="d"> X position of the object to retrieve.</td>
+ <td class="d">X position of the object to retrieve.</td>
  </tr>
  <tr>
  <td class="n">y</td>
  <td class="t">integer</td>
- <td class="d"> Y position of the object to retrieve.</td>
+ <td class="d">Y position of the object to retrieve.</td>
  </tr>
  <tr>
  <td class="n">id</td>
- <td class="t">string</td>
- <td class="d"> Id to search, nil gets first object, string gets first object with</td>
+ <td class="t">string?</td>
+ <td class="d">Id to search, nil gets first object, string gets first object with</td>
  </tr>
  <tr>
  <td class="n">only_usable</td>
  <td class="t">boolean</td>
- <td class="d"> If true the object must be permitted for use
+ <td class="d">If true the object must be permitted for use
 that id, set of strings gets first object that matches an entry in the set.</td>
  </tr>
  </table>
@@ -1498,12 +1550,12 @@ that id, set of strings gets first object that matches an entry in the set.</td>
  <tr>
  <td class="n">x</td>
  <td class="t">integer</td>
- <td class="d"> X position of the object to retrieve.</td>
+ <td class="d">X position of the object to retrieve.</td>
  </tr>
  <tr>
  <td class="n">y</td>
  <td class="t">integer</td>
- <td class="d"> Y position of the object to retrieve.</td>
+ <td class="d">Y position of the object to retrieve.</td>
  </tr>
  </table>
  </p><p>
@@ -1561,22 +1613,22 @@ with (x2, y2) has no effect on the result) if both tiles are passable.<br/><br/>
  <tr>
  <td class="n">x1</td>
  <td class="t">integer</td>
- <td class="d"> X-cordinate of first tile's Lua tile coordinates.</td>
+ <td class="d">X-cordinate of first tile's Lua tile coordinates.</td>
  </tr>
  <tr>
  <td class="n">y1</td>
  <td class="t">integer</td>
- <td class="d"> Y-cordinate of first tile's Lua tile coordinates.</td>
+ <td class="d">Y-cordinate of first tile's Lua tile coordinates.</td>
  </tr>
  <tr>
  <td class="n">x2</td>
  <td class="t">integer</td>
- <td class="d"> X-cordinate of second tile's Lua tile coordinates.</td>
+ <td class="d">X-cordinate of second tile's Lua tile coordinates.</td>
  </tr>
  <tr>
  <td class="n">y2</td>
  <td class="t">integer</td>
- <td class="d"> Y-cordinate of second tile's Lua tile coordinates.</td>
+ <td class="d">Y-cordinate of second tile's Lua tile coordinates.</td>
  </tr>
  </table>
  <strong>&nbsp;Returns:</strong>
@@ -1617,12 +1669,12 @@ with (x2, y2) has no effect on the result) if both tiles are passable.<br/><br/>
  <tr>
  <td class="n">x</td>
  <td class="t">integer</td>
- <td class="d"> X position of the queried tile.</td>
+ <td class="d">X position of the queried tile.</td>
  </tr>
  <tr>
  <td class="n">y</td>
  <td class="t">integer</td>
- <td class="d"> Y position of the queried tile.</td>
+ <td class="d">Y position of the queried tile.</td>
  </tr>
  </table>
  <strong>&nbsp;Returns:</strong>
@@ -1737,13 +1789,13 @@ and localized name of staff required.<br/><br/>
  </tr>
  <tr>
  <td class="n">app</td>
- <td class="t">?</td>
- <td class="d">App Game application.</td>
+ <td class="t">App</td>
+ <td class="d">Game application.</td>
  </tr>
  <tr>
  <td class="n">avail_rooms</td>
- <td class="t">?</td>
- <td class="d"># Available rooms in the level.</td>
+ <td class="t">#</td>
+ <td class="d">Available rooms in the level.</td>
  </tr>
  </table>
  </p><p>
@@ -1777,7 +1829,7 @@ and localized name of staff required.<br/><br/>
  <tr>
  <td class="n">speed</td>
  <td class="t">string</td>
- <td class="d"> The speed to test.
+ <td class="d">The speed to test.
 Return (boolean) # True if the given speed the same as the current speed.</td>
  </tr>
  </table>
@@ -1864,12 +1916,12 @@ scurries.<br/><br/>
  <tr>
  <td class="n">x</td>
  <td class="t">number</td>
- <td class="d"> x-coordinate on the screen</td>
+ <td class="d">x-coordinate on the screen</td>
  </tr>
  <tr>
  <td class="n">y</td>
  <td class="t">number</td>
- <td class="d"> y-coordinate on the screen</td>
+ <td class="d">y-coordinate on the screen</td>
  </tr>
  </table>
  <strong>&nbsp;Returns:</strong>
@@ -1903,12 +1955,12 @@ scurries.<br/><br/>
  <tr>
  <td class="n">x</td>
  <td class="t">integer</td>
- <td class="d"> X position of the coordinate to test.</td>
+ <td class="d">X position of the coordinate to test.</td>
  </tr>
  <tr>
  <td class="n">y</td>
  <td class="t">integer</td>
- <td class="d"> Y position of the coordinate to test.</td>
+ <td class="d">Y position of the coordinate to test.</td>
  </tr>
  </table>
  <strong>&nbsp;Returns:</strong>
@@ -1953,17 +2005,17 @@ passable tiles (the norm for most objects)<br/><br/>
  <tr>
  <td class="n">x</td>
  <td class="t">integer</td>
- <td class="d"> x map tile position</td>
+ <td class="d">x map tile position</td>
  </tr>
  <tr>
  <td class="n">y</td>
  <td class="t">integer</td>
- <td class="d"> y map tile position</td>
+ <td class="d">y map tile position</td>
  </tr>
  <tr>
  <td class="n">distance</td>
  <td class="t">integer</td>
- <td class="d"> searchable distance for nearby objects</td>
+ <td class="d">searchable distance for nearby objects</td>
  </tr>
  </table>
  <strong>&nbsp;Returns:</strong>
@@ -1998,17 +2050,17 @@ count as part of the object)<br/><br/>
  <tr>
  <td class="n">x</td>
  <td class="t">integer</td>
- <td class="d"> X position of the given tile.</td>
+ <td class="d">X position of the given tile.</td>
  </tr>
  <tr>
  <td class="n">y</td>
  <td class="t">integer</td>
- <td class="d"> Y position of the given tile.</td>
+ <td class="d">Y position of the given tile.</td>
  </tr>
  <tr>
  <td class="n">distance</td>
  <td class="t">integer</td>
- <td class="d"> The number of tiles away from the tile to search.</td>
+ <td class="d">The number of tiles away from the tile to search.</td>
  </tr>
  </table>
  <strong>&nbsp;Returns:</strong>
@@ -2050,7 +2102,7 @@ from the seed (generated here or in staff_profile.lua)<br/><br/>
  <tr>
  <td class="n">profile</td>
  <td class="t">StaffProfile</td>
- <td class="d"> The profile of the staff member</td>
+ <td class="d">The profile of the staff member</td>
  </tr>
  </table>
  </p><p>
@@ -2071,17 +2123,17 @@ from the seed (generated here or in staff_profile.lua)<br/><br/>
  <tr>
  <td class="n">player_no</td>
  <td class="t">number</td>
- <td class="d"> The number of the player which should lose.</td>
+ <td class="d">The number of the player which should lose.</td>
  </tr>
  <tr>
  <td class="n">reason</td>
  <td class="t">string</td>
- <td class="d"> [optional] The name of the criterion the player lost to.</td>
+ <td class="d">[optional] The name of the criterion the player lost to.</td>
  </tr>
  <tr>
  <td class="n">limit</td>
  <td class="t">number</td>
- <td class="d"> [optional] The number the player went over/under which caused him to lose.</td>
+ <td class="d">[optional] The number the player went over/under which caused him to lose.</td>
  </tr>
  </table>
  </p><p>
@@ -2122,7 +2174,7 @@ from the seed (generated here or in staff_profile.lua)<br/><br/>
  <tr>
  <td class="n">room</td>
  <td class="t">Room</td>
- <td class="d"> The new room.</td>
+ <td class="d">The new room.</td>
  </tr>
  </table>
  </p><p>
@@ -2158,17 +2210,17 @@ the game<br/><br/>
  <tr>
  <td class="n">class</td>
  <td class="t">Entity</td>
- <td class="d"> Class to use for the new entity.</td>
+ <td class="d">Class to use for the new entity.</td>
  </tr>
  <tr>
  <td class="n">animation</td>
  <td class="t">integer</td>
- <td class="d"> animation to use.</td>
+ <td class="d">Initial animation to use.</td>
  </tr>
  <tr>
  <td class="n">mood_marker</td>
  <td class="t">integer</td>
- <td class="d"> Whether to use the first (default), or the second marker.</td>
+ <td class="d">Whether to use the first (default), or the second marker.</td>
  </tr>
  </table>
  </p><p>
@@ -2189,17 +2241,17 @@ the game<br/><br/>
  <tr>
  <td class="n">patient</td>
  <td class="t">Patient</td>
- <td class="d"> Patient to float above.</td>
+ <td class="d">Patient to float above.</td>
  </tr>
  <tr>
  <td class="n">amount</td>
  <td class="t">integer</td>
- <td class="d"> Amount of money to display.</td>
+ <td class="d">Amount of money to display.</td>
  </tr>
  <tr>
  <td class="n">insurance</td>
  <td class="t">boolean</td>
- <td class="d"> Whether the money was paid by an insurance company.</td>
+ <td class="d">Whether the money was paid by an insurance company.</td>
  </tr>
  </table>
  </p><p>
@@ -2220,23 +2272,23 @@ already on that tile.<br/><br/>
  </tr>
  <tr>
  <td class="n">litter_type</td>
- <td class="t">string&nbsp;or&nbsp;integer</td>
- <td class="d"> Type passed on to Litter:setLitterType.</td>
+ <td class="t">string | integer</td>
+ <td class="d">Type passed on to Litter:setLitterType.</td>
  </tr>
  <tr>
  <td class="n">x</td>
  <td class="t">integer</td>
- <td class="d"> X position of the tile.</td>
+ <td class="d">X position of the tile.</td>
  </tr>
  <tr>
  <td class="n">y</td>
  <td class="t">integer</td>
- <td class="d"> Y position of the tile.</td>
+ <td class="d">Y position of the tile.</td>
  </tr>
  <tr>
  <td class="n">mirror</td>
  <td class="t">integer</td>
- <td class="d"> Mirror flag passed on to Litter:setLitterType.</td>
+ <td class="d">Mirror flag passed on to Litter:setLitterType.</td>
  </tr>
  </table>
  <strong>&nbsp;Returns:</strong>
@@ -2271,27 +2323,27 @@ calls its class constructor.<br/><br/>
  <tr>
  <td class="n">id</td>
  <td class="t">string</td>
- <td class="d"> The unique id of the object to be created.</td>
+ <td class="d">The unique id of the object to be created.</td>
  </tr>
  <tr>
  <td class="n">x</td>
  <td class="t">integer</td>
- <td class="d"> X position of the new object.</td>
+ <td class="d">X position of the new object.</td>
  </tr>
  <tr>
  <td class="n">y</td>
  <td class="t">integer</td>
- <td class="d"> Y position of the new object.</td>
+ <td class="d">Y position of the new object.</td>
  </tr>
  <tr>
  <td class="n">flags</td>
- <td class="t">?</td>
- <td class="d">Flags of the new object.</td>
+ <td class="t">Flags</td>
+ <td class="d">of the new object.</td>
  </tr>
  <tr>
  <td class="n">name</td>
  <td class="t">string</td>
- <td class="d"> Name of the new object.</td>
+ <td class="d">Name of the new object.</td>
  </tr>
  </table>
  <strong>&nbsp;Returns:</strong>
@@ -2408,17 +2460,17 @@ the given tile.<br/><br/>
  <tr>
  <td class="n">x</td>
  <td class="t">integer</td>
- <td class="d"> The 1-based X coordinate of the tile to monitor.</td>
+ <td class="d">The 1-based X coordinate of the tile to monitor.</td>
  </tr>
  <tr>
  <td class="n">y</td>
  <td class="t">integer</td>
- <td class="d"> The 1-based Y coordinate of the tile to monitor.</td>
+ <td class="d">The 1-based Y coordinate of the tile to monitor.</td>
  </tr>
  <tr>
  <td class="n">object</td>
  <td class="t">Object</td>
- <td class="d"> Object that is called.</td>
+ <td class="d">Object that is called.</td>
  </tr>
  </table>
  </p><p>
@@ -2461,12 +2513,12 @@ interested entities in the vicinity of the new arrival.<br/><br/>
  <tr>
  <td class="n">entity</td>
  <td class="t">Entity</td>
- <td class="d"> The entity that was just placed.</td>
+ <td class="d">The entity that was just placed.</td>
  </tr>
  <tr>
  <td class="n">id</td>
- <td class="t">string</td>
- <td class="d"> That entity's id.</td>
+ <td class="t">string?</td>
+ <td class="d">That entity's id.</td>
  </tr>
  </table>
  </p><p>
@@ -2529,17 +2581,17 @@ on the current speed of the game. There are 50 hours in a TH day.<br/><br/>
  <tr>
  <td class="n">object_footprint</td>
  <td class="t">table</td>
- <td class="d"> Footprint of the object being build.</td>
+ <td class="d">Footprint of the object being build.</td>
  </tr>
  <tr>
  <td class="n">x</td>
  <td class="t">integer</td>
- <td class="d"> X position of the object</td>
+ <td class="d">X position of the object</td>
  </tr>
  <tr>
  <td class="n">y</td>
  <td class="t">integer</td>
- <td class="d"> Y position of the object</td>
+ <td class="d">Y position of the object</td>
  </tr>
  </table>
  </p><p>
@@ -2560,22 +2612,22 @@ on the current speed of the game. There are 50 hours in a TH day.<br/><br/>
  <tr>
  <td class="n">x</td>
  <td class="t">integer</td>
- <td class="d"> Start x position of the area.</td>
+ <td class="d">Start x position of the area.</td>
  </tr>
  <tr>
  <td class="n">y</td>
  <td class="t">integer</td>
- <td class="d"> Start y position of the area.</td>
+ <td class="d">Start y position of the area.</td>
  </tr>
  <tr>
  <td class="n">w</td>
  <td class="t">integer</td>
- <td class="d"> Number of tiles in x direction.</td>
+ <td class="d">Number of tiles in x direction.</td>
  </tr>
  <tr>
  <td class="n">h</td>
  <td class="t">integer</td>
- <td class="d"> Number of tiles in y direction.</td>
+ <td class="d">Number of tiles in y direction.</td>
  </tr>
  </table>
  </p><p>
@@ -2602,7 +2654,7 @@ on the current speed of the game. There are 50 hours in a TH day.<br/><br/>
  <tr>
  <td class="n">callback</td>
  <td class="t">function</td>
- <td class="d"> A function taking one argument: a `Room`.</td>
+ <td class="d">A function taking one argument: a `Room`.</td>
  </tr>
  </table>
  </p><p>
@@ -2623,12 +2675,12 @@ on the current speed of the game. There are 50 hours in a TH day.<br/><br/>
  <tr>
  <td class="n">x</td>
  <td class="t">integer</td>
- <td class="d"> X position of the tile to clean.</td>
+ <td class="d">X position of the tile to clean.</td>
  </tr>
  <tr>
  <td class="n">y</td>
  <td class="t">integer</td>
- <td class="d"> Y position of the tile to clean.</td>
+ <td class="d">Y position of the tile to clean.</td>
  </tr>
  </table>
  </p><p>
@@ -2650,17 +2702,17 @@ See also `World:addObjectToTile`<br/><br/>
  <tr>
  <td class="n">object</td>
  <td class="t">Object</td>
- <td class="d"> The object being removed.</td>
+ <td class="d">The object being removed.</td>
  </tr>
  <tr>
  <td class="n">x</td>
  <td class="t">integer</td>
- <td class="d"> The X-coordinate of the tile which the object was on</td>
+ <td class="d">The X-coordinate of the tile which the object was on</td>
  </tr>
  <tr>
  <td class="n">y</td>
  <td class="t">integer</td>
- <td class="d"> The Y-coordinate of the tile which the object was on</td>
+ <td class="d">The Y-coordinate of the tile which the object was on</td>
  </tr>
  </table>
  </p><p>
@@ -2705,7 +2757,7 @@ those flags again<br/><br/>
  <tr>
  <td class="n">control</td>
  <td class="t">table</td>
- <td class="d"> Contains emergency information from level file</td>
+ <td class="d">Contains emergency information from level file</td>
  </tr>
  </table>
  </p><p>
@@ -2726,7 +2778,7 @@ those flags again<br/><br/>
  <tr>
  <td class="n">campaign_data</td>
  <td class="t">table</td>
- <td class="d"> world and hospital campaign data</td>
+ <td class="d">world and hospital campaign data</td>
  </tr>
  </table>
  </p><p>
@@ -2761,12 +2813,12 @@ those flags again<br/><br/>
  <tr>
  <td class="n">parcel</td>
  <td class="t">integer</td>
- <td class="d"> Plot to change.</td>
+ <td class="d">Plot to change.</td>
  </tr>
  <tr>
  <td class="n">owner</td>
  <td class="t">integer</td>
- <td class="d"> New owner (may be 0).</td>
+ <td class="d">New owner (may be 0).</td>
  </tr>
  </table>
  </p><p>
@@ -2789,7 +2841,7 @@ Available speeds are "Pause", "Slowest", "Slower", "Normal",
  <tr>
  <td class="n">new_speed</td>
  <td class="t">string</td>
- <td class="d"> New speed to set.</td>
+ <td class="d">New speed to set.</td>
  </tr>
  </table>
  </p><p>
@@ -2852,7 +2904,7 @@ Available speeds are "Pause", "Slowest", "Slower", "Normal",
  <tr>
  <td class="n">new_speed</td>
  <td class="t">string</td>
- <td class="d"> New speed to set.</td>
+ <td class="d">New speed to set.</td>
  </tr>
  </table>
  </p><p>
@@ -2872,8 +2924,8 @@ Available speeds are "Pause", "Slowest", "Slower", "Normal",
  </tr>
  <tr>
  <td class="n">opt_hospital</td>
- <td class="t">Hospital</td>
- <td class="d"> Hospital that the new patient should visit.</td>
+ <td class="t">Hospital?</td>
+ <td class="d">Hospital that the new patient should visit.</td>
  </tr>
  </table>
  <strong>&nbsp;Returns:</strong>
@@ -2907,7 +2959,7 @@ Available speeds are "Pause", "Slowest", "Slower", "Normal",
  <tr>
  <td class="n">name</td>
  <td class="t">string</td>
- <td class="d"> Name of the VIP</td>
+ <td class="d">Name of the VIP</td>
  </tr>
  </table>
  </p><p>
@@ -2940,7 +2992,7 @@ Available speeds are "Pause", "Slowest", "Slower", "Normal",
  <tr>
  <td class="n">callback</td>
  <td class="t">function</td>
- <td class="d"> A function previously passed to `registerRoomRemoveCallback`.</td>
+ <td class="d">A function previously passed to `registerRoomRemoveCallback`.</td>
  </tr>
  </table>
  </p><p>
@@ -2997,12 +3049,12 @@ blue filter<br/><br/>
  <tr>
  <td class="n">prev_date</td>
  <td class="t">Date</td>
- <td class="d"> Original game date before jump</td>
+ <td class="d">Original game date before jump</td>
  </tr>
  <tr>
  <td class="n">new_date</td>
  <td class="t">Date</td>
- <td class="d"> Game date after time jump</td>
+ <td class="d">Game date after time jump</td>
  </tr>
  </table>
  <strong>&nbsp;Returns:</strong>
@@ -3049,8 +3101,21 @@ blue filter<br/><br/>
  </tr>
  <tr>
  <td class="n">allowed_room</td>
- <td class="t">string</td>
- <td class="d"> Should be nil when the object is allowed to be placed in any room.</td>
+ <td class="t">string?</td>
+ <td class="d">Should be nil when the object is allowed to be placed in any room.</td>
+ </tr>
+ </table>
+ <strong>&nbsp;Returns:</strong>
+ <table class="return">
+ <tr>
+ <th class="n"></th>
+ <th class="t">Type</th>
+ <th>Description</th>
+ </tr>
+ <tr>
+ <td class="n"></td>
+ <td class="t">{within_room: boolean, roomId: integer}</td>
+ <td class="d"></td>
  </tr>
  </table>
  </p><p>
@@ -3071,7 +3136,7 @@ blue filter<br/><br/>
  <tr>
  <td class="n">player_no</td>
  <td class="t">integer</td>
- <td class="d"> Number of the player who just won.</td>
+ <td class="d">Number of the player who just won.</td>
  </tr>
  </table>
  </p><p>
@@ -3096,27 +3161,27 @@ surrounding the footprint have not had their connectedness changed.<br/><br/>
  <tr>
  <td class="n">x</td>
  <td class="t">integer</td>
- <td class="d"> target tile x coordinate.</td>
+ <td class="d">target tile x coordinate.</td>
  </tr>
  <tr>
  <td class="n">y</td>
  <td class="t">integer</td>
- <td class="d"> target tile y coordinate.</td>
+ <td class="d">target tile y coordinate.</td>
  </tr>
  <tr>
  <td class="n">object</td>
  <td class="t">Object</td>
- <td class="d"> target object for placing.</td>
+ <td class="d">target object for placing.</td>
  </tr>
  <tr>
  <td class="n">objects_orientation</td>
  <td class="t">table</td>
- <td class="d"> object orientations description with footprints.</td>
+ <td class="d">object orientations description with footprints.</td>
  </tr>
  <tr>
  <td class="n">room_id</td>
  <td class="t">integer</td>
- <td class="d"> target room for placing the object.</td>
+ <td class="d">target room for placing the object.</td>
  </tr>
  </table>
  <strong>&nbsp;Returns:</strong>
@@ -3154,22 +3219,22 @@ become when the object is placed), and then check that the
  <tr>
  <td class="n">object_x</td>
  <td class="t">integer</td>
- <td class="d"> target tile x coordinate.</td>
+ <td class="d">target tile x coordinate.</td>
  </tr>
  <tr>
  <td class="n">object_y</td>
  <td class="t">integer</td>
- <td class="d"> target tile y coordinate.</td>
+ <td class="d">target tile y coordinate.</td>
  </tr>
  <tr>
  <td class="n">room</td>
  <td class="t">Room</td>
- <td class="d"> target room for placing the object.</td>
+ <td class="d">target room for placing the object.</td>
  </tr>
  <tr>
  <td class="n">object_layout</td>
  <td class="t">table</td>
- <td class="d"> object orientation description with footprint.</td>
+ <td class="d">object orientation description with footprint.</td>
  </tr>
  </table>
  <strong>&nbsp;Returns:</strong>
@@ -3211,27 +3276,27 @@ of existing objects have path to the room door.<br/><br/>
  <tr>
  <td class="n">object_x</td>
  <td class="t">integer</td>
- <td class="d"> target tile x coordinate.</td>
+ <td class="d">target tile x coordinate.</td>
  </tr>
  <tr>
  <td class="n">object_y</td>
  <td class="t">integer</td>
- <td class="d"> target tile y coordinate.</td>
+ <td class="d">target tile y coordinate.</td>
  </tr>
  <tr>
  <td class="n">room</td>
  <td class="t">Room</td>
- <td class="d"> target room for placing the object.</td>
+ <td class="d">target room for placing the object.</td>
  </tr>
  <tr>
  <td class="n">object_layout</td>
  <td class="t">table</td>
- <td class="d"> object orientation description with footprint.</td>
+ <td class="d">object orientation description with footprint.</td>
  </tr>
  <tr>
  <td class="n">is_side_object</td>
  <td class="t">boolean</td>
- <td class="d"> is that object is side object.</td>
+ <td class="d">is that object is side object.</td>
  </tr>
  </table>
  <strong>&nbsp;Returns:</strong>

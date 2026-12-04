@@ -47,11 +47,11 @@ any of the corners.
  <a href="_0_1_u_i_resizable.html#_0_1_u_i_resizable_1__start_new_column">_startNewColumn</a>()
  </li>
  <li class="inherited">
- <a href="_0_1_window.html#_0_1_window_1add_bevel_panel">addBevelPanel</a>(<span class="p">x</span>, <span class="p">y</span>, <span class="p">w</span>, <span class="p">h</span>, <span class="p">colour</span>, <span class="p">highlight_colour</span>, <span class="p">shadow_colour</span>, <span class="p">disabled_colour</span>, <span class="p">lowered_colour</span>, <span class="p">apply_ui_scale</span>)
+ <a href="_0_1_window.html#_0_1_window_1add_bevel_panel">addBevelPanel</a>(<span class="p">x</span>, <span class="p">y</span>, <span class="p">w</span>, <span class="p">h</span>, <span class="p">colour?</span>, <span class="p">highlight_colour?</span>, <span class="p">shadow_colour?</span>, <span class="p">disabled_colour?</span>, <span class="p">lowered_colour?</span>, <span class="p">apply_ui_scale?</span>)
  (inherited from <a href="_0_1_window.html">Window</a>)
  </li>
  <li class="inherited">
- <a href="_0_1_window.html#_0_1_window_1add_colour_panel">addColourPanel</a>(<span class="p">x</span>, <span class="p">y</span>, <span class="p">w</span>, <span class="p">h</span>, <span class="p">r</span>, <span class="p">g</span>, <span class="p">b</span>, <span class="p">apply_ui_scale</span>)
+ <a href="_0_1_window.html#_0_1_window_1add_colour_panel">addColourPanel</a>(<span class="p">x</span>, <span class="p">y</span>, <span class="p">w</span>, <span class="p">h</span>, <span class="p">r</span>, <span class="p">g</span>, <span class="p">b</span>, <span class="p">apply_ui_scale?</span>)
  (inherited from <a href="_0_1_window.html">Window</a>)
  </li>
  <li class="inherited">
@@ -451,18 +451,31 @@ any of the corners.
  </tr>
  <tr>
  <td class="n">setting</td>
- <td class="t">?</td>
- <td class="d">The internal name of the setting</td>
+ <td class="t">The</td>
+ <td class="d">internal name of the setting</td>
  </tr>
  <tr>
  <td class="n">func</td>
  <td class="t">function</td>
- <td class="d"> A function from the dialog file for more complex needs</td>
+ <td class="d">A function from the dialog file for more complex needs</td>
  </tr>
  <tr>
  <td class="n">info</td>
- <td class="t">?</td>
- <td class="d">A localised info message shown after changing a setting</td>
+ <td class="t">A</td>
+ <td class="d">localised info message shown after changing a setting</td>
+ </tr>
+ </table>
+ <strong>&nbsp;Returns:</strong>
+ <table class="return">
+ <tr>
+ <th class="n"></th>
+ <th class="t">Type</th>
+ <th>Description</th>
+ </tr>
+ <tr>
+ <td class="n"></td>
+ <td class="t">function</td>
+ <td class="d"></td>
  </tr>
  </table>
  </p><p>
@@ -482,23 +495,36 @@ any of the corners.
  </tr>
  <tr>
  <td class="n">value</td>
- <td class="t">?</td>
- <td class="d">- Boolean/integer/string/nil, the setting value</td>
+ <td class="t">-</td>
+ <td class="d">Boolean/integer/string/nil, the setting value</td>
  </tr>
  <tr>
  <td class="n">name</td>
- <td class="t">?</td>
- <td class="d">- string, name of the config and languages strings</td>
+ <td class="t">-</td>
+ <td class="d">string, name of the config and languages strings</td>
  </tr>
  <tr>
  <td class="n">custom_labels</td>
- <td class="t">?</td>
- <td class="d">- Boolean, whether there are language strings more specific than "on"/"off"</td>
+ <td class="t">-</td>
+ <td class="d">Boolean, whether there are language strings more specific than "on"/"off"</td>
  </tr>
  <tr>
  <td class="n">default_string</td>
- <td class="t">?</td>
- <td class="d">- string, name of the language string shown when value is nil</td>
+ <td class="t">-</td>
+ <td class="d">string, name of the language string shown when value is nil</td>
+ </tr>
+ </table>
+ <strong>&nbsp;Returns:</strong>
+ <table class="return">
+ <tr>
+ <th class="n"></th>
+ <th class="t">Type</th>
+ <th>Description</th>
+ </tr>
+ <tr>
+ <td class="n"></td>
+ <td class="t">The</td>
+ <td class="d">localised display text for the button</td>
  </tr>
  </table>
  </p><p>
@@ -560,18 +586,18 @@ for the Y position calculation.<br/><br/>
  </tr>
  <tr>
  <td class="n">x</td>
- <td class="t">?</td>
- <td class="d">The X position of the cursor in window coordinates.</td>
+ <td class="t">The</td>
+ <td class="d">X position of the cursor in window coordinates.</td>
  </tr>
  <tr>
  <td class="n">y</td>
- <td class="t">?</td>
- <td class="d">The Y position of the cursor in window coordinates.</td>
+ <td class="t">The</td>
+ <td class="d">Y position of the cursor in window coordinates.</td>
  </tr>
  <tr>
  <td class="n">mode</td>
- <td class="t">?</td>
- <td class="d">Either one of "ul", "ur", "ll" or "lr" to denote in which direction to resize. (upper/lower + left/right)</td>
+ <td class="t">Either</td>
+ <td class="d">one of "ul", "ur", "ll" or "lr" to denote in which direction to resize. (upper/lower + left/right)</td>
  </tr>
  </table>
  </p><p>
@@ -741,13 +767,13 @@ and the button made from the panel)<br/><br/>
  </tr>
  <tr>
  <td class="n">x</td>
- <td class="t">?</td>
- <td class="d">the x coordinate to test</td>
+ <td class="t">the</td>
+ <td class="d">x coordinate to test</td>
  </tr>
  <tr>
  <td class="n">y</td>
- <td class="t">?</td>
- <td class="d">the y coordinate to test</td>
+ <td class="t">the</td>
+ <td class="d">y coordinate to test</td>
  </tr>
  </table>
  <strong>&nbsp;Returns:</strong>
@@ -812,12 +838,12 @@ and the button made from the panel)<br/><br/>
  <tr>
  <td class="n">min_width</td>
  <td class="t">int</td>
- <td class="d"> The new minimum width of the window</td>
+ <td class="d">The new minimum width of the window</td>
  </tr>
  <tr>
  <td class="n">min_height</td>
  <td class="t">int</td>
- <td class="d"> The new minimum height of the window</td>
+ <td class="d">The new minimum height of the window</td>
  </tr>
  </table>
  </p><p>
@@ -858,12 +884,12 @@ and the button made from the panel)<br/><br/>
  <tr>
  <td class="n">width</td>
  <td class="t">int</td>
- <td class="d"> The initial width</td>
+ <td class="d">The initial width</td>
  </tr>
  <tr>
  <td class="n">height</td>
  <td class="t">int</td>
- <td class="d"> The initial height</td>
+ <td class="d">The initial height</td>
  </tr>
  </table>
  </p><p>

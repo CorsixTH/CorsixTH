@@ -159,7 +159,7 @@ a queue via its methods rather than directly.
  <tr>
  <td class="n">amount</td>
  <td class="t">int</td>
- <td class="d"> Decrement length value of the queue.</td>
+ <td class="d">Decrement length value of the queue.</td>
  </tr>
  </table>
  </p><p>
@@ -179,13 +179,13 @@ a queue via its methods rather than directly.
  </tr>
  <tr>
  <td class="n">humanoid</td>
- <td class="t">?</td>
- <td class="d">- any humanoid expected for the room</td>
+ <td class="t">-</td>
+ <td class="d">any humanoid expected for the room</td>
  </tr>
  <tr>
  <td class="n">callback</td>
- <td class="t">?</td>
- <td class="d">- register a callback for when queue is 'destroyed'</td>
+ <td class="t">-</td>
+ <td class="d">register a callback for when queue is 'destroyed'</td>
  </tr>
  </table>
  </p><p>
@@ -228,7 +228,7 @@ a queue via its methods rather than directly.
  <tr>
  <td class="n">amount</td>
  <td class="t">int</td>
- <td class="d"> Increment length value of the queue.</td>
+ <td class="d">Increment length value of the queue.</td>
  </tr>
  </table>
  </p><p>
@@ -257,12 +257,12 @@ a queue via its methods rather than directly.
  <tr>
  <td class="n">index</td>
  <td class="t">int</td>
- <td class="d"> Index number of the person to move.</td>
+ <td class="d">Index number of the person to move.</td>
  </tr>
  <tr>
  <td class="n">new_index</td>
  <td class="t">int</td>
- <td class="d"> Destination of the person being moved.</td>
+ <td class="d">Destination of the person being moved.</td>
  </tr>
  </table>
  </p><p>
@@ -284,12 +284,12 @@ a queue via its methods rather than directly.
  <tr>
  <td class="n">index</td>
  <td class="t">int</td>
- <td class="d"> Index number of the person to move.</td>
+ <td class="d">Index number of the person to move.</td>
  </tr>
  <tr>
  <td class="n">new_index</td>
  <td class="t">string</td>
- <td class="d"> 'front' or 'back' as relative markers</td>
+ <td class="d">'front' or 'back' as relative markers</td>
  </tr>
  </table>
  </p><p>
@@ -326,7 +326,7 @@ return (int) Number of patients.<br/><br/>
  <tr>
  <td class="n">humanoid</td>
  <td class="t">object</td>
- <td class="d"> Humanoid we want to put in the queue.</td>
+ <td class="d">Humanoid we want to put in the queue.</td>
  </tr>
  <tr>
  <td class="n">callbacks_on</td>
@@ -353,7 +353,20 @@ return (int) Number of patients.<br/><br/>
  <tr>
  <td class="n">index</td>
  <td class="t">jnt</td>
- <td class="d"> Index in the queue of the person to remove.</td>
+ <td class="d">Index in the queue of the person to remove.</td>
+ </tr>
+ </table>
+ <strong>&nbsp;Returns:</strong>
+ <table class="return">
+ <tr>
+ <th class="n"></th>
+ <th class="t">Type</th>
+ <th>Description</th>
+ </tr>
+ <tr>
+ <td class="n"></td>
+ <td class="t">The</td>
+ <td class="d">removed person.</td>
  </tr>
  </table>
  </p><p>
@@ -373,8 +386,21 @@ return (int) Number of patients.<br/><br/>
  </tr>
  <tr>
  <td class="n">value</td>
- <td class="t">?</td>
- <td class="d">Person to remove.</td>
+ <td class="t">Person</td>
+ <td class="d">to remove.</td>
+ </tr>
+ </table>
+ <strong>&nbsp;Returns:</strong>
+ <table class="return">
+ <tr>
+ <th class="n"></th>
+ <th class="t">Type</th>
+ <th>Description</th>
+ </tr>
+ <tr>
+ <td class="n"></td>
+ <td class="t">Whether</td>
+ <td class="d">the person could be found (and was removed).</td>
  </tr>
  </table>
  </p><p>
@@ -395,7 +421,20 @@ return (int) Number of patients.<br/><br/>
  <tr>
  <td class="n">index</td>
  <td class="t">int</td>
- <td class="d"> Index of the patient to retrieve (runs up to Queue:reportedSize).</td>
+ <td class="d">Index of the patient to retrieve (runs up to Queue:reportedSize).</td>
+ </tr>
+ </table>
+ <strong>&nbsp;Returns:</strong>
+ <table class="return">
+ <tr>
+ <th class="n"></th>
+ <th class="t">Type</th>
+ <th>Description</th>
+ </tr>
+ <tr>
+ <td class="n"></td>
+ <td class="t">Patient</td>
+ <td class="d">at the queried point in the queue.</td>
  </tr>
  </table>
  </p><p>
@@ -422,8 +461,8 @@ return (int) Number of patients.<br/><br/>
  </tr>
  <tr>
  <td class="n">room_id</td>
- <td class="t">?</td>
- <td class="d">Id of the room to reroute to, 'nil' for reception.</td>
+ <td class="t">Id</td>
+ <td class="d">of the room to reroute to, 'nil' for reception.</td>
  </tr>
  </table>
  </p><p>
@@ -464,7 +503,7 @@ return (int) Number of patients.<br/><br/>
  <tr>
  <td class="n">queue_count</td>
  <td class="t">int</td>
- <td class="d"> New max queue length to set.</td>
+ <td class="d">New max queue length to set.</td>
  </tr>
  </table>
  </p><p>
@@ -512,8 +551,8 @@ return (int) Number of patients.<br/><br/>
  </tr>
  <tr>
  <td class="n">humanoid</td>
- <td class="t">?</td>
- <td class="d">- Humanoid that is not coming to this queue.</td>
+ <td class="t">-</td>
+ <td class="d">Humanoid that is not coming to this queue.</td>
  </tr>
  </table>
  </p><p>

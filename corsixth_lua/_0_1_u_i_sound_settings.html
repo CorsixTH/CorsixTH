@@ -48,11 +48,11 @@
  (inherited from <a href="_0_1_u_i_resizable.html">UIResizable</a>)
  </li>
  <li class="inherited">
- <a href="_0_1_window.html#_0_1_window_1add_bevel_panel">addBevelPanel</a>(<span class="p">x</span>, <span class="p">y</span>, <span class="p">w</span>, <span class="p">h</span>, <span class="p">colour</span>, <span class="p">highlight_colour</span>, <span class="p">shadow_colour</span>, <span class="p">disabled_colour</span>, <span class="p">lowered_colour</span>, <span class="p">apply_ui_scale</span>)
+ <a href="_0_1_window.html#_0_1_window_1add_bevel_panel">addBevelPanel</a>(<span class="p">x</span>, <span class="p">y</span>, <span class="p">w</span>, <span class="p">h</span>, <span class="p">colour?</span>, <span class="p">highlight_colour?</span>, <span class="p">shadow_colour?</span>, <span class="p">disabled_colour?</span>, <span class="p">lowered_colour?</span>, <span class="p">apply_ui_scale?</span>)
  (inherited from <a href="_0_1_window.html">Window</a>)
  </li>
  <li class="inherited">
- <a href="_0_1_window.html#_0_1_window_1add_colour_panel">addColourPanel</a>(<span class="p">x</span>, <span class="p">y</span>, <span class="p">w</span>, <span class="p">h</span>, <span class="p">r</span>, <span class="p">g</span>, <span class="p">b</span>, <span class="p">apply_ui_scale</span>)
+ <a href="_0_1_window.html#_0_1_window_1add_colour_panel">addColourPanel</a>(<span class="p">x</span>, <span class="p">y</span>, <span class="p">w</span>, <span class="p">h</span>, <span class="p">r</span>, <span class="p">g</span>, <span class="p">b</span>, <span class="p">apply_ui_scale?</span>)
  (inherited from <a href="_0_1_window.html">Window</a>)
  </li>
  <li class="inherited">
@@ -494,12 +494,12 @@
  <tr>
  <td class="n">ui</td>
  <td class="t">UI</td>
- <td class="d"> The game ui</td>
+ <td class="d">The game ui</td>
  </tr>
  <tr>
  <td class="n">mode</td>
  <td class="t">string</td>
- <td class="d"> 'menu' or 'game', depending on whether the window is
+ <td class="d">'menu' or 'game', depending on whether the window is
 displayed from the main menu or in game.</td>
  </tr>
  </table>
@@ -561,8 +561,8 @@ current build.<br/><br/>
  </tr>
  <tr>
  <td class="n">activate</td>
- <td class="t">?</td>
- <td class="d">true when the control is is activated, false when deactivated</td>
+ <td class="t">true</td>
+ <td class="d">when the control is is activated, false when deactivated</td>
  </tr>
  </table>
  </p><p>
@@ -583,8 +583,8 @@ Shows a drop down list of the MIDI ports available for the selected API.<br/><br
  </tr>
  <tr>
  <td class="n">activate</td>
- <td class="t">?</td>
- <td class="d">true when the control is is activated, false when deactivated</td>
+ <td class="t">true</td>
+ <td class="d">when the control is is activated, false when deactivated</td>
  </tr>
  </table>
  </p><p>
@@ -606,13 +606,13 @@ Displays a drop down of volume options.<br/><br/>
  <tr>
  <td class="n">activate</td>
  <td class="t">bool</td>
- <td class="d"> true when the control is is activated, false when
+ <td class="d">true when the control is is activated, false when
 deactivated</td>
  </tr>
  <tr>
  <td class="n">btn</td>
  <td class="t">UIButton</td>
- <td class="d"> the button clicked to fire this event</td>
+ <td class="d">the button clicked to fire this event</td>
  </tr>
  </table>
  </p><p>
@@ -641,7 +641,7 @@ Sets the announcement volume or turns announcements off in the config.<br/><br/>
  <tr>
  <td class="n">index</td>
  <td class="t">number</td>
- <td class="d"> the index of the option selected</td>
+ <td class="d">the index of the option selected</td>
  </tr>
  </table>
  </p><p>
@@ -664,7 +664,7 @@ since the MIDI port is specific to the selected API.<br/><br/>
  <tr>
  <td class="n">index</td>
  <td class="t">number</td>
- <td class="d"> the index of the option selected</td>
+ <td class="d">the index of the option selected</td>
  </tr>
  </table>
  </p><p>
@@ -686,7 +686,7 @@ Sets the MIDI port and resets the audio.<br/><br/>
  <tr>
  <td class="n">index</td>
  <td class="t">number</td>
- <td class="d"> the index of the option selected</td>
+ <td class="d">the index of the option selected</td>
  </tr>
  </table>
  </p><p>
@@ -708,7 +708,7 @@ Sets the music volume or turns announcements off in the config.<br/><br/>
  <tr>
  <td class="n">index</td>
  <td class="t">number</td>
- <td class="d"> the index of the option selected</td>
+ <td class="d">the index of the option selected</td>
  </tr>
  </table>
  </p><p>
@@ -730,7 +730,7 @@ Sets the sound volume or turns sound off in the config.<br/><br/>
  <tr>
  <td class="n">index</td>
  <td class="t">number</td>
- <td class="d"> the index of the option selected</td>
+ <td class="d">the index of the option selected</td>
  </tr>
  </table>
  </p><p>

@@ -141,7 +141,7 @@ It will be divided according to the research policy into the different research 
  <tr>
  <td class="n">points</td>
  <td class="t">integer</td>
- <td class="d"> The total amount of points before applying any level specific divisors to add to research.</td>
+ <td class="d">The total amount of points before applying any level specific divisors to add to research.</td>
  </tr>
  </table>
  </p><p>
@@ -162,7 +162,7 @@ It will be divided according to the research policy into the different research 
  <tr>
  <td class="n">target_room_id</td>
  <td class="t">string</td>
- <td class="d"> The name of the room</td>
+ <td class="d">The name of the room</td>
  </tr>
  </table>
  </p><p>
@@ -233,8 +233,8 @@ if the psychiatry hasn't been discovered.<br/><br/>
  </tr>
  <tr>
  <td class="n">disease_id</td>
- <td class="t">?</td>
- <td class="d">any The id of the disease to focus on.</td>
+ <td class="t">any</td>
+ <td class="d">The id of the disease to focus on.</td>
  </tr>
  </table>
  </p><p>
@@ -254,8 +254,8 @@ if the psychiatry hasn't been discovered.<br/><br/>
  </tr>
  <tr>
  <td class="n">disease</td>
- <td class="t">?</td>
- <td class="d">Disease The disease to discover, a table from world.available_diseases</td>
+ <td class="t">Disease</td>
+ <td class="d">The disease to discover, a table from world.available_diseases</td>
  </tr>
  </table>
  </p><p>
@@ -277,12 +277,12 @@ happen from research.<br/><br/>
  <tr>
  <td class="n">object</td>
  <td class="t">Object</td>
- <td class="d"> The object to discover, a table from `TheApp.objects`</td>
+ <td class="d">The object to discover, a table from `TheApp.objects`</td>
  </tr>
  <tr>
  <td class="n">automatic</td>
  <td class="t">boolean</td>
- <td class="d"> If true the discovery was not made by the player's research department.</td>
+ <td class="d">If true the discovery was not made by the player's research department.</td>
  </tr>
  </table>
  </p><p>
@@ -305,8 +305,8 @@ If this thing cannot be processed nil is returned.<br/><br/>
  </tr>
  <tr>
  <td class="n">thing</td>
- <td class="t">?</td>
- <td class="d">any The thing to check, either a drug or an object.</td>
+ <td class="t">any</td>
+ <td class="d">The thing to check, either a drug or an object.</td>
  </tr>
  </table>
  </p><p>
@@ -326,8 +326,8 @@ If this thing cannot be processed nil is returned.<br/><br/>
  </tr>
  <tr>
  <td class="n">drug</td>
- <td class="t">?</td>
- <td class="d">any The drug to improve, table taken from world.available_diseases</td>
+ <td class="t">any</td>
+ <td class="d">The drug to improve, table taken from world.available_diseases</td>
  </tr>
  </table>
  </p><p>
@@ -348,7 +348,7 @@ If this thing cannot be processed nil is returned.<br/><br/>
  <tr>
  <td class="n">machine</td>
  <td class="t">Machine</td>
- <td class="d"> The machine to improve, table taken from TheApp.objects</td>
+ <td class="d">The machine to improve, table taken from TheApp.objects</td>
  </tr>
  </table>
  </p><p>
@@ -375,8 +375,8 @@ If this thing cannot be processed nil is returned.<br/><br/>
  </tr>
  <tr>
  <td class="n">category</td>
- <td class="t">cure&nbsp;or&nbsp;diagnosis&nbsp;or&nbsp;drugs&nbsp;or&nbsp;improvements&nbsp;or&nbsp;specialisation</td>
- <td class="d"> The research area.</td>
+ <td class="t">"cure" | "diagnosis" | "drugs" | "improvements" | "specialisation"</td>
+ <td class="d">The research area.</td>
  </tr>
  </table>
  </p><p>
@@ -421,8 +421,8 @@ hospital rooms.<br/><br/>
  </tr>
  <tr>
  <td class="n">machine_id</td>
- <td class="t">?</td>
- <td class="d"># The machine ID for determining matches.</td>
+ <td class="t">#</td>
+ <td class="d">The machine ID for determining matches.</td>
  </tr>
  </table>
  </p><p>

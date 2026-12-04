@@ -48,7 +48,7 @@
  <a href="_0_1_hospital.html#_0_1_hospital_1__get_average_humanoids_attribute">_getAverageHumanoidsAttribute</a>(<span class="p">humanoids</span>, <span class="p">attribute</span>, <span class="p">default_value</span>, <span class="p">min_count</span>)
  </li>
  <li class="self">
- <a href="_0_1_hospital.html#_0_1_hospital_1__get_wall_tiles_without_rathole">_getWallTilesWithoutRathole</a>(<span class="p">visible_only</span>, <span class="p">start_x</span>, <span class="p">start_y</span>, <span class="p">look_distance</span>)
+ <a href="_0_1_hospital.html#_0_1_hospital_1__get_wall_tiles_without_rathole">_getWallTilesWithoutRathole</a>(<span class="p">visible_only</span>, <span class="p">start_x</span>, <span class="p">start_y</span>, <span class="p">look_distance?</span>)
  </li>
  <li class="self">
  <a href="_0_1_hospital.html#_0_1_hospital_1__has_rathole_route">_hasRatholeRoute</a>()
@@ -234,7 +234,7 @@
  <a href="_0_1_hospital.html#_0_1_hospital_1get_treatment_price">getTreatmentPrice</a>(<span class="p">disease</span>)
  </li>
  <li class="self">
- <a href="_0_1_hospital.html#_0_1_hospital_1get_wall_tiles">getWallTiles</a>(<span class="p">visible_wall</span>, <span class="p">start_x</span>, <span class="p">start_y</span>, <span class="p">look_distance</span>)
+ <a href="_0_1_hospital.html#_0_1_hospital_1get_wall_tiles">getWallTiles</a>(<span class="p">visible_wall</span>, <span class="p">start_x</span>, <span class="p">start_y</span>, <span class="p">look_distance?</span>)
  </li>
  <li class="self">
  <a href="_0_1_hospital.html#_0_1_hospital_1get_walls_around">getWallsAround</a>(<span class="p">x</span>, <span class="p">y</span>)
@@ -709,8 +709,8 @@ Each day, the maximum of one rathole will be spawned.<br/><br/>
  </tr>
  <tr>
  <td class="n">minimum_holes</td>
- <td class="t">?</td>
- <td class="d">number # Number of holes requested to exist</td>
+ <td class="t">number</td>
+ <td class="d"># Number of holes requested to exist</td>
  </tr>
  </table>
  </p><p>
@@ -739,28 +739,41 @@ ratholes, nearest to the centre of the current view first.<br/><br/>
  </tr>
  <tr>
  <td class="n">count</td>
- <td class="t">?</td>
- <td class="d">integer # Maximum number of tiles to return.</td>
+ <td class="t">integer</td>
+ <td class="d"># Maximum number of tiles to return.</td>
  </tr>
  <tr>
  <td class="n">left</td>
- <td class="t">?</td>
- <td class="d">number # Left edge of the current view in map screen coordinates.</td>
+ <td class="t">number</td>
+ <td class="d"># Left edge of the current view in map screen coordinates.</td>
  </tr>
  <tr>
  <td class="n">top</td>
- <td class="t">?</td>
- <td class="d">number # Top edge of the current view in map screen coordinates.</td>
+ <td class="t">number</td>
+ <td class="d"># Top edge of the current view in map screen coordinates.</td>
  </tr>
  <tr>
  <td class="n">right</td>
- <td class="t">?</td>
- <td class="d">number # Right edge of the current view in map screen coordinates.</td>
+ <td class="t">number</td>
+ <td class="d"># Right edge of the current view in map screen coordinates.</td>
  </tr>
  <tr>
  <td class="n">bottom</td>
- <td class="t">?</td>
- <td class="d">number # Bottom edge of the current view in map screen coordinates.</td>
+ <td class="t">number</td>
+ <td class="d"># Bottom edge of the current view in map screen coordinates.</td>
+ </tr>
+ </table>
+ <strong>&nbsp;Returns:</strong>
+ <table class="return">
+ <tr>
+ <th class="n"></th>
+ <th class="t">Type</th>
+ <th>Description</th>
+ </tr>
+ <tr>
+ <td class="n"></td>
+ <td class="t">table</td>
+ <td class="d">result # (list of {x, y, wall, parcel}) Up to 'count' suitable tiles.</td>
  </tr>
  </table>
  </p><p>
@@ -787,26 +800,40 @@ ratholes, nearest to the centre of the current view first.<br/><br/>
  </tr>
  <tr>
  <td class="n">humanoids</td>
- <td class="t">?</td>
- <td class="d">The collection of humanoids to query.</td>
+ <td class="t">The</td>
+ <td class="d">collection of humanoids to query.</td>
  </tr>
  <tr>
  <td class="n">attribute</td>
  <td class="t">str</td>
- <td class="d"> Name of the attribute.</td>
+ <td class="d">Name of the attribute.</td>
  </tr>
  <tr>
  <td class="n">default_value</td>
- <td class="t">any&nbsp;or&nbsp;type</td>
- <td class="d"> Value to return if there are not enough humanoids.</td>
+ <td class="t">any type</td>
+ <td class="d">Value to return if there are not enough humanoids.</td>
  </tr>
  <tr>
  <td class="n">min_count</td>
  <td class="t">number</td>
- <td class="d"> Minimal number of sampled humanoids required, 4 by
+ <td class="d">Minimal number of sampled humanoids required, 4 by
 default. If less humanoids are available than the minimal count, additional
 fake humanoids are 'counted' with the default value of the attribute if
 possible. Use 1 as min_count to avoid compensating.</td>
+ </tr>
+ </table>
+ <strong>&nbsp;Returns:</strong>
+ <table class="return">
+ <tr>
+ <th class="n"></th>
+ <th class="t">Type</th>
+ <th>Description</th>
+ </tr>
+ <tr>
+ <td class="n"></td>
+ <td class="t">Average</td>
+ <td class="d">value of the attribute for all humanoids, possibly compensated
+towards the default if there are not enough humanoids in the hospital.</td>
  </tr>
  </table>
  </p><p>
@@ -814,7 +841,7 @@ possible. Use 1 as min_count to avoid compensating.</td>
  </p>
  </div>
  <div class="method">
- <h5><a name="_0_1_hospital_1__get_wall_tiles_without_rathole">function Hospital:_getWallTilesWithoutRathole(<span class="p">visible_only</span>, <span class="p">start_x</span>, <span class="p">start_y</span>, <span class="p">look_distance</span>)</a></h5>
+ <h5><a name="_0_1_hospital_1__get_wall_tiles_without_rathole">function Hospital:_getWallTilesWithoutRathole(<span class="p">visible_only</span>, <span class="p">start_x</span>, <span class="p">start_y</span>, <span class="p">look_distance?</span>)</a></h5>
  <p>
  Retrieve all wall tiles not containing a rathole from a given starting
 point using Manhattan distance or all wall tiles if no distance is specified<br/><br/>
@@ -827,23 +854,36 @@ point using Manhattan distance or all wall tiles if no distance is specified<br/
  </tr>
  <tr>
  <td class="n">visible_only</td>
- <td class="t">?</td>
- <td class="d">boolean # If true, get visible walls faces only</td>
+ <td class="t">boolean</td>
+ <td class="d"># If true, get visible walls faces only</td>
  </tr>
  <tr>
  <td class="n">start_x</td>
- <td class="t">?</td>
- <td class="d">number # Starting x co-ordinate</td>
+ <td class="t">number</td>
+ <td class="d"># Starting x co-ordinate</td>
  </tr>
  <tr>
  <td class="n">start_y</td>
- <td class="t">?</td>
- <td class="d">number # Starting y co-ordinate</td>
+ <td class="t">number</td>
+ <td class="d"># Starting y co-ordinate</td>
  </tr>
  <tr>
- <td class="n">look_distance</td>
- <td class="t">?</td>
- <td class="d">? number # How many tiles to look from starting point</td>
+ <td class="n">look_distance?</td>
+ <td class="t">number</td>
+ <td class="d"># How many tiles to look from starting point</td>
+ </tr>
+ </table>
+ <strong>&nbsp;Returns:</strong>
+ <table class="return">
+ <tr>
+ <th class="n"></th>
+ <th class="t">Type</th>
+ <th>Description</th>
+ </tr>
+ <tr>
+ <td class="n"></td>
+ <td class="t">table</td>
+ <td class="d">available_tiles # Found wall tiles from search</td>
  </tr>
  </table>
  </p><p>
@@ -870,33 +910,33 @@ point using Manhattan distance or all wall tiles if no distance is specified<br/
  </tr>
  <tr>
  <td class="n">object</td>
- <td class="t">?</td>
- <td class="d">The object needing attention</td>
+ <td class="t">The</td>
+ <td class="d">object needing attention</td>
  </tr>
  <tr>
  <td class="n">taskType</td>
- <td class="t">?</td>
- <td class="d">The handyman task type: repairing, watering, cleaning</td>
+ <td class="t">The</td>
+ <td class="d">handyman task type: repairing, watering, cleaning</td>
  </tr>
  <tr>
  <td class="n">priority</td>
- <td class="t">?</td>
- <td class="d">Task priority: 1 is low, 2 is high</td>
+ <td class="t">Task</td>
+ <td class="d">priority: 1 is low, 2 is high</td>
  </tr>
  <tr>
  <td class="n">x</td>
- <td class="t">?</td>
- <td class="d">coordinate</td>
+ <td class="t">coordinate</td>
+ <td class="d"></td>
  </tr>
  <tr>
  <td class="n">y</td>
- <td class="t">?</td>
- <td class="d">coordinate</td>
+ <td class="t">coordinate</td>
+ <td class="d"></td>
  </tr>
  <tr>
  <td class="n">call</td>
- <td class="t">?</td>
- <td class="d">The call added to the dispatcher</td>
+ <td class="t">The</td>
+ <td class="d">call added to the dispatcher</td>
  </tr>
  </table>
  </p><p>
@@ -962,22 +1002,22 @@ point using Manhattan distance or all wall tiles if no distance is specified<br/
  <tr>
  <td class="n">x</td>
  <td class="t">int</td>
- <td class="d"> X position of the tile containing the rathole.</td>
+ <td class="d">X position of the tile containing the rathole.</td>
  </tr>
  <tr>
  <td class="n">y</td>
  <td class="t">int</td>
- <td class="d"> Y position of the tile containing the rathole.</td>
+ <td class="d">Y position of the tile containing the rathole.</td>
  </tr>
  <tr>
  <td class="n">wall</td>
  <td class="t">string</td>
- <td class="d"> Wall containing the hole (north, west, south, east)</td>
+ <td class="d">Wall containing the hole (north, west, south, east)</td>
  </tr>
  <tr>
  <td class="n">parcel</td>
  <td class="t">int</td>
- <td class="d"> Parcel number of the xy position.</td>
+ <td class="d">Parcel number of the xy position.</td>
  </tr>
  </table>
  </p><p>
@@ -1018,8 +1058,8 @@ point using Manhattan distance or all wall tiles if no distance is specified<br/
  </tr>
  <tr>
  <td class="n">object_category</td>
- <td class="t">?</td>
- <td class="d">Category of the tile object.</td>
+ <td class="t">Category</td>
+ <td class="d">of the tile object.</td>
  </tr>
  </table>
  </p><p>
@@ -1166,13 +1206,13 @@ point using Manhattan distance or all wall tiles if no distance is specified<br/
  </tr>
  <tr>
  <td class="n">old</td>
- <td class="t">?</td>
- <td class="d">Version of the loaded game.</td>
+ <td class="t">Version</td>
+ <td class="d">of the loaded game.</td>
  </tr>
  <tr>
  <td class="n">new</td>
- <td class="t">?</td>
- <td class="d">Version of the code being executed.</td>
+ <td class="t">Version</td>
+ <td class="d">of the code being executed.</td>
  </tr>
  </table>
  </p><p>
@@ -1264,8 +1304,8 @@ point using Manhattan distance or all wall tiles if no distance is specified<br/
  </tr>
  <tr>
  <td class="n">broken_heat</td>
- <td class="t">0&nbsp;or&nbsp;or&nbsp;or&nbsp;1</td>
- <td class="d"> Amount of heat to output due to being broken.</td>
+ <td class="t">0 or 1</td>
+ <td class="d">Amount of heat to output due to being broken.</td>
  </tr>
  </table>
  </p><p>
@@ -1300,7 +1340,7 @@ point using Manhattan distance or all wall tiles if no distance is specified<br/
  <tr>
  <td class="n">disease</td>
  <td class="t">string</td>
- <td class="d"> the disease to be checked.</td>
+ <td class="d">the disease to be checked.</td>
  </tr>
  </table>
  </p><p>
@@ -1321,7 +1361,7 @@ point using Manhattan distance or all wall tiles if no distance is specified<br/
  <tr>
  <td class="n">disease</td>
  <td class="t">table</td>
- <td class="d"> Optional, if specified only epidemics of a certain disease
+ <td class="d">Optional, if specified only epidemics of a certain disease
 will be cancelled.</td>
  </tr>
  </table>
@@ -1344,7 +1384,7 @@ will be cancelled.</td>
  <tr>
  <td class="n">points</td>
  <td class="t">integer</td>
- <td class="d"> The signed number of rating points</td>
+ <td class="d">The signed number of rating points</td>
  </tr>
  </table>
  </p><p>
@@ -1365,7 +1405,7 @@ will be cancelled.</td>
  <tr>
  <td class="n">changeValue</td>
  <td class="t">int</td>
- <td class="d"> The amount the hospital value should change by</td>
+ <td class="d">The amount the hospital value should change by</td>
  </tr>
  </table>
  </p><p>
@@ -1386,7 +1426,7 @@ will be cancelled.</td>
  <tr>
  <td class="n">disease</td>
  <td class="t">String</td>
- <td class="d"> The disease to check the requirements for returns false if all requirements are met, else a table in the form { rooms = {[room1], [room2], ...}, staff = {[humanoid_class] = [amount_needed] or nil} } i.e. a list of rooms (ordered the same as disease.treatment_rooms), and a set of humanoid_classes with the needed amount of that class as the value</td>
+ <td class="d">The disease to check the requirements for returns false if all requirements are met, else a table in the form { rooms = {[room1], [room2], ...}, staff = {[humanoid_class] = [amount_needed] or nil} } i.e. a list of rooms (ordered the same as disease.treatment_rooms), and a set of humanoid_classes with the needed amount of that class as the value</td>
  </tr>
  </table>
  </p><p>
@@ -1416,12 +1456,12 @@ will be cancelled.</td>
  <tr>
  <td class="n">patient</td>
  <td class="t">patient</td>
- <td class="d"> The patient paying the bill. His/her happiness level is adjusted.</td>
+ <td class="d">The patient paying the bill. His/her happiness level is adjusted.</td>
  </tr>
  <tr>
  <td class="n">casebook</td>
  <td class="t">object</td>
- <td class="d"> Disease casebook entry. It's used to display the localised disease name when Adviser tells the warning message.</td>
+ <td class="d">Disease casebook entry. It's used to display the localised disease name when Adviser tells the warning message.</td>
  </tr>
  </table>
  </p><p>
@@ -1467,8 +1507,21 @@ will be cancelled.</td>
  </tr>
  <tr>
  <td class="n">max_count</td>
- <td class="t">optional&nbsp;or&nbsp;integer</td>
- <td class="d"> If provided, non-negative maximum count to return.</td>
+ <td class="t">optional integer</td>
+ <td class="d">If provided, non-negative maximum count to return.</td>
+ </tr>
+ </table>
+ <strong>&nbsp;Returns:</strong>
+ <table class="return">
+ <tr>
+ <th class="n"></th>
+ <th class="t">Type</th>
+ <th>Description</th>
+ </tr>
+ <tr>
+ <td class="n"></td>
+ <td class="t">The</td>
+ <td class="d">number of patients in the hospital, at most max_count is returned if provided.</td>
  </tr>
  </table>
  </p><p>
@@ -1510,12 +1563,12 @@ will be cancelled.</td>
  <tr>
  <td class="n">type</td>
  <td class="t">string</td>
- <td class="d"> A room_info.id, e.g. "ward".</td>
+ <td class="d">A room_info.id, e.g. "ward".</td>
  </tr>
  <tr>
  <td class="n">max_count</td>
- <td class="t">optional&nbsp;or&nbsp;integer</td>
- <td class="d"> If provided, non-negative maximum count to return. Returns Number of that type found, at most max_count is returned if provided.</td>
+ <td class="t">optional integer</td>
+ <td class="d">If provided, non-negative maximum count to return. Returns Number of that type found, at most max_count is returned if provided.</td>
  </tr>
  </table>
  </p><p>
@@ -1543,12 +1596,12 @@ will be cancelled.</td>
  <tr>
  <td class="n">category</td>
  <td class="t">string</td>
- <td class="d"> A humanoid_class or one of the specialists, i.e. "Doctor", "Nurse", "Handyman", "Receptionist", "Psychiatrist", "Surgeon", "Researcher", "Junior" or "Consultant"</td>
+ <td class="d">A humanoid_class or one of the specialists, i.e. "Doctor", "Nurse", "Handyman", "Receptionist", "Psychiatrist", "Surgeon", "Researcher", "Junior" or "Consultant"</td>
  </tr>
  <tr>
  <td class="n">max_count</td>
- <td class="t">optional&nbsp;or&nbsp;integer</td>
- <td class="d"> If provided, non-negative maximum count to return. returns Number of that type employed, at most max_count is returned if provided.</td>
+ <td class="t">optional integer</td>
+ <td class="d">If provided, non-negative maximum count to return. returns Number of that type employed, at most max_count is returned if provided.</td>
  </tr>
  </table>
  </p><p>
@@ -1640,8 +1693,21 @@ to cure them and the fax.<br/><br/>
  </tr>
  <tr>
  <td class="n">handyman</td>
- <td class="t">?</td>
- <td class="d">The handyman instance to check for assigned tasks.</td>
+ <td class="t">The</td>
+ <td class="d">handyman instance to check for assigned tasks.</td>
+ </tr>
+ </table>
+ <strong>&nbsp;Returns:</strong>
+ <table class="return">
+ <tr>
+ <th class="n"></th>
+ <th class="t">Type</th>
+ <th>Description</th>
+ </tr>
+ <tr>
+ <td class="n"></td>
+ <td class="t">table</td>
+ <td class="d">of all assigned tasks.</td>
  </tr>
  </table>
  </p><p>
@@ -1682,17 +1748,31 @@ to cure them and the fax.<br/><br/>
  <tr>
  <td class="n">attribute</td>
  <td class="t">str</td>
- <td class="d"> Name of the attribute.</td>
+ <td class="d">Name of the attribute.</td>
  </tr>
  <tr>
  <td class="n">default_value</td>
- <td class="t">?</td>
- <td class="d">Value to return if there are not enough patients.</td>
+ <td class="t">Value</td>
+ <td class="d">to return if there are not enough patients.</td>
  </tr>
  <tr>
  <td class="n">min_count</td>
  <td class="t">number</td>
- <td class="d"> Minimal number of sampled patients, 4 by default.</td>
+ <td class="d">Minimal number of sampled patients, 4 by default.</td>
+ </tr>
+ </table>
+ <strong>&nbsp;Returns:</strong>
+ <table class="return">
+ <tr>
+ <th class="n"></th>
+ <th class="t">Type</th>
+ <th>Description</th>
+ </tr>
+ <tr>
+ <td class="n"></td>
+ <td class="t">Average</td>
+ <td class="d">value of the attribute for all hospital patients, compensated
+towards the default if there are not enough patients in the hospital.</td>
  </tr>
  </table>
  </p><p>
@@ -1713,12 +1793,25 @@ to cure them and the fax.<br/><br/>
  <tr>
  <td class="n">attribute</td>
  <td class="t">str</td>
- <td class="d"> Name of the attribute.</td>
+ <td class="d">Name of the attribute.</td>
  </tr>
  <tr>
  <td class="n">default_value</td>
- <td class="t">?</td>
- <td class="d">Value to return if there is no staff.</td>
+ <td class="t">Value</td>
+ <td class="d">to return if there is no staff.</td>
+ </tr>
+ </table>
+ <strong>&nbsp;Returns:</strong>
+ <table class="return">
+ <tr>
+ <th class="n"></th>
+ <th class="t">Type</th>
+ <th>Description</th>
+ </tr>
+ <tr>
+ <td class="n"></td>
+ <td class="t">Average</td>
+ <td class="d">value of the attribute for all staff, or the default value.</td>
  </tr>
  </table>
  </p><p>
@@ -1752,8 +1845,21 @@ to cure them and the fax.<br/><br/>
  </tr>
  <tr>
  <td class="n">disease</td>
- <td class="t">?</td>
- <td class="d">id (string) - name of the disease</td>
+ <td class="t">id</td>
+ <td class="d">(string) - name of the disease</td>
+ </tr>
+ </table>
+ <strong>&nbsp;Returns:</strong>
+ <table class="return">
+ <tr>
+ <th class="n"></th>
+ <th class="t">Type</th>
+ <th>Description</th>
+ </tr>
+ <tr>
+ <td class="n"></td>
+ <td class="t">reputation</td>
+ <td class="d">(int)</td>
  </tr>
  </table>
  </p><p>
@@ -1774,7 +1880,7 @@ to cure them and the fax.<br/><br/>
  <tr>
  <td class="n">disease</td>
  <td class="t">string</td>
- <td class="d"> name of the disease</td>
+ <td class="d">name of the disease</td>
  </tr>
  </table>
  <strong>&nbsp;Returns:</strong>
@@ -1808,12 +1914,25 @@ to cure them and the fax.<br/><br/>
  <tr>
  <td class="n">taskIndex</td>
  <td class="t">integer</td>
- <td class="d"> Number of task</td>
+ <td class="d">Number of task</td>
  </tr>
  <tr>
  <td class="n">taskType</td>
- <td class="t">?</td>
- <td class="d">The handyman task type: repairing, watering, cleaning</td>
+ <td class="t">The</td>
+ <td class="d">handyman task type: repairing, watering, cleaning</td>
+ </tr>
+ </table>
+ <strong>&nbsp;Returns:</strong>
+ <table class="return">
+ <tr>
+ <th class="n"></th>
+ <th class="t">Type</th>
+ <th>Description</th>
+ </tr>
+ <tr>
+ <td class="n"></td>
+ <td class="t">Priority</td>
+ <td class="d">of task</td>
  </tr>
  </table>
  </p><p>
@@ -1848,22 +1967,22 @@ to cure them and the fax.<br/><br/>
  <tr>
  <td class="n">x</td>
  <td class="t">int</td>
- <td class="d"> The X coordinate of the position.</td>
+ <td class="d">The X coordinate of the position.</td>
  </tr>
  <tr>
  <td class="n">y</td>
  <td class="t">int</td>
- <td class="d"> The Y coordinate of the position.</td>
+ <td class="d">The Y coordinate of the position.</td>
  </tr>
  <tr>
  <td class="n">taskType</td>
- <td class="t">?</td>
- <td class="d">Type of the task.</td>
+ <td class="t">Type</td>
+ <td class="d">of the task.</td>
  </tr>
  <tr>
  <td class="n">obj</td>
  <td class="t">Object</td>
- <td class="d"> If specified, the object used for doing the task. Since multiple litter objects may exist at the same tile, the object must be given when cleaning.</td>
+ <td class="d">If specified, the object used for doing the task. Since multiple litter objects may exist at the same tile, the object must be given when cleaning.</td>
  </tr>
  </table>
  </p><p>
@@ -1885,7 +2004,7 @@ may be affected by research progress.<br/><br/>
  <tr>
  <td class="n">name</td>
  <td class="t">string</td>
- <td class="d"> The name (id) of the object to investigate.</td>
+ <td class="d">The name (id) of the object to investigate.</td>
  </tr>
  </table>
  </p><p>
@@ -1927,7 +2046,7 @@ activity with hospital size.<br/><br/>
  <tr>
  <td class="n">is_staffed</td>
  <td class="t">bool</td>
- <td class="d"> Do the desks need to be staffed</td>
+ <td class="d">Do the desks need to be staffed</td>
  </tr>
  </table>
  <strong>&nbsp;Returns:</strong>
@@ -1970,7 +2089,7 @@ Treatment charge should never be less than the starting price if reputation fall
  </p>
  </div>
  <div class="method">
- <h5><a name="_0_1_hospital_1get_wall_tiles">function Hospital:getWallTiles(<span class="p">visible_wall</span>, <span class="p">start_x</span>, <span class="p">start_y</span>, <span class="p">look_distance</span>)</a></h5>
+ <h5><a name="_0_1_hospital_1get_wall_tiles">function Hospital:getWallTiles(<span class="p">visible_wall</span>, <span class="p">start_x</span>, <span class="p">start_y</span>, <span class="p">look_distance?</span>)</a></h5>
  <p>
  Retrieve all wall tiles from a given starting point using Manhattan distance
 or all wall tiles if no distance is specified<br/><br/>
@@ -1983,23 +2102,36 @@ or all wall tiles if no distance is specified<br/><br/>
  </tr>
  <tr>
  <td class="n">visible_wall</td>
- <td class="t">?</td>
- <td class="d">boolean # If true, get visible walls faces only</td>
+ <td class="t">boolean</td>
+ <td class="d"># If true, get visible walls faces only</td>
  </tr>
  <tr>
  <td class="n">start_x</td>
- <td class="t">?</td>
- <td class="d">number # Starting x co-ordinate</td>
+ <td class="t">number</td>
+ <td class="d"># Starting x co-ordinate</td>
  </tr>
  <tr>
  <td class="n">start_y</td>
- <td class="t">?</td>
- <td class="d">number # Starting y co-ordinate</td>
+ <td class="t">number</td>
+ <td class="d"># Starting y co-ordinate</td>
  </tr>
  <tr>
- <td class="n">look_distance</td>
- <td class="t">?</td>
- <td class="d">? number # How many tiles to look from starting point</td>
+ <td class="n">look_distance?</td>
+ <td class="t">number</td>
+ <td class="d"># How many tiles to look from starting point</td>
+ </tr>
+ </table>
+ <strong>&nbsp;Returns:</strong>
+ <table class="return">
+ <tr>
+ <th class="n"></th>
+ <th class="t">Type</th>
+ <th>Description</th>
+ </tr>
+ <tr>
+ <td class="n"></td>
+ <td class="t">table</td>
+ <td class="d">wall_tiles # Found wall tiles from search</td>
  </tr>
  </table>
  </p><p>
@@ -2020,12 +2152,12 @@ or all wall tiles if no distance is specified<br/><br/>
  <tr>
  <td class="n">x</td>
  <td class="t">int</td>
- <td class="d"> X position of the queried tile.</td>
+ <td class="d">X position of the queried tile.</td>
  </tr>
  <tr>
  <td class="n">y</td>
  <td class="t">int</td>
- <td class="d"> Y position of the queried tile.</td>
+ <td class="d">Y position of the queried tile.</td>
  </tr>
  </table>
  <strong>&nbsp;Returns:</strong>
@@ -2097,7 +2229,7 @@ or all wall tiles if no distance is specified<br/><br/>
  <tr>
  <td class="n">is_staffed</td>
  <td class="t">bool</td>
- <td class="d"> Does the desk need to be staffed</td>
+ <td class="d">Does the desk need to be staffed</td>
  </tr>
  </table>
  <strong>&nbsp;Returns:</strong>
@@ -2130,8 +2262,8 @@ or all wall tiles if no distance is specified<br/><br/>
  </tr>
  <tr>
  <td class="n">patient</td>
- <td class="t">?</td>
- <td class="d">The deceased.</td>
+ <td class="t">The</td>
+ <td class="d">deceased.</td>
  </tr>
  </table>
  </p><p>
@@ -2166,12 +2298,12 @@ or all wall tiles if no distance is specified<br/><br/>
  <tr>
  <td class="n">x</td>
  <td class="t">integer</td>
- <td class="d"> The 1-based X coordinate of the tile to test.</td>
+ <td class="d">The 1-based X coordinate of the tile to test.</td>
  </tr>
  <tr>
  <td class="n">y</td>
  <td class="t">integer</td>
- <td class="d"> The 1-based Y coordinate of the tile to test.</td>
+ <td class="d">The 1-based Y coordinate of the tile to test.</td>
  </tr>
  </table>
  </p><p>
@@ -2199,7 +2331,7 @@ or all wall tiles if no distance is specified<br/><br/>
  <tr>
  <td class="n">room_id</td>
  <td class="t">string</td>
- <td class="d"> The name of the room</td>
+ <td class="d">The name of the room</td>
  </tr>
  </table>
  <strong>&nbsp;Returns:</strong>
@@ -2233,7 +2365,7 @@ or all wall tiles if no distance is specified<br/><br/>
  <tr>
  <td class="n">transaction</td>
  <td class="t">table</td>
- <td class="d"> A table containing a string field called `desc`, and
+ <td class="d">A table containing a string field called `desc`, and
 at least one of the following integer fields: `spend`, `receive`.</td>
  </tr>
  </table>
@@ -2254,23 +2386,23 @@ at least one of the following integer fields: `spend`, `receive`.</td>
  </tr>
  <tr>
  <td class="n">left</td>
- <td class="t">?</td>
- <td class="d">number # Left edge of the current view in map screen coordinates.</td>
+ <td class="t">number</td>
+ <td class="d"># Left edge of the current view in map screen coordinates.</td>
  </tr>
  <tr>
  <td class="n">top</td>
- <td class="t">?</td>
- <td class="d">number # Top edge of the current view in map screen coordinates.</td>
+ <td class="t">number</td>
+ <td class="d"># Top edge of the current view in map screen coordinates.</td>
  </tr>
  <tr>
  <td class="n">right</td>
- <td class="t">?</td>
- <td class="d">number # Right edge of the current view in map screen coordinates.</td>
+ <td class="t">number</td>
+ <td class="d"># Right edge of the current view in map screen coordinates.</td>
  </tr>
  <tr>
  <td class="n">bottom</td>
- <td class="t">?</td>
- <td class="d">number # Bottom edge of the current view in map screen coordinates.</td>
+ <td class="t">number</td>
+ <td class="d"># Bottom edge of the current view in map screen coordinates.</td>
  </tr>
  </table>
  </p><p>
@@ -2515,7 +2647,7 @@ the hospital.<br/><br/>
  <tr>
  <td class="n">staff</td>
  <td class="t">Staff</td>
- <td class="d"> Changed staff member subject of notification</td>
+ <td class="d">Changed staff member subject of notification</td>
  </tr>
  </table>
  </p><p>
@@ -2536,12 +2668,12 @@ the hospital.<br/><br/>
  <tr>
  <td class="n">entity</td>
  <td class="t">Entity</td>
- <td class="d"> The entity that was just placed.</td>
+ <td class="d">The entity that was just placed.</td>
  </tr>
  <tr>
  <td class="n">id</td>
  <td class="t">string</td>
- <td class="d"> That entity's id.</td>
+ <td class="d">That entity's id.</td>
  </tr>
  </table>
  </p><p>
@@ -2595,8 +2727,8 @@ the hospital.<br/><br/>
  </tr>
  <tr>
  <td class="n">disease_id</td>
- <td class="t">?</td>
- <td class="d">Disease that was treated.</td>
+ <td class="t">Disease</td>
+ <td class="d">that was treated.</td>
  </tr>
  </table>
  </p><p>
@@ -2658,18 +2790,18 @@ the hospital.<br/><br/>
  <tr>
  <td class="n">amount</td>
  <td class="t">integer</td>
- <td class="d"> The (positive) amount to receive.</td>
+ <td class="d">The (positive) amount to receive.</td>
  </tr>
  <tr>
  <td class="n">reason</td>
  <td class="t">string</td>
- <td class="d"> A string that tells what happened. Should be one of the strings
+ <td class="d">A string that tells what happened. Should be one of the strings
 in _S.transactions.</td>
  </tr>
  <tr>
  <td class="n">changeValue</td>
  <td class="t">integer</td>
- <td class="d"> The (positive) amount the hospital value should be decreased</td>
+ <td class="d">The (positive) amount the hospital value should be decreased</td>
  </tr>
  </table>
  </p><p>
@@ -2720,7 +2852,7 @@ in _S.transactions.</td>
  <tr>
  <td class="n">patient</td>
  <td class="t">Patient</td>
- <td class="d"> The patient that just got treated.</td>
+ <td class="d">The patient that just got treated.</td>
  </tr>
  </table>
  </p><p>
@@ -2742,7 +2874,7 @@ in _S.transactions.</td>
  <tr>
  <td class="n">patient</td>
  <td class="t">Patient</td>
- <td class="d"> The diagnosed patient</td>
+ <td class="d">The diagnosed patient</td>
  </tr>
  </table>
  </p><p>
@@ -2764,7 +2896,7 @@ in _S.transactions.</td>
  <tr>
  <td class="n">patient</td>
  <td class="t">Patient</td>
- <td class="d"> The patient to register</td>
+ <td class="d">The patient to register</td>
  </tr>
  </table>
  </p><p>
@@ -2785,7 +2917,7 @@ in _S.transactions.</td>
  <tr>
  <td class="n">patient</td>
  <td class="t">Patient</td>
- <td class="d"> Patient to remove</td>
+ <td class="d">Patient to remove</td>
  </tr>
  </table>
  </p><p>
@@ -2853,7 +2985,7 @@ Also if a debug patient, they are also removed from the debug list.<br/><br/>
  <tr>
  <td class="n">patient</td>
  <td class="t">Patient</td>
- <td class="d"> Patient to remove.</td>
+ <td class="d">Patient to remove.</td>
  </tr>
  </table>
  </p><p>
@@ -2873,8 +3005,8 @@ Also if a debug patient, they are also removed from the debug list.<br/><br/>
  </tr>
  <tr>
  <td class="n">hole</td>
- <td class="t">table&nbsp;or&nbsp;x&nbsp;or&nbsp;y&nbsp;or&nbsp;wall&nbsp;or&nbsp;optional&nbsp;or&nbsp;object</td>
- <td class="d"> Hole to remove.</td>
+ <td class="t">table{x&nbsp;or&nbsp;y&nbsp;or&nbsp;wall&nbsp;or&nbsp;optional object}</td>
+ <td class="d">Hole to remove.</td>
  </tr>
  </table>
  </p><p>
@@ -2894,13 +3026,13 @@ Also if a debug patient, they are also removed from the debug list.<br/><br/>
  </tr>
  <tr>
  <td class="n">x</td>
- <td class="t">?</td>
- <td class="d">X position of the tile that should not have ratholes.</td>
+ <td class="t">X</td>
+ <td class="d">position of the tile that should not have ratholes.</td>
  </tr>
  <tr>
  <td class="n">y</td>
- <td class="t">?</td>
- <td class="d">Y position of the tile that should not have ratholes.</td>
+ <td class="t">Y</td>
+ <td class="d">position of the tile that should not have ratholes.</td>
  </tr>
  </table>
  </p><p>
@@ -2921,7 +3053,7 @@ Also if a debug patient, they are also removed from the debug list.<br/><br/>
  <tr>
  <td class="n">room</td>
  <td class="t">Room</td>
- <td class="d"> Room being de-activated.</td>
+ <td class="d">Room being de-activated.</td>
  </tr>
  </table>
  </p><p>
@@ -2942,7 +3074,7 @@ Also if a debug patient, they are also removed from the debug list.<br/><br/>
  <tr>
  <td class="n">staff</td>
  <td class="t">Staff</td>
- <td class="d"> Staff member to remove.</td>
+ <td class="d">Staff member to remove.</td>
  </tr>
  </table>
  </p><p>
@@ -2963,8 +3095,8 @@ Also if a debug patient, they are also removed from the debug list.<br/><br/>
  </tr>
  <tr>
  <td class="n">object_category</td>
- <td class="t">?</td>
- <td class="d">Category of the tile object.</td>
+ <td class="t">Category</td>
+ <td class="d">of the tile object.</td>
  </tr>
  </table>
  </p><p>
@@ -2986,17 +3118,17 @@ Also if a debug patient, they are also removed from the debug list.<br/><br/>
  <tr>
  <td class="n">event</td>
  <td class="t">integer</td>
- <td class="d"> One of the ReputationAccount.event_* values</td>
+ <td class="d">One of the ReputationAccount.event_* values</td>
  </tr>
  <tr>
  <td class="n">disease</td>
  <td class="t">Disease</td>
- <td class="d"> The disease the event belongs to, if any</td>
+ <td class="d">The disease the event belongs to, if any</td>
  </tr>
  <tr>
  <td class="n">amount</td>
  <td class="t">integer</td>
- <td class="d"> The event's own signed figure, where it takes one</td>
+ <td class="d">The event's own signed figure, where it takes one</td>
  </tr>
  </table>
  </p><p>
@@ -3053,12 +3185,25 @@ Also if a debug patient, they are also removed from the debug list.<br/><br/>
  <tr>
  <td class="n">handyman</td>
  <td class="t">object</td>
- <td class="d"> handyman instance for which we want to find a task.</td>
+ <td class="d">handyman instance for which we want to find a task.</td>
  </tr>
  <tr>
  <td class="n">task_type</td>
  <td class="t">string</td>
- <td class="d"> handyman task type: repairing, watering, cleaning.</td>
+ <td class="d">handyman task type: repairing, watering, cleaning.</td>
+ </tr>
+ </table>
+ <strong>&nbsp;Returns:</strong>
+ <table class="return">
+ <tr>
+ <th class="n"></th>
+ <th class="t">Type</th>
+ <th>Description</th>
+ </tr>
+ <tr>
+ <td class="n"></td>
+ <td class="t">index</td>
+ <td class="d">(int) index of the found task.</td>
  </tr>
  </table>
  </p><p>
@@ -3079,7 +3224,7 @@ Also if a debug patient, they are also removed from the debug list.<br/><br/>
  <tr>
  <td class="n">patient</td>
  <td class="t">patient</td>
- <td class="d"> The patient buying the soda.</td>
+ <td class="d">The patient buying the soda.</td>
  </tr>
  </table>
  </p><p>
@@ -3100,7 +3245,7 @@ Also if a debug patient, they are also removed from the debug list.<br/><br/>
  <tr>
  <td class="n">campaign_data</td>
  <td class="t">table</td>
- <td class="d"> Hospital campaign data</td>
+ <td class="d">Hospital campaign data</td>
  </tr>
  </table>
  </p><p>
@@ -3157,7 +3302,7 @@ Also if a debug patient, they are also removed from the debug list.<br/><br/>
  <tr>
  <td class="n">hole</td>
  <td class="t">table&nbsp;or&nbsp;optional</td>
- <td class="d"> The hole to emerge from; a random existing rathole is used when omitted.</td>
+ <td class="d">The hole to emerge from; a random existing rathole is used when omitted.</td>
  </tr>
  </table>
  <strong>&nbsp;Returns:</strong>
@@ -3191,18 +3336,18 @@ Also if a debug patient, they are also removed from the debug list.<br/><br/>
  <tr>
  <td class="n">amount</td>
  <td class="t">integer</td>
- <td class="d"> The (positive) amount to spend.</td>
+ <td class="d">The (positive) amount to spend.</td>
  </tr>
  <tr>
  <td class="n">reason</td>
  <td class="t">string</td>
- <td class="d"> A string that shows what happened. Should be one of the strings
+ <td class="d">A string that shows what happened. Should be one of the strings
 in _S.transactions.</td>
  </tr>
  <tr>
  <td class="n">changeValue</td>
  <td class="t">integer</td>
- <td class="d"> The (positive) amount the hospital value should be increased</td>
+ <td class="d">The (positive) amount the hospital value should be increased</td>
  </tr>
  </table>
  </p><p>
@@ -3252,7 +3397,7 @@ in _S.transactions.</td>
  <tr>
  <td class="n">handyman</td>
  <td class="t">object</td>
- <td class="d"> target handyman</td>
+ <td class="d">target handyman</td>
  </tr>
  </table>
  </p><p>
@@ -3272,8 +3417,8 @@ in _S.transactions.</td>
  </tr>
  <tr>
  <td class="n">patient</td>
- <td class="t">?</td>
- <td class="d">Patient that was cured.</td>
+ <td class="t">Patient</td>
+ <td class="d">that was cured.</td>
  </tr>
  </table>
  </p><p>
@@ -3293,13 +3438,13 @@ in _S.transactions.</td>
  </tr>
  <tr>
  <td class="n">patient</td>
- <td class="t">?</td>
- <td class="d">Patient that was not cured.</td>
+ <td class="t">Patient</td>
+ <td class="d">that was not cured.</td>
  </tr>
  <tr>
  <td class="n">reason</td>
  <td class="t">string</td>
- <td class="d"> the reason why the patient is not cured. -"kicked": Patient goes home early (manually sent, no treatment room, etc). -"over_priced": Patient considers the price too high.</td>
+ <td class="d">the reason why the patient is not cured. -"kicked": Patient goes home early (manually sent, no treatment room, etc). -"over_priced": Patient considers the price too high.</td>
  </tr>
  </table>
  </p><p>

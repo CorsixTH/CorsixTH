@@ -81,7 +81,7 @@
  (inherited from <a href="_0_1_tree_node.html">TreeNode</a>)
  </li>
  <li class="self">
- <a href="_0_1_file_tree_node.html#_0_1_file_tree_node_1get_most_recently_modified_child_file">getMostRecentlyModifiedChildFile</a>(<span class="p">file_name_filter</span>)
+ <a href="_0_1_file_tree_node.html#_0_1_file_tree_node_1get_most_recently_modified_child_file">getMostRecentlyModifiedChildFile</a>(<span class="p">file_name_filter?</span>)
  </li>
  <li class="inherited">
  <a href="_0_1_tree_node.html#_0_1_tree_node_1get_next_visible">getNextVisible</a>()
@@ -329,7 +329,7 @@
  </p>
  </div>
  <div class="method">
- <h5><a name="_0_1_file_tree_node_1get_most_recently_modified_child_file">function FileTreeNode:getMostRecentlyModifiedChildFile(<span class="p">file_name_filter</span>)</a></h5>
+ <h5><a name="_0_1_file_tree_node_1get_most_recently_modified_child_file">function FileTreeNode:getMostRecentlyModifiedChildFile(<span class="p">file_name_filter?</span>)</a></h5>
  <p>
  <strong>Parameters:</strong>
  <table class="params">
@@ -339,9 +339,22 @@
  <th>Description</th>
  </tr>
  <tr>
- <td class="n">file_name_filter</td>
- <td class="t">?</td>
- <td class="d">? string # Optional file name to check against</td>
+ <td class="n">file_name_filter?</td>
+ <td class="t">string</td>
+ <td class="d"># Optional file name to check against</td>
+ </tr>
+ </table>
+ <strong>&nbsp;Returns:</strong>
+ <table class="return">
+ <tr>
+ <th class="n"></th>
+ <th class="t">Type</th>
+ <th>Description</th>
+ </tr>
+ <tr>
+ <td class="n"></td>
+ <td class="t">FileTreeNode?</td>
+ <td class="d">root_child # nil if no child file is found otherwise return the FileTreedNode for mostly recently modified child file.</td>
  </tr>
  </table>
  </p><p>
@@ -396,13 +409,13 @@ in this tree. Override for desired behaviour.<br/><br/>
  </tr>
  <tr>
  <td class="n">sort_by</td>
- <td class="t">?</td>
- <td class="d">What to sort by. Either "name" or "date".</td>
+ <td class="t">What</td>
+ <td class="d">to sort by. Either "name" or "date".</td>
  </tr>
  <tr>
  <td class="n">order</td>
- <td class="t">?</td>
- <td class="d">If the ordering should be "ascending" or "descending".</td>
+ <td class="t">If</td>
+ <td class="d">the ordering should be "ascending" or "descending".</td>
  </tr>
  </table>
  </p><p>

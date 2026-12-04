@@ -33,11 +33,11 @@
  <h4>Method Index</h4>
  <ul>
  <li class="inherited">
- <a href="_0_1_window.html#_0_1_window_1add_bevel_panel">addBevelPanel</a>(<span class="p">x</span>, <span class="p">y</span>, <span class="p">w</span>, <span class="p">h</span>, <span class="p">colour</span>, <span class="p">highlight_colour</span>, <span class="p">shadow_colour</span>, <span class="p">disabled_colour</span>, <span class="p">lowered_colour</span>, <span class="p">apply_ui_scale</span>)
+ <a href="_0_1_window.html#_0_1_window_1add_bevel_panel">addBevelPanel</a>(<span class="p">x</span>, <span class="p">y</span>, <span class="p">w</span>, <span class="p">h</span>, <span class="p">colour?</span>, <span class="p">highlight_colour?</span>, <span class="p">shadow_colour?</span>, <span class="p">disabled_colour?</span>, <span class="p">lowered_colour?</span>, <span class="p">apply_ui_scale?</span>)
  (inherited from <a href="_0_1_window.html">Window</a>)
  </li>
  <li class="inherited">
- <a href="_0_1_window.html#_0_1_window_1add_colour_panel">addColourPanel</a>(<span class="p">x</span>, <span class="p">y</span>, <span class="p">w</span>, <span class="p">h</span>, <span class="p">r</span>, <span class="p">g</span>, <span class="p">b</span>, <span class="p">apply_ui_scale</span>)
+ <a href="_0_1_window.html#_0_1_window_1add_colour_panel">addColourPanel</a>(<span class="p">x</span>, <span class="p">y</span>, <span class="p">w</span>, <span class="p">h</span>, <span class="p">r</span>, <span class="p">g</span>, <span class="p">b</span>, <span class="p">apply_ui_scale?</span>)
  (inherited from <a href="_0_1_window.html">Window</a>)
  </li>
  <li class="inherited">
@@ -210,7 +210,7 @@
  (inherited from <a href="_0_1_window.html">Window</a>)
  </li>
  <li class="inherited">
- <a href="_0_1_window.html#_0_1_window_1set_size">setSize</a>(<span class="p">width</span>, <span class="p">height</span>, <span class="p">apply_ui_scale</span>)
+ <a href="_0_1_window.html#_0_1_window_1set_size">setSize</a>(<span class="p">width</span>, <span class="p">height</span>, <span class="p">apply_ui_scale?</span>)
  (inherited from <a href="_0_1_window.html">Window</a>)
  </li>
  <li class="inherited">
@@ -346,28 +346,28 @@
  </tr>
  <tr>
  <td class="n">ui</td>
- <td class="t">?</td>
- <td class="d">The UI</td>
+ <td class="t">The</td>
+ <td class="d">UI</td>
  </tr>
  <tr>
  <td class="n">must_pause</td>
  <td class="t">boolean</td>
- <td class="d"> set whether this dialog should pause the game</td>
+ <td class="d">set whether this dialog should pause the game</td>
  </tr>
  <tr>
  <td class="n">text</td>
  <td class="t">string</td>
- <td class="d"> message to show</td>
+ <td class="d">message to show</td>
  </tr>
  <tr>
  <td class="n">callback_ok</td>
  <td class="t">function</td>
- <td class="d"> what to do on yes/ok</td>
+ <td class="d">what to do on yes/ok</td>
  </tr>
  <tr>
  <td class="n">callback_cancel</td>
  <td class="t">function</td>
- <td class="d"> what to do on no/cancel/close</td>
+ <td class="d">what to do on no/cancel/close</td>
  </tr>
  </table>
  </p><p>
@@ -419,8 +419,8 @@
  </tr>
  <tr>
  <td class="n">confirmed</td>
- <td class="t">boolean&nbsp;or&nbsp;or&nbsp;or&nbsp;nil</td>
- <td class="d"> whether to call the confirm callback (true) or cancel callback (false/nil)</td>
+ <td class="t">boolean or nil</td>
+ <td class="d">whether to call the confirm callback (true) or cancel callback (false/nil)</td>
  </tr>
  </table>
  </p><p>

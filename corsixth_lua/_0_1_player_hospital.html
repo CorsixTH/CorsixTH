@@ -79,7 +79,7 @@
  (inherited from <a href="_0_1_hospital.html">Hospital</a>)
  </li>
  <li class="inherited">
- <a href="_0_1_hospital.html#_0_1_hospital_1__get_wall_tiles_without_rathole">_getWallTilesWithoutRathole</a>(<span class="p">visible_only</span>, <span class="p">start_x</span>, <span class="p">start_y</span>, <span class="p">look_distance</span>)
+ <a href="_0_1_hospital.html#_0_1_hospital_1__get_wall_tiles_without_rathole">_getWallTilesWithoutRathole</a>(<span class="p">visible_only</span>, <span class="p">start_x</span>, <span class="p">start_y</span>, <span class="p">look_distance?</span>)
  (inherited from <a href="_0_1_hospital.html">Hospital</a>)
  </li>
  <li class="inherited">
@@ -336,7 +336,7 @@
  (inherited from <a href="_0_1_hospital.html">Hospital</a>)
  </li>
  <li class="inherited">
- <a href="_0_1_hospital.html#_0_1_hospital_1get_wall_tiles">getWallTiles</a>(<span class="p">visible_wall</span>, <span class="p">start_x</span>, <span class="p">start_y</span>, <span class="p">look_distance</span>)
+ <a href="_0_1_hospital.html#_0_1_hospital_1get_wall_tiles">getWallTiles</a>(<span class="p">visible_wall</span>, <span class="p">start_x</span>, <span class="p">start_y</span>, <span class="p">look_distance?</span>)
  (inherited from <a href="_0_1_hospital.html">Hospital</a>)
  </li>
  <li class="inherited">
@@ -994,7 +994,7 @@ The same message cannot be given twice per month<br/><br/>
  <tr>
  <td class="n">regular</td>
  <td class="t">bool</td>
- <td class="d"> If the regular advice should be given this time, alongside the priority advice</td>
+ <td class="d">If the regular advice should be given this time, alongside the priority advice</td>
  </tr>
  </table>
  </p><p>
@@ -1060,8 +1060,8 @@ The same message cannot be given twice per month<br/><br/>
  </tr>
  <tr>
  <td class="n">broken_heat</td>
- <td class="t">0&nbsp;or&nbsp;or&nbsp;or&nbsp;1</td>
- <td class="d"> Boiler output due to being broken.</td>
+ <td class="t">0 or 1</td>
+ <td class="d">Boiler output due to being broken.</td>
  </tr>
  </table>
  </p><p>
@@ -1123,7 +1123,7 @@ Each piece of advice is only given once per month<br/><br/>
  <tr>
  <td class="n">placed</td>
  <td class="t">bool</td>
- <td class="d"> If a plant was placed</td>
+ <td class="d">If a plant was placed</td>
  </tr>
  </table>
  </p><p>
@@ -1144,14 +1144,14 @@ Each piece of advice is only given once per month<br/><br/>
  </tr>
  <tr>
  <td class="n">judgment</td>
- <td class="t">string&nbsp;or&nbsp;under&nbsp;or&nbsp;over&nbsp;or&nbsp;fair</td>
- <td class="d"> The judgment of the price,
+ <td class="t">string - under&nbsp;or&nbsp;over&nbsp;or&nbsp;fair</td>
+ <td class="d">The judgment of the price,
 from Hospital:computePriceLevelImpact</td>
  </tr>
  <tr>
  <td class="n">name</td>
  <td class="t">string</td>
- <td class="d"> The name of the casebook entry of the diagnosis or disease</td>
+ <td class="d">The name of the casebook entry of the diagnosis or disease</td>
  </tr>
  </table>
  </p><p>
@@ -1198,8 +1198,8 @@ from Hospital:computePriceLevelImpact</td>
  </tr>
  <tr>
  <td class="n">room</td>
- <td class="t">?</td>
- <td class="d">The room of the machine</td>
+ <td class="t">The</td>
+ <td class="d">room of the machine</td>
  </tr>
  </table>
  </p><p>
@@ -1221,7 +1221,7 @@ from Hospital:computePriceLevelImpact</td>
  <tr>
  <td class="n">staff</td>
  <td class="t">table</td>
- <td class="d"> The staff member</td>
+ <td class="d">The staff member</td>
  </tr>
  </table>
  </p><p>
@@ -1243,12 +1243,12 @@ from Hospital:computePriceLevelImpact</td>
  <tr>
  <td class="n">current_month</td>
  <td class="t">int</td>
- <td class="d"> Month of the year.</td>
+ <td class="d">Month of the year.</td>
  </tr>
  <tr>
  <td class="n">current_year</td>
  <td class="t">int</td>
- <td class="d"> Current game year.</td>
+ <td class="d">Current game year.</td>
  </tr>
  </table>
  </p><p>
@@ -1284,19 +1284,19 @@ from Hospital:computePriceLevelImpact</td>
  </tr>
  <tr>
  <td class="n">msgs</td>
- <td class="t">array&nbsp;or&nbsp;of&nbsp;or&nbsp;string</td>
- <td class="d"> Messages to select from.</td>
+ <td class="t">array of string</td>
+ <td class="d">Messages to select from.</td>
  </tr>
  <tr>
  <td class="n">rnd_frac</td>
- <td class="t">optional&nbsp;or&nbsp;float&nbsp;or&nbsp;in&nbsp;or&nbsp;range&nbsp;or&nbsp;0&nbsp;or&nbsp;1</td>
- <td class="d"> Fraction of times that the
+ <td class="t">optional float in range (0&nbsp;or&nbsp;1]</td>
+ <td class="d">Fraction of times that the
 call actually says something.</td>
  </tr>
  <tr>
  <td class="n">stay_up</td>
  <td class="t">bool</td>
- <td class="d"> If true, let the adviser remain visible afterwards.</td>
+ <td class="d">If true, let the adviser remain visible afterwards.</td>
  </tr>
  </table>
  <strong>&nbsp;Returns:</strong>
@@ -1420,12 +1420,12 @@ call actually says something.</td>
  <tr>
  <td class="n">amount</td>
  <td class="t">num</td>
- <td class="d"> the requested raise increase</td>
+ <td class="d">the requested raise increase</td>
  </tr>
  <tr>
  <td class="n">staff</td>
  <td class="t">table</td>
- <td class="d"> the staff member</td>
+ <td class="d">the staff member</td>
  </tr>
  </table>
  </p><p>
@@ -1576,7 +1576,7 @@ call actually says something.</td>
  <tr>
  <td class="n">humanoid</td>
  <td class="t">table</td>
- <td class="d"> The humanoid</td>
+ <td class="d">The humanoid</td>
  </tr>
  </table>
  </p><p>
@@ -1598,7 +1598,7 @@ call actually says something.</td>
  <tr>
  <td class="n">entity</td>
  <td class="t">Entity</td>
- <td class="d"> Gates to hell.</td>
+ <td class="d">Gates to hell.</td>
  </tr>
  </table>
  </p><p>
@@ -1620,7 +1620,7 @@ call actually says something.</td>
  <tr>
  <td class="n">stage</td>
  <td class="t">string</td>
- <td class="d"> Stage of the active earthquake. This must be one of the following,
+ <td class="d">Stage of the active earthquake. This must be one of the following,
 "warning_start", "main_start", "end", "pause", "small_damage", "large damage", "sound"</td>
  </tr>
  </table>

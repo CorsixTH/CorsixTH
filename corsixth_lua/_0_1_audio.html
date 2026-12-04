@@ -313,23 +313,23 @@ for this game's different speeds, indexed as follows:
  <tr>
  <td class="n">sounds</td>
  <td class="t">string</td>
- <td class="d"> A name pattern for the sequence of related sounds to be played for example: LAVA00*.wav</td>
+ <td class="d">A name pattern for the sequence of related sounds to be played for example: LAVA00*.wav</td>
  </tr>
  <tr>
  <td class="n">entity</td>
- <td class="t">?</td>
- <td class="d">: Where the sounds will be played at, the player won't hear the sounds being played at the entity
+ <td class="t">:</td>
+ <td class="d">Where the sounds will be played at, the player won't hear the sounds being played at the entity
 when it isn't in their view.</td>
  </tr>
  <tr>
  <td class="n">silences</td>
- <td class="t">integer&nbsp;or&nbsp;array</td>
- <td class="d"> the different pause durations to be used between the played sounds.</td>
+ <td class="t">integer array</td>
+ <td class="d">the different pause durations to be used between the played sounds.</td>
  </tr>
  <tr>
  <td class="n">silences_pointer</td>
  <td class="t">integer</td>
- <td class="d"> the index for the pause duration which should be used after this call's sound has been played.
+ <td class="d">the index for the pause duration which should be used after this call's sound has been played.
 --</td>
  </tr>
  </table>
@@ -421,7 +421,7 @@ when it isn't in their view.</td>
  <tr>
  <td class="n">sound</td>
  <td class="t">table</td>
- <td class="d"> The `sound` table returned by `Audio:playSound`.</td>
+ <td class="d">The `sound` table returned by `Audio:playSound`.</td>
  </tr>
  </table>
  </p><p>
@@ -495,8 +495,8 @@ when it isn't in their view.</td>
  </tr>
  <tr>
  <td class="n">index</td>
- <td class="t">?</td>
- <td class="d">Index of the track to play in the playlist.</td>
+ <td class="t">Index</td>
+ <td class="d">of the track to play in the playlist.</td>
  </tr>
  </table>
  </p><p>
@@ -520,28 +520,28 @@ for this game's different speeds, indexed as follows:
  <tr>
  <td class="n">names</td>
  <td class="t">string</td>
- <td class="d"> A name pattern for the sequence of related sounds to be played for example: LAVA00*.wav</td>
+ <td class="d">A name pattern for the sequence of related sounds to be played for example: LAVA00*.wav</td>
  </tr>
  <tr>
  <td class="n">entity</td>
- <td class="t">?</td>
- <td class="d">: Where the sounds will be played at, the player won't hear the sounds being played at the entity
+ <td class="t">:</td>
+ <td class="d">Where the sounds will be played at, the player won't hear the sounds being played at the entity
 when it isn't in their view.</td>
  </tr>
  <tr>
  <td class="n">min_silence_lengths</td>
- <td class="t">integer&nbsp;or&nbsp;array</td>
- <td class="d"> The desired minimum silence lengths for this game's different speeds.</td>
+ <td class="t">integer array</td>
+ <td class="d">The desired minimum silence lengths for this game's different speeds.</td>
  </tr>
  <tr>
  <td class="n">max_silence_lengths</td>
- <td class="t">integer&nbsp;or&nbsp;array</td>
- <td class="d"> The desired maximum silence lengths for this game's different speeds.</td>
+ <td class="t">integer array</td>
+ <td class="d">The desired maximum silence lengths for this game's different speeds.</td>
  </tr>
  <tr>
  <td class="n">num_silences</td>
  <td class="t">integer</td>
- <td class="d"> How many different silence lengths should be used, this can be a nil parameter.
+ <td class="d">How many different silence lengths should be used, this can be a nil parameter.
 --</td>
  </tr>
  </table>
@@ -603,42 +603,42 @@ not be used outside of the Audio class.<br/><br/>
  <tr>
  <td class="n">name</td>
  <td class="t">string</td>
- <td class="d"> The name of the sound to be played. Can include wildcards (*).</td>
+ <td class="d">The name of the sound to be played. Can include wildcards (*).</td>
  </tr>
  <tr>
  <td class="n">where</td>
- <td class="t">Entity</td>
- <td class="d"> The entity that is the source of the sound, or nil if the audio is not positional.</td>
+ <td class="t">Entity?</td>
+ <td class="d">The entity that is the source of the sound, or nil if the audio is not positional.</td>
  </tr>
  <tr>
  <td class="n">is_announcement</td>
  <td class="t">boolean</td>
- <td class="d"> Whether the sound is an announcement (affects volume).</td>
+ <td class="d">Whether the sound is an announcement (affects volume).</td>
  </tr>
  <tr>
  <td class="n">played_callback</td>
- <td class="t">function</td>
- <td class="d"> A function to be called when the sound has finished playing. Can be nil.</td>
+ <td class="t">function?</td>
+ <td class="d">A function to be called when the sound has finished playing. Can be nil.</td>
  </tr>
  <tr>
  <td class="n">played_callback_delay</td>
- <td class="t">integer</td>
- <td class="d"> An optional delay in milliseconds before the played_callback is called.</td>
+ <td class="t">integer?</td>
+ <td class="d">An optional delay in milliseconds before the played_callback is called.</td>
  </tr>
  <tr>
  <td class="n">loops</td>
- <td class="t">integer</td>
- <td class="d"> Number of times to play the audio. -1 for infinite.</td>
+ <td class="t">integer?</td>
+ <td class="d">Number of times to play the audio. -1 for infinite.</td>
  </tr>
  <tr>
  <td class="n">volume</td>
- <td class="t">number</td>
- <td class="d"> The volume to play it at, instead of the sound or announcement volume setting (1 is as recorded, more is louder).</td>
+ <td class="t">number?</td>
+ <td class="d">The volume to play it at, instead of the sound or announcement volume setting (1 is as recorded, more is louder).</td>
  </tr>
  <tr>
  <td class="n">pitch</td>
- <td class="t">number</td>
- <td class="d"> The frequency ratio to play it at: 1 (the default) as recorded, more is higher and faster, less is lower and slower.</td>
+ <td class="t">number?</td>
+ <td class="d">The frequency ratio to play it at: 1 (the default) as recorded, more is higher and faster, less is lower and slower.</td>
  </tr>
  </table>
  <strong>&nbsp;Returns:</strong>
@@ -733,7 +733,7 @@ not be used outside of the Audio class.<br/><br/>
  <tr>
  <td class="n">name</td>
  <td class="t">string</td>
- <td class="d"> Filename containing wildcard character to resolve</td>
+ <td class="d">Filename containing wildcard character to resolve</td>
  </tr>
  </table>
  </p><p>
@@ -821,8 +821,8 @@ not be used outside of the Audio class.<br/><br/>
  </tr>
  <tr>
  <td class="n">sound</td>
- <td class="t">?</td>
- <td class="d">The sound to look for, either a string (name) or a
+ <td class="t">The</td>
+ <td class="d">sound to look for, either a string (name) or a
 number (position in the list of sounds)</td>
  </tr>
  </table>
@@ -854,7 +854,7 @@ be called for the stopped sound.<br/><br/>
  <tr>
  <td class="n">sound</td>
  <td class="t">table</td>
- <td class="d"> The `sound` table returned by `Audio:playSound`.</td>
+ <td class="d">The `sound` table returned by `Audio:playSound`.</td>
  </tr>
  </table>
  </p><p>
@@ -881,7 +881,7 @@ be called for the stopped sound.<br/><br/>
  <tr>
  <td class="n">sound</td>
  <td class="t">table</td>
- <td class="d"> The `sound` table returned by `Audio:playSound`.</td>
+ <td class="d">The `sound` table returned by `Audio:playSound`.</td>
  </tr>
  </table>
  </p><p>

@@ -108,13 +108,13 @@ the other Lua code.</h3>
  <a href="_0_1_graphics.html#_0_1_graphics_1load_menu_font">loadMenuFont</a>()
  </li>
  <li class="self">
- <a href="_0_1_graphics.html#_0_1_graphics_1load_p_n_g">loadPNG</a>(<span class="p">name</span>, <span class="p">width</span>, <span class="p">height</span>, <span class="p">dir</span>, <span class="p">flags</span>)
+ <a href="_0_1_graphics.html#_0_1_graphics_1load_p_n_g">loadPNG</a>(<span class="p">name</span>, <span class="p">width?</span>, <span class="p">height?</span>, <span class="p">dir?</span>, <span class="p">flags?</span>)
  </li>
  <li class="self">
  <a href="_0_1_graphics.html#_0_1_graphics_1load_palette">loadPalette</a>(<span class="p">_</span>, <span class="p">name</span>)
  </li>
  <li class="self">
- <a href="_0_1_graphics.html#_0_1_graphics_1load_raw">loadRaw</a>(<span class="p">name</span>, <span class="p">width</span>, <span class="p">height</span>, <span class="p">dir</span>, <span class="p">_paldir</span>, <span class="p">pal</span>, <span class="p">_transparent_255</span>, <span class="p">flags</span>)
+ <a href="_0_1_graphics.html#_0_1_graphics_1load_raw">loadRaw</a>(<span class="p">name</span>, <span class="p">width?</span>, <span class="p">height?</span>, <span class="p">dir?</span>, <span class="p">_paldir?</span>, <span class="p">pal?</span>, <span class="p">_transparent_255?</span>, <span class="p">flags?</span>)
  </li>
  <li class="self">
  <a href="_0_1_graphics.html#_0_1_graphics_1load_sprite_table">loadSpriteTable</a>(<span class="p">dir</span>, <span class="p">name</span>, <span class="p">complex</span>, <span class="p">palette</span>)
@@ -240,22 +240,35 @@ the other Lua code.</h3>
  <tr>
  <td class="n">dir</td>
  <td class="t">string</td>
- <td class="d"> The directory of the palette relative to the HOSPITAL directory</td>
+ <td class="d">The directory of the palette relative to the HOSPITAL directory</td>
  </tr>
  <tr>
  <td class="n">name</td>
  <td class="t">string</td>
- <td class="d"> The name of the palette file</td>
+ <td class="d">The name of the palette file</td>
  </tr>
  <tr>
  <td class="n">transparent_255</td>
  <td class="t">boolean</td>
- <td class="d"> Whether the 255th entry in the palette should be transparent</td>
+ <td class="d">Whether the 255th entry in the palette should be transparent</td>
  </tr>
  <tr>
  <td class="n">pal8bit</td>
  <td class="t">?</td>
  <td class="d">?</td>
+ </tr>
+ </table>
+ <strong>&nbsp;Returns:</strong>
+ <table class="return">
+ <tr>
+ <th class="n"></th>
+ <th class="t">Type</th>
+ <th>Description</th>
+ </tr>
+ <tr>
+ <td class="n"></td>
+ <td class="t">string,</td>
+ <td class="d">string # The palette and a string representing the palette converted to greyscale</td>
  </tr>
  </table>
  </p><p>
@@ -317,17 +330,17 @@ size.<br/><br/>
  <tr>
  <td class="n">name</td>
  <td class="t">string</td>
- <td class="d"> The name of the font from the language file. Always 'unicode'.</td>
+ <td class="d">The name of the font from the language file. Always 'unicode'.</td>
  </tr>
  <tr>
  <td class="n">sprite_table</td>
  <td class="t">userdata</td>
- <td class="d"> The sprite table of the font this font is replacing. Used for default colour and metrics.</td>
+ <td class="d">The sprite table of the font this font is replacing. Used for default colour and metrics.</td>
  </tr>
  <tr>
  <td class="n">font_options</td>
  <td class="t">table</td>
- <td class="d"> A table with font options.</td>
+ <td class="d">A table with font options.</td>
  </tr>
  </table>
  </p><p>
@@ -383,7 +396,7 @@ credited to the balance. Original banknote art; only its palette differs.<br/><b
  <tr>
  <td class="n">insurance</td>
  <td class="t">boolean</td>
- <td class="d"> Whether the payment went through insurance</td>
+ <td class="d">Whether the payment went through insurance</td>
  </tr>
  </table>
  <strong>&nbsp;Returns:</strong>
@@ -556,12 +569,12 @@ size.<br/><br/>
  <tr>
  <td class="n">sprite_table</td>
  <td class="t">userdata</td>
- <td class="d"> The sprite table of the font this font is replacing. Used for default colour and metrics.</td>
+ <td class="d">The sprite table of the font this font is replacing. Used for default colour and metrics.</td>
  </tr>
  <tr>
  <td class="n">font_options</td>
  <td class="t">table</td>
- <td class="d"> A table with font options.</td>
+ <td class="d">A table with font options.</td>
  </tr>
  <tr>
  <td class="n">y_sep</td>
@@ -620,27 +633,27 @@ size.<br/><br/>
  <tr>
  <td class="n">dir</td>
  <td class="t">string</td>
- <td class="d"> The directory of the sprite table relative to the HOSPITAL directory.</td>
+ <td class="d">The directory of the sprite table relative to the HOSPITAL directory.</td>
  </tr>
  <tr>
  <td class="n">name</td>
  <td class="t">string</td>
- <td class="d"> The name of the sprite table file without the .dat extension.</td>
+ <td class="d">The name of the sprite table file without the .dat extension.</td>
  </tr>
  <tr>
  <td class="n">complex</td>
  <td class="t">boolean</td>
- <td class="d"> Whether the sprite table is complex or not.</td>
+ <td class="d">Whether the sprite table is complex or not.</td>
  </tr>
  <tr>
  <td class="n">palette</td>
  <td class="t">string</td>
- <td class="d"> The name of the palette file. If nil, the default palette will be used.</td>
+ <td class="d">The name of the palette file. If nil, the default palette will be used.</td>
  </tr>
  <tr>
  <td class="n">font_options</td>
  <td class="t">table</td>
- <td class="d"> A table with font options:</td>
+ <td class="d">A table with font options:</td>
  </tr>
  </table>
  </p><p>
@@ -721,32 +734,32 @@ size.<br/><br/>
  <tr>
  <td class="n">name</td>
  <td class="t">string</td>
- <td class="d"> The name of the font from the language file. Always `unicode`.</td>
+ <td class="d">The name of the font from the language file. Always `unicode`.</td>
  </tr>
  <tr>
  <td class="n">sprite_table</td>
  <td class="t">userdata</td>
- <td class="d"> The sprite table of the font this font is replacing. Used for default colour and metrics.</td>
+ <td class="d">The sprite table of the font this font is replacing. Used for default colour and metrics.</td>
  </tr>
  <tr>
  <td class="n">font_options</td>
  <td class="t">table</td>
- <td class="d"> A table with font options.</td>
+ <td class="d">A table with font options.</td>
  </tr>
  <tr>
  <td class="n">y_sep</td>
  <td class="t">integer</td>
- <td class="d"> **Deprecated**: use `font_options.y_sep` instead.</td>
+ <td class="d">**Deprecated**: use `font_options.y_sep` instead.</td>
  </tr>
  <tr>
  <td class="n">ttf_color</td>
  <td class="t">table</td>
- <td class="d"> **Deprecated**: use `font_options.ttf_color` instead.</td>
+ <td class="d">**Deprecated**: use `font_options.ttf_color` instead.</td>
  </tr>
  <tr>
  <td class="n">force_bitmap</td>
  <td class="t">boolean</td>
- <td class="d"> **Deprecated**: use `font_options.force_bitmap` instead.</td>
+ <td class="d">**Deprecated**: use `font_options.force_bitmap` instead.</td>
  </tr>
  </table>
  </p><p>
@@ -781,7 +794,7 @@ size.<br/><br/>
  </p>
  </div>
  <div class="method">
- <h5><a name="_0_1_graphics_1load_p_n_g">function Graphics:loadPNG(<span class="p">name</span>, <span class="p">width</span>, <span class="p">height</span>, <span class="p">dir</span>, <span class="p">flags</span>)</a></h5>
+ <h5><a name="_0_1_graphics_1load_p_n_g">function Graphics:loadPNG(<span class="p">name</span>, <span class="p">width?</span>, <span class="p">height?</span>, <span class="p">dir?</span>, <span class="p">flags?</span>)</a></h5>
  <p>
  Load a bitmap from a png file<br/><br/>
  <strong>Parameters:</strong>
@@ -794,27 +807,27 @@ size.<br/><br/>
  <tr>
  <td class="n">name</td>
  <td class="t">string</td>
- <td class="d"> The file name of the png without the .png extension</td>
+ <td class="d">The file name of the png without the .png extension</td>
  </tr>
  <tr>
- <td class="n">width</td>
- <td class="t">?</td>
- <td class="d">? (integer) The width of the bitmap. Defaults to 640</td>
+ <td class="n">width?</td>
+ <td class="t">integer</td>
+ <td class="d">The width of the bitmap. Defaults to 640</td>
  </tr>
  <tr>
- <td class="n">height</td>
- <td class="t">?</td>
- <td class="d">? (integer) The height of the bitmap. Defaults to 480</td>
+ <td class="n">height?</td>
+ <td class="t">integer</td>
+ <td class="d">The height of the bitmap. Defaults to 480</td>
  </tr>
  <tr>
- <td class="n">dir</td>
- <td class="t">?</td>
- <td class="d">? (string) The directory of the bitmap. Defaults to Bitmap</td>
+ <td class="n">dir?</td>
+ <td class="t">string</td>
+ <td class="d">The directory of the bitmap. Defaults to Bitmap</td>
  </tr>
  <tr>
- <td class="n">flags</td>
- <td class="t">?</td>
- <td class="d">? (table) Additional flags for loading the bitmap</td>
+ <td class="n">flags?</td>
+ <td class="t">table</td>
+ <td class="d">Additional flags for loading the bitmap</td>
  </tr>
  </table>
  </p><p>
@@ -848,7 +861,7 @@ size.<br/><br/>
  </p>
  </div>
  <div class="method">
- <h5><a name="_0_1_graphics_1load_raw">function Graphics:loadRaw(<span class="p">name</span>, <span class="p">width</span>, <span class="p">height</span>, <span class="p">dir</span>, <span class="p">_paldir</span>, <span class="p">pal</span>, <span class="p">_transparent_255</span>, <span class="p">flags</span>)</a></h5>
+ <h5><a name="_0_1_graphics_1load_raw">function Graphics:loadRaw(<span class="p">name</span>, <span class="p">width?</span>, <span class="p">height?</span>, <span class="p">dir?</span>, <span class="p">_paldir?</span>, <span class="p">pal?</span>, <span class="p">_transparent_255?</span>, <span class="p">flags?</span>)</a></h5>
  <p>
  Load a bitmap from a dat file and palette<br/><br/>
  <strong>Parameters:</strong>
@@ -861,42 +874,42 @@ size.<br/><br/>
  <tr>
  <td class="n">name</td>
  <td class="t">string</td>
- <td class="d"> The file name of the bitmap without the .dat extension</td>
+ <td class="d">The file name of the bitmap without the .dat extension</td>
  </tr>
  <tr>
- <td class="n">width</td>
- <td class="t">?</td>
- <td class="d">? (integer) The width of the bitmap. Defaults to 640</td>
+ <td class="n">width?</td>
+ <td class="t">integer</td>
+ <td class="d">The width of the bitmap. Defaults to 640</td>
  </tr>
  <tr>
- <td class="n">height</td>
- <td class="t">?</td>
- <td class="d">? (integer) The height of the bitmap. Defaults to 480</td>
+ <td class="n">height?</td>
+ <td class="t">integer</td>
+ <td class="d">The height of the bitmap. Defaults to 480</td>
  </tr>
  <tr>
- <td class="n">dir</td>
- <td class="t">?</td>
- <td class="d">? (string) The directory of the bitmap. Defaults to QData</td>
+ <td class="n">dir?</td>
+ <td class="t">string</td>
+ <td class="d">The directory of the bitmap. Defaults to QData</td>
  </tr>
  <tr>
- <td class="n">_paldir</td>
- <td class="t">?</td>
- <td class="d">? (string) ignored</td>
+ <td class="n">_paldir?</td>
+ <td class="t">string</td>
+ <td class="d">ignored</td>
  </tr>
  <tr>
- <td class="n">pal</td>
- <td class="t">?</td>
- <td class="d">? (string) The name of the palette</td>
+ <td class="n">pal?</td>
+ <td class="t">string</td>
+ <td class="d">The name of the palette</td>
  </tr>
  <tr>
- <td class="n">_transparent_255</td>
- <td class="t">?</td>
- <td class="d">? (boolean) ignored</td>
+ <td class="n">_transparent_255?</td>
+ <td class="t">boolean</td>
+ <td class="d">ignored</td>
  </tr>
  <tr>
- <td class="n">flags</td>
- <td class="t">?</td>
- <td class="d">? (table) Additional flags for loading the bitmap</td>
+ <td class="n">flags?</td>
+ <td class="t">table</td>
+ <td class="d">Additional flags for loading the bitmap</td>
  </tr>
  </table>
  </p><p>
@@ -917,22 +930,22 @@ size.<br/><br/>
  <tr>
  <td class="n">dir</td>
  <td class="t">string</td>
- <td class="d"> The directory of the sheet relative to the HOSPITAL directory</td>
+ <td class="d">The directory of the sheet relative to the HOSPITAL directory</td>
  </tr>
  <tr>
  <td class="n">name</td>
  <td class="t">string</td>
- <td class="d"> The name of the sheet file</td>
+ <td class="d">The name of the sheet file</td>
  </tr>
  <tr>
  <td class="n">complex</td>
  <td class="t">boolean</td>
- <td class="d"> Whether the sheet needs the complex loading path</td>
+ <td class="d">Whether the sheet needs the complex loading path</td>
  </tr>
  <tr>
  <td class="n">palette</td>
  <td class="t">palette</td>
- <td class="d"> Palette to draw the sheet with, or nil for the default</td>
+ <td class="d">Palette to draw the sheet with, or nil for the default</td>
  </tr>
  </table>
  <strong>&nbsp;Returns:</strong>

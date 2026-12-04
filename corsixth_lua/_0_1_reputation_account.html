@@ -77,12 +77,12 @@ accumulate, and the visible rating is derived as clamp(trunc(500*credit/weight))
  <tr>
  <td class="n">credit</td>
  <td class="t">integer</td>
- <td class="d"> The starting credit, defaulting to 20</td>
+ <td class="d">The starting credit, defaulting to 20</td>
  </tr>
  <tr>
  <td class="n">weight</td>
  <td class="t">integer</td>
- <td class="d"> The starting weight, defaulting to 20</td>
+ <td class="d">The starting weight, defaulting to 20</td>
  </tr>
  </table>
  </p><p>
@@ -104,12 +104,12 @@ Calculate a credit and a weight based on a known rating and outcomes.<br/><br/>
  <tr>
  <td class="n">rating</td>
  <td class="t">integer</td>
- <td class="d"> The rating to reproduce, defaulting to neutral</td>
+ <td class="d">The rating to reproduce, defaulting to neutral</td>
  </tr>
  <tr>
  <td class="n">outcomes</td>
  <td class="t">integer</td>
- <td class="d"> How many outcomes have been seen, which sets the
+ <td class="d">How many outcomes have been seen, which sets the
 scale.</td>
  </tr>
  </table>
@@ -145,12 +145,12 @@ scale.</td>
  <tr>
  <td class="n">delta_credit</td>
  <td class="t">integer</td>
- <td class="d"> The change to credit</td>
+ <td class="d">The change to credit</td>
  </tr>
  <tr>
  <td class="n">delta_weight</td>
  <td class="t">integer</td>
- <td class="d"> The change to weight</td>
+ <td class="d">The change to weight</td>
  </tr>
  </table>
  <strong>&nbsp;Returns:</strong>
@@ -184,17 +184,17 @@ scale.</td>
  <tr>
  <td class="n">event</td>
  <td class="t">integer</td>
- <td class="d"> The event identifier, 0 to 24</td>
+ <td class="d">The event identifier, 0 to 24</td>
  </tr>
  <tr>
  <td class="n">weight</td>
  <td class="t">integer</td>
- <td class="d"> The weight to scale a percentage event from</td>
+ <td class="d">The weight to scale a percentage event from</td>
  </tr>
  <tr>
  <td class="n">amount</td>
  <td class="t">integer</td>
- <td class="d"> The caller's signed figure, for the events that use one</td>
+ <td class="d">The caller's signed figure, for the events that use one</td>
  </tr>
  </table>
  <strong>&nbsp;Returns:</strong>
@@ -228,12 +228,12 @@ scale.</td>
  <tr>
  <td class="n">credit</td>
  <td class="t">integer</td>
- <td class="d"> The accumulated credit</td>
+ <td class="d">The accumulated credit</td>
  </tr>
  <tr>
  <td class="n">weight</td>
  <td class="t">integer</td>
- <td class="d"> The accumulated weight</td>
+ <td class="d">The accumulated weight</td>
  </tr>
  </table>
  <strong>&nbsp;Returns:</strong>
@@ -274,17 +274,17 @@ hospital's weight.<br/><br/>
  <tr>
  <td class="n">event</td>
  <td class="t">integer</td>
- <td class="d"> The event identifier, 0 to 24</td>
+ <td class="d">The event identifier, 0 to 24</td>
  </tr>
  <tr>
  <td class="n">weight</td>
  <td class="t">integer</td>
- <td class="d"> The weight to scale a percentage event from</td>
+ <td class="d">The weight to scale a percentage event from</td>
  </tr>
  <tr>
  <td class="n">amount</td>
  <td class="t">integer</td>
- <td class="d"> The caller's signed figure, for the events that use one</td>
+ <td class="d">The caller's signed figure, for the events that use one</td>
  </tr>
  </table>
  <strong>&nbsp;Returns:</strong>
@@ -321,12 +321,12 @@ The rating is `500 * credit / weight`, so one point of rating is worth
  <tr>
  <td class="n">points</td>
  <td class="t">integer</td>
- <td class="d"> The signed number of rating points</td>
+ <td class="d">The signed number of rating points</td>
  </tr>
  <tr>
  <td class="n">weight</td>
  <td class="t">integer</td>
- <td class="d"> The weight to convert against</td>
+ <td class="d">The weight to convert against</td>
  </tr>
  </table>
  <strong>&nbsp;Returns:</strong>

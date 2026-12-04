@@ -62,11 +62,11 @@
  (inherited from <a href="_0_1_u_i.html">UI</a>)
  </li>
  <li class="inherited">
- <a href="_0_1_window.html#_0_1_window_1add_bevel_panel">addBevelPanel</a>(<span class="p">x</span>, <span class="p">y</span>, <span class="p">w</span>, <span class="p">h</span>, <span class="p">colour</span>, <span class="p">highlight_colour</span>, <span class="p">shadow_colour</span>, <span class="p">disabled_colour</span>, <span class="p">lowered_colour</span>, <span class="p">apply_ui_scale</span>)
+ <a href="_0_1_window.html#_0_1_window_1add_bevel_panel">addBevelPanel</a>(<span class="p">x</span>, <span class="p">y</span>, <span class="p">w</span>, <span class="p">h</span>, <span class="p">colour?</span>, <span class="p">highlight_colour?</span>, <span class="p">shadow_colour?</span>, <span class="p">disabled_colour?</span>, <span class="p">lowered_colour?</span>, <span class="p">apply_ui_scale?</span>)
  (inherited from <a href="_0_1_window.html">Window</a>)
  </li>
  <li class="inherited">
- <a href="_0_1_window.html#_0_1_window_1add_colour_panel">addColourPanel</a>(<span class="p">x</span>, <span class="p">y</span>, <span class="p">w</span>, <span class="p">h</span>, <span class="p">r</span>, <span class="p">g</span>, <span class="p">b</span>, <span class="p">apply_ui_scale</span>)
+ <a href="_0_1_window.html#_0_1_window_1add_colour_panel">addColourPanel</a>(<span class="p">x</span>, <span class="p">y</span>, <span class="p">w</span>, <span class="p">h</span>, <span class="p">r</span>, <span class="p">g</span>, <span class="p">b</span>, <span class="p">apply_ui_scale?</span>)
  (inherited from <a href="_0_1_window.html">Window</a>)
  </li>
  <li class="inherited">
@@ -441,7 +441,7 @@
  (inherited from <a href="_0_1_window.html">Window</a>)
  </li>
  <li class="inherited">
- <a href="_0_1_window.html#_0_1_window_1set_size">setSize</a>(<span class="p">width</span>, <span class="p">height</span>, <span class="p">apply_ui_scale</span>)
+ <a href="_0_1_window.html#_0_1_window_1set_size">setSize</a>(<span class="p">width</span>, <span class="p">height</span>, <span class="p">apply_ui_scale?</span>)
  (inherited from <a href="_0_1_window.html">Window</a>)
  </li>
  <li class="inherited">
@@ -803,17 +803,17 @@
  <tr>
  <td class="n">app</td>
  <td class="t">Application</td>
- <td class="d"> Application object.</td>
+ <td class="d">Application object.</td>
  </tr>
  <tr>
  <td class="n">local_hospital</td>
- <td class="t">?</td>
- <td class="d">Hospital to display</td>
+ <td class="t">Hospital</td>
+ <td class="d">to display</td>
  </tr>
  <tr>
  <td class="n">map_editor</td>
  <td class="t">bool</td>
- <td class="d"> Whether the map is editable.</td>
+ <td class="d">Whether the map is editable.</td>
  </tr>
  </table>
  </p><p>
@@ -925,7 +925,7 @@ fixme: right mouse scrolling currently breaks other mouse operations (see issue 
  <tr>
  <td class="n">intensity</td>
  <td class="t">number</td>
- <td class="d"> The magnitude of the effect, between 0 for no
+ <td class="d">The magnitude of the effect, between 0 for no
 movement to 1 for significant shaking.</td>
  </tr>
  </table>
@@ -1234,22 +1234,22 @@ movement to 1 for significant shaking.</td>
  <tr>
  <td class="n">x</td>
  <td class="t">number</td>
- <td class="d"> the amount scrolled horizontally (+x = right, -x = left)</td>
+ <td class="d">the amount scrolled horizontally (+x = right, -x = left)</td>
  </tr>
  <tr>
  <td class="n">y</td>
  <td class="t">number</td>
- <td class="d"> the amount scrolled vertically (+y = up/away, -y = down/towards)</td>
+ <td class="d">the amount scrolled vertically (+y = up/away, -y = down/towards)</td>
  </tr>
  <tr>
  <td class="n">touch</td>
  <td class="t">boolean</td>
- <td class="d"> whether the mouse wheel is from a touch gesture</td>
+ <td class="d">whether the mouse wheel is from a touch gesture</td>
  </tr>
  <tr>
  <td class="n">flipped</td>
  <td class="t">boolean</td>
- <td class="d"> whether the axis are flipped such as MacOS natural scrolling</td>
+ <td class="d">whether the axis are flipped such as MacOS natural scrolling</td>
  </tr>
  </table>
  </p><p>
@@ -1287,7 +1287,7 @@ movement to 1 for significant shaking.</td>
  <tr>
  <td class="n">scale</td>
  <td class="t">number</td>
- <td class="d"> The scale change since the last SDL_EVENT_PINCH_UPDATE. Scale < 1 is "zoom out". Scale > 1 is "zoom in"</td>
+ <td class="d">The scale change since the last SDL_EVENT_PINCH_UPDATE. Scale < 1 is "zoom out". Scale > 1 is "zoom in"</td>
  </tr>
  </table>
  <strong>&nbsp;Returns:</strong>
@@ -1329,7 +1329,7 @@ movement to 1 for significant shaking.</td>
  <tr>
  <td class="n">gain</td>
  <td class="t">number</td>
- <td class="d"> 1 for in-focus, 0 for out-of-focus</td>
+ <td class="d">1 for in-focus, 0 for out-of-focus</td>
  </tr>
  </table>
  </p><p>
@@ -1432,18 +1432,18 @@ movement to 1 for significant shaking.</td>
  </tr>
  <tr>
  <td class="n">msgs</td>
- <td class="t">array&nbsp;or&nbsp;of&nbsp;or&nbsp;string</td>
- <td class="d"> Messages to select from.</td>
+ <td class="t">array of string</td>
+ <td class="d">Messages to select from.</td>
  </tr>
  <tr>
  <td class="n">priority</td>
- <td class="t">optional&nbsp;or&nbsp;valid&nbsp;or&nbsp;AnnouncementPriority&nbsp;or&nbsp;selection</td>
- <td class="d"> Priority of announcement</td>
+ <td class="t">optional valid AnnouncementPriority selection</td>
+ <td class="d">Priority of announcement</td>
  </tr>
  <tr>
  <td class="n">chance_to_play</td>
- <td class="t">optional&nbsp;or&nbsp;float&nbsp;or&nbsp;in&nbsp;or&nbsp;range&nbsp;or&nbsp;0&nbsp;or&nbsp;1</td>
- <td class="d"> Fraction of times that the
+ <td class="t">optional float in range (0&nbsp;or&nbsp;1]</td>
+ <td class="d">Fraction of times that the
 call actually says something.</td>
  </tr>
  <tr>
@@ -1489,7 +1489,7 @@ NB: overrides UI.quit, do NOT call it from here<br/><br/>
  <tr>
  <td class="n">mapeditor</td>
  <td class="t">boolean</td>
- <td class="d"> If the user is quitting the map editor</td>
+ <td class="d">If the user is quitting the map editor</td>
  </tr>
  </table>
  </p><p>
@@ -1542,7 +1542,7 @@ state at the moment of depersistence.<br/><br/>
  <tr>
  <td class="n">ui</td>
  <td class="t">UI</td>
- <td class="d"> The previously existing UI object, from which values should be
+ <td class="d">The previously existing UI object, from which values should be
 taken.</td>
  </tr>
  </table>
@@ -1656,7 +1656,7 @@ param index (integer) Position in recallpositions table<br/><br/>
  <tr>
  <td class="n">mode</td>
  <td class="t">boolean</td>
- <td class="d"> whether to enable or disable wall transparency</td>
+ <td class="d">whether to enable or disable wall transparency</td>
  </tr>
  </table>
  </p><p>
@@ -1676,8 +1676,8 @@ param index (integer) Position in recallpositions table<br/><br/>
  </tr>
  <tr>
  <td class="n">mode</td>
- <td class="t">boolean&nbsp;or&nbsp;or&nbsp;or&nbsp;room</td>
- <td class="d"> true to enable hit test (normal), false to disable, room to enable only for non-door objects in given room</td>
+ <td class="t">boolean or room</td>
+ <td class="d">true to enable hit test (normal), false to disable, room to enable only for non-door objects in given room</td>
  </tr>
  </table>
  </p><p>

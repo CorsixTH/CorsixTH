@@ -32,11 +32,11 @@
  <h4>Method Index</h4>
  <ul>
  <li class="inherited">
- <a href="_0_1_window.html#_0_1_window_1add_bevel_panel">addBevelPanel</a>(<span class="p">x</span>, <span class="p">y</span>, <span class="p">w</span>, <span class="p">h</span>, <span class="p">colour</span>, <span class="p">highlight_colour</span>, <span class="p">shadow_colour</span>, <span class="p">disabled_colour</span>, <span class="p">lowered_colour</span>, <span class="p">apply_ui_scale</span>)
+ <a href="_0_1_window.html#_0_1_window_1add_bevel_panel">addBevelPanel</a>(<span class="p">x</span>, <span class="p">y</span>, <span class="p">w</span>, <span class="p">h</span>, <span class="p">colour?</span>, <span class="p">highlight_colour?</span>, <span class="p">shadow_colour?</span>, <span class="p">disabled_colour?</span>, <span class="p">lowered_colour?</span>, <span class="p">apply_ui_scale?</span>)
  (inherited from <a href="_0_1_window.html">Window</a>)
  </li>
  <li class="inherited">
- <a href="_0_1_window.html#_0_1_window_1add_colour_panel">addColourPanel</a>(<span class="p">x</span>, <span class="p">y</span>, <span class="p">w</span>, <span class="p">h</span>, <span class="p">r</span>, <span class="p">g</span>, <span class="p">b</span>, <span class="p">apply_ui_scale</span>)
+ <a href="_0_1_window.html#_0_1_window_1add_colour_panel">addColourPanel</a>(<span class="p">x</span>, <span class="p">y</span>, <span class="p">w</span>, <span class="p">h</span>, <span class="p">r</span>, <span class="p">g</span>, <span class="p">b</span>, <span class="p">apply_ui_scale?</span>)
  (inherited from <a href="_0_1_window.html">Window</a>)
  </li>
  <li class="inherited">
@@ -227,7 +227,7 @@
  (inherited from <a href="_0_1_window.html">Window</a>)
  </li>
  <li class="inherited">
- <a href="_0_1_window.html#_0_1_window_1set_size">setSize</a>(<span class="p">width</span>, <span class="p">height</span>, <span class="p">apply_ui_scale</span>)
+ <a href="_0_1_window.html#_0_1_window_1set_size">setSize</a>(<span class="p">width</span>, <span class="p">height</span>, <span class="p">apply_ui_scale?</span>)
  (inherited from <a href="_0_1_window.html">Window</a>)
  </li>
  <li class="self">
@@ -465,7 +465,7 @@
  <tr>
  <td class="n">speech</td>
  <td class="t">string</td>
- <td class="d"> Text to check</td>
+ <td class="d">Text to check</td>
  </tr>
  </table>
  <strong>&nbsp;Returns:</strong>
@@ -630,19 +630,19 @@ This means that the text bubble is removed.<br/><br/>
  </tr>
  <tr>
  <td class="n">speech</td>
- <td class="t">?</td>
- <td class="d">The table containing the text he should say and the priority.</td>
+ <td class="t">The</td>
+ <td class="d">table containing the text he should say and the priority.</td>
  </tr>
  <tr>
  <td class="n">talk_until_next_announce</td>
- <td class="t">?</td>
- <td class="d">Whether he should stay up
+ <td class="t">Whether</td>
+ <td class="d">he should stay up
 until the next say() call is made. Useful for the tutorial.</td>
  </tr>
  <tr>
  <td class="n">override_current</td>
- <td class="t">?</td>
- <td class="d">Cancels previous messages (if any) immediately
+ <td class="t">Cancels</td>
+ <td class="d">previous messages (if any) immediately
 and shows this new one instead.</td>
  </tr>
  </table>

@@ -36,11 +36,11 @@
  <a href="_0_1_u_i_annual_report.html#_0_1_u_i_annual_report_1add_award">addAward</a>(<span class="p">text</span>, <span class="p">award_type</span>, <span class="p">amount</span>)
  </li>
  <li class="inherited">
- <a href="_0_1_window.html#_0_1_window_1add_bevel_panel">addBevelPanel</a>(<span class="p">x</span>, <span class="p">y</span>, <span class="p">w</span>, <span class="p">h</span>, <span class="p">colour</span>, <span class="p">highlight_colour</span>, <span class="p">shadow_colour</span>, <span class="p">disabled_colour</span>, <span class="p">lowered_colour</span>, <span class="p">apply_ui_scale</span>)
+ <a href="_0_1_window.html#_0_1_window_1add_bevel_panel">addBevelPanel</a>(<span class="p">x</span>, <span class="p">y</span>, <span class="p">w</span>, <span class="p">h</span>, <span class="p">colour?</span>, <span class="p">highlight_colour?</span>, <span class="p">shadow_colour?</span>, <span class="p">disabled_colour?</span>, <span class="p">lowered_colour?</span>, <span class="p">apply_ui_scale?</span>)
  (inherited from <a href="_0_1_window.html">Window</a>)
  </li>
  <li class="inherited">
- <a href="_0_1_window.html#_0_1_window_1add_colour_panel">addColourPanel</a>(<span class="p">x</span>, <span class="p">y</span>, <span class="p">w</span>, <span class="p">h</span>, <span class="p">r</span>, <span class="p">g</span>, <span class="p">b</span>, <span class="p">apply_ui_scale</span>)
+ <a href="_0_1_window.html#_0_1_window_1add_colour_panel">addColourPanel</a>(<span class="p">x</span>, <span class="p">y</span>, <span class="p">w</span>, <span class="p">h</span>, <span class="p">r</span>, <span class="p">g</span>, <span class="p">b</span>, <span class="p">apply_ui_scale?</span>)
  (inherited from <a href="_0_1_window.html">Window</a>)
  </li>
  <li class="inherited">
@@ -220,7 +220,7 @@
  (inherited from <a href="_0_1_window.html">Window</a>)
  </li>
  <li class="inherited">
- <a href="_0_1_window.html#_0_1_window_1set_size">setSize</a>(<span class="p">width</span>, <span class="p">height</span>, <span class="p">apply_ui_scale</span>)
+ <a href="_0_1_window.html#_0_1_window_1set_size">setSize</a>(<span class="p">width</span>, <span class="p">height</span>, <span class="p">apply_ui_scale?</span>)
  (inherited from <a href="_0_1_window.html">Window</a>)
  </li>
  <li class="self">
@@ -452,17 +452,17 @@
  <tr>
  <td class="n">text</td>
  <td class="t">string</td>
- <td class="d"> The text to show as motivation.</td>
+ <td class="d">The text to show as motivation.</td>
  </tr>
  <tr>
  <td class="n">award_type</td>
  <td class="t">string</td>
- <td class="d"> Should be one of "reputation" or "money"</td>
+ <td class="d">Should be one of "reputation" or "money"</td>
  </tr>
  <tr>
  <td class="n">amount</td>
  <td class="t">integer</td>
- <td class="d"> How much the player got/lost.</td>
+ <td class="d">How much the player got/lost.</td>
  </tr>
  </table>
  </p><p>
@@ -483,17 +483,17 @@
  <tr>
  <td class="n">text</td>
  <td class="t">string</td>
- <td class="d"> The text to show as motivation.</td>
+ <td class="d">The text to show as motivation.</td>
  </tr>
  <tr>
  <td class="n">award_type</td>
- <td class="t">reputation&nbsp;or&nbsp;money</td>
- <td class="d"> Kind of award</td>
+ <td class="t">"reputation" | "money"</td>
+ <td class="d">Kind of award</td>
  </tr>
  <tr>
  <td class="n">amount</td>
  <td class="t">integer</td>
- <td class="d"> How much the player got/lost.</td>
+ <td class="d">How much the player got/lost.</td>
  </tr>
  </table>
  </p><p>
@@ -539,8 +539,8 @@
  </tr>
  <tr>
  <td class="n">page_no</td>
- <td class="t">?</td>
- <td class="d">The page to go to, either page 1, 2 or 3. Default is currently page 2.</td>
+ <td class="t">The</td>
+ <td class="d">page to go to, either page 1, 2 or 3. Default is currently page 2.</td>
  </tr>
  </table>
  </p><p>
@@ -659,7 +659,7 @@
  <tr>
  <td class="n">text_index_to_show</td>
  <td class="t">integer</td>
- <td class="d"> The index of the award to show info from.</td>
+ <td class="d">The index of the award to show info from.</td>
  </tr>
  </table>
  </p><p>
@@ -680,7 +680,7 @@
  <tr>
  <td class="n">text_index_to_show</td>
  <td class="t">integer</td>
- <td class="d"> The index of the trophy to show info from.</td>
+ <td class="d">The index of the trophy to show info from.</td>
  </tr>
  </table>
  </p><p>

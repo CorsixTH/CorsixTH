@@ -48,11 +48,11 @@
  <a href="_0_1_u_i.html#_0_1_u_i_1able_to_click_entity">ableToClickEntity</a>(<span class="p">entity</span>)
  </li>
  <li class="inherited">
- <a href="_0_1_window.html#_0_1_window_1add_bevel_panel">addBevelPanel</a>(<span class="p">x</span>, <span class="p">y</span>, <span class="p">w</span>, <span class="p">h</span>, <span class="p">colour</span>, <span class="p">highlight_colour</span>, <span class="p">shadow_colour</span>, <span class="p">disabled_colour</span>, <span class="p">lowered_colour</span>, <span class="p">apply_ui_scale</span>)
+ <a href="_0_1_window.html#_0_1_window_1add_bevel_panel">addBevelPanel</a>(<span class="p">x</span>, <span class="p">y</span>, <span class="p">w</span>, <span class="p">h</span>, <span class="p">colour?</span>, <span class="p">highlight_colour?</span>, <span class="p">shadow_colour?</span>, <span class="p">disabled_colour?</span>, <span class="p">lowered_colour?</span>, <span class="p">apply_ui_scale?</span>)
  (inherited from <a href="_0_1_window.html">Window</a>)
  </li>
  <li class="inherited">
- <a href="_0_1_window.html#_0_1_window_1add_colour_panel">addColourPanel</a>(<span class="p">x</span>, <span class="p">y</span>, <span class="p">w</span>, <span class="p">h</span>, <span class="p">r</span>, <span class="p">g</span>, <span class="p">b</span>, <span class="p">apply_ui_scale</span>)
+ <a href="_0_1_window.html#_0_1_window_1add_colour_panel">addColourPanel</a>(<span class="p">x</span>, <span class="p">y</span>, <span class="p">w</span>, <span class="p">h</span>, <span class="p">r</span>, <span class="p">g</span>, <span class="p">b</span>, <span class="p">apply_ui_scale?</span>)
  (inherited from <a href="_0_1_window.html">Window</a>)
  </li>
  <li class="self">
@@ -327,7 +327,7 @@
  (inherited from <a href="_0_1_window.html">Window</a>)
  </li>
  <li class="inherited">
- <a href="_0_1_window.html#_0_1_window_1set_size">setSize</a>(<span class="p">width</span>, <span class="p">height</span>, <span class="p">apply_ui_scale</span>)
+ <a href="_0_1_window.html#_0_1_window_1set_size">setSize</a>(<span class="p">width</span>, <span class="p">height</span>, <span class="p">apply_ui_scale?</span>)
  (inherited from <a href="_0_1_window.html">Window</a>)
  </li>
  <li class="self">
@@ -604,17 +604,17 @@ smallest image for that option is selected.<br/><br/>
  <tr>
  <td class="n">rawchar</td>
  <td class="t">string</td>
- <td class="d"> The key pressed as given by SDL</td>
+ <td class="d">The key pressed as given by SDL</td>
  </tr>
  <tr>
  <td class="n">modifiers</td>
  <td class="t">table</td>
- <td class="d"> Current key modifiers, e.g. numlock</td>
+ <td class="d">Current key modifiers, e.g. numlock</td>
  </tr>
  <tr>
  <td class="n">btn_maps</td>
  <td class="t">table</td>
- <td class="d"> Used for keydown events only, a table of keys that are designated to perform mouse actions.</td>
+ <td class="d">Used for keydown events only, a table of keys that are designated to perform mouse actions.</td>
  </tr>
  </table>
  <strong>&nbsp;Returns:</strong>
@@ -649,7 +649,7 @@ To pause game if the necessary requirements are met.<br/><br/>
  <tr>
  <td class="n">window</td>
  <td class="t">Window</td>
- <td class="d"> window added</td>
+ <td class="d">window added</td>
  </tr>
  </table>
  </p><p>
@@ -671,7 +671,7 @@ To unpause game if the necessary requirements are met.<br/><br/>
  <tr>
  <td class="n">window</td>
  <td class="t">Window</td>
- <td class="d"> window to be removed</td>
+ <td class="d">window to be removed</td>
  </tr>
  </table>
  </p><p>
@@ -691,8 +691,8 @@ To unpause game if the necessary requirements are met.<br/><br/>
  </tr>
  <tr>
  <td class="n">entity</td>
- <td class="t">Entity</td>
- <td class="d"> cursor entity clicked on if any</td>
+ <td class="t">Entity?</td>
+ <td class="d">cursor entity clicked on if any</td>
  </tr>
  </table>
  <strong>&nbsp;Returns:</strong>
@@ -727,23 +727,23 @@ or an array with modifier(s) and the key (e.g. {"ctrl", "s"}).<br/><br/>
  </tr>
  <tr>
  <td class="n">keys</td>
- <td class="t">string&nbsp;or&nbsp;string</td>
- <td class="d"> The keyboard key which should trigger the callback (for</td>
+ <td class="t">string| string[]</td>
+ <td class="d">The keyboard key which should trigger the callback (for</td>
  </tr>
  <tr>
  <td class="n">window</td>
  <td class="t">Window</td>
- <td class="d"> The UI window which should receive the callback.</td>
+ <td class="d">The UI window which should receive the callback.</td>
  </tr>
  <tr>
  <td class="n">callback</td>
  <td class="t">function</td>
- <td class="d"> The method to be called on `window` when `key` is pressed.</td>
+ <td class="d">The method to be called on `window` when `key` is pressed.</td>
  </tr>
  <tr>
  <td class="n">...</td>
- <td class="t">?</td>
- <td class="d">any Additional arguments to `callback`.</td>
+ <td class="t">any</td>
+ <td class="d">Additional arguments to `callback`.</td>
  </tr>
  </table>
  </p><p>
@@ -772,7 +772,7 @@ This also handles pause and permitted interaction behaviour as required<br/><br/
  <tr>
  <td class="n">window</td>
  <td class="t">Window</td>
- <td class="d"> What is to be displayed</td>
+ <td class="d">What is to be displayed</td>
  </tr>
  </table>
  </p><p>
@@ -991,12 +991,12 @@ This also handles pause and permitted interaction behaviour as required<br/><br/
  <tr>
  <td class="n">rawchar</td>
  <td class="t">string</td>
- <td class="d"> The name of the key the user pressed.</td>
+ <td class="d">The name of the key the user pressed.</td>
  </tr>
  <tr>
  <td class="n">modifiers</td>
  <td class="t">table</td>
- <td class="d"> The current applied modifiers to key input e.g. numlock</td>
+ <td class="d">The current applied modifiers to key input e.g. numlock</td>
  </tr>
  </table>
  </p><p>
@@ -1017,12 +1017,12 @@ This also handles pause and permitted interaction behaviour as required<br/><br/
  <tr>
  <td class="n">rawchar</td>
  <td class="t">string</td>
- <td class="d"> The name of the key the user pressed.</td>
+ <td class="d">The name of the key the user pressed.</td>
  </tr>
  <tr>
  <td class="n">modifiers</td>
  <td class="t">table</td>
- <td class="d"> The current applied modifiers to key input e.g. numlock</td>
+ <td class="d">The current applied modifiers to key input e.g. numlock</td>
  </tr>
  </table>
  </p><p>
@@ -1218,7 +1218,7 @@ the user uses.<br/><br/>
  <tr>
  <td class="n">gain</td>
  <td class="t">number</td>
- <td class="d"> 1 for in-focus, 0 for out-of-focus</td>
+ <td class="d">1 for in-focus, 0 for out-of-focus</td>
  </tr>
  </table>
  </p><p>
@@ -1269,12 +1269,12 @@ standard DPI monitor.<br/><br/>
  <tr>
  <td class="n">width</td>
  <td class="t">integer</td>
- <td class="d"> New renderer width</td>
+ <td class="d">New renderer width</td>
  </tr>
  <tr>
  <td class="n">height</td>
  <td class="t">integer</td>
- <td class="d"> New renderer height</td>
+ <td class="d">New renderer height</td>
  </tr>
  </table>
  </p><p>
@@ -1295,17 +1295,17 @@ standard DPI monitor.<br/><br/>
  <tr>
  <td class="n">width</td>
  <td class="t">integer</td>
- <td class="d"> New window width</td>
+ <td class="d">New window width</td>
  </tr>
  <tr>
  <td class="n">height</td>
  <td class="t">integer</td>
- <td class="d"> New window height</td>
+ <td class="d">New window height</td>
  </tr>
  <tr>
  <td class="n">state</td>
  <td class="t">integer</td>
- <td class="d"> Window state: 0 - window, 1 - fullscreen, 2 - maximised, 3 - minimized</td>
+ <td class="d">Window state: 0 - window, 1 - fullscreen, 2 - maximised, 3 - minimized</td>
  </tr>
  </table>
  </p><p>
@@ -1375,22 +1375,22 @@ The fields are an implementation detail that should not be used outside of the A
  <tr>
  <td class="n">name</td>
  <td class="t">string</td>
- <td class="d"> The name of the sound to be played. Can include wildcards (*).</td>
+ <td class="d">The name of the sound to be played. Can include wildcards (*).</td>
  </tr>
  <tr>
  <td class="n">played_callback</td>
- <td class="t">function</td>
- <td class="d"> A function to be called when the sound has finished playing. Can be nil.</td>
+ <td class="t">function?</td>
+ <td class="d">A function to be called when the sound has finished playing. Can be nil.</td>
  </tr>
  <tr>
  <td class="n">played_callback_delay</td>
- <td class="t">integer</td>
- <td class="d"> An optional delay in milliseconds before the played_callback is called.</td>
+ <td class="t">integer?</td>
+ <td class="d">An optional delay in milliseconds before the played_callback is called.</td>
  </tr>
  <tr>
  <td class="n">loops</td>
  <td class="t">integer</td>
- <td class="d"> Number of times to play the audio. -1 for infinite.</td>
+ <td class="d">Number of times to play the audio. -1 for infinite.</td>
  </tr>
  </table>
  <strong>&nbsp;Returns:</strong>
@@ -1476,13 +1476,13 @@ The fields are an implementation detail that should not be used outside of the A
  </tr>
  <tr>
  <td class="n">keys</td>
- <td class="t">string&nbsp;or&nbsp;string</td>
- <td class="d"> The key or list of modifiers+key of a key / window pair previously passed to `addKeyHandler`.</td>
+ <td class="t">string | string[]</td>
+ <td class="d">The key or list of modifiers+key of a key / window pair previously passed to `addKeyHandler`.</td>
  </tr>
  <tr>
  <td class="n">window</td>
  <td class="t">Window</td>
- <td class="d"> The window of a key / window pair previously passed</td>
+ <td class="d">The window of a key / window pair previously passed</td>
  </tr>
  </table>
  </p><p>
@@ -1505,7 +1505,7 @@ This also handles pause and permitted interaction behaviour as required<br/><br/
  <tr>
  <td class="n">closing_window</td>
  <td class="t">Window</td>
- <td class="d"> What is to be removed</td>
+ <td class="d">What is to be removed</td>
  </tr>
  </table>
  </p><p>
@@ -1646,7 +1646,7 @@ This also handles pause and permitted interaction behaviour as required<br/><br/
  <tr>
  <td class="n">state</td>
  <td class="t">boolean</td>
- <td class="d"> true for in-focus, false for out-of-focus</td>
+ <td class="d">true for in-focus, false for out-of-focus</td>
  </tr>
  </table>
  </p><p>
@@ -1687,7 +1687,7 @@ This also handles pause and permitted interaction behaviour as required<br/><br/
  <tr>
  <td class="n">sound</td>
  <td class="t">table</td>
- <td class="d"> sound to stop</td>
+ <td class="d">sound to stop</td>
  </tr>
  </table>
  </p><p>

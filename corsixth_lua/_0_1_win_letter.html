@@ -123,17 +123,17 @@ be loaded, the letter has no font and is not shown.<br/><br/>
  <tr>
  <td class="n">app</td>
  <td class="t">App</td>
- <td class="d"> the app</td>
+ <td class="d">the app</td>
  </tr>
  <tr>
  <td class="n">paragraphs</td>
- <td class="t">string</td>
- <td class="d"> the paragraphs</td>
+ <td class="t">string[]</td>
+ <td class="d">the paragraphs</td>
  </tr>
  <tr>
  <td class="n">choose</td>
- <td class="t">function</td>
- <td class="d"> called with the answer (1 tick, 2 cross); without it the letter has no buttons</td>
+ <td class="t">function?</td>
+ <td class="d">called with the answer (1 tick, 2 cross); without it the letter has no buttons</td>
  </tr>
  </table>
  </p><p>
@@ -155,7 +155,7 @@ is held down, only that one lights up.<br/><br/>
  <tr>
  <td class="n">canvas</td>
  <td class="t">THRenderTarget</td>
- <td class="d"> where to draw them</td>
+ <td class="d">where to draw them</td>
  </tr>
  </table>
  </p><p>
@@ -177,7 +177,7 @@ screen is not drawn during a movie.<br/><br/>
  <tr>
  <td class="n">canvas</td>
  <td class="t">THRenderTarget</td>
- <td class="d"> where to draw it</td>
+ <td class="d">where to draw it</td>
  </tr>
  </table>
  </p><p>
@@ -198,12 +198,12 @@ screen is not drawn during a movie.<br/><br/>
  <tr>
  <td class="n">canvas</td>
  <td class="t">THRenderTarget</td>
- <td class="d"> where to draw it</td>
+ <td class="d">where to draw it</td>
  </tr>
  <tr>
  <td class="n">chars</td>
  <td class="t">integer</td>
- <td class="d"> how many characters are typed</td>
+ <td class="d">how many characters are typed</td>
  </tr>
  </table>
  </p><p>
@@ -224,7 +224,7 @@ screen is not drawn during a movie.<br/><br/>
  <tr>
  <td class="n">now</td>
  <td class="t">integer</td>
- <td class="d"> the time, in milliseconds</td>
+ <td class="d">the time, in milliseconds</td>
  </tr>
  </table>
  </p><p>
@@ -245,7 +245,7 @@ screen is not drawn during a movie.<br/><br/>
  <tr>
  <td class="n">now</td>
  <td class="t">integer</td>
- <td class="d"> the time, in milliseconds</td>
+ <td class="d">the time, in milliseconds</td>
  </tr>
  </table>
  <strong>&nbsp;Returns:</strong>
@@ -279,13 +279,13 @@ are there once the letter is typed.<br/><br/>
  </tr>
  <tr>
  <td class="n">x</td>
- <td class="t">number</td>
- <td class="d"> x on the screen</td>
+ <td class="t">number?</td>
+ <td class="d">x on the screen</td>
  </tr>
  <tr>
  <td class="n">y</td>
- <td class="t">number</td>
- <td class="d"> y on the screen</td>
+ <td class="t">number?</td>
+ <td class="d">y on the screen</td>
  </tr>
  </table>
  <strong>&nbsp;Returns:</strong>
@@ -319,22 +319,22 @@ are there once the letter is typed.<br/><br/>
  <tr>
  <td class="n">canvas</td>
  <td class="t">THRenderTarget</td>
- <td class="d"> where to draw it</td>
+ <td class="d">where to draw it</td>
  </tr>
  <tr>
  <td class="n">x</td>
  <td class="t">number</td>
- <td class="d"> the left of the movie on the screen</td>
+ <td class="d">the left of the movie on the screen</td>
  </tr>
  <tr>
  <td class="n">y</td>
  <td class="t">number</td>
- <td class="d"> the top of the movie on the screen</td>
+ <td class="d">the top of the movie on the screen</td>
  </tr>
  <tr>
  <td class="n">scale</td>
  <td class="t">number</td>
- <td class="d"> screen pixels per pixel of the movie</td>
+ <td class="d">screen pixels per pixel of the movie</td>
  </tr>
  </table>
  </p><p>
@@ -360,17 +360,17 @@ without buttons leaves the click to the movie.<br/><br/>
  <tr>
  <td class="n">button</td>
  <td class="t">string</td>
- <td class="d"> the mouse button ("left", "right", ...)</td>
+ <td class="d">the mouse button ("left", "right", ...)</td>
  </tr>
  <tr>
  <td class="n">x</td>
  <td class="t">number</td>
- <td class="d"> x on the screen</td>
+ <td class="d">x on the screen</td>
  </tr>
  <tr>
  <td class="n">y</td>
  <td class="t">number</td>
- <td class="d"> y on the screen</td>
+ <td class="d">y on the screen</td>
  </tr>
  </table>
  <strong>&nbsp;Returns:</strong>
@@ -403,13 +403,13 @@ without buttons leaves the click to the movie.<br/><br/>
  </tr>
  <tr>
  <td class="n">x</td>
- <td class="t">number</td>
- <td class="d"> x on the screen</td>
+ <td class="t">number?</td>
+ <td class="d">x on the screen</td>
  </tr>
  <tr>
  <td class="n">y</td>
- <td class="t">number</td>
- <td class="d"> y on the screen</td>
+ <td class="t">number?</td>
+ <td class="d">y on the screen</td>
  </tr>
  </table>
  </p><p>
@@ -432,17 +432,17 @@ button it was pressed on.<br/><br/>
  <tr>
  <td class="n">button</td>
  <td class="t">string</td>
- <td class="d"> the mouse button ("left", "right", ...)</td>
+ <td class="d">the mouse button ("left", "right", ...)</td>
  </tr>
  <tr>
  <td class="n">x</td>
  <td class="t">number</td>
- <td class="d"> x on the screen</td>
+ <td class="d">x on the screen</td>
  </tr>
  <tr>
  <td class="n">y</td>
  <td class="t">number</td>
- <td class="d"> y on the screen</td>
+ <td class="d">y on the screen</td>
  </tr>
  </table>
  </p><p>

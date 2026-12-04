@@ -279,8 +279,8 @@ objects layer 9.<br/><br/>
  </tr>
  <tr>
  <td class="n">id</td>
- <td class="t">?</td>
- <td class="d">string Name of the new object.
+ <td class="t">string</td>
+ <td class="d">Name of the new object.
 TODO Currently only used for benches placed nearby.
 TODO Maybe also pass the object tile coordinates?</td>
  </tr>
@@ -303,7 +303,7 @@ TODO Maybe also pass the object tile coordinates?</td>
  <tr>
  <td class="n">room</td>
  <td class="t">Room</td>
- <td class="d"> The new room.</td>
+ <td class="d">The new room.</td>
  </tr>
  </table>
  </p><p>
@@ -347,22 +347,22 @@ they can all be a specified length by providing min and max tables with one valu
  <tr>
  <td class="n">name_pattern</td>
  <td class="t">string</td>
- <td class="d"> example: LAVA00*.WAV</td>
+ <td class="d">example: LAVA00*.WAV</td>
  </tr>
  <tr>
  <td class="n">min_silence_lengths</td>
  <td class="t">table</td>
- <td class="d"> the desired minimum silences length for the different tick rates, [3] = Normal</td>
+ <td class="d">the desired minimum silences length for the different tick rates, [3] = Normal</td>
  </tr>
  <tr>
  <td class="n">max_silence_lengths</td>
  <td class="t">table</td>
- <td class="d"> the desired maximum silences length for the different tick rates, [3] = Normal</td>
+ <td class="d">the desired maximum silences length for the different tick rates, [3] = Normal</td>
  </tr>
  <tr>
  <td class="n">num_silences</td>
- <td class="t">integer</td>
- <td class="d"> how many different silence lengths should be used, this can be a nil parameter.</td>
+ <td class="t">integer?</td>
+ <td class="d">how many different silence lengths should be used, this can be a nil parameter.</td>
  </tr>
  </table>
  </p><p>
@@ -385,18 +385,18 @@ then use UI:playSound instead.<br/><br/>
  </tr>
  <tr>
  <td class="n">name</td>
- <td class="t">string&nbsp;or&nbsp;integer</td>
- <td class="d"> The filename or ordinal of the sound to play.</td>
+ <td class="t">string | integer</td>
+ <td class="d">The filename or ordinal of the sound to play.</td>
  </tr>
  <tr>
  <td class="n">played_callback</td>
- <td class="t">function</td>
- <td class="d"> a optional parameter.</td>
+ <td class="t">function?</td>
+ <td class="d">a optional parameter.</td>
  </tr>
  <tr>
  <td class="n">played_callback_delay</td>
- <td class="t">integer</td>
- <td class="d"> a optional milliseconds parameter.</td>
+ <td class="t">integer?</td>
+ <td class="d">a optional milliseconds parameter.</td>
  </tr>
  </table>
  </p><p>
@@ -426,12 +426,12 @@ is used both to mean things which are animated and things which are static.<br/>
  <tr>
  <td class="n">animation</td>
  <td class="t">integer</td>
- <td class="d"> The ordinal into the main animation set</td>
+ <td class="d">The ordinal into the main animation set</td>
  </tr>
  <tr>
  <td class="n">flags</td>
  <td class="t">integer</td>
- <td class="d"> A combination of zero or more drawing flags to control the use of alternative palettes, transparency, and other similar settings. See `THDF_` values in `th_gfx.h` for the possible bit values.</td>
+ <td class="d">A combination of zero or more drawing flags to control the use of alternative palettes, transparency, and other similar settings. See `THDF_` values in `th_gfx.h` for the possible bit values.</td>
  </tr>
  </table>
  </p><p>
@@ -482,12 +482,12 @@ toggled on for each layer, however here only one option may be selected per laye
  <tr>
  <td class="n">layer</td>
  <td class="t">integer</td>
- <td class="d"> The layer to set (1 through 13).</td>
+ <td class="d">The layer to set (1 through 13).</td>
  </tr>
  <tr>
  <td class="n">id</td>
  <td class="t">integer</td>
- <td class="d"> The option to display for the given layer.</td>
+ <td class="d">The option to display for the given layer.</td>
  </tr>
  </table>
  </p><p>
@@ -554,12 +554,12 @@ toggled on for each layer, however here only one option may be selected per laye
  <tr>
  <td class="n">x</td>
  <td class="t">integer</td>
- <td class="d"> The 0-based X pixel offset from the default position.</td>
+ <td class="d">The 0-based X pixel offset from the default position.</td>
  </tr>
  <tr>
  <td class="n">y</td>
  <td class="t">integer</td>
- <td class="d"> The 0-based Y pixel offset from the default position.</td>
+ <td class="d">The 0-based Y pixel offset from the default position.</td>
  </tr>
  </table>
  </p><p>
@@ -580,12 +580,12 @@ toggled on for each layer, however here only one option may be selected per laye
  <tr>
  <td class="n">x</td>
  <td class="t">integer</td>
- <td class="d"> The X component of the speed in pixels per tick.</td>
+ <td class="d">The X component of the speed in pixels per tick.</td>
  </tr>
  <tr>
  <td class="n">y</td>
  <td class="t">integer</td>
- <td class="d"> The Y component of the speed in pixels per tick.</td>
+ <td class="d">The Y component of the speed in pixels per tick.</td>
  </tr>
  </table>
  </p><p>
@@ -606,12 +606,12 @@ toggled on for each layer, however here only one option may be selected per laye
  <tr>
  <td class="n">x</td>
  <td class="t">integer</td>
- <td class="d"> The 1-based X coordinate of the tile.</td>
+ <td class="d">The 1-based X coordinate of the tile.</td>
  </tr>
  <tr>
  <td class="n">y</td>
  <td class="t">integer</td>
- <td class="d"> The 1-based Y coordinate of the tile.</td>
+ <td class="d">The 1-based Y coordinate of the tile.</td>
  </tr>
  </table>
  </p><p>
@@ -632,32 +632,32 @@ toggled on for each layer, however here only one option may be selected per laye
  <tr>
  <td class="n">tx</td>
  <td class="t">integer</td>
- <td class="d"> The 1-based X coordinate of the tile.</td>
+ <td class="d">The 1-based X coordinate of the tile.</td>
  </tr>
  <tr>
  <td class="n">ty</td>
  <td class="t">integer</td>
- <td class="d"> The 1-based Y coordinate of the tile.</td>
+ <td class="d">The 1-based Y coordinate of the tile.</td>
  </tr>
  <tr>
  <td class="n">px</td>
  <td class="t">integer</td>
- <td class="d"> The 0-based X pixel offset from the default position.</td>
+ <td class="d">The 0-based X pixel offset from the default position.</td>
  </tr>
  <tr>
  <td class="n">py</td>
  <td class="t">integer</td>
- <td class="d"> The 0-based Y pixel offset from the default position.</td>
+ <td class="d">The 0-based Y pixel offset from the default position.</td>
  </tr>
  <tr>
  <td class="n">sx</td>
  <td class="t">integer</td>
- <td class="d"> The X component of the speed in pixels per tick.</td>
+ <td class="d">The X component of the speed in pixels per tick.</td>
  </tr>
  <tr>
  <td class="n">sy</td>
  <td class="t">integer</td>
- <td class="d"> The Y component of the speed in pixels per tick.</td>
+ <td class="d">The Y component of the speed in pixels per tick.</td>
  </tr>
  </table>
  </p><p>
@@ -683,12 +683,12 @@ length will be doubled.<br/><br/>
  <tr>
  <td class="n">tick_count</td>
  <td class="t">integer</td>
- <td class="d"> If 0, then `f` will be called during the entity's next `tick`. If 1, then `f` will be called one tick after that, and so on.</td>
+ <td class="d">If 0, then `f` will be called during the entity's next `tick`. If 1, then `f` will be called one tick after that, and so on.</td>
  </tr>
  <tr>
  <td class="n">f</td>
  <td class="t">function</td>
- <td class="d"> Function which takes a single argument (the entity).</td>
+ <td class="d">Function which takes a single argument (the entity).</td>
  </tr>
  </table>
  </p><p>

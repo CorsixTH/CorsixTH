@@ -246,53 +246,53 @@
  </tr>
  <tr>
  <td class="n">x</td>
- <td class="t">?</td>
- <td class="d">integer X position of the base corner of the room.</td>
+ <td class="t">integer</td>
+ <td class="d">X position of the base corner of the room.</td>
  </tr>
  <tr>
  <td class="n">y</td>
- <td class="t">?</td>
- <td class="d">integer Y Position of the base corner of the room.</td>
+ <td class="t">integer</td>
+ <td class="d">Y Position of the base corner of the room.</td>
  </tr>
  <tr>
  <td class="n">w</td>
- <td class="t">?</td>
- <td class="d">integer Width of the room.</td>
+ <td class="t">integer</td>
+ <td class="d">Width of the room.</td>
  </tr>
  <tr>
  <td class="n">h</td>
- <td class="t">?</td>
- <td class="d">integer Height of the room.</td>
+ <td class="t">integer</td>
+ <td class="d">Height of the room.</td>
  </tr>
  <tr>
  <td class="n">id</td>
- <td class="t">?</td>
- <td class="d">any ID of the room.</td>
+ <td class="t">any</td>
+ <td class="d">ID of the room.</td>
  </tr>
  <tr>
  <td class="n">room_info</td>
- <td class="t">?</td>
- <td class="d">any</td>
+ <td class="t">any</td>
+ <td class="d"></td>
  </tr>
  <tr>
  <td class="n">world</td>
- <td class="t">?</td>
- <td class="d">World World object</td>
+ <td class="t">World</td>
+ <td class="d">World object</td>
  </tr>
  <tr>
  <td class="n">hospital</td>
- <td class="t">?</td>
- <td class="d">Hospital Hospital owning the room.</td>
+ <td class="t">Hospital</td>
+ <td class="d">Hospital owning the room.</td>
  </tr>
  <tr>
  <td class="n">door</td>
- <td class="t">?</td>
- <td class="d">Object Primary door for room</td>
+ <td class="t">Object</td>
+ <td class="d">Primary door for room</td>
  </tr>
  <tr>
  <td class="n">door2</td>
- <td class="t">?</td>
- <td class="d">Object? Optional secondary door (e.g. swing doors)</td>
+ <td class="t">Object?</td>
+ <td class="d">Optional secondary door (e.g. swing doors)</td>
  </tr>
  </table>
  </p><p>
@@ -330,7 +330,7 @@ and dynamic info text<br/><br/>
  <tr>
  <td class="n">activate</td>
  <td class="t">boolean</td>
- <td class="d"> - true to activate, false or nil to deactivate</td>
+ <td class="d">- true to activate, false or nil to deactivate</td>
  </tr>
  </table>
  </p><p>
@@ -411,8 +411,8 @@ To be extended in derived classes.<br/><br/>
  </tr>
  <tr>
  <td class="n">humanoid</td>
- <td class="t">?</td>
- <td class="d">The patient entering</td>
+ <td class="t">The</td>
+ <td class="d">patient entering</td>
  </tr>
  </table>
  </p><p>
@@ -434,12 +434,12 @@ Can be extended in derived classes.<br/><br/>
  <tr>
  <td class="n">staff</td>
  <td class="t">Staff</td>
- <td class="d"> The staff in question</td>
+ <td class="d">The staff in question</td>
  </tr>
  <tr>
  <td class="n">already_initialized</td>
  <td class="t">boolean</td>
- <td class="d"> If true, this means that the staff has already got order what to do.</td>
+ <td class="d">If true, this means that the staff has already got order what to do.</td>
  </tr>
  </table>
  </p><p>
@@ -539,7 +539,7 @@ Can be extended in derived classes.<br/><br/>
  <tr>
  <td class="n">inside</td>
  <td class="t">boolean</td>
- <td class="d"> If set, get the tile inside the room, else get the tile outside.</td>
+ <td class="d">If set, get the tile inside the room, else get the tile outside.</td>
  </tr>
  </table>
  <strong>&nbsp;Returns:</strong>
@@ -670,32 +670,32 @@ we can just reinit it by calling this, not make a new one.<br/><br/>
  <tr>
  <td class="n">x</td>
  <td class="t">integer</td>
- <td class="d"> Coordinate starting tile</td>
+ <td class="d">Coordinate starting tile</td>
  </tr>
  <tr>
  <td class="n">y</td>
  <td class="t">integer</td>
- <td class="d"> Coordinate starting tile</td>
+ <td class="d">Coordinate starting tile</td>
  </tr>
  <tr>
  <td class="n">w</td>
  <td class="t">integer</td>
- <td class="d"> Width of room</td>
+ <td class="d">Width of room</td>
  </tr>
  <tr>
  <td class="n">h</td>
  <td class="t">integer</td>
- <td class="d"> Height of room</td>
+ <td class="d">Height of room</td>
  </tr>
  <tr>
  <td class="n">door</td>
  <td class="t">Object</td>
- <td class="d"> Primary door for room</td>
+ <td class="d">Primary door for room</td>
  </tr>
  <tr>
  <td class="n">door2</td>
- <td class="t">Object</td>
- <td class="d"> Optional secondary door (e.g. swing doors)</td>
+ <td class="t">Object?</td>
+ <td class="d">Optional secondary door (e.g. swing doors)</td>
  </tr>
  </table>
  </p><p>
@@ -718,7 +718,7 @@ rooms of a patient may change.<br/><br/>
  <tr>
  <td class="n">patient</td>
  <td class="t">Patient</td>
- <td class="d"> patient to verify if treatment room</td>
+ <td class="d">patient to verify if treatment room</td>
  </tr>
  </table>
  <strong>&nbsp;Returns:</strong>
@@ -761,7 +761,7 @@ wanting to use the room.<br/><br/>
  <tr>
  <td class="n">humanoid</td>
  <td class="t">Humanoid</td>
- <td class="d"> humanoid to check.</td>
+ <td class="d">humanoid to check.</td>
  </tr>
  </table>
  <strong>&nbsp;Returns:</strong>
@@ -863,8 +863,8 @@ handling, e.g. if the humanoid needs to change before leaving the room.<br/><br/
  </tr>
  <tr>
  <td class="n">humanoid</td>
- <td class="t">?</td>
- <td class="d">The subject entity</td>
+ <td class="t">The</td>
+ <td class="d">subject entity</td>
  </tr>
  </table>
  </p><p>
@@ -893,7 +893,7 @@ button has been pressed when building/editing a room.<br/><br/>
  <tr>
  <td class="n">staff</td>
  <td class="t">Staff</td>
- <td class="d"> Staff member to denote as current staff.</td>
+ <td class="d">Staff member to denote as current staff.</td>
  </tr>
  </table>
  </p><p>

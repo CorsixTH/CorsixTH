@@ -50,11 +50,11 @@
  <a href="_0_1_u_i_bottom_panel.html#_0_1_u_i_bottom_panel_1__show_message_icon">_showMessageIcon</a>(<span class="p">index</span>)
  </li>
  <li class="inherited">
- <a href="_0_1_window.html#_0_1_window_1add_bevel_panel">addBevelPanel</a>(<span class="p">x</span>, <span class="p">y</span>, <span class="p">w</span>, <span class="p">h</span>, <span class="p">colour</span>, <span class="p">highlight_colour</span>, <span class="p">shadow_colour</span>, <span class="p">disabled_colour</span>, <span class="p">lowered_colour</span>, <span class="p">apply_ui_scale</span>)
+ <a href="_0_1_window.html#_0_1_window_1add_bevel_panel">addBevelPanel</a>(<span class="p">x</span>, <span class="p">y</span>, <span class="p">w</span>, <span class="p">h</span>, <span class="p">colour?</span>, <span class="p">highlight_colour?</span>, <span class="p">shadow_colour?</span>, <span class="p">disabled_colour?</span>, <span class="p">lowered_colour?</span>, <span class="p">apply_ui_scale?</span>)
  (inherited from <a href="_0_1_window.html">Window</a>)
  </li>
  <li class="inherited">
- <a href="_0_1_window.html#_0_1_window_1add_colour_panel">addColourPanel</a>(<span class="p">x</span>, <span class="p">y</span>, <span class="p">w</span>, <span class="p">h</span>, <span class="p">r</span>, <span class="p">g</span>, <span class="p">b</span>, <span class="p">apply_ui_scale</span>)
+ <a href="_0_1_window.html#_0_1_window_1add_colour_panel">addColourPanel</a>(<span class="p">x</span>, <span class="p">y</span>, <span class="p">w</span>, <span class="p">h</span>, <span class="p">r</span>, <span class="p">g</span>, <span class="p">b</span>, <span class="p">apply_ui_scale?</span>)
  (inherited from <a href="_0_1_window.html">Window</a>)
  </li>
  <li class="self">
@@ -326,7 +326,7 @@
  (overrides <a href="_0_1_window.html#_0_1_window_1set_position">Window:setPosition</a>)
  </li>
  <li class="inherited">
- <a href="_0_1_window.html#_0_1_window_1set_size">setSize</a>(<span class="p">width</span>, <span class="p">height</span>, <span class="p">apply_ui_scale</span>)
+ <a href="_0_1_window.html#_0_1_window_1set_size">setSize</a>(<span class="p">width</span>, <span class="p">height</span>, <span class="p">apply_ui_scale?</span>)
  (inherited from <a href="_0_1_window.html">Window</a>)
  </li>
  <li class="self">
@@ -549,7 +549,7 @@ already shown.<br/><br/>
  <tr>
  <td class="n">message_info</td>
  <td class="t">table</td>
- <td class="d"> table with message metadata.</td>
+ <td class="d">table with message metadata.</td>
  </tr>
  </table>
  </p><p>
@@ -577,8 +577,8 @@ in the queue is popped.<br/><br/>
  </tr>
  <tr>
  <td class="n">index</td>
- <td class="t">integer&nbsp;or&nbsp;nil</td>
- <td class="d"> the index in the message_queue to pop</td>
+ <td class="t">integer|nil</td>
+ <td class="d">the index in the message_queue to pop</td>
  </tr>
  </table>
  </p><p>
@@ -652,7 +652,7 @@ and epidemics use the timer, so both faxes cannot appear at the same time.<br/><
  <tr>
  <td class="n">fax</td>
  <td class="t">table</td>
- <td class="d"> the fax we want to determine if can be queued.</td>
+ <td class="d">the fax we want to determine if can be queued.</td>
  </tr>
  </table>
  <strong>&nbsp;Returns:</strong>
@@ -710,12 +710,12 @@ says what to do with the patient.<br/><br/>
  <tr>
  <td class="n">owner</td>
  <td class="t">object</td>
- <td class="d"> optional message owner</td>
+ <td class="d">optional message owner</td>
  </tr>
  <tr>
  <td class="n">icon</td>
  <td class="t">object</td>
- <td class="d"> optional drawer icon object</td>
+ <td class="d">optional drawer icon object</td>
  </tr>
  </table>
  <strong>&nbsp;Returns:</strong>
@@ -1043,17 +1043,17 @@ says what to do with the patient.<br/><br/>
  <tr>
  <td class="n">canvas</td>
  <td class="t">?</td>
- <td class="d"></td>
+ <td class="d">?</td>
  </tr>
  <tr>
  <td class="n">x</td>
  <td class="t">num</td>
- <td class="d"> coordinate</td>
+ <td class="d">coordinate</td>
  </tr>
  <tr>
  <td class="n">y</td>
  <td class="t">num</td>
- <td class="d"> coordinate</td>
+ <td class="d">coordinate</td>
  </tr>
  </table>
  </p><p>
@@ -1239,32 +1239,32 @@ appear on screen once there is space.<br/><br/>
  <tr>
  <td class="n">type</td>
  <td class="t">string</td>
- <td class="d"> The type of message, can be: "emergency", "epidemy", "personality", "information", "disease", "report" or "strike"</td>
+ <td class="d">The type of message, can be: "emergency", "epidemy", "personality", "information", "disease", "report" or "strike"</td>
  </tr>
  <tr>
  <td class="n">message</td>
- <td class="t">table&nbsp;or&nbsp;or&nbsp;or&nbsp;number</td>
- <td class="d"> If type == "strike", the amount of pay rise. Else a list of texts to display, including a "choices" table with choices. See below for structure.</td>
+ <td class="t">table or number</td>
+ <td class="d">If type == "strike", the amount of pay rise. Else a list of texts to display, including a "choices" table with choices. See below for structure.</td>
  </tr>
  <tr>
  <td class="n">owner</td>
- <td class="t">object&nbsp;or&nbsp;or&nbsp;or&nbsp;nil</td>
- <td class="d"> Some messages are related to one staff or patient or epidemic. Otherwise this is nil.</td>
+ <td class="t">object or nil</td>
+ <td class="d">Some messages are related to one staff or patient or epidemic. Otherwise this is nil.</td>
  </tr>
  <tr>
  <td class="n">timeout</td>
- <td class="t">number&nbsp;or&nbsp;or&nbsp;or&nbsp;nil</td>
- <td class="d"> If given, the message will expire after that many world ticks and be removed.</td>
+ <td class="t">number or nil</td>
+ <td class="d">If given, the message will expire after that many world ticks and be removed.</td>
  </tr>
  <tr>
  <td class="n">default_choice</td>
- <td class="t">number&nbsp;or&nbsp;or&nbsp;or&nbsp;nil</td>
- <td class="d"> If given, the choice with this number will be executed on expiration of the message.</td>
+ <td class="t">number or nil</td>
+ <td class="d">If given, the choice with this number will be executed on expiration of the message.</td>
  </tr>
  <tr>
  <td class="n">callback</td>
- <td class="t">function&nbsp;or&nbsp;or&nbsp;or&nbsp;nil</td>
- <td class="d"> If given, it will be called when the message is closed. Structure of message (except strike):
+ <td class="t">function or nil</td>
+ <td class="d">If given, it will be called when the message is closed. Structure of message (except strike):
 message = {
 { text = "first line of text", offset (integer, optional) }
 { text = "second line of text", offset (integer, optional) }
@@ -1325,7 +1325,7 @@ choices = {
  <tr>
  <td class="n">info</td>
  <td class="t">table</td>
- <td class="d"> A table containing the information to display. The text key is required and contains an array of lines to show. An optional progress key may be given to draw a progress bar, following the text and and an array of dividers may be provided to draw extra vertical lines in the progress bar. info = { text: { "He's not the saviour", "He's very naughty boy" }, progress: 50, dividers: { 25, 50, 75 } }</td>
+ <td class="d">A table containing the information to display. The text key is required and contains an array of lines to show. An optional progress key may be given to draw a progress bar, following the text and and an array of dividers may be provided to draw extra vertical lines in the progress bar. info = { text: { "He's not the saviour", "He's very naughty boy" }, progress: 50, dividers: { 25, 50, 75 } }</td>
  </tr>
  </table>
  </p><p>
@@ -1398,7 +1398,7 @@ messages. Used for the level completed message.<br/><br/>
  <tr>
  <td class="n">icon</td>
  <td class="t">UIMessage</td>
- <td class="d"> the message's icon</td>
+ <td class="d">the message's icon</td>
  </tr>
  </table>
  <strong>&nbsp;Returns:</strong>

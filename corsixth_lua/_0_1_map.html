@@ -340,7 +340,20 @@ for this).<br/><br/>
  <tr>
  <td class="n">config</td>
  <td class="t">table</td>
- <td class="d"> The level config created so far</td>
+ <td class="d">The level config created so far</td>
+ </tr>
+ </table>
+ <strong>&nbsp;Returns:</strong>
+ <table class="return">
+ <tr>
+ <th class="n"></th>
+ <th class="t">Type</th>
+ <th>Description</th>
+ </tr>
+ <tr>
+ <td class="n"></td>
+ <td class="t">config</td>
+ <td class="d">(table) Level config, if loaded successfully</td>
  </tr>
  </table>
  </p><p>
@@ -399,37 +412,37 @@ for this).<br/><br/>
  <tr>
  <td class="n">canvas</td>
  <td class="t">?</td>
- <td class="d"></td>
+ <td class="d">?</td>
  </tr>
  <tr>
  <td class="n">sx</td>
- <td class="t">?</td>
- <td class="d">Horizontal start position at the screen.</td>
+ <td class="t">Horizontal</td>
+ <td class="d">start position at the screen.</td>
  </tr>
  <tr>
  <td class="n">sy</td>
- <td class="t">?</td>
- <td class="d">Vertical start position at the screen.</td>
+ <td class="t">Vertical</td>
+ <td class="d">start position at the screen.</td>
  </tr>
  <tr>
  <td class="n">sw</td>
  <td class="t">int</td>
- <td class="d"> Width of the screen.</td>
+ <td class="d">Width of the screen.</td>
  </tr>
  <tr>
  <td class="n">sh</td>
  <td class="t">int</td>
- <td class="d"> Height of the screen.</td>
+ <td class="d">Height of the screen.</td>
  </tr>
  <tr>
  <td class="n">dx</td>
  <td class="t">jnt</td>
- <td class="d"> Horizontal destination at the canvas.</td>
+ <td class="d">Horizontal destination at the canvas.</td>
  </tr>
  <tr>
  <td class="n">dy</td>
  <td class="t">int</td>
- <td class="d"> Vertical destination at the canvas.
+ <td class="d">Vertical destination at the canvas.
 ]]</td>
  </tr>
  </table>
@@ -451,7 +464,7 @@ for this).<br/><br/>
  <tr>
  <td class="n">x</td>
  <td class="t">int</td>
- <td class="d"> Vertical position of the tile to query in the map.</td>
+ <td class="d">Vertical position of the tile to query in the map.</td>
  </tr>
  <tr>
  <td class="n">y</td>
@@ -461,7 +474,7 @@ for this).<br/><br/>
  <tr>
  <td class="n">flag</td>
  <td class="t">string</td>
- <td class="d"> Name of the queried flag.</td>
+ <td class="d">Name of the queried flag.</td>
  </tr>
  </table>
  <strong>&nbsp;Returns:</strong>
@@ -502,7 +515,20 @@ for this).<br/><br/>
  <tr>
  <td class="n">parcel</td>
  <td class="t">int</td>
- <td class="d"> Parcel number being queried.</td>
+ <td class="d">Parcel number being queried.</td>
+ </tr>
+ </table>
+ <strong>&nbsp;Returns:</strong>
+ <table class="return">
+ <tr>
+ <th class="n"></th>
+ <th class="t">Type</th>
+ <th>Description</th>
+ </tr>
+ <tr>
+ <td class="n"></td>
+ <td class="t">Price</td>
+ <td class="d">of the queried parcel.</td>
  </tr>
  </table>
  </p><p>
@@ -523,7 +549,20 @@ for this).<br/><br/>
  <tr>
  <td class="n">parcel</td>
  <td class="t">int</td>
- <td class="d"> Parcel number being queried.</td>
+ <td class="d">Parcel number being queried.</td>
+ </tr>
+ </table>
+ <strong>&nbsp;Returns:</strong>
+ <table class="return">
+ <tr>
+ <th class="n"></th>
+ <th class="t">Type</th>
+ <th>Description</th>
+ </tr>
+ <tr>
+ <td class="n"></td>
+ <td class="t">Number</td>
+ <td class="d">of tiles in the queried parcel.</td>
  </tr>
  </table>
  </p><p>
@@ -570,12 +609,25 @@ for this).<br/><br/>
  <tr>
  <td class="n">x</td>
  <td class="t">int</td>
- <td class="d"> Vertical position of the tile to query in the map.</td>
+ <td class="d">Vertical position of the tile to query in the map.</td>
  </tr>
  <tr>
  <td class="n">y</td>
  <td class="t">?</td>
  <td class="d">?</td>
+ </tr>
+ </table>
+ <strong>&nbsp;Returns:</strong>
+ <table class="return">
+ <tr>
+ <th class="n"></th>
+ <th class="t">Type</th>
+ <th>Description</th>
+ </tr>
+ <tr>
+ <td class="n"></td>
+ <td class="t">ID</td>
+ <td class="d">of the room at the queried tile.</td>
  </tr>
  </table>
  </p><p>
@@ -597,8 +649,8 @@ for this).<br/><br/>
  </tr>
  <tr>
  <td class="n">level</td>
- <td class="t">string&nbsp;or&nbsp;or&nbsp;or&nbsp;int</td>
- <td class="d"> The name (or number) of the level to load. If this is a number the game assumes
+ <td class="t">string or int</td>
+ <td class="d">The name (or number) of the level to load. If this is a number the game assumes
 the original game levels are considered.</td>
  </tr>
  <tr>
@@ -609,23 +661,36 @@ the original game levels are considered.</td>
  <tr>
  <td class="n">level_name</td>
  <td class="t">string</td>
- <td class="d"> The name of the actual map/area/hospital as written in the config file.</td>
+ <td class="d">The name of the actual map/area/hospital as written in the config file.</td>
  </tr>
  <tr>
  <td class="n">map_file</td>
  <td class="t">string</td>
- <td class="d"> The path to the map file as supplied by the config file.</td>
+ <td class="d">The path to the map file as supplied by the config file.</td>
  </tr>
  <tr>
  <td class="n">level_intro</td>
  <td class="t">string</td>
- <td class="d"> If loading a custom level this message will be shown as soon as the level
+ <td class="d">If loading a custom level this message will be shown as soon as the level
 has been loaded.</td>
  </tr>
  <tr>
  <td class="n">map_editor</td>
  <td class="t">?</td>
  <td class="d">?</td>
+ </tr>
+ </table>
+ <strong>&nbsp;Returns:</strong>
+ <table class="return">
+ <tr>
+ <th class="n"></th>
+ <th class="t">Type</th>
+ <th>Description</th>
+ </tr>
+ <tr>
+ <td class="n"></td>
+ <td class="t">errors</td>
+ <td class="d">(string) A localised error message if objects were not successfully loaded</td>
  </tr>
  </table>
  </p><p>
@@ -677,19 +742,32 @@ has been loaded.</td>
  <tr>
  <td class="n">filename</td>
  <td class="t">string</td>
- <td class="d"> The absolute path to the config file to load</td>
+ <td class="d">The absolute path to the config file to load</td>
  </tr>
  <tr>
  <td class="n">config</td>
  <td class="t">string</td>
- <td class="d"> If a base config already exists and only some values should be overridden
+ <td class="d">If a base config already exists and only some values should be overridden
 this is the base config</td>
  </tr>
  <tr>
  <td class="n">custom</td>
- <td class="t">?</td>
- <td class="d">If true The configuration file is searched for where filename points, otherwise
+ <td class="t">If</td>
+ <td class="d">true The configuration file is searched for where filename points, otherwise
 it is assumed that we're looking in the theme_hospital_install path.</td>
+ </tr>
+ </table>
+ <strong>&nbsp;Returns:</strong>
+ <table class="return">
+ <tr>
+ <th class="n"></th>
+ <th class="t">Type</th>
+ <th>Description</th>
+ </tr>
+ <tr>
+ <td class="n"></td>
+ <td class="t">config</td>
+ <td class="d">The successfully loaded config</td>
  </tr>
  </table>
  </p><p>
@@ -730,7 +808,7 @@ it is assumed that we're looking in the theme_hospital_install path.</td>
  <tr>
  <td class="n">filename</td>
  <td class="t">string</td>
- <td class="d"> Name of the file to save the map in</td>
+ <td class="d">Name of the file to save the map in</td>
  </tr>
  </table>
  </p><p>
@@ -751,7 +829,7 @@ it is assumed that we're looking in the theme_hospital_install path.</td>
  <tr>
  <td class="n">blocks</td>
  <td class="t">object</td>
- <td class="d"> Sprite sheet for the map.</td>
+ <td class="d">Sprite sheet for the map.</td>
  </tr>
  </table>
  </p><p>
@@ -772,17 +850,17 @@ it is assumed that we're looking in the theme_hospital_install path.</td>
  <tr>
  <td class="n">x</td>
  <td class="t">int</td>
- <td class="d"> Horizontal position of tile to set camera on</td>
+ <td class="d">Horizontal position of tile to set camera on</td>
  </tr>
  <tr>
  <td class="n">y</td>
  <td class="t">int</td>
- <td class="d"> Vertical position of the tile to set the camera on</td>
+ <td class="d">Vertical position of the tile to set the camera on</td>
  </tr>
  <tr>
  <td class="n">player</td>
  <td class="t">int</td>
- <td class="d"> Player number (1-4)</td>
+ <td class="d">Player number (1-4)</td>
  </tr>
  </table>
  </p><p>
@@ -878,17 +956,17 @@ it is assumed that we're looking in the theme_hospital_install path.</td>
  <tr>
  <td class="n">x</td>
  <td class="t">int</td>
- <td class="d"> Horizontal position of tile to set heliport on</td>
+ <td class="d">Horizontal position of tile to set heliport on</td>
  </tr>
  <tr>
  <td class="n">y</td>
  <td class="t">int</td>
- <td class="d"> Vertical position of the tile to set the heliport on</td>
+ <td class="d">Vertical position of the tile to set the heliport on</td>
  </tr>
  <tr>
  <td class="n">player</td>
  <td class="t">int</td>
- <td class="d"> Player number (1-4)</td>
+ <td class="d">Player number (1-4)</td>
  </tr>
  </table>
  </p><p>
@@ -930,13 +1008,13 @@ it is assumed that we're looking in the theme_hospital_install path.</td>
  <tr>
  <td class="n">plot_number</td>
  <td class="t">int</td>
- <td class="d"> Number of the plot to change owner of. Plot 0 is the outside and
+ <td class="d">Number of the plot to change owner of. Plot 0 is the outside and
  should never change owner.</td>
  </tr>
  <tr>
  <td class="n">new_owner</td>
  <td class="t">int</td>
- <td class="d"> The player number that should own plot_number. 0 means no owner.</td>
+ <td class="d">The player number that should own plot_number. 0 means no owner.</td>
  </tr>
  </table>
  </p><p>
@@ -957,7 +1035,7 @@ it is assumed that we're looking in the theme_hospital_install path.</td>
  <tr>
  <td class="n">method</td>
  <td class="t">int</td>
- <td class="d"> Way of displaying the temperature. See also THMapTemperatureDisplay enum. 1=red gradients, 2=blue/green/red colour shifts, 3=yellow/orange/red colour shifts</td>
+ <td class="d">Way of displaying the temperature. See also THMapTemperatureDisplay enum. 1=red gradients, 2=blue/green/red colour shifts, 3=yellow/orange/red colour shifts</td>
  </tr>
  </table>
  </p><p>
