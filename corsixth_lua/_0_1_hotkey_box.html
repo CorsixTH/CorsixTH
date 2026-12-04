@@ -24,7 +24,7 @@
  <h2 class="class">HotkeyBox Class</h2>
 <h3 class="class">A window element used to accept hotkey configurations.</h3> 
 <div class="class_info">
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L1348">line 1348 of Lua/window.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L1445">line 1445 of Lua/window.lua</a>.
 </div>
 <div class="method_list">
  <h4>Method Index</h4>
@@ -89,20 +89,21 @@
  <div class="method">
  <h5><a name="_0_1_hotkey_box_1_hotkey_box">function HotkeyBox:HotkeyBox()</a></h5>
  <p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L1355">line 1355 of Lua/window.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L1452">line 1452 of Lua/window.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_hotkey_box_1abort">function HotkeyBox:abort()</a></h5>
  <p>
  Set the box to not active and run abort callback, if any<br/><br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L1381">line 1381 of Lua/window.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L1477">line 1477 of Lua/window.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_hotkey_box_1allowed_input">function HotkeyBox:allowedInput(<span class="p">types</span>)</a></h5>
  <p>
- Limit input handled by textbox to specific classes of characters<br/><br/>
+ Limit input handled by textbox to specific classes of characters
+For types, it is one of, or an table of any number of input types<br/><br/>
  <strong>Parameters:</strong>
  <table class="params">
  <tr>
@@ -112,30 +113,37 @@
  </tr>
  <tr>
  <td class="n">types</td>
- <td class="t">string&nbsp;or&nbsp;or&nbsp;or&nbsp;table</td>
- <td class="d"> One of, or an table of any number of input types valid input types are: "alpha": Letters (lower and uppercase) "numbers": 0-9 "misc": other characters, currently space and hyphen "all": experimental category that allows, theoretically, all input</td>
+ <td class="t">string&nbsp;or&nbsp;table</td>
+ <td class="d">
+|"alpha" # Letters (lower and uppercase)
+|"numbers" # 0-9
+|"misc" # other characters, currently space and hyphen
+|"all" # experimental category that allows, theoretically, all input</td>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L1436">line 1436 of Lua/window.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L1538">line 1538 of Lua/window.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_hotkey_box_1clicked">function HotkeyBox:clicked()</a></h5>
  <p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L1415">line 1415 of Lua/window.lua</a>.
+ Process click event on a hotkey box. We either enter the textbox editing
+mode, or complete the edit.<br/><br/>
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L1511">line 1511 of Lua/window.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_hotkey_box_1confirm">function HotkeyBox:confirm()</a></h5>
  <p>
  Set the box to not active and run confirm callback, if any<br/><br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L1372">line 1372 of Lua/window.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L1468">line 1468 of Lua/window.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_hotkey_box_1key_input">function HotkeyBox:keyInput(<span class="p">char</span>, <span class="p">rawchar</span>, <span class="p">modifiers</span>)</a></h5>
  <p>
+ Handle key input for hotkey box.<br/><br/>
  <strong>Parameters:</strong>
  <table class="params">
  <tr>
@@ -145,22 +153,22 @@
  </tr>
  <tr>
  <td class="n">char</td>
- <td class="t">?</td>
- <td class="d">?</td>
+ <td class="t">string</td>
+ <td class="d"></td>
  </tr>
  <tr>
  <td class="n">rawchar</td>
- <td class="t">?</td>
- <td class="d">?</td>
+ <td class="t">string</td>
+ <td class="d"></td>
  </tr>
  <tr>
  <td class="n">modifiers</td>
- <td class="t">?</td>
- <td class="d">?</td>
+ <td class="t">any</td>
+ <td class="d"></td>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L1428">line 1428 of Lua/window.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L1526">line 1526 of Lua/window.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -183,12 +191,13 @@ handle blinking cursor, keyboard repeat on/off, set button state accordingly<br/
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L1390">line 1390 of Lua/window.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L1486">line 1486 of Lua/window.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_hotkey_box_1set_position">function HotkeyBox:setPosition(<span class="p">x</span>, <span class="p">y</span>)</a></h5>
  <p>
+ Sets position of the hotkey box<br/><br/>
  <strong>Parameters:</strong>
  <table class="params">
  <tr>
@@ -198,22 +207,23 @@ handle blinking cursor, keyboard repeat on/off, set button state accordingly<br/
  </tr>
  <tr>
  <td class="n">x</td>
- <td class="t">?</td>
- <td class="d">?</td>
+ <td class="t">integer</td>
+ <td class="d"> co-ordinate</td>
  </tr>
  <tr>
  <td class="n">y</td>
- <td class="t">?</td>
- <td class="d">?</td>
+ <td class="t">integer</td>
+ <td class="d"> co-ordinate</td>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L1464">line 1464 of Lua/window.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L1565">line 1565 of Lua/window.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_hotkey_box_1set_size">function HotkeyBox:setSize(<span class="p">width</span>, <span class="p">height</span>)</a></h5>
  <p>
+ Set size of the hotkey box<br/><br/>
  <strong>Parameters:</strong>
  <table class="params">
  <tr>
@@ -223,24 +233,25 @@ handle blinking cursor, keyboard repeat on/off, set button state accordingly<br/
  </tr>
  <tr>
  <td class="n">width</td>
- <td class="t">?</td>
- <td class="d">?</td>
+ <td class="t">integer</td>
+ <td class="d"></td>
  </tr>
  <tr>
  <td class="n">height</td>
- <td class="t">?</td>
- <td class="d">?</td>
+ <td class="t">integer</td>
+ <td class="d"></td>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L1468">line 1468 of Lua/window.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L1573">line 1573 of Lua/window.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_hotkey_box_1set_text">function HotkeyBox:setText(<span class="p">text</span>)</a></h5>
  <p>
- Use empty string to make textbox a single line textbox (default).<br/><br/>
- Use table with empty string {""} to make it a multiline textbox.<br/><br/>
+ Set the text of the textbox to a given string or list of strings.
+Use empty string to make textbox a single line textbox (default).
+Use table with empty string {""} to make it a multiline textbox.<br/><br/>
  <strong>Parameters:</strong>
  <table class="params">
  <tr>
@@ -250,12 +261,12 @@ handle blinking cursor, keyboard repeat on/off, set button state accordingly<br/
  </tr>
  <tr>
  <td class="n">text</td>
- <td class="t">string&nbsp;or&nbsp;or&nbsp;or&nbsp;table</td>
+ <td class="t">string&nbsp;or&nbsp;table</td>
  <td class="d"> The string or list of strings the textbox should contain.</td>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L1453">line 1453 of Lua/window.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L1555">line 1555 of Lua/window.lua</a>.
  </p>
  </div>
 </div>

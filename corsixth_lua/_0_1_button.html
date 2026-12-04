@@ -22,9 +22,9 @@
  </ul>
  <div class="content">
  <h2 class="class">Button Class</h2>
-<h3 class="class">A region of a `Panel` which causes some action when clicked.</h3> 
+<h3 class="class">A region of a 'Panel' which causes some action when clicked.</h3> 
 <div class="class_info">
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L601">line 601 of Lua/window.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L659">line 659 of Lua/window.lua</a>.
 </div>
 <div class="method_list">
  <h4>Method Index</h4>
@@ -125,7 +125,7 @@
  <div class="method">
  <h5><a name="_0_1_button_1_button">function Button:Button()</a></h5>
  <p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L608">line 608 of Lua/window.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L666">line 666 of Lua/window.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -146,14 +146,16 @@
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L636">line 636 of Lua/window.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L696">line 696 of Lua/window.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_button_1handle_click">function Button:handleClick(<span class="p">mouse_button</span>)</a></h5>
  <p>
- this or another button). However for repeat buttons, it is called once on MouseDown and, after<br/><br/>
- a short delay, repeatedly.<br/><br/>
+ Called whenever a click on the button should be handled. This depends on the type of button.
+Normally this is called when a MouseUp occurs over the button (if the MouseDown occurred over
+this or another button). However for repeat buttons, it is called once on MouseDown and, after
+a short delay, repeatedly.<br/><br/>
  <strong>Parameters:</strong>
  <table class="params">
  <tr>
@@ -168,30 +170,33 @@
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L725">line 725 of Lua/window.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L804">line 804 of Lua/window.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_button_1make_repeat">function Button:makeRepeat()</a></h5>
  <p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L664">line 664 of Lua/window.lua</a>.
+ Sets a button to be repeating (cycling?)<br/><br/>
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L727">line 727 of Lua/window.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_button_1make_toggle">function Button:makeToggle()</a></h5>
  <p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L657">line 657 of Lua/window.lua</a>.
+ Sets a button to be toggleable<br/><br/>
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L718">line 718 of Lua/window.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_button_1preserve_panel">function Button:preservePanel()</a></h5>
  <p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L692">line 692 of Lua/window.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L759">line 759 of Lua/window.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_button_1set_disabled_sprite">function Button:setDisabledSprite(<span class="p">index</span>)</a></h5>
  <p>
+ Sets the sprite for when a button is disabled<br/><br/>
  <strong>Parameters:</strong>
  <table class="params">
  <tr>
@@ -201,17 +206,20 @@
  </tr>
  <tr>
  <td class="n">index</td>
- <td class="t">?</td>
- <td class="d">?</td>
+ <td class="t">integer</td>
+ <td class="d"> position on the spritesheet in use</td>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L631">line 631 of Lua/window.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L688">line 688 of Lua/window.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_button_1set_dynamic_tooltip">function Button:setDynamicTooltip(<span class="p">callback</span>, <span class="p">x</span>, <span class="p">y</span>)</a></h5>
  <p>
+ Specify a dynamic tooltip to be displayed when hovering this button.
+Coordinate set position of bottom left of the tooltip; otherwise
+defaults to the top centre of the button.<br/><br/>
  <strong>Parameters:</strong>
  <table class="params">
  <tr>
@@ -227,23 +235,22 @@
  <tr>
  <td class="n">x</td>
  <td class="t">?</td>
- <td class="d">?</td>
+ <td class="d">? (number) co-ordinate position</td>
  </tr>
  <tr>
  <td class="n">y</td>
  <td class="t">?</td>
- <td class="d">?</td>
+ <td class="d">? (number) co-ordinate position</td>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L716">line 716 of Lua/window.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L789">line 789 of Lua/window.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_button_1set_label">function Button:setLabel(<span class="p">label</span>, <span class="p">font</span>, <span class="p">align</span>)</a></h5>
  <p>
  Convenience function to allow setLabel to be called on a button, not only its panel.<br/><br/>
- see Panel:setLabel<br/><br/>
  <strong>Parameters:</strong>
  <table class="params">
  <tr>
@@ -268,7 +275,7 @@
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L784">line 784 of Lua/window.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L864">line 864 of Lua/window.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -284,17 +291,17 @@
  </tr>
  <tr>
  <td class="n">x</td>
- <td class="t">int</td>
+ <td class="t">integer</td>
  <td class="d"> New horizontal position of the button.</td>
  </tr>
  <tr>
  <td class="n">y</td>
- <td class="t">int</td>
+ <td class="t">integer</td>
  <td class="d"> New vertical position of the button.</td>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L749">line 749 of Lua/window.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L828">line 828 of Lua/window.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -310,22 +317,23 @@
  </tr>
  <tr>
  <td class="n">width</td>
- <td class="t">int</td>
+ <td class="t">integer</td>
  <td class="d"> New width of the button.</td>
  </tr>
  <tr>
  <td class="n">height</td>
- <td class="t">int</td>
+ <td class="t">integer</td>
  <td class="d"> New height of the button.</td>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L764">line 764 of Lua/window.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L843">line 843 of Lua/window.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_button_1set_sound">function Button:setSound(<span class="p">name</span>)</a></h5>
  <p>
+ Sets the sound the button should make when pressed<br/><br/>
  <strong>Parameters:</strong>
  <table class="params">
  <tr>
@@ -335,12 +343,12 @@
  </tr>
  <tr>
  <td class="n">name</td>
- <td class="t">?</td>
- <td class="d">?</td>
+ <td class="t">string</td>
+ <td class="d"> soundfile with extension (e.g. .wav)</td>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L699">line 699 of Lua/window.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L766">line 766 of Lua/window.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -361,15 +369,15 @@
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L683">line 683 of Lua/window.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L749">line 749 of Lua/window.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_button_1set_tooltip">function Button:setTooltip(<span class="p">tooltip</span>, <span class="p">x</span>, <span class="p">y</span>)</a></h5>
  <p>
  Specify a tooltip to be displayed when hovering this button.
-x and y are optional position of bottom left of the tooltip.
-If not specified, will default to top center of button.<br/><br/>
+Coordinate set position of bottom left of the tooltip; otherwise
+defaults to the top centre of the button.<br/><br/>
  <strong>Parameters:</strong>
  <table class="params">
  <tr>
@@ -385,16 +393,16 @@ If not specified, will default to top center of button.<br/><br/>
  <tr>
  <td class="n">x</td>
  <td class="t">?</td>
- <td class="d">?</td>
+ <td class="d">? (number) co-ordinate position</td>
  </tr>
  <tr>
  <td class="n">y</td>
  <td class="t">?</td>
- <td class="d">?</td>
+ <td class="d">? (number) co-ordinate position</td>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L704">line 704 of Lua/window.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L774">line 774 of Lua/window.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -410,19 +418,19 @@ If not specified, will default to top center of button.<br/><br/>
  </tr>
  <tr>
  <td class="n">visibility</td>
- <td class="t">bool</td>
+ <td class="t">boolean</td>
  <td class="d"> New visibility of the button.</td>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L777">line 777 of Lua/window.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L856">line 856 of Lua/window.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_button_1toggle">function Button:toggle()</a></h5>
  <p>
  Flip the toggle state of the button (on -> off, or off -> on).<br/><br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L671">line 671 of Lua/window.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L736">line 736 of Lua/window.lua</a>.
  </p>
  </div>
 </div>

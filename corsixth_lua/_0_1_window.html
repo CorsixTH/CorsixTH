@@ -244,9 +244,11 @@
  <div class="method">
  <h5><a name="_0_1_window_1add_bevel_panel">function Window:addBevelPanel(<span class="p">x</span>, <span class="p">y</span>, <span class="p">w</span>, <span class="p">h</span>, <span class="p">colour</span>, <span class="p">highlight_colour</span>, <span class="p">shadow_colour</span>, <span class="p">disabled_colour</span>, <span class="p">lowered_colour</span>, <span class="p">apply_ui_scale</span>)</a></h5>
  <p>
- Add a beveled `Panel` to the window.<br/><br/>
- A bevel panel is similar to a solid colour panel, except that it
-features a highlight and a shadow that makes it appear either lowered or raised.<br/><br/>
+ Add a beveled `Panel` to the window.
+A bevel panel is similar to a solid colour panel, except that it
+features a highlight and a shadow that makes it appear either
+lowered or raised.
+Colours are passed as table of {red = x, green = y, blue = z}<br/><br/>
  <strong>Parameters:</strong>
  <table class="params">
  <tr>
@@ -276,44 +278,44 @@ features a highlight and a shadow that makes it appear either lowered or raised.
  </tr>
  <tr>
  <td class="n">colour</td>
- <td class="t">colour&nbsp;or&nbsp;in&nbsp;or&nbsp;form&nbsp;or&nbsp;red&nbsp;or&nbsp;green&nbsp;or&nbsp;and&nbsp;or&nbsp;blue</td>
- <td class="d"> The colour for the panel.</td>
+ <td class="t">?</td>
+ <td class="d">? (THRgba) The colour for the panel in for .red, .green, and .blue.</td>
  </tr>
  <tr>
  <td class="n">highlight_colour</td>
- <td class="t">colour&nbsp;or&nbsp;in&nbsp;or&nbsp;form&nbsp;or&nbsp;red&nbsp;or&nbsp;green&nbsp;or&nbsp;and&nbsp;or&nbsp;blue&nbsp;or&nbsp;or&nbsp;or&nbsp;nil</td>
- <td class="d"> [optional] The colour for the highlight.</td>
+ <td class="t">?</td>
+ <td class="d">? (THRgba) The colour for the highlight.</td>
  </tr>
  <tr>
  <td class="n">shadow_colour</td>
- <td class="t">colour&nbsp;or&nbsp;in&nbsp;or&nbsp;form&nbsp;or&nbsp;red&nbsp;or&nbsp;green&nbsp;or&nbsp;and&nbsp;or&nbsp;blue&nbsp;or&nbsp;or&nbsp;or&nbsp;nil</td>
- <td class="d"> [optional] The colour for the shadow.</td>
+ <td class="t">?</td>
+ <td class="d">? (THRgba) The colour for the shadow.</td>
  </tr>
  <tr>
  <td class="n">disabled_colour</td>
- <td class="t">colour&nbsp;or&nbsp;in&nbsp;or&nbsp;form&nbsp;or&nbsp;red&nbsp;or&nbsp;green&nbsp;or&nbsp;and&nbsp;or&nbsp;blue&nbsp;or&nbsp;or&nbsp;or&nbsp;nil</td>
- <td class="d"> [optional] The colour for the disabled panel.</td>
+ <td class="t">?</td>
+ <td class="d">? (THRgba) The colour for the disabled panel.</td>
  </tr>
  <tr>
  <td class="n">lowered_colour</td>
- <td class="t">colour&nbsp;or&nbsp;in&nbsp;or&nbsp;form&nbsp;or&nbsp;red&nbsp;or&nbsp;green&nbsp;or&nbsp;and&nbsp;or&nbsp;blue&nbsp;or&nbsp;or&nbsp;or&nbsp;nil</td>
- <td class="d"> [optional] The colour for the lowered (toggled) panel.</td>
+ <td class="t">?</td>
+ <td class="d">? (THRgba) The colour for the lowered (toggled) panel.</td>
  </tr>
  <tr>
  <td class="n">apply_ui_scale</td>
  <td class="t">?</td>
- <td class="d">?</td>
+ <td class="d">? (boolean) If true, will adjust based on set scaling level</td>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L481">line 481 of Lua/window.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L529">line 529 of Lua/window.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_window_1add_colour_panel">function Window:addColourPanel(<span class="p">x</span>, <span class="p">y</span>, <span class="p">w</span>, <span class="p">h</span>, <span class="p">r</span>, <span class="p">g</span>, <span class="p">b</span>, <span class="p">apply_ui_scale</span>)</a></h5>
  <p>
- Add a solid-colour `Panel` to the window.<br/><br/>
- A solid-colour panel is like a normal panel, expect it displays a solid
+ Add a solid-colour 'Panel' to the window.
+A solid-colour panel is like a normal panel, expect it displays a solid
 colour rather than a bitmap.<br/><br/>
  <strong>Parameters:</strong>
  <table class="params">
@@ -359,18 +361,18 @@ colour rather than a bitmap.<br/><br/>
  </tr>
  <tr>
  <td class="n">apply_ui_scale</td>
- <td class="t">boolean</td>
- <td class="d"> Whether to apply UI scale to position and size.
- Default is to match window.</td>
+ <td class="t">?</td>
+ <td class="d">? (boolean) Whether to apply UI scale to position and size. Default is to match window.</td>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L435">line 435 of Lua/window.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L484">line 484 of Lua/window.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_window_1add_key_handler">function Window:addKeyHandler(<span class="p">key</span>, <span class="p">handler</span>, <span class="p">...</span>)</a></h5>
  <p>
+ Add the various key handlers for the window<br/><br/>
  <strong>Parameters:</strong>
  <table class="params">
  <tr>
@@ -380,29 +382,29 @@ colour rather than a bitmap.<br/><br/>
  </tr>
  <tr>
  <td class="n">key</td>
- <td class="t">?</td>
- <td class="d">?</td>
+ <td class="t">table</td>
+ <td class="d"> Each key to press as a string in an array</td>
  </tr>
  <tr>
  <td class="n">handler</td>
- <td class="t">?</td>
- <td class="d">?</td>
+ <td class="t">function</td>
+ <td class="d"></td>
  </tr>
  <tr>
  <td class="n">...</td>
- <td class="t">?</td>
- <td class="d">?</td>
+ <td class="t">any</td>
+ <td class="d"></td>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L157">line 157 of Lua/window.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L170">line 170 of Lua/window.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_window_1add_panel">function Window:addPanel(<span class="p">sprite_index</span>, <span class="p">x</span>, <span class="p">y</span>, <span class="p">w</span>, <span class="p">h</span>, <span class="p">apply_ui_scale</span>, <span class="p">draw_flags</span>)</a></h5>
  <p>
- Add a `Panel` to the window.<br/><br/>
- Panels form the basic building blocks of most windows. A panel is a small
+ Add a 'Panel' to the window.
+Panels form the basic building blocks of most windows. A panel is a small
 bitmap coupled with a position, and by combining several panels, a window can
 be made. By using panels to construct windows, all of the common tasks like
 drawing and hit-testing are provided for you by the base class methods, thus
@@ -417,8 +419,7 @@ reducing the amount of code required elsewhere.<br/><br/>
  <tr>
  <td class="n">sprite_index</td>
  <td class="t">integer</td>
- <td class="d"> Index into the window's sprite table of the
-bitmap to be displayed.</td>
+ <td class="d"> Index into the window's sprite table of the bitmap to be displayed.</td>
  </tr>
  <tr>
  <td class="n">x</td>
@@ -432,22 +433,18 @@ bitmap to be displayed.</td>
  </tr>
  <tr>
  <td class="n">w</td>
- <td class="t">integer&nbsp;or&nbsp;nil</td>
- <td class="d"> If the panel is totally opaque, and the width of the
-panel (in pixels) is known, it should be specified here to speed up hit-tests.</td>
+ <td class="t">integer</td>
+ <td class="d"> If the panel is totally opaque, and the width of the panel (in pixels) is known, it should be specified here to speed up hit-tests.</td>
  </tr>
  <tr>
  <td class="n">h</td>
- <td class="t">integer&nbsp;or&nbsp;nil</td>
- <td class="d"> If the panel is totally opaque, and the height of the
-panel (in pixels) is known, it should be specified here to speed up hit-tests.</td>
+ <td class="t">integer</td>
+ <td class="d"> If the panel is totally opaque, and the height of the panel (in pixels) is known, it should be specified here to speed up hit-tests.</td>
  </tr>
  <tr>
  <td class="n">apply_ui_scale</td>
- <td class="t">bool&nbsp;or&nbsp;nil</td>
- <td class="d"> If true apply the ui_scale to the dimensions
-when doing the draw and hit test. If nil then apply_ui_scale if enabled for the
-parent window.</td>
+ <td class="t">boolean</td>
+ <td class="d"> If true apply the ui_scale to the dimensions when doing the draw and hit test. If nil then apply_ui_scale if enabled for the parent window.</td>
  </tr>
  <tr>
  <td class="n">draw_flags</td>
@@ -456,12 +453,13 @@ parent window.</td>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L387">line 387 of Lua/window.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L440">line 440 of Lua/window.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_window_1add_window">function Window:addWindow(<span class="p">window</span>)</a></h5>
  <p>
+ Adds a window to the main window array<br/><br/>
  <strong>Parameters:</strong>
  <table class="params">
  <tr>
@@ -471,12 +469,12 @@ parent window.</td>
  </tr>
  <tr>
  <td class="n">window</td>
- <td class="t">?</td>
- <td class="d">?</td>
+ <td class="t">Window</td>
+ <td class="d"></td>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L532">line 532 of Lua/window.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L583">line 583 of Lua/window.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -502,7 +500,7 @@ parent window.</td>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L2151">line 2151 of Lua/window.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L2288">line 2288 of Lua/window.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -528,21 +526,21 @@ parent window.</td>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L1813">line 1813 of Lua/window.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L1937">line 1937 of Lua/window.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_window_1bring_to_top">function Window:bringToTop()</a></h5>
  <p>
  Bring the window to the top of its parent<br/><br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L1968">line 1968 of Lua/window.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L2090">line 2090 of Lua/window.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_window_1close">function Window:close()</a></h5>
  <p>
  Called before the window is closed<br/><br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L136">line 136 of Lua/window.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L149">line 149 of Lua/window.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -572,7 +570,7 @@ parent window.</td>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L1517">line 1517 of Lua/window.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L1625">line 1625 of Lua/window.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -580,26 +578,27 @@ parent window.</td>
  <p>
  Return the X and Y coordinates of the window as drawn on
 the screen after factoring in the ui_scale.<br/><br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L1510">line 1510 of Lua/window.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L1616">line 1616 of Lua/window.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_window_1get_saved_window_position_name">function Window:getSavedWindowPositionName()</a></h5>
  <p>
- Get the name of the saved window position group.<br/><br/>
- When the user drags a window, the new position of the window is saved, and
+ Get the name of the saved window position group.
+When the user drags a window, the new position of the window is saved, and
 then when any windows in the same group are opened in the future, the position
 of the new window is set to the saved position. By default, each window class
 is its own group, but by overriding this method, that can be changed.<br/><br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L1697">line 1697 of Lua/window.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L1818">line 1818 of Lua/window.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_window_1get_tooltip_at">function Window:getTooltipAt(<span class="p">x</span>, <span class="p">y</span>)</a></h5>
  <p>
- Tooltips are either associated with buttons, panels, or a region.
-(see Button:setTooltip, Panel:setTooltip, Window:make[Dynamic]Tooltip)<br/><br/>
- Button tooltips take precedence over region tooltips, which again take precedence over panels.
+ Query the window for tooltip text to display for a particular position.
+Tooltips are either associated with buttons, panels, or a region.
+(see Button:setTooltip, Panel:setTooltip, Window:make[Dynamic]Tooltip)
+Button tooltips take precedence over region tooltips, which again take precedence over panels.
 Returns tooltip in form of { text = .. , x = .. , y = .. } or nil for no tooltip.<br/><br/>
  <strong>Parameters:</strong>
  <table class="params">
@@ -620,13 +619,14 @@ Returns tooltip in form of { text = .. , x = .. , y = .. } or nil for no tooltip
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L2102">line 2102 of Lua/window.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L2237">line 2237 of Lua/window.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_window_1get_tooltip_for_element">function Window:getTooltipForElement(<span class="p">elem</span>, <span class="p">x</span>, <span class="p">y</span>)</a></h5>
  <p>
- An 'element' can either be a panel, a button, or a tooltip region.<br/><br/>
+ Grab tooltip for specified window element.
+An 'element' can either be a panel, a button, or a tooltip region.<br/><br/>
  <strong>Parameters:</strong>
  <table class="params">
  <tr>
@@ -636,22 +636,22 @@ Returns tooltip in form of { text = .. , x = .. , y = .. } or nil for no tooltip
  </tr>
  <tr>
  <td class="n">elem</td>
- <td class="t">?</td>
- <td class="d">?</td>
+ <td class="t">Panel&nbsp;or&nbsp;Button&nbsp;or&nbsp;TooltipRegion</td>
+ <td class="d"> A panel, button, or tooltip region</td>
  </tr>
  <tr>
  <td class="n">x</td>
- <td class="t">?</td>
- <td class="d">?</td>
+ <td class="t">number</td>
+ <td class="d"> co-ordinate</td>
  </tr>
  <tr>
  <td class="n">y</td>
- <td class="t">?</td>
- <td class="d">?</td>
+ <td class="t">number</td>
+ <td class="d"> co-ordinate</td>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L2076">line 2076 of Lua/window.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L2205">line 2205 of Lua/window.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -668,12 +668,12 @@ one (or nil if there weren't any at all).<br/><br/>
  </tr>
  <tr>
  <td class="n">window_class</td>
- <td class="t">class</td>
+ <td class="t">any</td>
  <td class="d"> The class of window to search for.</td>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L573">line 573 of Lua/window.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L629">line 629 of Lua/window.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -690,12 +690,12 @@ a (potentially empty) list of matching windows.<br/><br/>
  </tr>
  <tr>
  <td class="n">window_class</td>
- <td class="t">class</td>
+ <td class="t">any</td>
  <td class="d"> The class of window to search for.</td>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L586">line 586 of Lua/window.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L643">line 643 of Lua/window.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -712,23 +712,22 @@ a (potentially empty) list of matching windows.<br/><br/>
  <tr>
  <td class="n">x</td>
  <td class="t">integer</td>
- <td class="d"> The X coordinate of the pixel to test, relative to the
-top-left corner of the window.</td>
+ <td class="d"> The X coordinate of the pixel to test, relative to the top-left corner of the window.</td>
  </tr>
  <tr>
  <td class="n">y</td>
  <td class="t">integer</td>
- <td class="d"> The Y coordinate of the pixel to test, relative to the
-top-left corner of the window.</td>
+ <td class="d"> The Y coordinate of the pixel to test, relative to the top-left corner of the window.</td>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L1616">line 1616 of Lua/window.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L1734">line 1734 of Lua/window.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_window_1hit_test_panel">function Window:hitTestPanel(<span class="p">x</span>, <span class="p">y</span>, <span class="p">panel</span>)</a></h5>
  <p>
+ Check if the cursor click hit a panel<br/><br/>
  <strong>Parameters:</strong>
  <table class="params">
  <tr>
@@ -738,22 +737,22 @@ top-left corner of the window.</td>
  </tr>
  <tr>
  <td class="n">x</td>
- <td class="t">?</td>
- <td class="d">?</td>
+ <td class="t">integer</td>
+ <td class="d"> co-ordinate relative to entire window</td>
  </tr>
  <tr>
  <td class="n">y</td>
- <td class="t">?</td>
- <td class="d">?</td>
+ <td class="t">integer</td>
+ <td class="d"> co-ordinate relative to entire window</td>
  </tr>
  <tr>
  <td class="n">panel</td>
- <td class="t">?</td>
- <td class="d">?</td>
+ <td class="t">Panel</td>
+ <td class="d"> Panel to be checked</td>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L1579">line 1579 of Lua/window.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L1692">line 1692 of Lua/window.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -769,7 +768,7 @@ top-left corner of the window.</td>
  </tr>
  <tr>
  <td class="n">active_hover</td>
- <td class="t">bool</td>
+ <td class="t">boolean</td>
  <td class="d"> Is cursor already hovers over it?</td>
  </tr>
  <tr>
@@ -804,7 +803,7 @@ top-left corner of the window.</td>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L1596">line 1596 of Lua/window.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L1714">line 1714 of Lua/window.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -846,38 +845,33 @@ top-left corner of the window.</td>
  <tr>
  <td class="n">sprite</td>
  <td class="t">integer</td>
- <td class="d"> An index into the window's sprite sheet. The panel will
-display this sprite when the button is being pressed.</td>
+ <td class="d"> An index into the window's sprite sheet. The panel will display this sprite when the button is being pressed.</td>
  </tr>
  <tr>
  <td class="n">on_click</td>
  <td class="t">function</td>
- <td class="d"> The function to be run when the user left-clicks the
-button. Takes three arguments: `on_click_self`, the toggle state (nil for
-normal buttons, true/false for toggle buttons), the button itself.</td>
+ <td class="d"> The function to be run when the user left-clicks the button. Takes three arguments: 'on_click_self', the toggle state (nil for normal buttons, true/false for toggle buttons), the button itself.</td>
  </tr>
  <tr>
  <td class="n">on_click_self</td>
- <td class="t">function&nbsp;or&nbsp;nil</td>
- <td class="d"> The first value to pass to `on_click`. If
-nil or not given, then the window is passed as the first argument.</td>
+ <td class="t">function</td>
+ <td class="d"> The first value to pass to 'on_click'. If nil or not given, then the window is passed as the first argument.</td>
  </tr>
  <tr>
  <td class="n">on_rightclick</td>
- <td class="t">function&nbsp;or&nbsp;nil</td>
- <td class="d"> The function to be called when the user
-right-clicks the button.</td>
+ <td class="t">function</td>
+ <td class="d"> The function to be called when the user right-clicks the button.</td>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L791">line 791 of Lua/window.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L871">line 871 of Lua/window.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_window_1make_dynamic_tooltip">function Window:makeDynamicTooltip(<span class="p">callback</span>, <span class="p">x</span>, <span class="p">y</span>, <span class="p">r</span>, <span class="p">b</span>, <span class="p">tooltip_x</span>, <span class="p">tooltip_y</span>)</a></h5>
  <p>
- Create a dynamic tooltip to be displayed in a certain region.<br/><br/>
- tooltip_x and tooltip_y are optional; if not specified, it will default to top center of region.<br/><br/>
+ Create a dynamic tooltip to be displayed in a certain region.
+tooltip_x and tooltip_y are optional; if not specified, it will default to top center of region.<br/><br/>
  <strong>Parameters:</strong>
  <table class="params">
  <tr>
@@ -913,23 +907,23 @@ right-clicks the button.</td>
  <tr>
  <td class="n">tooltip_x</td>
  <td class="t">integer</td>
- <td class="d"> [optional] The X coordinate to display the tooltip at.</td>
+ <td class="d"> The X coordinate to display the tooltip at.</td>
  </tr>
  <tr>
  <td class="n">tooltip_y</td>
  <td class="t">integer</td>
- <td class="d"> [optional] The Y coordinate to display the tooltip at.</td>
+ <td class="d"> The Y coordinate to display the tooltip at.</td>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L2057">line 2057 of Lua/window.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L2185">line 2185 of Lua/window.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_window_1make_hotkey_box_on_panel">function Window:makeHotkeyBoxOnPanel(<span class="p">panel</span>, <span class="p">confirm_callback</span>, <span class="p">abort_callback</span>)</a></h5>
  <p>
- Convert a static panel into a hotkeybox.<br/><br/>
- hotkeyboxes consist of the panel given as a parameter, which is made into a
+ Convert a static panel into a hotkeybox.
+hotkeyboxes consist of the panel given as a parameter, which is made into a
 ToggleButton automatically, and handle keyboard input while active.<br/><br/>
  <strong>Parameters:</strong>
  <table class="params">
@@ -940,7 +934,7 @@ ToggleButton automatically, and handle keyboard input while active.<br/><br/>
  </tr>
  <tr>
  <td class="n">panel</td>
- <td class="t">panel</td>
+ <td class="t">Panel</td>
  <td class="d"> The panel that will serve as the hotkeybox base.</td>
  </tr>
  <tr>
@@ -955,14 +949,14 @@ ToggleButton automatically, and handle keyboard input while active.<br/><br/>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L1472">line 1472 of Lua/window.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L1582">line 1582 of Lua/window.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_window_1make_scrollbar_on_panel">function Window:makeScrollbarOnPanel(<span class="p">panel</span>, <span class="p">slider_colour</span>, <span class="p">callback</span>, <span class="p">min_value</span>, <span class="p">max_value</span>, <span class="p">page_size</span>, <span class="p">value</span>)</a></h5>
  <p>
- Convert a static panel into a scrollbar.<br/><br/>
- Scrollbars consist of a base panel (the panel given as a parameter)
+ Convert a static panel into a scrollbar.
+Scrollbars consist of a base panel (the panel given as a parameter)
 and an additional slider panel (automatically created BevelPanel).<br/><br/>
  <strong>Parameters:</strong>
  <table class="params">
@@ -973,13 +967,13 @@ and an additional slider panel (automatically created BevelPanel).<br/><br/>
  </tr>
  <tr>
  <td class="n">panel</td>
- <td class="t">panel</td>
+ <td class="t">Panel</td>
  <td class="d"> The panel that will serve as the scrollbar base.</td>
  </tr>
  <tr>
  <td class="n">slider_colour</td>
- <td class="t">colour&nbsp;or&nbsp;in&nbsp;or&nbsp;form&nbsp;or&nbsp;red&nbsp;or&nbsp;green&nbsp;or&nbsp;and&nbsp;or&nbsp;blue</td>
- <td class="d"> The colour for the slider.</td>
+ <td class="t">table</td>
+ <td class="d"> Colour of slider in form .red, .green, and .blue</td>
  </tr>
  <tr>
  <td class="n">callback</td>
@@ -1003,19 +997,19 @@ and an additional slider panel (automatically created BevelPanel).<br/><br/>
  </tr>
  <tr>
  <td class="n">value</td>
- <td class="t">integer&nbsp;or&nbsp;nil</td>
+ <td class="t">integer</td>
  <td class="d"> The current value, or min_value if not specified.</td>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L917">line 917 of Lua/window.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L999">line 999 of Lua/window.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_window_1make_textbox_on_panel">function Window:makeTextboxOnPanel(<span class="p">panel</span>, <span class="p">confirm_callback</span>, <span class="p">abort_callback</span>)</a></h5>
  <p>
- Convert a static panel into a textbox.<br/><br/>
- Textboxes consist of the panel given as a parameter, which is made into a
+ Convert a static panel into a textbox.
+Textboxes consist of the panel given as a parameter, which is made into a
 ToggleButton automatically, and handle keyboard input while active.<br/><br/>
  <strong>Parameters:</strong>
  <table class="params">
@@ -1026,7 +1020,7 @@ ToggleButton automatically, and handle keyboard input while active.<br/><br/>
  </tr>
  <tr>
  <td class="n">panel</td>
- <td class="t">panel</td>
+ <td class="t">Panel</td>
  <td class="d"> The panel that will serve as the textbox base.</td>
  </tr>
  <tr>
@@ -1041,14 +1035,14 @@ ToggleButton automatically, and handle keyboard input while active.<br/><br/>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L1312">line 1312 of Lua/window.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L1409">line 1409 of Lua/window.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_window_1make_tooltip">function Window:makeTooltip(<span class="p">text</span>, <span class="p">x</span>, <span class="p">y</span>, <span class="p">r</span>, <span class="p">b</span>, <span class="p">tooltip_x</span>, <span class="p">tooltip_y</span>, <span class="p">apply_ui_scale</span>)</a></h5>
  <p>
- Create a static (non-changeable) tooltip to be displayed in a certain region.<br/><br/>
- tooltip_x and tooltip_y are optional; if not specified, it will default to top center of region.<br/><br/>
+ Create a static (non-changeable) tooltip to be displayed in a certain region.
+tooltip_x and tooltip_y are optional; if not specified, it will default to top center of region.<br/><br/>
  <strong>Parameters:</strong>
  <table class="params">
  <tr>
@@ -1084,12 +1078,12 @@ ToggleButton automatically, and handle keyboard input while active.<br/><br/>
  <tr>
  <td class="n">tooltip_x</td>
  <td class="t">integer</td>
- <td class="d"> [optional] The X coordinate to display the tooltip at.</td>
+ <td class="d"> The X coordinate to display the tooltip at.</td>
  </tr>
  <tr>
  <td class="n">tooltip_y</td>
  <td class="t">integer</td>
- <td class="d"> [optional] The Y coordinate to display the tooltip at.</td>
+ <td class="d"> The Y coordinate to display the tooltip at.</td>
  </tr>
  <tr>
  <td class="n">apply_ui_scale</td>
@@ -1098,32 +1092,35 @@ ToggleButton automatically, and handle keyboard input while active.<br/><br/>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L2038">line 2038 of Lua/window.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L2165">line 2165 of Lua/window.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_window_1must_pause">function Window:mustPause()</a></h5>
  <p>
- Most windows don't pause the game. Specific windows: fax, annual report, staff rise, and errors do pause and are set in the specific files<br/><br/>
+ Set if window needs to pause the game.
+Most windows don't pause the game. Specific windows: fax, annual report, staff rise, and errors do pause and are set in the specific files<br/><br/>
  <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L69">line 69 of Lua/window.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_window_1on_change_language">function Window:onChangeLanguage()</a></h5>
  <p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L1559">line 1559 of Lua/window.lua</a>.
+ Handle language change for window<br/><br/>
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L1667">line 1667 of Lua/window.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_window_1on_change_resolution">function Window:onChangeResolution()</a></h5>
  <p>
  Called after the resolution of the game window changes<br/><br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L129">line 129 of Lua/window.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L142">line 142 of Lua/window.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_window_1on_cursor_world_position_change">function Window:onCursorWorldPositionChange(<span class="p">x</span>, <span class="p">y</span>)</a></h5>
  <p>
+ Handle change of cursor position (when in game?)<br/><br/>
  <strong>Parameters:</strong>
  <table class="params">
  <tr>
@@ -1133,22 +1130,23 @@ ToggleButton automatically, and handle keyboard input while active.<br/><br/>
  </tr>
  <tr>
  <td class="n">x</td>
- <td class="t">?</td>
- <td class="d">?</td>
+ <td class="t">integer</td>
+ <td class="d"> co-ordinate</td>
  </tr>
  <tr>
  <td class="n">y</td>
- <td class="t">?</td>
- <td class="d">?</td>
+ <td class="t">integer</td>
+ <td class="d"> co-ordinate</td>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L1567">line 1567 of Lua/window.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L1676">line 1676 of Lua/window.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_window_1on_mouse_down">function Window:onMouseDown(<span class="p">button</span>, <span class="p">x</span>, <span class="p">y</span>)</a></h5>
  <p>
+ Handle a mouse down event in a window<br/><br/>
  <strong>Parameters:</strong>
  <table class="params">
  <tr>
@@ -1158,22 +1156,22 @@ ToggleButton automatically, and handle keyboard input while active.<br/><br/>
  </tr>
  <tr>
  <td class="n">button</td>
- <td class="t">?</td>
- <td class="d">?</td>
+ <td class="t">string</td>
+ <td class="d"> Whether it is a left or right click</td>
  </tr>
  <tr>
  <td class="n">x</td>
- <td class="t">?</td>
- <td class="d">?</td>
+ <td class="t">integer</td>
+ <td class="d"> co-ordinate of click</td>
  </tr>
  <tr>
  <td class="n">y</td>
- <td class="t">?</td>
- <td class="d">?</td>
+ <td class="t">integer</td>
+ <td class="d"> co-ordinate of click</td>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L1641">line 1641 of Lua/window.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L1757">line 1757 of Lua/window.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -1190,14 +1188,12 @@ ToggleButton automatically, and handle keyboard input while active.<br/><br/>
  <tr>
  <td class="n">x</td>
  <td class="t">integer</td>
- <td class="d"> The new X coordinate of the cursor, relative to the top-left
-corner of the window.</td>
+ <td class="d"> The new X coordinate of the cursor, relative to the top-left corner of the window.</td>
  </tr>
  <tr>
  <td class="n">y</td>
  <td class="t">integer</td>
- <td class="d"> The new Y coordinate of the cursor, relative to the top-left
-corner of the window.</td>
+ <td class="d"> The new Y coordinate of the cursor, relative to the top-left corner of the window.</td>
  </tr>
  <tr>
  <td class="n">dx</td>
@@ -1211,12 +1207,13 @@ corner of the window.</td>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L1855">line 1855 of Lua/window.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L1979">line 1979 of Lua/window.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_window_1on_mouse_up">function Window:onMouseUp(<span class="p">button</span>, <span class="p">x</span>, <span class="p">y</span>)</a></h5>
  <p>
+ Handle a mouse up event in a window<br/><br/>
  <strong>Parameters:</strong>
  <table class="params">
  <tr>
@@ -1226,29 +1223,30 @@ corner of the window.</td>
  </tr>
  <tr>
  <td class="n">button</td>
- <td class="t">?</td>
- <td class="d">?</td>
+ <td class="t">string</td>
+ <td class="d"> Whether it is a left or right click</td>
  </tr>
  <tr>
  <td class="n">x</td>
- <td class="t">?</td>
- <td class="d">?</td>
+ <td class="t">integer</td>
+ <td class="d"> co-ordinate of click</td>
  </tr>
  <tr>
  <td class="n">y</td>
- <td class="t">?</td>
- <td class="d">?</td>
+ <td class="t">integer</td>
+ <td class="d"> co-ordinate of click</td>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L1707">line 1707 of Lua/window.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L1828">line 1828 of Lua/window.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_window_1on_mouse_wheel">function Window:onMouseWheel(<span class="p">x</span>, <span class="p">y</span>)</a></h5>
  <p>
- Override this function in derived classes, with what you'd like to happen<br/><br/>
- on this event.<br/><br/>
+ This function can be used to control mousewheel input (i.e. scrolling).
+Override this function in derived classes, with what you'd like to happen
+on this event.<br/><br/>
  <strong>Parameters:</strong>
  <table class="params">
  <tr>
@@ -1259,43 +1257,43 @@ corner of the window.</td>
  <tr>
  <td class="n">x</td>
  <td class="t">int</td>
- <td class="d"> Mousewheel has moved on the horizontal axis (-1 is
-leftward movement, +1 is rightward movement)</td>
+ <td class="d"> Mousewheel has moved on the horizontal axis (-1 is leftward movement, +1 is rightward movement)</td>
  </tr>
  <tr>
  <td class="n">y</td>
  <td class="t">int</td>
- <td class="d"> Mousewheel has moved on the vertical axis (-1 is downward
-movement, +1 is upward movement)</td>
+ <td class="d"> Mousewheel has moved on the vertical axis (-1 is downward movement, +1 is upward movement)</td>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L1764">line 1764 of Lua/window.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L1890">line 1890 of Lua/window.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_window_1on_tick">function Window:onTick()</a></h5>
  <p>
  Called regularly at a rate independent of the game speed.<br/><br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L1920">line 1920 of Lua/window.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L2042">line 2042 of Lua/window.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_window_1on_world_tick">function Window:onWorldTick()</a></h5>
  <p>
  Called regularly at the same rate that entities are ticked.<br/><br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L1959">line 1959 of Lua/window.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L2081">line 2081 of Lua/window.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_window_1remove_all_panels">function Window:removeAllPanels()</a></h5>
  <p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L422">line 422 of Lua/window.lua</a>.
+ Remove all panels from a window<br/><br/>
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L470">line 470 of Lua/window.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_window_1remove_key_handler">function Window:removeKeyHandler(<span class="p">keys</span>)</a></h5>
  <p>
+ Remove a key handler from the window previously declared<br/><br/>
  <strong>Parameters:</strong>
  <table class="params">
  <tr>
@@ -1305,18 +1303,18 @@ movement, +1 is upward movement)</td>
  </tr>
  <tr>
  <td class="n">keys</td>
- <td class="t">string&nbsp;or&nbsp;or&nbsp;or&nbsp;table</td>
- <td class="d"> The key or a list containing the key & its modifiers,
-previously passed to Window:addKeyHandler(keys).</td>
+ <td class="t">string&nbsp;or&nbsp;table</td>
+ <td class="d"> The key or a list containing the key and its modifiers</td>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L162">line 162 of Lua/window.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L179">line 179 of Lua/window.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_window_1remove_window">function Window:removeWindow(<span class="p">window</span>)</a></h5>
  <p>
+ Removes a window from the window array<br/><br/>
  <strong>Parameters:</strong>
  <table class="params">
  <tr>
@@ -1326,12 +1324,12 @@ previously passed to Window:addKeyHandler(keys).</td>
  </tr>
  <tr>
  <td class="n">window</td>
- <td class="t">?</td>
- <td class="d">?</td>
+ <td class="t">Window</td>
+ <td class="d"> The window to remove</td>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L557">line 557 of Lua/window.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L610">line 610 of Lua/window.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -1352,7 +1350,7 @@ previously passed to Window:addKeyHandler(keys).</td>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L2006">line 2006 of Lua/window.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L2128">line 2128 of Lua/window.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -1373,7 +1371,7 @@ previously passed to Window:addKeyHandler(keys).</td>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L1975">line 1975 of Lua/window.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L2097">line 2097 of Lua/window.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -1393,17 +1391,17 @@ that previous position, otherwise it sets it to the default position.<br/><br/>
  </tr>
  <tr>
  <td class="n">x</td>
- <td class="t">?</td>
- <td class="d">?</td>
+ <td class="t">number</td>
+ <td class="d"> co-ordinate</td>
  </tr>
  <tr>
  <td class="n">y</td>
- <td class="t">?</td>
- <td class="d">?</td>
+ <td class="t">number</td>
+ <td class="d"> co-ordinate</td>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L111">line 111 of Lua/window.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L122">line 122 of Lua/window.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -1414,7 +1412,7 @@ Integers >= 0 - Absolute pixel positions of top/left edge of window relative
 to top/left edge of screen
 Integers < 0 - Absolute pixel positions of right/bottom edge of window
 relative to right/bottom edge of screen. Use -0.1 to mean -0.
-Reals in [0, 1) -<br/><br/>
+Reals in [0, 1]<br/><br/>
  <strong>Parameters:</strong>
  <table class="params">
  <tr>
@@ -1424,22 +1422,27 @@ Reals in [0, 1) -<br/><br/>
  </tr>
  <tr>
  <td class="n">x</td>
- <td class="t">?</td>
- <td class="d">?</td>
+ <td class="t">number</td>
+ <td class="d"> co-ordinate</td>
  </tr>
  <tr>
  <td class="n">y</td>
- <td class="t">?</td>
- <td class="d">?</td>
+ <td class="t">number</td>
+ <td class="d"> co-ordinate</td>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L80">line 80 of Lua/window.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L89">line 89 of Lua/window.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_window_1set_size">function Window:setSize(<span class="p">width</span>, <span class="p">height</span>, <span class="p">apply_ui_scale</span>)</a></h5>
  <p>
+ Set the size of the window.
+Width and height may be exact pixel sizes, unless apply_ui_scale applies
+in which case dimensions represent unscaled data and are transformed by
+the current ui scale. Ergo, a width of 100 would become 200 at a ui_scale
+of 2.<br/><br/>
  <strong>Parameters:</strong>
  <table class="params">
  <tr>
@@ -1449,27 +1452,29 @@ Reals in [0, 1) -<br/><br/>
  </tr>
  <tr>
  <td class="n">width</td>
- <td class="t">?</td>
- <td class="d">?</td>
+ <td class="t">integer</td>
+ <td class="d"> in pixels</td>
  </tr>
  <tr>
  <td class="n">height</td>
- <td class="t">?</td>
- <td class="d">?</td>
+ <td class="t">integer</td>
+ <td class="d"> in pixels</td>
  </tr>
  <tr>
  <td class="n">apply_ui_scale</td>
  <td class="t">?</td>
- <td class="d">?</td>
+ <td class="d">? (boolean) If true, will adjust based on set scaling level</td>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L74">line 74 of Lua/window.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L75">line 75 of Lua/window.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_window_1start_button_blinking">function Window:startButtonBlinking(<span class="p">button_index</span>)</a></h5>
  <p>
+ Make a button start a blink cycle
+Note: Only one button can blink at a time for a window<br/><br/>
  <strong>Parameters:</strong>
  <table class="params">
  <tr>
@@ -1479,18 +1484,19 @@ Reals in [0, 1) -<br/><br/>
  </tr>
  <tr>
  <td class="n">button_index</td>
- <td class="t">?</td>
- <td class="d">?</td>
+ <td class="t">number</td>
+ <td class="d"></td>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L2019">line 2019 of Lua/window.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L2141">line 2141 of Lua/window.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_window_1stop_button_blinking">function Window:stopButtonBlinking()</a></h5>
  <p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L2027">line 2027 of Lua/window.lua</a>.
+ End a button blink cycle<br/><br/>
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L2151">line 2151 of Lua/window.lua</a>.
  </p>
  </div>
 </div>

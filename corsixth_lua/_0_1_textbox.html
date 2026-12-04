@@ -24,7 +24,7 @@
  <h2 class="class">Textbox Class</h2>
 <h3 class="class">A window element used to enter text</h3> 
 <div class="class_info">
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L948">line 948 of Lua/window.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L1029">line 1029 of Lua/window.lua</a>.
 </div>
 <div class="method_list">
  <h4>Method Index</h4>
@@ -105,20 +105,21 @@
  <div class="method">
  <h5><a name="_0_1_textbox_1_textbox">function Textbox:Textbox()</a></h5>
  <p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L955">line 955 of Lua/window.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L1036">line 1036 of Lua/window.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_textbox_1abort">function Textbox:abort()</a></h5>
  <p>
  Set the box to not active and run abort callback, if any<br/><br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L1012">line 1012 of Lua/window.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L1097">line 1097 of Lua/window.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_textbox_1allowed_input">function Textbox:allowedInput(<span class="p">types</span>)</a></h5>
  <p>
- Limit input handled by textbox to specific classes of characters<br/><br/>
+ Limit input handled by textbox to specific classes of characters
+For types, it is one of, or an table of any number of input types<br/><br/>
  <strong>Parameters:</strong>
  <table class="params">
  <tr>
@@ -128,12 +129,16 @@
  </tr>
  <tr>
  <td class="n">types</td>
- <td class="t">string&nbsp;or&nbsp;or&nbsp;or&nbsp;table</td>
- <td class="d"> One of, or an table of any number of input types valid input types are: "alpha": Letters (lower and uppercase) "numbers": 0-9 "misc": other characters, currently space and hyphen "all": experimental category that allows, theoretically, all input</td>
+ <td class="t">string&nbsp;or&nbsp;table</td>
+ <td class="d">
+|"alpha" # Letters (lower and uppercase)
+|"numbers" # 0-9
+|"misc" # other characters, currently space and hyphen
+|"all" # experimental category that allows, theoretically, all input</td>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L1268">line 1268 of Lua/window.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L1359">line 1359 of Lua/window.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -149,30 +154,33 @@
  </tr>
  <tr>
  <td class="n">limit</td>
- <td class="t">integer&nbsp;or&nbsp;or&nbsp;or&nbsp;nil</td>
+ <td class="t">integer</td>
  <td class="d"> Number of characters until the textbox will stop accepting input, or nil to deactivate limit.</td>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L1285">line 1285 of Lua/window.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L1376">line 1376 of Lua/window.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_textbox_1clicked">function Textbox:clicked()</a></h5>
  <p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L1052">line 1052 of Lua/window.lua</a>.
+ Process click event on a textbox. We either enter the textbox editing
+mode, or complete the edit.<br/><br/>
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L1137">line 1137 of Lua/window.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_textbox_1confirm">function Textbox:confirm()</a></h5>
  <p>
  Set the box to not active and run confirm callback, if any<br/><br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L1004">line 1004 of Lua/window.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L1089">line 1089 of Lua/window.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_textbox_1draw_cursor">function Textbox:drawCursor(<span class="p">canvas</span>, <span class="p">x</span>, <span class="p">y</span>)</a></h5>
  <p>
+ Draws the text cursor<br/><br/>
  <strong>Parameters:</strong>
  <table class="params">
  <tr>
@@ -182,29 +190,29 @@
  </tr>
  <tr>
  <td class="n">canvas</td>
- <td class="t">?</td>
- <td class="d">?</td>
+ <td class="t">Textbox</td>
+ <td class="d"></td>
  </tr>
  <tr>
  <td class="n">x</td>
- <td class="t">?</td>
- <td class="d">?</td>
+ <td class="t">integer</td>
+ <td class="d"> co-ordinate</td>
  </tr>
  <tr>
  <td class="n">y</td>
- <td class="t">?</td>
- <td class="d">?</td>
+ <td class="t">integer</td>
+ <td class="d"> co-ordinate</td>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L986">line 986 of Lua/window.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L1067">line 1067 of Lua/window.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_textbox_1key_input">function Textbox:keyInput(<span class="p">char</span>, <span class="p">rawchar</span>)</a></h5>
  <p>
- Handles special characters such as Enter. Normal text input is processed in the textInput function.<br/><br/>
- Note though that this function still returns true if it appears to be a characters being entered.<br/><br/>
+ Handles special characters such as Enter. Normal text input is processed in the textInput function.
+Note though that this function still returns true if it appears to be a characters being entered.<br/><br/>
  <strong>Parameters:</strong>
  <table class="params">
  <tr>
@@ -214,23 +222,24 @@
  </tr>
  <tr>
  <td class="n">char</td>
- <td class="t">?</td>
- <td class="d">?</td>
+ <td class="t">string</td>
+ <td class="d"> The key pressed</td>
  </tr>
  <tr>
  <td class="n">rawchar</td>
- <td class="t">?</td>
- <td class="d">?</td>
+ <td class="t">string</td>
+ <td class="d"></td>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L1065">line 1065 of Lua/window.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L1152">line 1152 of Lua/window.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_textbox_1on_tick">function Textbox:onTick()</a></h5>
  <p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L974">line 974 of Lua/window.lua</a>.
+ Function call on tick event in textbox<br/><br/>
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L1054">line 1054 of Lua/window.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -253,12 +262,13 @@ handle blinking cursor, keyboard repeat on/off, set button state accordingly<br/
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L1020">line 1020 of Lua/window.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L1105">line 1105 of Lua/window.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_textbox_1set_position">function Textbox:setPosition(<span class="p">x</span>, <span class="p">y</span>)</a></h5>
  <p>
+ Set the textbox position<br/><br/>
  <strong>Parameters:</strong>
  <table class="params">
  <tr>
@@ -268,22 +278,23 @@ handle blinking cursor, keyboard repeat on/off, set button state accordingly<br/
  </tr>
  <tr>
  <td class="n">x</td>
- <td class="t">?</td>
- <td class="d">?</td>
+ <td class="t">integer</td>
+ <td class="d"> co-ordinate</td>
  </tr>
  <tr>
  <td class="n">y</td>
- <td class="t">?</td>
- <td class="d">?</td>
+ <td class="t">integer</td>
+ <td class="d"> co-ordinate</td>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L1304">line 1304 of Lua/window.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L1395">line 1395 of Lua/window.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_textbox_1set_size">function Textbox:setSize(<span class="p">width</span>, <span class="p">height</span>)</a></h5>
  <p>
+ Set the textbox size<br/><br/>
  <strong>Parameters:</strong>
  <table class="params">
  <tr>
@@ -293,24 +304,25 @@ handle blinking cursor, keyboard repeat on/off, set button state accordingly<br/
  </tr>
  <tr>
  <td class="n">width</td>
- <td class="t">?</td>
- <td class="d">?</td>
+ <td class="t">number</td>
+ <td class="d"> pixels</td>
  </tr>
  <tr>
  <td class="n">height</td>
- <td class="t">?</td>
- <td class="d">?</td>
+ <td class="t">number</td>
+ <td class="d"> pixels</td>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L1308">line 1308 of Lua/window.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L1402">line 1402 of Lua/window.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_textbox_1set_text">function Textbox:setText(<span class="p">text</span>)</a></h5>
  <p>
- Use empty string to make textbox a single line textbox (default).<br/><br/>
- Use table with empty string {""} to make it a multiline textbox.<br/><br/>
+ Set the text of the textbox to a given string or list of strings.
+Use empty string to make textbox a single line textbox (default).
+Use table with empty string {""} to make it a multiline textbox.<br/><br/>
  <strong>Parameters:</strong>
  <table class="params">
  <tr>
@@ -320,12 +332,12 @@ handle blinking cursor, keyboard repeat on/off, set button state accordingly<br/
  </tr>
  <tr>
  <td class="n">text</td>
- <td class="t">string&nbsp;or&nbsp;or&nbsp;or&nbsp;table</td>
+ <td class="t">string&nbsp;or&nbsp;table</td>
  <td class="d"> The string or list of strings the textbox should contain.</td>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L1293">line 1293 of Lua/window.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L1384">line 1384 of Lua/window.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -341,12 +353,12 @@ handle blinking cursor, keyboard repeat on/off, set button state accordingly<br/
  </tr>
  <tr>
  <td class="n">text</td>
- <td class="t">?</td>
- <td class="d">?</td>
+ <td class="t">string&nbsp;or&nbsp;table</td>
+ <td class="d"> Text entered, or a table to set cursor position</td>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L1248">line 1248 of Lua/window.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L1338">line 1338 of Lua/window.lua</a>.
  </p>
  </div>
 </div>

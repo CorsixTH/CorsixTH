@@ -22,15 +22,9 @@
  </ul>
  <div class="content">
  <h2 class="class">Panel Class</h2>
-<h3 class="class">The basic component which makes up most `Window`s.</h3> 
+<h3 class="class">The basic component which makes up most 'Window's.</h3> 
 <div class="class_info">
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L168">line 168 of Lua/window.lua</a>.
- <br/><strong>Full description:</strong><br/> The visual parts of most ingame dialogs are sprites from a sprite sheet.
-A `Panel` is an instance of a particular sprite, consisting of a sprite
-index and a position. It is advantageous to construct dialogs out of panels
-(using `Window:addPanel`) as the common operations on panels (like drawing
-them and hit-testing against them) are implemented in the `Window` class,
-thus reducing the amount of work that each individual dialog has to do. 
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L186">line 186 of Lua/window.lua</a>.
 </div>
 <div class="method_list">
  <h4>Method Index</h4>
@@ -138,12 +132,19 @@ thus reducing the amount of work that each individual dialog has to do.
  <div class="method">
  <h5><a name="_0_1_panel_1_panel">function Panel:Panel()</a></h5>
  <p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L181">line 181 of Lua/window.lua</a>.
+ The visual parts of most ingame dialogs are sprites from a sprite sheet.
+'A Panel' is an instance of a particular sprite, consisting of a sprite
+index and a position. It is advantageous to construct dialogs out of panels
+(using 'Window:addPanel') as the common operations on panels (like drawing
+them and hit-testing against them) are implemented in the 'Window' class,
+thus reducing the amount of work that each individual dialog has to do.<br/><br/>
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L193">line 193 of Lua/window.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_panel_1after_load">function Panel:afterLoad(<span class="p">old</span>, <span class="p">new</span>)</a></h5>
  <p>
+ Afterload handler for Panel<br/><br/>
  <strong>Parameters:</strong>
  <table class="params">
  <tr>
@@ -163,14 +164,14 @@ thus reducing the amount of work that each individual dialog has to do.
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L2142">line 2142 of Lua/window.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L2278">line 2278 of Lua/window.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_panel_1clip_line">function Panel:clipLine(<span class="p">line</span>, <span class="p">limit</span>)</a></h5>
  <p>
- Checks if a given line drawn with the panel's label font would be longer than the given limit<br/><br/>
- and if so, shortens it enough to fit including "..." at the end<br/><br/>
+ Checks if a given line drawn with the panel's label font would be longer than the given limit
+and if so, shortens it enough to fit including "..." at the end<br/><br/>
  <strong>Parameters:</strong>
  <table class="params">
  <tr>
@@ -185,12 +186,12 @@ thus reducing the amount of work that each individual dialog has to do.
  </tr>
  <tr>
  <td class="n">limit</td>
- <td class="t">int</td>
+ <td class="t">integer</td>
  <td class="d"> the maximum length in pixels the line should have</td>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L293">line 293 of Lua/window.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L343">line 343 of Lua/window.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -206,32 +207,33 @@ thus reducing the amount of work that each individual dialog has to do.
  </tr>
  <tr>
  <td class="n">canvas</td>
- <td class="t">?</td>
- <td class="d">The canvas to draw on (can be nil for test)</td>
+ <td class="t">Panel&nbsp;or&nbsp;nil</td>
+ <td class="d"> The canvas to draw on (can be nil for test)</td>
  </tr>
  <tr>
  <td class="n">x</td>
- <td class="t">?</td>
- <td class="d">x position to start drawing on</td>
+ <td class="t">number</td>
+ <td class="d"> x position to start drawing on</td>
  </tr>
  <tr>
  <td class="n">y</td>
- <td class="t">?</td>
- <td class="d">y position to start drawing on</td>
+ <td class="t">number</td>
+ <td class="d"> y position to start drawing on</td>
  </tr>
  <tr>
  <td class="n">limit</td>
- <td class="t">nil&nbsp;or&nbsp;or&nbsp;or&nbsp;int&nbsp;or&nbsp;int</td>
- <td class="d"> limit after which line and with character on that line to stop drawing</td>
+ <td class="t">number</td>
+ <td class="d"> limit after which line and which character on that line to stop drawing in format (integer, integer)</td>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L311">line 311 of Lua/window.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L361">line 361 of Lua/window.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_panel_1make_button">function Panel:makeButton(<span class="p">...</span>)</a></h5>
  <p>
+ Makes a panel into a button<br/><br/>
  <strong>Parameters:</strong>
  <table class="params">
  <tr>
@@ -241,17 +243,18 @@ thus reducing the amount of work that each individual dialog has to do.
  </tr>
  <tr>
  <td class="n">...</td>
- <td class="t">?</td>
- <td class="d">?</td>
+ <td class="t">any</td>
+ <td class="d"></td>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L196">line 196 of Lua/window.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L213">line 213 of Lua/window.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_panel_1make_hotkey_box">function Panel:makeHotkeyBox(<span class="p">...</span>)</a></h5>
  <p>
+ Makes a panel into a hotkey box<br/><br/>
  <strong>Parameters:</strong>
  <table class="params">
  <tr>
@@ -261,17 +264,18 @@ thus reducing the amount of work that each individual dialog has to do.
  </tr>
  <tr>
  <td class="n">...</td>
- <td class="t">?</td>
- <td class="d">?</td>
+ <td class="t">any</td>
+ <td class="d"></td>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L216">line 216 of Lua/window.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L250">line 250 of Lua/window.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_panel_1make_repeat_button">function Panel:makeRepeatButton(<span class="p">...</span>)</a></h5>
  <p>
+ Makes a panel into a repeat pbutton<br/><br/>
  <strong>Parameters:</strong>
  <table class="params">
  <tr>
@@ -281,17 +285,18 @@ thus reducing the amount of work that each individual dialog has to do.
  </tr>
  <tr>
  <td class="n">...</td>
- <td class="t">?</td>
- <td class="d">?</td>
+ <td class="t">any</td>
+ <td class="d"></td>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L204">line 204 of Lua/window.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L228">line 228 of Lua/window.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_panel_1make_scrollbar">function Panel:makeScrollbar(<span class="p">...</span>)</a></h5>
  <p>
+ Makes a panel into a scrollbar<br/><br/>
  <strong>Parameters:</strong>
  <table class="params">
  <tr>
@@ -301,17 +306,18 @@ thus reducing the amount of work that each individual dialog has to do.
  </tr>
  <tr>
  <td class="n">...</td>
- <td class="t">?</td>
- <td class="d">?</td>
+ <td class="t">any</td>
+ <td class="d"></td>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L208">line 208 of Lua/window.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L236">line 236 of Lua/window.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_panel_1make_textbox">function Panel:makeTextbox(<span class="p">...</span>)</a></h5>
  <p>
+ Makes a panel into a textbox<br/><br/>
  <strong>Parameters:</strong>
  <table class="params">
  <tr>
@@ -321,17 +327,18 @@ thus reducing the amount of work that each individual dialog has to do.
  </tr>
  <tr>
  <td class="n">...</td>
- <td class="t">?</td>
- <td class="d">?</td>
+ <td class="t">any</td>
+ <td class="d"></td>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L212">line 212 of Lua/window.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L243">line 243 of Lua/window.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_panel_1make_toggle_button">function Panel:makeToggleButton(<span class="p">...</span>)</a></h5>
  <p>
+ Makes a panel into a toggle button<br/><br/>
  <strong>Parameters:</strong>
  <table class="params">
  <tr>
@@ -341,12 +348,12 @@ thus reducing the amount of work that each individual dialog has to do.
  </tr>
  <tr>
  <td class="n">...</td>
- <td class="t">?</td>
- <td class="d">?</td>
+ <td class="t">any</td>
+ <td class="d"></td>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L200">line 200 of Lua/window.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L220">line 220 of Lua/window.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -367,14 +374,14 @@ thus reducing the amount of work that each individual dialog has to do.
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L286">line 286 of Lua/window.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L336">line 336 of Lua/window.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_panel_1set_colour">function Panel:setColour(<span class="p">col</span>, <span class="p">preserve_disable</span>)</a></h5>
  <p>
- Set the colour of a panel<br/><br/>
- Note: This works only with ColourPanel and BevelPanel, not normal (sprite) panels.<br/><br/>
+ Set the colour of a panel
+Note: This works only with ColourPanel and BevelPanel, not normal (sprite) panels.<br/><br/>
  <strong>Parameters:</strong>
  <table class="params">
  <tr>
@@ -384,22 +391,25 @@ thus reducing the amount of work that each individual dialog has to do.
  </tr>
  <tr>
  <td class="n">col</td>
- <td class="t">table</td>
- <td class="d"> Colour given as a table with three fields red, green and blue, each an integer value in [0, 255].</td>
+ <td class="t">?</td>
+ <td class="d">? (THRgba) Colour given as a table with three fields red, green and blue, each an integer value in [0, 255].</td>
  </tr>
  <tr>
  <td class="n">preserve_disable</td>
- <td class="t">boolean</td>
- <td class="d"> If true, do not adjust the panel's disabled colour.</td>
+ <td class="t">?</td>
+ <td class="d">? (boolean) If true, do not adjust the panel's disabled colour.</td>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L229">line 229 of Lua/window.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L266">line 266 of Lua/window.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_panel_1set_dynamic_tooltip">function Panel:setDynamicTooltip(<span class="p">callback</span>, <span class="p">x</span>, <span class="p">y</span>)</a></h5>
  <p>
+ Makes a dynamic tooltip when hovering this panel.
+set position of bottom left of the tooltip; otherwise defaults to the
+current mouse position.<br/><br/>
  <strong>Parameters:</strong>
  <table class="params">
  <tr>
@@ -409,29 +419,31 @@ thus reducing the amount of work that each individual dialog has to do.
  </tr>
  <tr>
  <td class="n">callback</td>
- <td class="t">?</td>
- <td class="d">?</td>
+ <td class="t">function</td>
+ <td class="d"></td>
  </tr>
  <tr>
  <td class="n">x</td>
  <td class="t">?</td>
- <td class="d">?</td>
+ <td class="d">? (number) co-ordinate position</td>
  </tr>
  <tr>
  <td class="n">y</td>
  <td class="t">?</td>
- <td class="d">?</td>
+ <td class="d">? (number) co-ordinate position</td>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L264">line 264 of Lua/window.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L305">line 305 of Lua/window.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_panel_1set_label">function Panel:setLabel(<span class="p">label</span>, <span class="p">font</span>, <span class="p">align</span>)</a></h5>
  <p>
  Specify a label to be drawn on top of the panel.
-Note: This works only with ColourPanel and BevelPanel, not normal (sprite) panels.<br/><br/>
+Note: This works only with ColourPanel and BevelPanel, not normal (sprite) panels.
+Alignment values can be set to either of "left", "center", "right".
+Defaults to "left"<br/><br/>
  <strong>Parameters:</strong>
  <table class="params">
  <tr>
@@ -446,17 +458,17 @@ Note: This works only with ColourPanel and BevelPanel, not normal (sprite) panel
  </tr>
  <tr>
  <td class="n">font</td>
- <td class="t">font</td>
- <td class="d"> [optional] The font to use. Default is Font01V in QData.</td>
+ <td class="t">?</td>
+ <td class="d">? (THFont) The font to use. Default is Font01V in QData.</td>
  </tr>
  <tr>
  <td class="n">align</td>
- <td class="t">string</td>
- <td class="d"> [optional] Alignment for non-multiline labels (multiline is always left) can be either of "left", "center", "right"</td>
+ <td class="t">?</td>
+ <td class="d">? (THFontAlign)</td>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L273">line 273 of Lua/window.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L321">line 321 of Lua/window.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -472,17 +484,17 @@ Note: This works only with ColourPanel and BevelPanel, not normal (sprite) panel
  </tr>
  <tr>
  <td class="n">x</td>
- <td class="t">int</td>
+ <td class="t">number</td>
  <td class="d"> New horizontal position of the panel.</td>
  </tr>
  <tr>
  <td class="n">y</td>
- <td class="t">int</td>
+ <td class="t">number</td>
  <td class="d"> New vertical position of the panel.</td>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L357">line 357 of Lua/window.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L408">line 408 of Lua/window.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -508,7 +520,7 @@ Note: This works only with ColourPanel and BevelPanel, not normal (sprite) panel
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L365">line 365 of Lua/window.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L416">line 416 of Lua/window.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -524,20 +536,20 @@ Note: This works only with ColourPanel and BevelPanel, not normal (sprite) panel
  </tr>
  <tr>
  <td class="n">enabled</td>
- <td class="t">bool</td>
- <td class="d"> Whether to text wrapping enabled.</td>
+ <td class="t">boolean</td>
+ <td class="d"></td>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L380">line 380 of Lua/window.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L432">line 432 of Lua/window.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_panel_1set_tooltip">function Panel:setTooltip(<span class="p">tooltip</span>, <span class="p">x</span>, <span class="p">y</span>)</a></h5>
  <p>
- Specify a tooltip to be displayed when hovering this panel.
-x and y are optional position of bottom left of the tooltip.
-If not specified, will default to mouse position.<br/><br/>
+ Specify a tooltip to be displayed when hovering this panel. Co-ordinates
+set position of bottom left of the tooltip; otherwise defaults to the
+current mouse position.<br/><br/>
  <strong>Parameters:</strong>
  <table class="params">
  <tr>
@@ -547,22 +559,22 @@ If not specified, will default to mouse position.<br/><br/>
  </tr>
  <tr>
  <td class="n">tooltip</td>
- <td class="t">?</td>
- <td class="d">?</td>
+ <td class="t">string</td>
+ <td class="d"> text to display</td>
  </tr>
  <tr>
  <td class="n">x</td>
  <td class="t">?</td>
- <td class="d">?</td>
+ <td class="d">? (number) co-ordinate position</td>
  </tr>
  <tr>
  <td class="n">y</td>
  <td class="t">?</td>
- <td class="d">?</td>
+ <td class="d">? (number) co-ordinate position</td>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L252">line 252 of Lua/window.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L289">line 289 of Lua/window.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -578,12 +590,12 @@ If not specified, will default to mouse position.<br/><br/>
  </tr>
  <tr>
  <td class="n">visibility</td>
- <td class="t">bool</td>
+ <td class="t">boolean</td>
  <td class="d"> New visibility of the panel.</td>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L373">line 373 of Lua/window.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L424">line 424 of Lua/window.lua</a>.
  </p>
  </div>
 </div>
