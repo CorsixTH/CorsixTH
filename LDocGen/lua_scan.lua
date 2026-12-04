@@ -25,6 +25,20 @@ local ldoc_commands = {
   ["return"] = true
 }
 
+local function ParseTypeAndDesc(value)
+  local annotation_type, desc =
+    value:match("^%s*%(([^)]*)%)%s*(.*)$")
+  if not annotation_type then
+    annotation_type, desc =
+      value:match("^%s*(%b{})%s*(.*)$")
+  end
+  if not annotation_type then
+    annotation_type, desc =
+      value:match("^%s*(%S+)%s*(.*)$")
+  end
+  return annotation_type, desc
+end
+
 local function ParseComments(tokens, i, object)
   -- Collect the comments prior to the given token.
   local comment_parts = {}
@@ -108,14 +122,18 @@ local function ParseComments(tokens, i, object)
           error("Unknown parameter: ".. pname .." (".. tokens.__file
             .." near line ".. tokens[decl_i - 1].line ..")")
         end
-        local options, extra = pdesc:match"^%(([^)]*)%)%w*(.*)$"
-        if extra then
-          pdesc = extra
-          local types = {}
-          for opt in options:gmatch"([a-zA-Z0-9_]+)" do
-            types[#types + 1] = opt
+        local param_type
+        param_type, pdesc = ParseTypeAndDesc(pdesc)
+        if param_type then
+          if param_type:sub(1, 1) == "{" then
+            param.type = {param_type}
+          else
+            local types = {}
+            for option in param_type:gmatch("[^,]+") do
+              types[#types + 1] = option:trim()
+            end
+            param.type = types
           end
-          param.type = types
         end
         param:setShortDesc(pdesc)
         current_param = param
@@ -127,9 +145,7 @@ local function ParseComments(tokens, i, object)
             tokens[decl_i - 1].line .. ")")
         end
 
-        local return_type, return_desc =
-          operand:match("^%s*%(([^)]*)%)%s*(.*)$")
-
+        local return_type, return_desc = ParseTypeAndDesc(operand)
         if not return_type then
           --[[error("Return annotation without a type declaration (" ..
             tokens.__file .. " near line " ..
