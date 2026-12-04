@@ -20,7 +20,7 @@
           <li class="<!= member:getParent() == class and "self" or "inherited"!>">
             <a href="<!= member:getParent():getId() !>.html#<!= member:getId() !>"><!= name !></a>(<!
             local s = "" for name, param in member:parameterPairs() do
-              !><!= s !><span class="p"><!= name !></span><! s = ", " !><!
+              !><!= s !><span class="p"><!= name .. (param:isOptional() and "?" or "") !></span><! s = ", " !><!
             end !>)
             <! if member:getParent() ~= class then !>
               (inherited from <a href="<!= member:getParent():getId() !>.html"><!= member:getParent():getName() !></a>)
@@ -57,7 +57,7 @@
       <div class="method">
         <h5><a name="<!= member:getId() !>">function <!= class:getName() .. (member:isMethod() and ":" or ".") .. name !>(<!
           local s = ""; for name, param in member:parameterPairs() do
-            !><!= s !><span class="p"><!= name !></span><! s = ", " !><!
+            !><!= s !><span class="p"><!= name .. (param:isOptional() and "?" or "") !></span><! s = ", " !><!
           end
         !>)</a></h5>
         <p>
@@ -73,7 +73,7 @@
               </tr>
               <! for name, param in member:parameterPairs() do !>
                 <tr>
-                  <td class="n"><!= name !></td>
+                  <td class="n"><!= name .. (param:isOptional() and "?" or "") !></td>
                   <td class="t"><!= param and param.type and param.type[1]
                     and table.concat(param.type, "&nbsp;or&nbsp;") or "?" !></td>
                   <td class="d"><!= (param and param:getLongDesc())

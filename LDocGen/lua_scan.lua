@@ -25,14 +25,20 @@ local ldoc_commands = {
   ["return"] = true
 }
 
+-- Grab the type and description elements of the annotation
 local function ParseTypeAndDesc(value)
+  -- Match a parenthesised LuaDoc/LuaLS type ().
   local annotation_type, desc =
     value:match("^%s*%(([^)]*)%)%s*(.*)$")
+
   if not annotation_type then
+    -- Match a balanced LuaLS table type {}.
     annotation_type, desc =
       value:match("^%s*(%b{})%s*(.*)$")
   end
+
   if not annotation_type then
+    -- Match a standard whitespace-free LuaLS type.
     annotation_type, desc =
       value:match("^%s*(%S+)%s*(.*)$")
   end
@@ -115,13 +121,17 @@ local function ParseComments(tokens, i, object)
         current_param = nil
         object:setIsDummy(true)
       elseif operation == "param" then
-        local pname, pdesc = operand:match"^%s*([a-zA-Z_.]%.?%.?[a-zA-Z0-9_]*)%s*(.*)$"
+        local pname, optional, pdesc =
+          operand:match(
+            "^%s*([a-zA-Z_.]%.?%.?[a-zA-Z0-9_]*)(%??)%s*(.*)$"
+          )
         local param = object:getParameter(pname)
         if not param then
           if pname == nil then pname = "??" end -- Don't crash if first part of RE failed as well.
           error("Unknown parameter: ".. pname .." (".. tokens.__file
             .." near line ".. tokens[decl_i - 1].line ..")")
         end
+        param:setIsOptional(optional == "?")
         local param_type
         param_type, pdesc = ParseTypeAndDesc(pdesc)
         if param_type then
