@@ -912,7 +912,7 @@ function World:isUserActionProhibited()
 end
 
 --- Whether pausing the game should pause the background music too.
---- @return (bool) True if the music should pause with the game
+---@return boolean # True if the music should pause with the game
 function World:shouldPauseMusicWithGame()
   if not self:isGameUserPaused() then return false end
   return not TheApp.config.allow_user_actions_while_paused
