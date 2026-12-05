@@ -25,7 +25,7 @@ local Window = cth_require("window")
 class "UIMachineMenu" (UIResizable)
 
 ---@class UIMachineMenu: UIResizable
----@operator call: UIMachineMenu
+---@overload fun(ui: UI): UIMachineMenu
 local UIMachineMenu = _G["UIMachineMenu"] ---@type UIMachineMenu
 
 local col_bg = { red = 219, green = 81, blue = 12, }
@@ -44,6 +44,7 @@ local tick_timer = ticks_to_skip
 local row_height = 32
 local window_margin = 15
 
+---@param ui UI
 function UIMachineMenu:UIMachineMenu(ui)
   local app = ui.app
 

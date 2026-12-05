@@ -130,10 +130,14 @@ end
 --! A custom window size selection window
 class "UIWindowSize" (UIResizable)
 
+---@alias WindowSizeCallBack fun(new_width: integer, new_height: integer)
+
 ---@class UIWindowSize: UIResizable
----@operator call: UIWindowSize
+---@overload fun(ui: UI, callback: WindowSizeCallBack): UIWindowSize
 local UIWindowSize = _G["UIWindowSize"] ---@type UIWindowSize
 
+---@param ui UI
+---@param callback WindowSizeCallBack? Callback with the new size.
 function UIWindowSize:UIWindowSize(ui, callback)
   self:UIResizable(ui, 200, 140, col.bg)
 
@@ -201,8 +205,8 @@ function UIWindowSize:onMouseUp(button, x, y)
   UIResizable.onMouseUp(self, button, x, y)
 end
 
---! Closes the window size dialog
---!param ok (boolean or nil) whether the window size entry was confirmed (true) or aborted (false)
+--- Closes the window size dialog
+--- @param ok (boolean?) whether the window size entry was confirmed (true) or aborted (false)
 function UIWindowSize:close(ok)
   UIResizable.close(self)
   if ok and self.callback then
@@ -212,10 +216,13 @@ end
 
 class "UIGraphicSettings" (UIResizable)
 
+---@alias GraphicSettingsMode "menu" At least the "menu" string literal.
 ---@class UIGraphicSettings: UIResizable
----@operator call: UIGraphicSettings
+---@overload fun(ui: UI, mode: GraphicSettingsMode): UIGraphicSettings
 local UIGraphicSettings = _G["UIGraphicSettings"] ---@type UIGraphicSettings
 
+---@param ui UI
+---@param mode GraphicSettingsMode
 function UIGraphicSettings:UIGraphicSettings(ui, mode)
   self:UIResizable(ui, 305, 370, col.bg)
 

@@ -26,9 +26,10 @@ local UIFullscreen = cth_require("dialogs.fullscreen")
 class "UITownMap" (UIFullscreen)
 
 ---@class UITownMap: UIFullscreen
----@operator call: UITownMap
+---@overload fun(ui: UI): UITownMap
 local UITownMap = _G["UITownMap"] ---@type UITownMap
 
+---@param ui UI
 function UITownMap:UITownMap(ui)
   self:UIFullscreen(ui)
 

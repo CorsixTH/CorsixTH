@@ -25,7 +25,7 @@ local Window = cth_require("window")
 class "UIAnnualReport" (UIFullscreen)
 
 ---@class UIAnnualReport: UIFullscreen
----@operator call: UIAnnualReport
+---@overload fun(ui: UI, world: World): UIAnnualReport
 local UIAnnualReport = _G["UIAnnualReport"] ---@type UIAnnualReport
 
 --- Helper function that enables and makes visible button or table of buttons/panels.
@@ -43,6 +43,8 @@ local function setActive(button, active)
   end
 end
 
+---@param ui UI
+---@param world World
 function UIAnnualReport:UIAnnualReport(ui, world)
 
   self:UIFullscreen(ui)

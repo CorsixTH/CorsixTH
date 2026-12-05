@@ -24,39 +24,49 @@ local UIResizable = cth_require("dialogs.resizable")
 class "UIUpdate" (UIResizable)
 
 ---@class UIUpdate: UIResizable
----@operator call: UIUpdate
+---@overload fun(ui: UI, this_version: string, new_version: string, brief_description: string, download_url: string): UIUpdate
 local UIUpdate = _G["UIUpdate"] ---@type UIUpdate
 
+---@type THRgba
 local col_bg = {
   red = 154,
   green = 146,
   blue = 198,
 }
 
+---@type THRgba
 local col_old_version = {
   red = 255,
   green = 0,
   blue = 0,
 }
 
+---@type THRgba
 local col_new_version = {
   red = 0,
   green = 255,
   blue = 0,
 }
 
+---@type THRgba
 local col_shadow = {
   red = 134,
   green = 126,
   blue = 178,
 }
 
+---@type THRgba
 local col_caption = {
   red = 174,
   green = 166,
   blue = 218,
 }
 
+---@param ui UI
+---@param this_version string
+---@param new_version string
+---@param brief_description string
+---@param download_url string
 function UIUpdate:UIUpdate(ui, this_version, new_version, brief_description, download_url)
   self:UIResizable(ui, 320, 320, col_bg)
 
