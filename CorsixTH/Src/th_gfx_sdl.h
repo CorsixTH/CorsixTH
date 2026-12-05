@@ -63,22 +63,44 @@ struct render_size {
   int height;
 };
 
+enum class scale_mode { none, integer, nearest, linear };
+
 /** Helper structure with parameters to create a #render_target. */
 struct render_target_creation_params {
-  window_size size{};          ///< Target size of the window.
-  bool fullscreen{};           ///< Run fullscreen.
-  bool maximised{};            ///< Run maximised (when not fullscreen).
-  bool aspect_ratio_4_3{};     ///< Display the game letterboxed to 4:3
-  bool present_immediate{};    ///< Whether to present immediately to the user
-                               ///< (else wait for Vsync).
-  bool direct_zoom{};          ///< Scale each texture when copying if true,
-                               ///< otherwise render to intermediate texture and
-                               ///< scale.
-  bool hidpi{};                ///< Enable HiDPI on the game window.
-  window_size min_size{};      ///< Minimum size of the window.
-  bool override_resolution{};  ///< If true then use the specified resolution
-                               ///< instead of native
-  render_size resolution{};    ///< Target resolution if override is enabled
+  /// Target size of the window.
+  window_size size{};
+
+  /// Run fullscreen.
+  bool fullscreen{};
+
+  /// Run maximised (when not fullscreen.)
+  bool maximised{};
+
+  /// Display the game pillarboxed or letterboxed to 4:3
+  bool aspect_ratio_4_3{};
+
+  /// Present immediately (true) or wait for vsync (false.)
+  bool present_immediate{};
+
+  /// Scale each texture when copying if true, otherwise render to intermediate
+  /// texture and scale.
+  bool direct_zoom{};
+
+  /// Enable HiDPI on the game window.
+  bool hidpi{};
+
+  /// Minimum size of the window.
+  window_size min_size{};
+
+  /// Use the specified resolution instead of native if true.
+  bool override_resolution{};
+
+  /// Target resolution if override is enabled.
+  render_size resolution{};
+
+  /// Method of scaling the target resolution to the display if
+  /// override_resolution is true.
+  scale_mode resolution_scale_mode{};
 };
 
 enum class scaled_items;
@@ -330,6 +352,9 @@ class render_target {
   //! Get the height of the render target adjusted by the current scale factor
   int get_scaled_height() const;
 
+  //! Get the dimensions of the active screen (in pixels)
+  render_size get_display_size() const;
+
   //! Get the current window size (in window coordinates)
   window_size get_window_size() const;
 
@@ -481,6 +506,7 @@ class render_target {
   bool direct_zoom{};
   bool aspect_ratio_4_3{};
   bool override_resolution{};
+  scale_mode override_resolution_scale_mode{};
 };
 
 //! Stored image.
