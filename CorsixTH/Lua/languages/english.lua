@@ -639,6 +639,7 @@ customise_window = {
   remove_destroyed_rooms = "Remove destroyed rooms",
   machine_menu_button = "Machine menu button",
   enable_insurance_blue_banknote = "Insurance Blue Banknote",
+  enable_extra_awards = "Extra yearly awards",
 }
 
 tooltip.customise_window = {
@@ -651,6 +652,7 @@ tooltip.customise_window = {
   remove_destroyed_rooms = "In the original Theme Hospital, exploded machines made rooms permanently unusable. If you would like to be able to remove destroyed rooms for a fee, turn this option on",
   machine_menu_button = "If you would like to have a machine menu button in bottom panel, turn this option on. Keep in mind that this button will not be available in small screen resolutions",
   enable_insurance_blue_banknote = "Patient payments made via an insurance company feature a blue floating banknote animation, allowing for immediate visual distinction from payments made directly to the hospital. If you prefer the original display style, where all payments are in green, you can disable this option",
+  enable_extra_awards = "In the original Theme Hospital, certain awards and trophies were not implemented. If you would like to play with these in the game, turn this option on",
   back = "Close this menu and go back to the Settings Menu",
 }
 

@@ -182,6 +182,7 @@ function UIAnnualReport:checkTrophiesAndAwards(world)
   -- Check CuresAward so that we know the new config settings are available
   if not (prices and prices.TrophyMayorBonus) then return end
 
+  local extra_awards = self.ui.app.config.enable_extra_awards
   self.won_amount = 0
   self.rep_amount = 0
   self.award_won_amount = 0
@@ -222,18 +223,22 @@ function UIAnnualReport:checkTrophiesAndAwards(world)
     self:addTrophy(_S.trophy_room.many_cured.trophies[math.random(1, 3)], "money", prices.TrophyCuresBonus)
     self.won_amount = self.won_amount + prices.TrophyCuresBonus
   end
+
   -- Staff happiness
-  local sh_count, sh_total, sh_score = 0, 0, 0
-  for _, month in pairs(hosp.staff_happiness) do
-    if month > 0 then
-       sh_count = sh_count + 1
-       sh_total = sh_total + month
+  local sh_score = 0
+  if extra_awards then
+    local sh_count, sh_total = 0, 0
+    for _, month in pairs(hosp.staff_happiness) do
+      if month > 0 then
+         sh_count = sh_count + 1
+         sh_total = sh_total + month
+      end
     end
-  end
-  if sh_count > 0 then sh_score = sh_total / sh_count * 100
-    if sh_score > prices.TrophyStaffHappiness then
-      self:addTrophy(_S.trophy_room.happy_staff.trophies[math.random(1, 3)], "money", prices.TrophyStaffHappinessBonus)
-      self.won_amount = self.won_amount + prices.TrophyStaffHappinessBonus
+    if sh_count > 0 then sh_score = sh_total / sh_count * 100
+      if sh_score > prices.TrophyStaffHappiness then
+        self:addTrophy(_S.trophy_room.happy_staff.trophies[math.random(1, 3)], "money", prices.TrophyStaffHappinessBonus)
+        self.won_amount = self.won_amount + prices.TrophyStaffHappinessBonus
+      end
     end
   end
 
@@ -307,34 +312,36 @@ function UIAnnualReport:checkTrophiesAndAwards(world)
   end
 
   -- Happiness
-  -- Staff happiness
-  if sh_total > 0 then
-    if sh_score > prices.StaffHappinessAward then
-      self:addTrophy(_S.trophy_room.happy_staff.awards[math.random(1, 2)], "money", prices.AwardStaffHappinessBonus)
-      self.won_amount = self.won_amount + prices.AwardStaffHappinessBonus
-    elseif sh_score < prices.StaffHappinessPoor then
-      self:addTrophy(_S.trophy_room.happy_staff.penalty[1], "money", prices.AwardStaffHappinessPenalty)
-      self.won_amount = self.won_amount + prices.AwardStaffHappinessPenalty
+  if extra_awards then
+    -- Staff happiness
+    if sh_score > 0 then
+      if sh_score > prices.StaffHappinessAward then
+        self:addTrophy(_S.trophy_room.happy_staff.awards[math.random(1, 2)], "money", prices.AwardStaffHappinessBonus)
+        self.won_amount = self.won_amount + prices.AwardStaffHappinessBonus
+      elseif sh_score < prices.StaffHappinessPoor then
+        self:addTrophy(_S.trophy_room.happy_staff.penalty[1], "money", prices.AwardStaffHappinessPenalty)
+        self.won_amount = self.won_amount + prices.AwardStaffHappinessPenalty
+      end
     end
-  end
-  -- Patient happiness is measured on despawn, on death, and all current patients
-  local ph_count, ph_total = 0, 0
-  for _, measure in pairs(hosp.patient_happiness) do
-    ph_count = ph_count + 1
-    ph_total = ph_total + measure
-  end
-  for _, p in pairs(hosp.patients) do
-    ph_count = ph_count + 1
-    ph_total = ph_total + p:getAttribute("happiness")
-  end
-  if ph_count > 0 then
-    local ph_score = ph_total / ph_count * 100
-    if ph_score > prices.PeepHappinessAward then
-      self:addTrophy(_S.trophy_room.happy_patients.awards[math.random(1, 2)], "money", prices.PeepHappinessBonus)
-      self.won_amount = self.won_amount + prices.PeepHappinessBonus
-    elseif ph_score < prices.PeepHappinessPoor then
-      self:addTrophy(_S.trophy_room.happy_patients.penalty[math.random(1, 2)], "money", prices.PeepHappinessPenalty)
-      self.won_amount = self.won_amount + prices.PeepHappinessPenalty
+    -- Patient happiness is measured on despawn, on death, and all current patients
+    local ph_count, ph_total = 0, 0
+    for _, measure in pairs(hosp.patient_happiness) do
+      ph_count = ph_count + 1
+      ph_total = ph_total + measure
+    end
+    for _, p in pairs(hosp.patients) do
+      ph_count = ph_count + 1
+      ph_total = ph_total + p:getAttribute("happiness")
+    end
+    if ph_count > 0 then
+      local ph_score = ph_total / ph_count * 100
+      if ph_score > prices.PeepHappinessAward then
+        self:addTrophy(_S.trophy_room.happy_patients.awards[math.random(1, 2)], "money", prices.PeepHappinessBonus)
+        self.won_amount = self.won_amount + prices.PeepHappinessBonus
+      elseif ph_score < prices.PeepHappinessPoor then
+        self:addTrophy(_S.trophy_room.happy_patients.penalty[math.random(1, 2)], "money", prices.PeepHappinessPenalty)
+        self.won_amount = self.won_amount + prices.PeepHappinessPenalty
+      end
     end
   end
 end
