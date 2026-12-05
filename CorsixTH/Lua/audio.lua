@@ -528,7 +528,13 @@ function Audio:entitySoundsHandler(sounds, entity, silences, silences_pointer)
   end
 end
 
+function Audio:onStartPause()
+  -- Pause the background music, so that it follows the game pause.
+  self:pauseMusic()
+end
+
 function Audio:onEndPause()
+  self:unpauseMusic()
   if TheApp.config.play_sounds then
     self:tellInterestedEntitiesTheyCanNowPlaySounds()
   end
@@ -616,11 +622,36 @@ function Audio:isPlayingWithMidiPlayer()
   return self.midi_player and type(self.background_music) == 'number'
 end
 
+--! Pause the background music.
+--! Only music that is actually playing is touched, so a track the player had
+--! already paused from the jukebox is left as they left it.
+function Audio:pauseMusic()
+  if not self.background_music or self.background_paused then return end
+  if self:pauseBackgroundTrack() then
+    self.background_paused_by_game_pause = true
+  end
+end
+
+--! Resume the background music.
+--! Only music that is actually paused by the pause.
+function Audio:unpauseMusic()
+  if self.background_paused_by_game_pause then
+    -- Resume a track if it was paused by the game
+    self.background_paused_by_game_pause = nil
+    if self.background_music then
+      self:pauseBackgroundTrack()
+    end
+  end
+end
+
 --! Pauses or unpauses background music depending on the current state.
 --! Returns whether music is currently paused or not after the call.
 --! If nil is returned music might either be playing or completely stopped.
 function Audio:pauseBackgroundTrack()
   assert(self.background_music, "Trying to pause music while music is stopped")
+
+  -- Whoever changes the pause state last owns it.
+  self.background_paused_by_game_pause = nil
 
   local use_midi_player = self:isPlayingWithMidiPlayer()
   local status
@@ -697,6 +728,11 @@ function Audio:getFileData(index)
   return data
 end
 
+function Audio:clearGamePauseClaim()
+  self.background_paused_by_game_pause = nil
+  self.background_paused = nil
+end
+
 --! Plays a given background track.
 --! Playback will only start if the configuration says it's ok. (play_music = true)
 --!param index Index of the track to play in the playlist.
@@ -726,6 +762,8 @@ function Audio:playBackgroundTrack(index)
           print("Failed to play midi: " .. err)
           return
         end
+
+        self:clearGamePauseClaim()
 
         -- info.music has to be equal to background_music and both values need
         -- to be truthy and unique for the jukebox to detect the track. Using
@@ -780,6 +818,7 @@ function Audio:playBackgroundTrack(index)
       end
 
       --! Attempt to play music now
+      self:clearGamePauseClaim()
       assert(SDL.audio.playMusic(music_data))
       SDL.audio.setMusicVolume(self.app.config.music_volume)
       self.background_music = music_data
@@ -788,6 +827,7 @@ function Audio:playBackgroundTrack(index)
 
     return
   end
+  self:clearGamePauseClaim()
   assert(SDL.audio.playMusic(music))
   SDL.audio.setMusicVolume(self.app.config.music_volume)
   self.background_music = music

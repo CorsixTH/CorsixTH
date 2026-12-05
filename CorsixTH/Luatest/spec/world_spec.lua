@@ -523,4 +523,41 @@ describe("world.lua: ", function()
     assert.is_true(world:isNearRat(-56, 2000))
     assert.is_false(world:isNearRat(-57, 2000))
   end)
+
+  describe("shouldPauseMusicWithGame: ", function()
+    local build_allowed
+
+    before_each(function()
+      build_allowed = TheApp.config.allow_user_actions_while_paused
+    end)
+
+    after_each(function()
+      TheApp.config.allow_user_actions_while_paused = build_allowed
+    end)
+
+    local function makePausedWorld(user_paused)
+      local world = makeWorld({})
+      world.user_paused = user_paused
+      return world
+    end
+
+    it("pauses the music for a pause the player asked for", function()
+      TheApp.config.allow_user_actions_while_paused = false
+      assert.is_true(makePausedWorld(true):shouldPauseMusicWithGame())
+    end)
+
+    it("leaves the music alone when not paused by the player", function()
+      -- A must pause window reaches setSpeed("Pause") without the player
+      -- asking, and they did not choose to silence the music.
+      TheApp.config.allow_user_actions_while_paused = false
+      assert.is_false(makePausedWorld(false):shouldPauseMusicWithGame())
+      assert.is_false(makePausedWorld(nil):shouldPauseMusicWithGame())
+    end)
+
+    it("leaves the music alone while building on pause is allowed", function()
+      -- The player is building while paused, so silence would be odd.
+      TheApp.config.allow_user_actions_while_paused = true
+      assert.is_false(makePausedWorld(true):shouldPauseMusicWithGame())
+    end)
+  end)
 end)
