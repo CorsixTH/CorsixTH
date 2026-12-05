@@ -356,6 +356,7 @@
  <div class="method">
  <h5><a name="_0_1_u_i_message_1_u_i_message">function UIMessage:UIMessage(<span class="p">ui</span>, <span class="p">x</span>, <span class="p">stop_x</span>, <span class="p">onClose</span>, <span class="p">type</span>, <span class="p">message</span>, <span class="p">owner</span>, <span class="p">timeout</span>, <span class="p">default_choice</span>, <span class="p">callback</span>)</a></h5>
  <p>
+ Constructor of the UIMessage class.<br/><br/>
  <strong>Parameters:</strong>
  <table class="params">
  <tr>
@@ -365,53 +366,53 @@
  </tr>
  <tr>
  <td class="n">ui</td>
- <td class="t">?</td>
- <td class="d">?</td>
+ <td class="t">UI</td>
+ <td class="d"></td>
  </tr>
  <tr>
  <td class="n">x</td>
- <td class="t">?</td>
- <td class="d">?</td>
+ <td class="t">integer</td>
+ <td class="d"></td>
  </tr>
  <tr>
  <td class="n">stop_x</td>
- <td class="t">?</td>
- <td class="d">?</td>
+ <td class="t">integer</td>
+ <td class="d"></td>
  </tr>
  <tr>
  <td class="n">onClose</td>
- <td class="t">?</td>
- <td class="d">?</td>
+ <td class="t">function</td>
+ <td class="d"></td>
  </tr>
  <tr>
  <td class="n">type</td>
- <td class="t">?</td>
- <td class="d">?</td>
+ <td class="t">any</td>
+ <td class="d"></td>
  </tr>
  <tr>
  <td class="n">message</td>
- <td class="t">?</td>
- <td class="d">?</td>
+ <td class="t">string</td>
+ <td class="d"></td>
  </tr>
  <tr>
  <td class="n">owner</td>
- <td class="t">?</td>
- <td class="d">?</td>
+ <td class="t">any</td>
+ <td class="d"></td>
  </tr>
  <tr>
  <td class="n">timeout</td>
- <td class="t">?</td>
- <td class="d">?</td>
+ <td class="t">integer?</td>
+ <td class="d"></td>
  </tr>
  <tr>
  <td class="n">default_choice</td>
- <td class="t">?</td>
- <td class="d">?</td>
+ <td class="t">any</td>
+ <td class="d"></td>
  </tr>
  <tr>
  <td class="n">callback</td>
- <td class="t">?</td>
- <td class="d">?</td>
+ <td class="t">function</td>
+ <td class="d"></td>
  </tr>
  </table>
  </p><p>
@@ -422,7 +423,7 @@
  <h5><a name="_0_1_u_i_message_1adjust_toggle">function UIMessage:adjustToggle()</a></h5>
  <p>
  Adjust the toggle state to match if the message is open or not<br/><br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/message.lua#L101">line 101 of Lua/dialogs/message.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/message.lua#L112">line 112 of Lua/dialogs/message.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -448,7 +449,7 @@
  </table>
  </p><p>
  <strong>Overrides:</strong> <a href="_0_1_window.html#_0_1_window_1after_load">Window:afterLoad</a>.<br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/message.lua#L214">line 214 of Lua/dialogs/message.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/message.lua#L225">line 225 of Lua/dialogs/message.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -469,14 +470,14 @@
  </table>
  </p><p>
  <strong>Overrides:</strong> <a href="_0_1_window.html#_0_1_window_1close">Window:close</a>.<br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/message.lua#L96">line 96 of Lua/dialogs/message.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/message.lua#L107">line 107 of Lua/dialogs/message.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_u_i_message_1dismiss_message">function UIMessage:dismissMessage()</a></h5>
  <p>
  Tries to dismiss the message. This is only possible if there is only one choice.<br/><br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/message.lua#L160">line 160 of Lua/dialogs/message.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/message.lua#L171">line 171 of Lua/dialogs/message.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -507,28 +508,28 @@
  </table>
  </p><p>
  <strong>Overrides:</strong> <a href="_0_1_window.html#_0_1_window_1draw">Window:draw</a>.<br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/message.lua#L85">line 85 of Lua/dialogs/message.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/message.lua#L96">line 96 of Lua/dialogs/message.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_u_i_message_1on_tick">function UIMessage:onTick()</a></h5>
  <p>
  <strong>Overrides:</strong> <a href="_0_1_window.html#_0_1_window_1on_tick">Window:onTick</a>.<br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/message.lua#L174">line 174 of Lua/dialogs/message.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/message.lua#L185">line 185 of Lua/dialogs/message.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_u_i_message_1on_world_tick">function UIMessage:onWorldTick()</a></h5>
  <p>
  <strong>Overrides:</strong> <a href="_0_1_window.html#_0_1_window_1on_world_tick">Window:onWorldTick</a>.<br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/message.lua#L195">line 195 of Lua/dialogs/message.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/message.lua#L206">line 206 of Lua/dialogs/message.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_u_i_message_1open_message">function UIMessage:openMessage()</a></h5>
  <p>
  Displays the fax/strike message to the player when opened from the bottom_panel.<br/><br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/message.lua#L109">line 109 of Lua/dialogs/message.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/message.lua#L120">line 120 of Lua/dialogs/message.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -549,7 +550,7 @@
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/message.lua#L135">line 135 of Lua/dialogs/message.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/message.lua#L146">line 146 of Lua/dialogs/message.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -569,7 +570,7 @@
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/message.lua#L170">line 170 of Lua/dialogs/message.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/message.lua#L181">line 181 of Lua/dialogs/message.lua</a>.
  </p>
  </div>
 </div>
