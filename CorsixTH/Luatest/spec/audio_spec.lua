@@ -85,6 +85,7 @@ describe("Audio:", function()
     package.loaded["sdl"] = {audio = {
       pauseMusic = record("pause"),
       resumeMusic = record("resume"),
+      playMusic = record("play"),
       setMusicVolume = function(volume)
         sdl_calls[#sdl_calls + 1] = "volume " .. tostring(volume)
       end,
@@ -185,5 +186,60 @@ describe("Audio:", function()
     sdl_calls = {}
     audio:onEndPause()
     assert.are_same({"resume", "volume 0.5"}, sdl_calls)
+  end)
+
+  it("lets a track chosen during a pause disconnect from the game pause", function()
+    -- The game pauses the music and claims it.
+    make_audio()
+    audio:onStartPause()
+    assert.is_true(audio.background_paused_by_game_pause)
+    assert.is_true(audio.background_paused)
+
+    -- The player picks the next track from the jukebox while still paused.
+    audio.app.config.play_music = true
+    audio.background_playlist = {{music = "track_data"}}
+    audio:playBackgroundTrack(1)
+
+    -- The new track started, and the game no longer owns it.
+    local played = false
+    for _, call in ipairs(sdl_calls) do
+      if call == "play" then played = true end
+    end
+    assert.is_true(played)
+    assert.is_nil(audio.background_paused_by_game_pause)
+    assert.is_nil(audio.background_paused)
+
+    -- Unpausing must not resume a track the player chose.
+    audio:onEndPause()
+    assert.is_nil(audio.background_paused_by_game_pause)
+    assert.is_nil(audio.background_paused)
+    assert.has_no(sdl_calls, "resume")
+  end)
+
+  it("lets an XMI track chosen during a pause disconnect from the game pause", function()
+    -- The game pauses the music and claims it.
+    make_audio()
+    audio:onStartPause()
+    assert.is_true(audio.background_paused_by_game_pause)
+    assert.is_true(audio.background_paused)
+
+    -- XMI track played through the (fluid) midi player while still paused.
+    audio.app.config.play_music = true
+    audio.background_playlist = {{is_xmi = true}}
+    audio.getFileData = function() return "xmi_data" end
+    audio.midi_player = {
+      setVolume = function() return true end,
+      playXmi = function() return true end,
+    }
+    audio:playBackgroundTrack(1)
+
+    -- The new track started, and the game no longer owns it.
+    assert.is_nil(audio.background_paused_by_game_pause)
+    assert.is_nil(audio.background_paused)
+
+    -- Unpausing must not resume a track the player chose.
+    audio:onEndPause()
+    assert.is_nil(audio.background_paused_by_game_pause)
+    assert.is_nil(audio.background_paused)
   end)
 end)
