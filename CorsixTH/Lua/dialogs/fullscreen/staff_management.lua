@@ -28,9 +28,10 @@ local math_floor = math.floor
 class "UIStaffManagement" (UIFullscreen)
 
 ---@class UIStaffManagement: UIFullscreen
----@operator call: UIStaffManagement
+---@overload fun(ui: UI): UIStaffManagement
 local UIStaffManagement = _G["UIStaffManagement"] ---@type UIStaffManagement
 
+---@param ui UI
 function UIStaffManagement:UIStaffManagement(ui)
   self:UIFullscreen(ui)
   local gfx = ui.app.gfx

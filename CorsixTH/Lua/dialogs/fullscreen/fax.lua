@@ -26,9 +26,11 @@ local AnnouncementPriority = _G["AnnouncementPriority"] --[[@as AnnouncementPrio
 class "UIFax" (UIFullscreen)
 
 ---@class UIFax: UIFullscreen
----@operator call: UIFax
+---@overload fun(ui: UI, icon: UIMessage): UIFax
 local UIFax = _G["UIFax"] ---@type UIFax
 
+---@param ui UI
+---@param icon UIMessage
 function UIFax:UIFax(ui, icon)
   self:UIFullscreen(ui)
   local gfx = ui.app.gfx

@@ -25,9 +25,10 @@ local UIFullscreen = cth_require("dialogs.fullscreen")
 class "UIBankManager" (UIFullscreen)
 
 ---@class UIBankManager: UIFullscreen
----@operator call: UIBankManager
+---@overload fun(ui: UI): UIBankManager
 local UIBankManager = _G["UIBankManager"] ---@type UIBankManager
 
+---@param ui UI
 function UIBankManager:UIBankManager(ui)
   self:UIFullscreen(ui)
   local gfx = ui.app.gfx
