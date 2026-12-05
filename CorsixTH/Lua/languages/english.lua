@@ -1187,12 +1187,14 @@ transactions.remove_room = "Build: Remove destroyed room"
 
 tooltip.status = {
   over = {
+    balance = "Your bank balance should be over %d. Currently it's %d",
     staff_happiness = "Your average staff happiness should be over %d%. Currently it's %d%",
     patient_happiness = "Your average patient happiness should be over %d%. Currently it's %d%",
     months_played = "You need to reach the end of %s %d. Currently it's %s %d",
     years_played = "You need to reach the year %d. Currently it's the year %d",
   },
   under = {
+    balance = "Your bank balance should be not be less than %d. Currently it's %d",
     staff_happiness = "Your average staff happiness should not be less than %d%. Currently it's %d%",
     patient_happiness = "Your average patient happiness should not be less than %d%. Currently it's %d%",
     months_played = "You need to win by the end of %s %d. Currently it's %s %d",
