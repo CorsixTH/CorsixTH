@@ -25,9 +25,10 @@ local Window = cth_require("window")
 class "UIAdviser" (Window)
 
 ---@class UIAdviser: Window
----@operator call: UIAdviser
+---@overload fun(ui: UI): UIAdviser
 local UIAdviser = _G["UIAdviser"] ---@type UIAdviser
 
+---@param ui UI
 function UIAdviser:UIAdviser(ui)
   self:Window()
 

@@ -24,9 +24,13 @@ local Window = cth_require("window")
 class "UIStaffRise" (Window)
 
 ---@class UIStaffRise: Window
----@operator call: UIStaffRise
+---@overload fun(ui: UI, staff: Staff, rise_amount: number): UIStaffRise
 local UIStaffRise = _G["UIStaffRise"] ---@type UIStaffRise
 
+---Constructor of the UIStaffRise class.
+---@param ui UI
+---@param staff Staff
+---@param rise_amount number
 function UIStaffRise:UIStaffRise(ui, staff, rise_amount)
   self:Window()
   local app = ui.app

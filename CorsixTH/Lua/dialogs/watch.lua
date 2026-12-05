@@ -24,15 +24,18 @@ local Window = cth_require("window")
 --! The timer lasts approximately 100 days, split into 13 segments
 class "UIWatch" (Window)
 
+---@alias CountType "open_countdown" | "emergency" | "epidemic"
+
 ---@class UIWatch: Window
----@operator call: UIWatch
+---@overload fun(ui: UI, count_type: CountType): UIWatch
 local UIWatch = _G["UIWatch"] ---@type UIWatch
 
 local TICK_DAYS = 100
 local TICK_DAYS_EMERGENCY = 52
 local TIMER_SEGMENTS = 13
 
---!param count_type (string) One of: "open_countdown" or "emergency" or "epidemic"
+---@param ui UI
+---@param count_type (CountType)
 function UIWatch:UIWatch(ui, count_type)
   self:Window()
 
