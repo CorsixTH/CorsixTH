@@ -115,6 +115,13 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a9e54d0947a1edef8a28252abc300b9f3" id="r_a9e54d0947a1edef8a28252abc300b9f3"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9e54d0947a1edef8a28252abc300b9f3">get_flags</a> () const</td></tr>
 <tr class="memitem:a19e0865f77f7c4be40b94503bbf54ee2" id="r_a19e0865f77f7c4be40b94503bbf54ee2"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="structxy__pair.html">xy_pair</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a19e0865f77f7c4be40b94503bbf54ee2">get_pixel_offset</a> () const</td></tr>
 <tr class="memitem:ad64794a5f850d03d51427737ae4d9f8a" id="r_ad64794a5f850d03d51427737ae4d9f8a"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="structxy__pair.html">xy_pair</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad64794a5f850d03d51427737ae4d9f8a">get_tile</a> () const</td></tr>
+<tr class="memitem:ae2dbc8c27b8f3c1ca8923288d9766091" id="r_ae2dbc8c27b8f3c1ca8923288d9766091"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae2dbc8c27b8f3c1ca8923288d9766091">set_highlight</a> (<a class="el" href="th__gfx__common_8h.html#a5c9aa4a8278a9ad55e88cc62773fe223">highlight_mode</a> mode=<a class="el" href="th__gfx__common_8h.html#a5c9aa4a8278a9ad55e88cc62773fe223acc3216b3c60fd8ea5c7a8abcd3de6f82">highlight_mode::fade</a>)</td></tr>
+<tr class="memitem:aca7d6d5894930a3cba03267f7cb4fef0" id="r_aca7d6d5894930a3cba03267f7cb4fef0"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aca7d6d5894930a3cba03267f7cb4fef0">clear_highlight</a> ()</td></tr>
+<tr class="memdesc:aca7d6d5894930a3cba03267f7cb4fef0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Stop highlighting this drawable.  <br /></td></tr>
+<tr class="memitem:ad9db86be54666ee0a4554582c482b1db" id="r_ad9db86be54666ee0a4554582c482b1db"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad9db86be54666ee0a4554582c482b1db">get_highlight_flags</a> () const</td></tr>
+<tr class="memitem:a2b0dcf9191a6c8e087b935a2fbefeb78" id="r_a2b0dcf9191a6c8e087b935a2fbefeb78"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2b0dcf9191a6c8e087b935a2fbefeb78">get_highlight_flags_at</a> (uint64_t now_ms) const</td></tr>
+<tr class="memdesc:a2b0dcf9191a6c8e087b935a2fbefeb78"><td class="mdescLeft">&#160;</td><td class="mdescRight">As <a class="el" href="#ad9db86be54666ee0a4554582c482b1db">get_highlight_flags()</a>, but for a given reading of the clock.  <br /></td></tr>
+<tr class="memitem:a3a06dfde8752e03c86cc726b8cec0583" id="r_a3a06dfde8752e03c86cc726b8cec0583"><td class="memItemLeft" align="right" valign="top">uint64_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3a06dfde8752e03c86cc726b8cec0583">highlight_level_at</a> (uint64_t now_ms) const</td></tr>
 <tr class="memitem:ac022f5c6fca6c403d9e93ee360537ff4" id="r_ac022f5c6fca6c403d9e93ee360537ff4"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac022f5c6fca6c403d9e93ee360537ff4">set_flags</a> (uint32_t iFlags)</td></tr>
 <tr class="memitem:a6dba0f2ef4556fc9f8524e9b316c3b95" id="r_a6dba0f2ef4556fc9f8524e9b316c3b95"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6dba0f2ef4556fc9f8524e9b316c3b95">set_tile</a> (const <a class="el" href="structxy__pair.html">xy_pair</a> &amp;tile_pos)</td></tr>
 <tr class="memitem:ad74623488fa31ee69e539f6eeaa9429a" id="r_ad74623488fa31ee69e539f6eeaa9429a"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad74623488fa31ee69e539f6eeaa9429a">set_pixel_offset</a> (int x, int y)</td></tr>
@@ -144,6 +151,8 @@ Protected Attributes</h2></td></tr>
 <tr class="memitem:abeb7b3b1ab1086662652c8f9a168c586" id="r_abeb7b3b1ab1086662652c8f9a168c586"><td class="memItemLeft" align="right" valign="top">::layers&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abeb7b3b1ab1086662652c8f9a168c586">layers</a> {}</td></tr>
 <tr class="memitem:adb1597710e4fa256af7eec8e66f8cbc1" id="r_adb1597710e4fa256af7eec8e66f8cbc1"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#adb1597710e4fa256af7eec8e66f8cbc1">scale_factor</a> {1}</td></tr>
 <tr class="memdesc:adb1597710e4fa256af7eec8e66f8cbc1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Scale factor for the animation.  <br /></td></tr>
+<tr class="memitem:af1d37a69088ba3b9dae32f25393ea4e6" id="r_af1d37a69088ba3b9dae32f25393ea4e6"><td class="memItemLeft" align="right" valign="top"><a class="el" href="th__gfx__common_8h.html#a5c9aa4a8278a9ad55e88cc62773fe223">highlight_mode</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af1d37a69088ba3b9dae32f25393ea4e6">highlight</a> {<a class="el" href="th__gfx__common_8h.html#a5c9aa4a8278a9ad55e88cc62773fe223a334c4a4c42fdb79d7ebc3e73b517e6f8">highlight_mode::none</a>}</td></tr>
+<tr class="memdesc:af1d37a69088ba3b9dae32f25393ea4e6"><td class="mdescLeft">&#160;</td><td class="mdescRight">How this drawable is highlighted, or <a class="el" href="th__gfx__common_8h.html#a5c9aa4a8278a9ad55e88cc62773fe223a334c4a4c42fdb79d7ebc3e73b517e6f8" title="Not highlighted.">highlight_mode::none</a>.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-inherited" class="groupheader"><a id="inherited" name="inherited"></a>
 Additional Inherited Members</h2></td></tr>
@@ -199,6 +208,33 @@ Additional Inherited Members</h2></td></tr>
 
 </div>
 </div>
+<a id="aca7d6d5894930a3cba03267f7cb4fef0" name="aca7d6d5894930a3cba03267f7cb4fef0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aca7d6d5894930a3cba03267f7cb4fef0">&#9670;&#160;</a></span>clear_highlight()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void animation_base::clear_highlight </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Stop highlighting this drawable. </p>
+
+</div>
+</div>
 <a id="a9e54d0947a1edef8a28252abc300b9f3" name="a9e54d0947a1edef8a28252abc300b9f3"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a9e54d0947a1edef8a28252abc300b9f3">&#9670;&#160;</a></span>get_flags()</h2>
 
@@ -221,6 +257,44 @@ Additional Inherited Members</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
+</div>
+</div>
+<a id="ad9db86be54666ee0a4554582c482b1db" name="ad9db86be54666ee0a4554582c482b1db"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad9db86be54666ee0a4554582c482b1db">&#9670;&#160;</a></span>get_highlight_flags()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint32_t animation_base::get_highlight_flags </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>The extra draw flags the highlight asks for at this instant: the opacity of the current step of the ladder.</p>
+<p>Returned separately from <a class="el" href="#a9e54d0947a1edef8a28252abc300b9f3">get_flags()</a> rather than folded into it, because <a class="el" href="classanimation.html#a9d647f57c4a8899d8f69429e6cb4c07e">animation::hit_test()</a> refuses a drawable whose flags carry both alpha bits at once. A highlight stored in flags would make a faded sprite impossible to click; folding these in at draw time leaves flags alone. </p>
+
+</div>
+</div>
+<a id="a2b0dcf9191a6c8e087b935a2fbefeb78" name="a2b0dcf9191a6c8e087b935a2fbefeb78"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2b0dcf9191a6c8e087b935a2fbefeb78">&#9670;&#160;</a></span>get_highlight_flags_at()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint32_t animation_base::get_highlight_flags_at </td>
+          <td>(</td>
+          <td class="paramtype">uint64_t</td>          <td class="paramname"><span class="paramname"><em>now_ms</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>As <a class="el" href="#ad9db86be54666ee0a4554582c482b1db">get_highlight_flags()</a>, but for a given reading of the clock. </p>
 
 </div>
 </div>
@@ -274,6 +348,30 @@ Additional Inherited Members</h2></td></tr>
 
 </div>
 </div>
+<a id="a3a06dfde8752e03c86cc726b8cec0583" name="a3a06dfde8752e03c86cc726b8cec0583"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3a06dfde8752e03c86cc726b8cec0583">&#9670;&#160;</a></span>highlight_level_at()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint64_t animation_base::highlight_level_at </td>
+          <td>(</td>
+          <td class="paramtype">uint64_t</td>          <td class="paramname"><span class="paramname"><em>now_ms</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Which step of the current cycle this instant falls on, from 0 (fully drawn) upwards. Each level after that is more faded.</p>
+<p>Exposed because <a class="el" href="#a2b0dcf9191a6c8e087b935a2fbefeb78" title="As get_highlight_flags(), but for a given reading of the clock.">get_highlight_flags_at()</a> is a view onto this, and it is the one place the timing is decided. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">now_ms</td><td>The clock reading to evaluate the highlight at. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
 <a id="a060a51bf2cd2f0def97014a1d39ff5ed" name="a060a51bf2cd2f0def97014a1d39ff5ed"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a060a51bf2cd2f0def97014a1d39ff5ed">&#9670;&#160;</a></span>remove_from_tile()</h2>
 
@@ -313,6 +411,29 @@ Additional Inherited Members</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
+</div>
+</div>
+<a id="ae2dbc8c27b8f3c1ca8923288d9766091" name="ae2dbc8c27b8f3c1ca8923288d9766091"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae2dbc8c27b8f3c1ca8923288d9766091">&#9670;&#160;</a></span>set_highlight()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void animation_base::set_highlight </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="th__gfx__common_8h.html#a5c9aa4a8278a9ad55e88cc62773fe223">highlight_mode</a></td>          <td class="paramname"><span class="paramname"><em>mode</em></span><span class="paramdefsep"> = </span><span class="paramdefval"><a class="el" href="th__gfx__common_8h.html#a5c9aa4a8278a9ad55e88cc62773fe223acc3216b3c60fd8ea5c7a8abcd3de6f82">highlight_mode::fade</a></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Highlight this drawable. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">mode</td><td>How to highlight it. <a class="el" href="th__gfx__common_8h.html#a5c9aa4a8278a9ad55e88cc62773fe223a334c4a4c42fdb79d7ebc3e73b517e6f8" title="Not highlighted.">highlight_mode::none</a> removes any highlight. </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>
@@ -442,6 +563,30 @@ Additional Inherited Members</h2></td></tr>
 </div>
 </div>
 <a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Member Data Documentation</h2>
+<a id="af1d37a69088ba3b9dae32f25393ea4e6" name="af1d37a69088ba3b9dae32f25393ea4e6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af1d37a69088ba3b9dae32f25393ea4e6">&#9670;&#160;</a></span>highlight</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="th__gfx__common_8h.html#a5c9aa4a8278a9ad55e88cc62773fe223">highlight_mode</a> animation_base::highlight {<a class="el" href="th__gfx__common_8h.html#a5c9aa4a8278a9ad55e88cc62773fe223a334c4a4c42fdb79d7ebc3e73b517e6f8">highlight_mode::none</a>}</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel protected">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>How this drawable is highlighted, or <a class="el" href="th__gfx__common_8h.html#a5c9aa4a8278a9ad55e88cc62773fe223a334c4a4c42fdb79d7ebc3e73b517e6f8" title="Not highlighted.">highlight_mode::none</a>. </p>
+
+</div>
+</div>
 <a id="abeb7b3b1ab1086662652c8f9a168c586" name="abeb7b3b1ab1086662652c8f9a168c586"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#abeb7b3b1ab1086662652c8f9a168c586">&#9670;&#160;</a></span>layers</h2>
 
