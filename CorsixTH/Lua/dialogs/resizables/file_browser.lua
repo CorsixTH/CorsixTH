@@ -28,11 +28,15 @@ local FileTreeNode = TreeControl.FileTreeNode
 class "FilteredFileTreeNode" (FileTreeNode)
 
 ---@class FilteredFileTreeNode: FileTreeNode
----@operator call: FilteredFileTreeNode
+---@field filtered_by string[] Extensions to hide for the user.
+---@overload fun(path: string, filter: string | string[]): FilteredFileTreeNode
 local FilteredFileTreeNode = _G["FilteredFileTreeNode"] ---@type FilteredFileTreeNode
 
+---@param path string
+---@param filter (string | string[])
 function FilteredFileTreeNode:FilteredFileTreeNode(path, filter)
   self:FileTreeNode(path)
+  if type(filter) == "string" then filter = {filter} end
   self.filter_by = filter
 end
 
@@ -42,14 +46,10 @@ function FilteredFileTreeNode:isValidFile(name)
     if lfs.attributes(self:childPath(name), "mode") == "directory" then
       return true
     end
-    if type(self.filter_by) == "table" then
-      for _, ext in ipairs(self.filter_by) do
-        if string.sub(name:lower(), -string.len(ext)) == ext then
-          return true
-        end
+    for _, ext in ipairs(self.filter_by) do
+      if string.sub(name:lower(), -string.len(ext)) == ext then
+        return true
       end
-    else
-      return string.sub(name:lower(), -string.len(self.filter_by)) == self.filter_by
     end
   end
   return false
@@ -74,9 +74,18 @@ end
 class "FilteredTreeControl" (TreeControl)
 
 ---@class FilteredTreeControl: TreeControl
----@operator call: FilteredTreeControl
+---@overload fun(root: TreeNode, x: integer, y: integer, width: integer, height: integer, col_bg: THRgba, col_fg: THRgba, has_font: boolean, show_dates: boolean): FilteredTreeControl
 local FilteredTreeControl = _G["FilteredTreeControl"] ---@type FilteredTreeControl
 
+---@param root (TreeNode) The single root node of the tree (use a `DummyRootNode` here if multiple root nodes are desired).
+---@param x (integer) The X-position, in pixels, where the control should start within its parent.
+---@param y (integer) The Y-position, in pixels, where the control should start within its parent.
+---@param width (integer) The width, in pixels, of the control.
+---@param height (integer) The height, in pixels, of the control.
+---@param col_bg (THRgba) The background colour of the control
+---@param col_fg (THRgba) The colour used for the scrollbar and highlighted items.
+---@param has_font (boolean)
+---@param show_dates (boolean)
 function FilteredTreeControl:FilteredTreeControl(root, x, y, width, height, col_bg, col_fg, has_font, show_dates)
   self:TreeControl(root, x, y, width, height, col_bg, col_fg, 14, has_font)
 
@@ -113,9 +122,9 @@ function FilteredTreeControl:sortByDate()
   end
 end
 
---! Sorts the list according to the given parameters.
---!param sort_by Either "name" or "date".
---!param order Either "ascending" or "descending"
+--- Sorts the list according to the given parameters.
+---@param sort_by ("name" | "date")
+---@param order ("ascending" | "descending")
 function FilteredTreeControl:sortBy(sort_by, order)
   self.sort_by = sort_by
   self.order = order
@@ -150,33 +159,34 @@ end
 --! A file browser with a scrollbar. Used by load_game and save_game.
 class "UIFileBrowser" (UIResizable)
 
+
 ---@class UIFileBrowser: UIResizable
 ---@field FilteredFileTreeNode FilteredFileTreeNode
----@operator call: UIFileBrowser
+---@overload fun(ui: UI, mode: "menu" | "game", title: string, vertical_size: number, root: Button, show_dates: boolean, submit_text: string?): UIFileBrowser
 local UIFileBrowser = _G["UIFileBrowser"] ---@type UIFileBrowser
 
+---@type THRgba
 local col_caption = {
   red = 174,
   green = 166,
   blue = 218,
 }
 
---[[ Constructs the dialog.
-!param ui (UI) The active ui.
-!param mode (string) Either "menu" or "game" depending on which mode the game is in right now.
-!param title (string) The desired title of the dialog.
-!param vertical_size (number)
-!param root
-!param show_dates (boolean) Whether to show date last modified
-!param submit_text (string) Optional alternative labelling of the OK button
-]]
+---Constructs the dialog.
+---@param ui (UI) The active ui.
+---@param mode ("menu" | "game") Either "menu" or "game" depending on which mode the game is in right now.
+---@param title (string) The desired title of the dialog.
+---@param vertical_size (number)
+---@param root Button
+---@param show_dates (boolean) Whether to show date last modified
+---@param submit_text (string?) Optional alternative labelling of the OK button
 function UIFileBrowser:UIFileBrowser(ui, mode, title, vertical_size, root, show_dates, submit_text)
-  self.col_bg = {
+  self.col_bg = {  ---@type THRgba
     red = 154,
     green = 146,
     blue = 198,
   }
-  self.col_scrollbar = {
+  self.col_scrollbar = { ---@type THRgba
     red = 164,
     green = 156,
     blue = 208,

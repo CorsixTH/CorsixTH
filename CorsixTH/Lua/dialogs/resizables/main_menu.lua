@@ -28,15 +28,17 @@ local FileTreeNode = TreeControl.FileTreeNode
 class "UIMainMenu" (UIResizable)
 
 ---@class UIMainMenu: UIResizable
----@operator call: UIMainMenu
+---@overload fun(ui: UI): UIMainMenu
 local UIMainMenu = _G["UIMainMenu"] ---@type UIMainMenu
 
+---@type THRgba
 local col_bg = {
   red = 154,
   green = 146,
   blue = 198,
 }
 
+---@type THRgba
 local label_ttf_col = { -- slightly translucent
   red = 255,
   green = 255,
@@ -46,6 +48,7 @@ local label_ttf_col = { -- slightly translucent
 
 local menu_item_height = 40
 
+---@param ui UI
 function UIMainMenu:UIMainMenu(ui)
 
   -- First define all menu entries with a label, a callback and a tooltip.

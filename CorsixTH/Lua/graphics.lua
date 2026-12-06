@@ -967,7 +967,7 @@ end
 --- @param dir (string) The directory of the sheet relative to the HOSPITAL directory
 --- @param name (string) The name of the sheet file
 --- @param complex (boolean) Whether the sheet needs the complex loading path
---- @param palette (palette) Palette to draw the sheet with, or nil for the default
+--- @param palette (THPalette?) Palette to draw the sheet with, or nil for the default
 --- @return (string) # The loaded sprite sheet
 function Graphics:loadSpriteTable(dir, name, complex, palette)
   -- A sheet with a custom palette is a distinct sheet from the same-named sheet

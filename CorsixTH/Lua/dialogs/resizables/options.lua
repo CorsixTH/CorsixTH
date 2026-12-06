@@ -24,11 +24,25 @@ local UIResizable = cth_require("dialogs.resizable")
 --! Options window used in the main menu and ingame.
 class "UIOptions" (UIResizable)
 
+---@alias UIOptionsMode "menu" At least "menu".
+
 ---@class UIOptions: UIResizable
----@operator call: UIOptions
+---@overload fun(ui: UI, mode: UIOptionsMode): UIOptions
 local UIOptions = _G["UIOptions"] ---@type UIOptions
 
+---@alias UIOptionsColours
+---| "bg"
+---| "button"
+---| "setting"
+---| "setting_active"
+---| "scrollbar"
+---| "disabled"
+---| "title"
+---| "caption"
+---| "textbox"
+
 -- Colour definitions
+---@type table<UIOptionsColours, THRgba>
 local col = {
   bg             = Colours.PanelDefault,
   button         = Colours.PanelDefault,
@@ -64,6 +78,8 @@ local current_autosave_frequency = function()
   return ""
 end
 
+---@param ui UI
+---@param mode UIOptionsMode
 function UIOptions:UIOptions(ui, mode)
   self:UIResizable(ui, 335, 370, col.bg)
 

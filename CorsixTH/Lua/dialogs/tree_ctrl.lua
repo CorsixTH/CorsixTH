@@ -490,7 +490,7 @@ class "TreeControl" (Window) ---@type TreeControl
 ---@class TreeControl: Window
 ---@field DummyRootNode DummyRootNode
 ---@field FileTreeNode FileTreeNode
----@overload fun(root: TreeNode, x: integer, y: integer, width: integer, height: integer, col_bg: THRgba, col_fg: THRgba): TreeControl
+---@overload fun(root: TreeNode, x: integer, y: integer, width: integer, height: integer, col_bg: THRgba, col_fg: THRgba, y_offset: integer, has_font: boolean): TreeControl
 local TreeControl = _G["TreeControl"] ---@type TreeControl
 
 ---@param root (TreeNode) The single root node of the tree (use a `DummyRootNode` here if multiple root nodes are desired).
@@ -500,6 +500,8 @@ local TreeControl = _G["TreeControl"] ---@type TreeControl
 ---@param height (integer) The height, in pixels, of the control.
 ---@param col_bg (THRgba) The background colour of the control
 ---@param col_fg (THRgba) The colour used for the scrollbar and highlighted items.
+---@param y_offset (integer)
+---@param has_font (boolean)
 function TreeControl:TreeControl(root, x, y, width, height, col_bg, col_fg, y_offset, has_font)
   -- Setup the base window
   self:Window()
@@ -514,7 +516,7 @@ function TreeControl:TreeControl(root, x, y, width, height, col_bg, col_fg, y_of
   if not has_font then
     self.font = gfx:loadBuiltinFont()
   else
-    self.font = TheApp.gfx:loadFontAndSpriteTable("QData", "Font01V", nil, nil, { apply_ui_scale = true })
+    self.font = TheApp.gfx:loadFontAndSpriteTable("QData", "Font01V", false, nil, { apply_ui_scale = true })
   end
   self.tree_sprites = gfx:loadSpriteTable("Bitmap", "tree_ctrl", true,
     gfx:getPalette("tree_ctrl.pal"))

@@ -25,9 +25,10 @@ local UIFullscreen = cth_require("dialogs.fullscreen")
 class "UIPolicy" (UIFullscreen)
 
 ---@class UIPolicy: UIFullscreen
----@operator call: UIPolicy
+---@overload fun(ui: UI): UIPolicy
 local UIPolicy = _G["UIPolicy"] ---@type UIPolicy
 
+---@param ui UI
 function UIPolicy:UIPolicy(ui)
   self:UIFullscreen(ui)
   local gfx = ui.app.gfx

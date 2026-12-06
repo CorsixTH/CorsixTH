@@ -25,10 +25,20 @@ local UIResizable = cth_require("dialogs.resizable")
 class "UINewGame" (UIResizable)
 
 ---@class UINewGame: UIResizable
----@operator call: UINewGame
+---@overload fun(ui: UI): UINewGame
 local UINewGame = _G["UINewGame"] ---@type UINewGame
 
--- Colour definitions
+---@alias UINewGameColours
+---| "bg"
+---| "button"
+---| "settng"
+---| "setting_active"
+---| "scrollbar"
+---| "title"
+---| "caption"
+---| "textbox"
+
+---@type table<UINewGameColours, THRgba>
 local col = {
   bg             = Colours.PanelDefault,
   button         = Colours.PanelDefault,
@@ -40,6 +50,7 @@ local col = {
   textbox        = Colours.Textbox,
 }
 
+---@param ui UI
 function UINewGame:UINewGame(ui)
   self:UIResizable(ui, 320, 220, col.bg)
 

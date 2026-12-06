@@ -25,6 +25,7 @@ local pathsep = package.config:sub(1, 1)
 class "UI" (Window)
 
 ---@class UI: Window
+---@field app App
 ---@field hospital Hospital The hospital of the user.
 ---@operator call: UI
 local UI = _G["UI"] ---@type UI
@@ -138,6 +139,9 @@ end
 
 local LOADED_DIALOGS = false
 
+---Constructor of the UI class.
+---@param app App
+---@param minimal boolean
 function UI:UI(app, minimal)
   self:Window()
   self:initKeyAndButtonCodes()
@@ -233,7 +237,7 @@ end
 --- @param name (string) The name of the sound to be played. Can include wildcards (*).
 --- @param played_callback (function?) A function to be called when the sound has finished playing. Can be nil.
 --- @param played_callback_delay (integer?) An optional delay in milliseconds before the played_callback is called.
---- @param loops (integer) Number of times to play the audio. -1 for infinite.
+--- @param loops (integer?) Number of times to play the audio. -1 for infinite.
 --- @return (table?) # A `sound` table for passing into functions that act on the playing sound.
 function UI:playSound(name, played_callback, played_callback_delay, loops)
   if self.app.config.play_sounds then
