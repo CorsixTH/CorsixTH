@@ -15,10 +15,14 @@ on:
         description: 'x64 run ID (url part)'
         required: true
         type: number
+      arm64:
+        description: 'arm64 run ID (url part)'
+        required: true
+        type: number
 
 jobs:
   WindowsInstaller:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     name: Make and test Windows installer
     steps:
       - uses: actions/checkout@v6
@@ -34,7 +38,13 @@ jobs:
         uses: actions/download-artifact@v8
         with:
           run-id: ${{inputs.x64}}
+          github-token: ${{github.token}}
           path: WindowsInstaller/x64
+      - name: Download arm64 artifact
+        uses: actions/download-artifact@v8
+        with:
+          run-id: ${{inputs.arm64}}
+          path: WindowsInstaller/arm64
           github-token: ${{github.token}}
       - name: Create installer
         run: |

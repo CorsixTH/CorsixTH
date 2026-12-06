@@ -231,7 +231,9 @@ Section "MainSection" SEC01
   Delete "$INSTDIR\FluidR3_GM.sf2"
   Delete "$INSTDIR\FluidR3.sf3"
 
-  ${If} ${RunningX64}
+  ${If} ${IsNativeARM64}
+    File /nonfatal /r arm64\*.*
+  ${ElseIf} ${IsNativeAMD64}
     File /nonfatal /r x64\*.*
   ${Else}
     File /nonfatal /r x86\*.*
