@@ -168,10 +168,11 @@ the original game levels are considered.
 !param map_file (string) The path to the map file as supplied by the config file.
 !param level_intro (string) If loading a custom level this message will be shown as soon as the level
 has been loaded.
+!param time_limit (boolean) True for the demo player's choice of a time limit in the new game window
 !return objects (table) The loaded map objects if successfully loaded
 !return errors (string) A localised error message if objects were not successfully loaded
 ]]
-function Map:load(level, difficulty, level_name, map_file, level_intro, map_editor)
+function Map:load(level, difficulty, level_name, map_file, level_intro, map_editor, time_limit)
   local objects
   if not difficulty then
     difficulty = "full"
@@ -198,11 +199,18 @@ function Map:load(level, difficulty, level_name, map_file, level_intro, map_edit
     self.level_name = _S.level_names[level]:upper()
     -- Check if we're using the demo files. If we are, that special config should be loaded.
     if self.app.using_demo_files then
-      -- Try to load our own configuration file for the demo.
+      -- Try to load our own configuration files for the demo.
       local demo_path = self.app:getFullPath({"Levels", "demo.level"})
       errors, result = self:loadMapConfig(demo_path, base_config, true)
       if errors then
         return nil, _S.errors.missing_corsixth_file:format("demo.level")
+      end
+      if time_limit then
+        demo_path = self.app:getFullPath({"Levels", "time_limited_demo.level"})
+        errors, result = self:loadMapConfig(demo_path, base_config, true)
+        if errors then
+          return nil, _S.errors.missing_corsixth_file:format("time_limited_demo.level")
+        end
       end
       self.difficulty = "full"
       self.level_config = result
