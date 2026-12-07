@@ -32,11 +32,15 @@ SOFTWARE.
 #include FT_ERRORS_H
 #include FT_GLYPH_H
 #include FT_IMAGE_H
+#include FT_TRUETYPE_TABLES_H
+#include FT_TRUETYPE_TAGS_H
 #include FT_TYPES_H
 #include <algorithm>
 #include <cmath>
 #include <cstring>
+#include <functional>
 #include <map>
+#include <memory>
 #include <utility>
 #include <vector>
 
@@ -56,7 +60,266 @@ constexpr unsigned int unicode_to_font_character(
   }
 }
 
+//! Bounds-checked big-endian reader for the raw bytes of an SFNT table.
+/*!
+    All reads on a malformed (too short) table return zero, which makes
+    parsing of corrupted data terminate on the next structural check rather
+    than read out of bounds.
+*/
+struct big_endian_table {
+  const uint8_t* data{nullptr};
+  size_t length{0};
+
+  bool in_range(size_t offset, size_t count) const {
+    return offset <= length && count <= length - offset;
+  }
+  uint16_t u16(size_t offset) const {
+    if (!in_range(offset, 2)) return 0;
+    return static_cast<uint16_t>((data[offset] << 8) | data[offset + 1]);
+  }
+  uint32_t u32(size_t offset) const {
+    if (!in_range(offset, 4)) return 0;
+    return (static_cast<uint32_t>(data[offset]) << 24) |
+           (static_cast<uint32_t>(data[offset + 1]) << 16) |
+           (static_cast<uint32_t>(data[offset + 2]) << 8) |
+           static_cast<uint32_t>(data[offset + 3]);
+  }
+  uint32_t tag(size_t offset) const { return u32(offset); }
+};
+
+//! Read the glyph IDs covered by a coverage table.
+/*!
+    @param oTable The raw bytes of the GSUB table.
+    @param iOffset Offset of the coverage table within the GSUB table.
+    @param oGlyphs The list receiving the covered glyph IDs in coverage index
+        order. Capped at 0xFFFF entries, as a font cannot contain more glyphs
+        than that.
+    @return true if a well-formed coverage table was read.
+*/
+bool read_coverage(const big_endian_table& oTable, size_t iOffset,
+                   std::vector<uint16_t>& oGlyphs) {
+  uint16_t iFormat = oTable.u16(iOffset);
+  if (iFormat == 1) {
+    uint16_t iGlyphCount = oTable.u16(iOffset + 2);
+    if (!oTable.in_range(iOffset + 4, 2 * iGlyphCount)) return false;
+    for (uint16_t i = 0; i < iGlyphCount; ++i) {
+      oGlyphs.push_back(oTable.u16(iOffset + 4 + 2 * i));
+    }
+    return true;
+  } else if (iFormat == 2) {
+    uint16_t iRangeCount = oTable.u16(iOffset + 2);
+    if (!oTable.in_range(iOffset + 4, 6 * iRangeCount)) return false;
+    for (uint16_t i = 0; i < iRangeCount; ++i) {
+      size_t iRange = iOffset + 4 + 6 * i;
+      uint32_t iStart = oTable.u16(iRange);
+      uint32_t iEnd = oTable.u16(iRange + 2);
+      if (iEnd < iStart) return false;
+      for (uint32_t iGlyph = iStart; iGlyph <= iEnd; ++iGlyph) {
+        if (oGlyphs.size() >= 0xFFFF) return false;
+        oGlyphs.push_back(static_cast<uint16_t>(iGlyph));
+      }
+    }
+    return true;
+  }
+  return false;
+}
+
+using glyph_variant_list = std::vector<std::pair<uint16_t, uint16_t>>;
+
+struct language_variants_cache_key {
+  const uint8_t* face_data;
+  size_t face_length;
+  uint32_t language_tag;
+
+  bool operator<(const language_variants_cache_key& other) const {
+    if (language_tag != other.language_tag) {
+      return language_tag < other.language_tag;
+    }
+    if (face_length != other.face_length) {
+      return face_length < other.face_length;
+    }
+    return std::less<const uint8_t*>{}(face_data, other.face_data);
+  }
+};
+
+std::map<language_variants_cache_key, std::weak_ptr<const glyph_variant_list>>&
+language_variants_cache() {
+  static std::map<language_variants_cache_key,
+                  std::weak_ptr<const glyph_variant_list>>
+      oCache;
+  return oCache;
+}
+
+//! Resolve one single substitution lookup subtable into the variants list.
+/*!
+    @param oTable The raw bytes of the GSUB table.
+    @param iOffset Offset of the (already extension-unwrapped) single
+        substitution subtable within the GSUB table.
+    @param oVariants The vector receiving "glyph index -> glyph index" entries.
+        Entries are appended in lookup order; deduplication keeping the first
+        lookup which mentions a glyph is done after all subtables are read.
+*/
+void read_single_substitution(const big_endian_table& oTable, size_t iOffset,
+                              glyph_variant_list& oVariants) {
+  uint16_t iFormat = oTable.u16(iOffset);
+  uint16_t iCoverageOffset = oTable.u16(iOffset + 2);
+  if (iCoverageOffset == 0) return;
+
+  std::vector<uint16_t> oGlyphs;
+  if (!read_coverage(oTable, iOffset + iCoverageOffset, oGlyphs)) return;
+
+  if (iFormat == 1) {
+    // Every covered glyph is replaced by itself plus a constant delta.
+    uint16_t iDelta = oTable.u16(iOffset + 4);
+    oVariants.reserve(oVariants.size() + oGlyphs.size());
+    for (uint16_t iGlyph : oGlyphs) {
+      uint16_t iSubstitute = static_cast<uint16_t>((iGlyph + iDelta) & 0xFFFF);
+      if (iSubstitute != 0 && iSubstitute != iGlyph) {
+        oVariants.emplace_back(iGlyph, iSubstitute);
+      }
+    }
+  } else if (iFormat == 2) {
+    // Each covered glyph is replaced by the substitute listed at its
+    // coverage index.
+    uint16_t iGlyphCount = oTable.u16(iOffset + 4);
+    if (!oTable.in_range(iOffset + 6, 2 * iGlyphCount)) return;
+    size_t iCount = std::min(oGlyphs.size(), static_cast<size_t>(iGlyphCount));
+    oVariants.reserve(oVariants.size() + iCount);
+    for (size_t i = 0; i < iCount; ++i) {
+      uint16_t iSubstitute = oTable.u16(iOffset + 6 + 2 * i);
+      if (iSubstitute != 0 && iSubstitute != oGlyphs[i]) {
+        oVariants.emplace_back(oGlyphs[i], iSubstitute);
+      }
+    }
+  }
+}
+
+//! Resolve a lookup subtable reference, following one level of extension
+//! indirection (lookup type 7), and read it if it is a single substitution.
+void read_lookup_subtable(const big_endian_table& oTable, size_t iLookupOffset,
+                          size_t iSubtableOffset,
+                          glyph_variant_list& oVariants) {
+  uint16_t iLookupType = oTable.u16(iLookupOffset);
+  size_t iSubtable = iLookupOffset + iSubtableOffset;
+  if (iLookupType == 7) {
+    // Extension substitution: format, lookup type, 32-bit offset of the
+    // wrapped subtable relative to the extension subtable.
+    if (oTable.u16(iSubtable) != 1) return;
+    uint16_t iExtensionType = oTable.u16(iSubtable + 2);
+    uint32_t iExtensionOffset = oTable.u32(iSubtable + 4);
+    if (iExtensionType == 0 || iExtensionType == 7) return;
+    iLookupType = iExtensionType;
+    iSubtable += iExtensionOffset;
+  }
+  if (iLookupType == 1) {
+    read_single_substitution(oTable, iSubtable, oVariants);
+  }
+  // Other lookup types (contextual, alternate, ...) are skipped: locl
+  // variant selection uses single substitutions in the fonts this supports.
+}
+
 }  // namespace
+
+bool parse_locl_glyph_variants(
+    const uint8_t* pData, size_t iLength, uint32_t iLanguageTag,
+    std::vector<std::pair<uint16_t, uint16_t>>& oVariants) {
+  oVariants.clear();
+  if (pData == nullptr) return false;
+  big_endian_table oTable{pData, iLength};
+
+  // GSUB header: version (2 = major, 2 = minor), then offsets to the script,
+  // feature and lookup list tables. Only the 1.0/1.1 layouts exist so far.
+  uint32_t iVersion = oTable.u32(0);
+  if (iVersion != 0x00010000 && iVersion != 0x00010001) return false;
+  size_t iScriptListOffset = oTable.u16(4);
+  size_t iFeatureListOffset = oTable.u16(6);
+  size_t iLookupListOffset = oTable.u16(8);
+  if (iScriptListOffset == 0 || iFeatureListOffset == 0 ||
+      iLookupListOffset == 0) {
+    return false;
+  }
+
+  // ScriptList: script count, then script records of a 4 byte tag and a
+  // script table offset. Find the script of Han ideographs.
+  uint16_t iScriptCount = oTable.u16(iScriptListOffset);
+  size_t iScriptOffset = 0;
+  for (uint16_t i = 0; i < iScriptCount; ++i) {
+    size_t iRecord = iScriptListOffset + 2 + 6 * i;
+    if (oTable.tag(iRecord) == 0x68616E69 /* hani */) {
+      iScriptOffset = iScriptListOffset + oTable.u16(iRecord + 4);
+      break;
+    }
+  }
+  if (iScriptOffset == 0) return false;
+
+  // Script table: default language system offset, language system count,
+  // then language system records of a 4 byte tag and an offset. Find the
+  // requested language system. No fallback to the default language system:
+  // its locl feature selects the variants of whichever convention the font
+  // defaults to, which is exactly what should not be applied when a specific
+  // language was asked for.
+  uint16_t iLangSysCount = oTable.u16(iScriptOffset + 2);
+  size_t iLangSysOffset = 0;
+  for (uint16_t i = 0; i < iLangSysCount; ++i) {
+    size_t iRecord = iScriptOffset + 4 + 6 * i;
+    if (oTable.tag(iRecord) == iLanguageTag) {
+      iLangSysOffset = iScriptOffset + oTable.u16(iRecord + 4);
+      break;
+    }
+  }
+  if (iLangSysOffset == 0) return false;
+
+  // Language system table: lookup order offset, required feature index,
+  // feature index count, then feature indices.
+  uint16_t iFeatureCount = oTable.u16(iLangSysOffset + 4);
+  std::vector<size_t> oLookupOffsets;
+  uint16_t iTotalFeatures = oTable.u16(iFeatureListOffset);
+  for (uint16_t i = 0; i < iFeatureCount; ++i) {
+    uint16_t iFeatureIndex = oTable.u16(iLangSysOffset + 6 + 2 * i);
+    if (iFeatureIndex >= iTotalFeatures) continue;
+
+    // FeatureList: feature count, then feature records of a 4 byte tag and
+    // a feature table offset.
+    size_t iRecord = iFeatureListOffset + 2 + 6 * iFeatureIndex;
+    if (oTable.tag(iRecord) != 0x6C6F636C /* locl */) continue;
+    size_t iFeatureOffset = iFeatureListOffset + oTable.u16(iRecord + 4);
+
+    // Feature table: feature parameters offset, lookup index count, then
+    // lookup list indices.
+    uint16_t iLookupIndexCount = oTable.u16(iFeatureOffset + 2);
+    for (uint16_t j = 0; j < iLookupIndexCount; ++j) {
+      uint16_t iLookupIndex = oTable.u16(iFeatureOffset + 4 + 2 * j);
+      // LookupList: lookup count, then lookup table offsets.
+      if (iLookupIndex >= oTable.u16(iLookupListOffset)) continue;
+      oLookupOffsets.push_back(
+          iLookupListOffset +
+          oTable.u16(iLookupListOffset + 2 + 2 * iLookupIndex));
+    }
+  }
+
+  for (size_t iLookupOffset : oLookupOffsets) {
+    uint16_t iSubtableCount = oTable.u16(iLookupOffset + 4);
+    for (uint16_t i = 0; i < iSubtableCount; ++i) {
+      size_t iSubtableOffset = oTable.u16(iLookupOffset + 6 + 2 * i);
+      if (iSubtableOffset == 0) continue;
+      read_lookup_subtable(oTable, iLookupOffset, iSubtableOffset, oVariants);
+    }
+  }
+  // Stable-sort so earlier lookups keep priority when deduplicating by key.
+  std::stable_sort(oVariants.begin(), oVariants.end(),
+                   [](const std::pair<uint16_t, uint16_t>& oA,
+                      const std::pair<uint16_t, uint16_t>& oB) {
+                     return oA.first < oB.first;
+                   });
+  oVariants.erase(std::unique(oVariants.begin(), oVariants.end(),
+                              [](const std::pair<uint16_t, uint16_t>& oA,
+                                 const std::pair<uint16_t, uint16_t>& oB) {
+                                return oA.first == oB.first;
+                              }),
+                  oVariants.end());
+  oVariants.shrink_to_fit();
+  return !oVariants.empty();
+}
 
 bitmap_font::bitmap_font() = default;
 
@@ -283,6 +546,10 @@ FT_Error freetype_font::set_face(const uint8_t* pData, size_t iLength) {
     iError = initialise();
     if (iError != FT_Err_Ok) return iError;
   }
+  clear_cache();
+  language_glyph_variants.reset();
+  face_data = nullptr;
+  face_length = 0;
   if (font_face) {
     iError = FT_Done_Face(font_face);
     if (iError != FT_Err_Ok) return iError;
@@ -290,6 +557,10 @@ FT_Error freetype_font::set_face(const uint8_t* pData, size_t iLength) {
   }
   iError = FT_New_Memory_Face(freetype_library, pData,
                               static_cast<FT_Long>(iLength), 0, &font_face);
+  if (iError == FT_Err_Ok) {
+    face_data = pData;
+    face_length = iLength;
+  }
   return iError;
 }
 
@@ -372,6 +643,85 @@ void freetype_font::set_font_color(argb_colour color) { font_color = color; }
 
 void freetype_font::set_shadow_options(const font_shadow_options& options) {
   shadow_opts = options;
+}
+
+bool freetype_font::set_language(const char* sLanguage) {
+  clear_cache();
+  language_glyph_variants.reset();
+  if (font_face == nullptr || face_data == nullptr || sLanguage == nullptr) {
+    return false;
+  }
+  size_t iLen = std::strlen(sLanguage);
+  if (iLen > 4) {
+    return false;
+  }
+  // OpenType tags are four bytes; shorter tags are padded with spaces, as
+  // per the OpenType tag specification.
+  uint32_t iLanguageTag = 0;
+  for (size_t i = 0; i < 4; ++i) {
+    uint32_t iByte =
+        i < iLen ? static_cast<uint8_t>(sLanguage[i]) : 0x20u /* " " */;
+    iLanguageTag = (iLanguageTag << 8) | iByte;
+  }
+
+  // Reuse variants already parsed for the same font data and language.
+  auto& oCache = language_variants_cache();
+  language_variants_cache_key oKey{face_data, face_length, iLanguageTag};
+  auto oCacheIt = oCache.find(oKey);
+  if (oCacheIt != oCache.end()) {
+    if (auto pCached = oCacheIt->second.lock()) {
+      language_glyph_variants = std::move(pCached);
+      return !language_glyph_variants->empty();
+    }
+  }
+
+  // Sweep expired entries before adding a new one so stale keys do not
+  // accumulate when faces or languages are reloaded.
+  for (auto it = oCache.begin(); it != oCache.end();) {
+    if (it->second.expired()) {
+      it = oCache.erase(it);
+    } else {
+      ++it;
+    }
+  }
+
+  auto pVariants = std::make_shared<glyph_variant_list>();
+
+  // Read the whole GSUB table; faces without one cache an empty remapping.
+  FT_ULong iTableLength = 0;
+  if (FT_Load_Sfnt_Table(font_face, TTAG_GSUB, 0, nullptr, &iTableLength) ==
+          0 &&
+      iTableLength > 0) {
+    std::vector<uint8_t> oTable(iTableLength);
+    if (FT_Load_Sfnt_Table(font_face, TTAG_GSUB, 0, oTable.data(),
+                           &iTableLength) == 0) {
+      parse_locl_glyph_variants(oTable.data(), oTable.size(), iLanguageTag,
+                                *pVariants);
+    }
+  }
+
+  std::shared_ptr<const glyph_variant_list> pShared = std::move(pVariants);
+  oCache.emplace(oKey, pShared);
+  language_glyph_variants = std::move(pShared);
+  return !language_glyph_variants->empty();
+}
+
+FT_UInt freetype_font::get_glyph_index(unsigned int iCode) const {
+  FT_UInt iGlyph = FT_Get_Char_Index(font_face, iCode);
+  if (!language_glyph_variants || language_glyph_variants->empty() ||
+      iGlyph > 0xFFFFu) {
+    return iGlyph;
+  }
+  uint16_t iKey = static_cast<uint16_t>(iGlyph);
+  auto it = std::lower_bound(
+      language_glyph_variants->begin(), language_glyph_variants->end(), iKey,
+      [](const std::pair<uint16_t, uint16_t>& oEntry, uint16_t iGlyphKey) {
+        return oEntry.first < iGlyphKey;
+      });
+  if (it != language_glyph_variants->end() && it->first == iKey) {
+    return it->second;
+  }
+  return iGlyph;
 }
 
 text_layout freetype_font::get_text_dimensions(const char* sMessage,
@@ -506,7 +856,7 @@ text_layout freetype_font::draw_text_wrapped(render_target* pCanvas,
 
       codepoint_glyph& oGlyph = mapGlyphs[iCode];
       if (oGlyph.glyph == nullptr) {
-        oGlyph.index = FT_Get_Char_Index(font_face, iCode);
+        oGlyph.index = get_glyph_index(iCode);
 
         /* FT_Error iError = */
         FT_Load_Glyph(font_face, oGlyph.index, FT_LOAD_DEFAULT);

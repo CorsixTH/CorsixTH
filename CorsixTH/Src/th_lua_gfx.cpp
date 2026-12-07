@@ -501,6 +501,13 @@ int l_freetype_font_set_face(lua_State* L) {
   return 1;
 }
 
+int l_freetype_font_set_language(lua_State* L) {
+  freetype_font* pFont = luaT_testuserdata<freetype_font>(L);
+  const char* sLanguage = luaL_checkstring(L, 2);
+  lua_pushboolean(L, pFont->set_language(sLanguage));
+  return 1;
+}
+
 int l_freetype_font_clear_cache(lua_State* L) {
   freetype_font* pFont = luaT_testuserdata<freetype_font>(L);
   pFont->clear_cache();
@@ -1214,6 +1221,7 @@ void lua_register_gfx(const lua_register_state* pState) {
     lcb.add_function(l_freetype_font_set_font_options, "setFontOptions",
                      lua_metatable::sheet);
     lcb.add_function(l_freetype_font_set_face, "setFace");
+    lcb.add_function(l_freetype_font_set_language, "setLanguage");
     lcb.add_function(l_freetype_font_get_copyright, "getCopyrightNotice");
     lcb.add_function(l_freetype_font_clear_cache, "clearCache");
   }

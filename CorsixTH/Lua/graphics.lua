@@ -67,6 +67,20 @@ local charsets = {
   ["mik"] = 2
 }
 
+local opentype_language_tags = {
+  ["zh(s)"] = "ZHS",
+  ["zh(t)"] = "ZHT",
+  ["ja"] = "JAN",
+  ["jp"] = "JAN",
+  ["ko"] = "KOR",
+  ["kor"] = "KOR",
+}
+
+local function get_opentype_language_tag(app)
+  return app.strings and app.strings.getLangCode and
+      opentype_language_tags[app.strings:getLangCode()]
+end
+
 ---@enum BitmapType
 local BitmapType = {
   th_pal = 0,
@@ -613,15 +627,16 @@ local shadow_to_cache_key = function(ttf_shadow)
   return "nil"
 end
 
-local language_font_cache_key = function(name, font_options)
-  return string.format("%s,%d,%d,%s,%s,%s,%s",
+local language_font_cache_key = function(name, font_options, language_tag)
+  return string.format("%s,%d,%d,%s,%s,%s,%s,%s",
     name or "nil",
     font_options.x_sep or 0,
     font_options.y_sep or 0,
     ttf_col_to_cache_key(font_options.ttf_color),
     font_options.force_bitmap and "T" or "F",
     shadow_to_cache_key(font_options.ttf_shadow),
-    font_options.apply_ui_scale and "s" or "f")
+    font_options.apply_ui_scale and "s" or "f",
+    language_tag or "nil")
 end
 
 local sprite_table_cache_key = function(name, palette)
@@ -713,7 +728,8 @@ end
 --- @param sprite_table (userdata) The sprite table of the font this font is replacing. Used for default colour and metrics.
 --- @param font_options (table) A table with font options.
 function Graphics:_loadTrueTypeFont(name, sprite_table, font_options)
-  local cache_key = language_font_cache_key(name, font_options)
+  local language_tag = get_opentype_language_tag(self.app)
+  local cache_key = language_font_cache_key(name, font_options, language_tag)
   local cache = self.cache.language_fonts[cache_key]
   local font = cache and cache[sprite_table]
   local s = self:getUIScale()
@@ -730,6 +746,9 @@ function Graphics:_loadTrueTypeFont(name, sprite_table, font_options)
     font = TH.freetype_font()
     -- TODO: Choose face based on "name" rather than always using same face.
     font:setFace(self.ttf_font_data)
+    if language_tag then
+      font:setLanguage(language_tag)
+    end
     font:setFontOptions(sprite_table, font_options)
     self.reload_functions_last[font] = font_reloader
 

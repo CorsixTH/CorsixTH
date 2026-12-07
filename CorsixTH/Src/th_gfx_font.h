@@ -29,6 +29,10 @@ SOFTWARE.
 // IWYU pragma: no_include "freetype/config/ftheader.h"
 
 #include <climits>
+#include <cstdint>
+#include <memory>
+#include <utility>
+#include <vector>
 
 #include "th_gfx_sdl.h"
 #include FT_FREETYPE_H
@@ -77,6 +81,33 @@ struct font_shadow_options {
   //! Colour of the shadow
   argb_colour color{0xFF000000u};
 };
+
+//! Parse the locl feature of an OpenType GSUB table.
+/*!
+    CorsixTH renders text without OpenType shaping, so for a font whose
+    default glyphs follow one regional convention (e.g. the traditional
+    Chinese flavoured defaults of Arial Unicode MS), text of another language
+    gets rendered with the wrong glyph variants. Fonts commonly provide the
+    regional variants of Han ideographs as single substitutions in the locl
+    feature of their GSUB table, keyed by OpenType language system.
+
+    Parses all single substitution lookups of the locl feature which the
+    given language system selects in the script of Han ideographs, and stores
+    the resulting "glyph index -> glyph index" mappings in oVariants, sorted
+    by source glyph index. Lookups of any other type, and mappings already
+    made by an earlier lookup, are skipped, as this is a best-effort
+    substitute for a real shaping engine. Malformed tables yield an empty or
+    partial mapping, never an error.
+    @param pData The raw bytes of the GSUB table.
+    @param iLength The size in bytes of the GSUB table.
+    @param iLanguageTag The four character OpenType language system tag whose
+        glyph variants should be used, e.g. 0x5A485320 for "ZHS ".
+    @param oVariants The vector receiving the sorted glyph index remappings.
+    @return true if at least one glyph variant mapping was found.
+*/
+bool parse_locl_glyph_variants(
+    const uint8_t* pData, size_t iLength, uint32_t iLanguageTag,
+    std::vector<std::pair<uint16_t, uint16_t>>& oVariants);
 
 class font {
  public:
@@ -226,6 +257,20 @@ class freetype_font final : public font {
   */
   FT_Error set_face(const uint8_t* pData, size_t iLength);
 
+  //! Select the language-specific glyph variants to draw with.
+  /*!
+      Builds a glyph index remapping from the locl feature of the font's
+      GSUB table (see parse_locl_glyph_variants), which is then applied to
+      every character looked up in the font. The remapping is shared between
+      font instances created from the same face data and language, and this
+      must be called after setFace().
+      @param sLanguage The OpenType language system tag whose glyph variants
+          should be used. Tags shorter than four characters are padded with
+          spaces, as per the OpenType tag rules.
+      @return true if the font provides such variants, false otherwise.
+  */
+  bool set_language(const char* sLanguage);
+
   //! Find colour and size to best match a bitmap font.
   /*!
       Note that the matching is done on a best-effort basis, and will likely
@@ -314,10 +359,22 @@ class freetype_font final : public font {
   static int freetype_init_count;
   static constexpr int cache_size_log2{10};
   FT_Face font_face{nullptr};
+  const uint8_t* face_data{nullptr};
+  size_t face_length{0};
   argb_colour font_color{0};
   font_shadow_options shadow_opts{};
   bool is_done_freetype_init{false};
+
+  //! Replacement glyph indices selected by set_language(), sorted by source
+  //! glyph index and shared across instances with the same face and language.
+  std::shared_ptr<const std::vector<std::pair<uint16_t, uint16_t>>>
+      language_glyph_variants;
+
   mutable cached_text cache[1 << cache_size_log2]{};
+
+  //! Look up the glyph index for the given UTF-32 codepoint, applying the
+  //! language glyph variants selected by set_language().
+  FT_UInt get_glyph_index(unsigned int iCode) const;
 
   // The following five methods are implemented by the rendering engine.
 
