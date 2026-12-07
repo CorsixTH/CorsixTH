@@ -19,8 +19,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE. --]]
 
 local ReputationAccount = cth_require("reputation")
-
-local Room = _G['Room'] ---@type Room
+local Room = cth_require("room")
 
 ---@type RoomProperties
 local room_properties = {

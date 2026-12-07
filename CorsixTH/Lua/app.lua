@@ -376,7 +376,6 @@ function App:init()
       Object.processTypeDefinition(v)
     end
 
-    cth_require("room")
     self.rooms = self:loadLuaFolder("rooms")
     self.humanoid_actions = cth_require("humanoid_actions.all")
     self:_initDiseases()
