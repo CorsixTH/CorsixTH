@@ -528,6 +528,25 @@ text_layout freetype_font::draw_text_wrapped(render_target* pCanvas,
         ftvPen.y += ftvKerning.y;
       }
 
+      // Determine if a line can be broken at the current position.
+      if (iCode == ' ') {
+        sLineBreakPosition = sOldMessage;
+      } else {
+        switch (isCjkBreakCharacter(iCode)) {
+          case CJK_breakable::break_after:
+            // break after this codepoint (cjk codepoints are 3 bytes in
+            // utf-8)
+            sLineBreakPosition = sOldMessage + 3;
+            break;
+          case CJK_breakable::break_before:
+            // break before this codepoint
+            sLineBreakPosition = sOldMessage;
+            break;
+          default:
+            break;
+        }
+      }
+
       // Make an automatic line break if one is needed.
       long line_width_with_glyph =
           (ftvPen.x + oGlyph.metrics.horiBearingX + oGlyph.metrics.width + 63) /
@@ -571,25 +590,6 @@ text_layout freetype_font::draw_text_wrapped(render_target* pCanvas,
         }
         iHandledRows++;
         continue;
-      }
-
-      // Determine if a line can be broken at the current position.
-      if (iCode == ' ') {
-        sLineBreakPosition = sOldMessage;
-      } else {
-        switch (isCjkBreakCharacter(iCode)) {
-          case CJK_breakable::break_after:
-            // break after this codepoint (cjk codepoints are 3 bytes in
-            // utf-8)
-            sLineBreakPosition = sOldMessage + 3;
-            break;
-          case CJK_breakable::break_before:
-            // break before this codepoint
-            sLineBreakPosition = sOldMessage;
-            break;
-          default:
-            break;
-        }
       }
 
       // Save (unless we are skipping lines) and advance the pen.
