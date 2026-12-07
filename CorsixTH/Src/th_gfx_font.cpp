@@ -394,26 +394,180 @@ struct codepoint_glyph {
   FT_UInt index;
 };
 
-enum class CJK_breakable { nonbreakable = 0, break_after, break_before };
+struct codepoint_range {
+  unsigned int first;
+  unsigned int last;
+};
 
-// Determine if the character code is a suitable Chinese/Japanese/Korean
-// character for a line break.
-CJK_breakable isCjkBreakCharacter(unsigned int charcode) {
-  if (charcode == ideographic_space_codepoint ||
-      charcode == 0x3001 ||  // Ideographic comma
-      charcode == 0x3002 ||  // Ideographic full stop
-      charcode == 0x301e ||  // Double prime quotation mark
-      charcode == 0xff09 ||  // Fullwidth right parenthesis
-      charcode == 0xff0c ||  // Fullwidth comma
-      charcode == 0xff0d ||  // Fullwidth hyphen-minus
-      charcode == 0xff1a ||  // Fullwidth Colon
-      charcode == 0xff1b ||  // Fullwidth semicolon
-      charcode == 0xff1f)    // Fullwidth question mark
-    return CJK_breakable::break_after;
-  if (charcode == 0x301d ||  // Reversed double prime quotation mark
-      charcode == 0xff08)    // Fullwidth left parenthesis
-    return CJK_breakable::break_before;
-  return CJK_breakable::nonbreakable;
+// Unicode blocks (and subranges of Halfwidth and Fullwidth Forms) where line
+// breaks are allowed around characters by default, unless prohibited by
+// get_prh_brk. Hangul blocks are omitted since Korean separates words with
+// spaces.
+constexpr std::array<codepoint_range, 31> breakable_unicode_blocks = {{
+    {0x2e80, 0x2eff},    // CJK Radicals Supplement
+    {0x2f00, 0x2fdf},    // Kangxi Radicals
+    {0x2ff0, 0x2fff},    // Ideographic Description Characters
+    {0x3000, 0x303f},    // CJK Symbols and Punctuation
+    {0x3040, 0x309f},    // Hiragana
+    {0x30a0, 0x30ff},    // Katakana
+    {0x3100, 0x312f},    // Bopomofo
+    {0x3190, 0x319f},    // Kanbun
+    {0x31a0, 0x31bf},    // Bopomofo Extended
+    {0x31c0, 0x31ef},    // CJK Strokes
+    {0x31f0, 0x31ff},    // Katakana Phonetic Extensions
+    {0x3300, 0x33ff},    // CJK Compatibility
+    {0x3400, 0x4dbf},    // CJK Unified Ideographs Extension A
+    {0x4e00, 0x9fff},    // CJK Unified Ideographs
+    {0xf900, 0xfaff},    // CJK Compatibility Ideographs
+    {0xff01, 0xff60},    // Fullwidth ASCII variants and brackets
+    {0xff61, 0xff9f},    // Halfwidth CJK punctuation and Katakana
+    {0xffe0, 0xffe6},    // Fullwidth symbol variants
+    {0x1b000, 0x1b0ff},  // Kana Supplement
+    {0x1b100, 0x1b12f},  // Kana Extended-A
+    {0x1b130, 0x1b16f},  // Small Kana Extension
+    {0x20000, 0x2a6df},  // CJK Unified Ideographs Extension B
+    {0x2a700, 0x2b73f},  // CJK Unified Ideographs Extension C
+    {0x2b740, 0x2b81f},  // CJK Unified Ideographs Extension D
+    {0x2b820, 0x2ceaf},  // CJK Unified Ideographs Extension E
+    {0x2ceb0, 0x2ebef},  // CJK Unified Ideographs Extension F
+    {0x2ebf0, 0x2ee5f},  // CJK Unified Ideographs Extension I
+    {0x2f800, 0x2fa1f},  // CJK Compatibility Ideographs Supplement
+    {0x30000, 0x3134f},  // CJK Unified Ideographs Extension G
+    {0x31350, 0x323af},  // CJK Unified Ideographs Extension H
+    {0x323b0, 0x3347f},  // CJK Unified Ideographs Extension J
+}};
+
+bool is_in_breakable_block(unsigned int charcode) {
+  return std::any_of(breakable_unicode_blocks.begin(),
+                     breakable_unicode_blocks.end(),
+                     [charcode](const codepoint_range& range) {
+                       return charcode >= range.first && charcode <= range.last;
+                     });
+}
+
+// Overly simplified version of UAX #14: Unicode Line Breaking Algorithm:
+// LD10. Prohibited Break
+enum prh_brk : uint32_t {
+  none = 0,        // No prohibition
+  close = 1 << 0,  // Close Punctuation, Close Parenthesis, etc
+  open = 1 << 1,   // Open Punctuation, etc
+};
+
+constexpr std::array<uint32_t, 74> closing_codepoints = {
+    0x0021,  // Exclamation mark
+    0x0029,  // Right parenthesis
+    0x002c,  // Comma
+    0x002e,  // Full stop
+    0x003a,  // Colon
+    0x003b,  // Semicolon
+    0x003f,  // Question mark
+    0x005d,  // Right square bracket
+    0x007d,  // Right curly bracket
+    0x2014,  // Em dash
+    0x2015,  // Horizontal bar
+    0x2019,  // Right single quotation mark
+    0x201d,  // Right double quotation mark
+    0x2025,  // Two dot leader
+    0x2026,  // Horizontal ellipsis
+    0x3000,  // Ideographic space
+    0x3001,  // Ideographic comma
+    0x3002,  // Ideographic full stop
+    0x3005,  // Ideographic iteration mark
+    0x3009,  // Right angle bracket
+    0x300b,  // Right double angle bracket
+    0x300d,  // Right corner bracket
+    0x300f,  // Right white corner bracket
+    0x3011,  // Right black lenticular bracket
+    0x3015,  // Right tortoise shell bracket
+    0x3017,  // Right white lenticular bracket
+    0x3019,  // Right white tortoise shell
+    0x301b,  // Right tortoise shell bracket
+    0x301e,  // Double prime quotation mark
+    0x301f,  // Low double prime quotation mark
+    0x3063,  // Hiragana small tsu
+    0x3083,  // Hiragana small ya
+    0x3085,  // Hiragana small yu
+    0x3087,  // Hiragana small yo
+    0x3095,  // Hiragana small ka
+    0x3096,  // Hiragana small ke
+    0x30a1,  // Katakana small a
+    0x30a3,  // Katakana small i
+    0x30a5,  // Katakana small u
+    0x30a7,  // Katakana small e
+    0x30a9,  // Katakana small o
+    0x30c3,  // Katakana small tsu
+    0x30e3,  // Katakana small ya
+    0x30e5,  // Katakana small yu
+    0x30e7,  // Katakana small yo
+    0x30f5,  // Katakana small ka
+    0x30f6,  // Katakana small ke
+    0x30fb,  // Katakana middle dot
+    0x30fc,  // Prolonged sound mark
+    0xff01,  // Fullwidth exclamation mark
+    0xff09,  // Fullwidth right parenthesis
+    0xff0c,  // Fullwidth comma
+    0xff0e,  // Fullwidth full stop
+    0xff1a,  // Fullwidth colon
+    0xff1b,  // Fullwidth semicolon
+    0xff1f,  // Fullwidth question mark
+    0xff3d,  // Fullwidth right square bracket
+    0xff5d,  // Fullwidth right curly bracket
+    0xff5e,  // Fullwidth tilde
+    0xff60,  // Halfwidth right parenthesis
+    0xff63,  // Halfwidth right corner bracket
+    0xff64,  // Halfwidth ideographic comma
+    0xff65,  // Halfwidth katakana middle dot
+    0xff67,  // Halfwidth small a
+    0xff68,  // Halfwidth small i
+    0xff69,  // Halfwidth small u
+    0xff6a,  // Halfwidth small e
+    0xff6b,  // Halfwidth small o
+    0xff6c,  // Halfwidth small ya
+    0xff6d,  // Halfwidth small yu
+    0xff6e,  // Halfwidth small yo
+    0xff70,  // Halfwidth prolonged sound mark
+    0xff9e,  // Halfwidth voiced sound mark
+    0xff9f,  // Halfwidth semi-voiced sound mark
+};
+
+constexpr std::array<uint32_t, 19> opening_codepoints = {
+    0x0028,  // Left parenthesis
+    0x005b,  // Left square bracket
+    0x007b,  // Left curly bracket
+    0x2018,  // Left single quotation mark
+    0x201c,  // Left double quotation mark
+    0x300a,  // Left double angle bracket
+    0x300c,  // Left corner bracket
+    0x300e,  // Left white corner bracket
+    0x3010,  // Left black lenticular bracket
+    0x3014,  // Left tortoise shell bracket
+    0x3016,  // Left white lenticular bracket
+    0x3018,  // Left white tortoise shell
+    0x301a,  // Left tortoise shell bracket
+    0x301d,  // Reversed double prime quotation mark
+    0xff08,  // Fullwidth left parenthesis
+    0xff3b,  // Fullwidth left square bracket
+    0xff5b,  // Fullwidth left curly bracket
+    0xff5f,  // Fullwidth parenthesis (double)
+    0xff62,  // Halfwidth left corner bracket
+};
+
+// Determine the break prohibitions of the given character.
+prh_brk get_prh_brk(unsigned int charcode) {
+  // Katakana Phonetic Extensions and Small Kana Extension
+  if ((charcode >= 0x31f0 && charcode <= 0x31ff) ||
+      (charcode >= 0x1b130 && charcode <= 0x1b16f)) {
+    return prh_brk::close;
+  }
+  if (std::find(closing_codepoints.begin(), closing_codepoints.end(),
+                charcode) != closing_codepoints.end()) {
+    return prh_brk::close;
+  }
+  if (std::find(opening_codepoints.begin(), opening_codepoints.end(),
+                charcode) != opening_codepoints.end()) {
+    return prh_brk::open;
+  }
+  return prh_brk::none;
 }
 
 FT_Pos pixel_align(FT_Pos position) { return ((position + 63) >> 6) << 6; }
@@ -492,6 +646,10 @@ text_layout freetype_font::draw_text_wrapped(render_target* pCanvas,
     const char* sLineStart = sMessageStart;
     const char* sLineBreakPosition = sLineStart;
 
+    unsigned int iPreviousCode = 0;
+    bool bPreviousBreakable = false;
+    prh_brk iPreviousPrhBrk = prh_brk::none;
+
     while (sMessage != sMessageEnd) {
       const char* sOldMessage = sMessage;
       unsigned int iCode = next_utf8_codepoint(sMessage, sMessageEnd);
@@ -528,24 +686,24 @@ text_layout freetype_font::draw_text_wrapped(render_target* pCanvas,
         ftvPen.y += ftvKerning.y;
       }
 
-      // Determine if a line can be broken at the current position.
-      if (iCode == ' ') {
+      bool bCurrentBreakable = is_in_breakable_block(iCode);
+      prh_brk iCurrentPrhBrk = get_prh_brk(iCode);
+      // Breaks are allowed between the previous character and the current one
+      // if:
+      // 1. current is a space;
+      // 2. previous or current belongs to a breakable Unicode block, unless:
+      //    a) a prohibition is applied;
+      //    b) previous is a space, so line won't break between space and the
+      //       following character, causing a trailing space.
+      if (iCode == ' ' ||
+          ((bPreviousBreakable || bCurrentBreakable) &&
+           !(iPreviousPrhBrk & prh_brk::open) &&
+           !(iCurrentPrhBrk & prh_brk::close) && iPreviousCode != ' ')) {
         sLineBreakPosition = sOldMessage;
-      } else {
-        switch (isCjkBreakCharacter(iCode)) {
-          case CJK_breakable::break_after:
-            // break after this codepoint (cjk codepoints are 3 bytes in
-            // utf-8)
-            sLineBreakPosition = sOldMessage + 3;
-            break;
-          case CJK_breakable::break_before:
-            // break before this codepoint
-            sLineBreakPosition = sOldMessage;
-            break;
-          default:
-            break;
-        }
       }
+      iPreviousCode = iCode;
+      bPreviousBreakable = bCurrentBreakable;
+      iPreviousPrhBrk = iCurrentPrhBrk;
 
       // Make an automatic line break if one is needed.
       long line_width_with_glyph =
