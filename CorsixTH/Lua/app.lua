@@ -1664,15 +1664,12 @@ end
 
 --- Read a data file of the application into memory (possibly with decompression).
 --- @param dir (string) Directory to read from. "Bitmap" and "Levels" are meta-directories, and get resolved to real directories in the function.
---- @param filename (string?) If specified, the file to load. If 'nil', the dir' parameter is the filename in the "Data" directory.
+--- @param filename (string) The file to load.
 function App:readDataFile(dir, filename)
   if dir == "Bitmap" then
     return self:readBitmapDataFile(filename)
   elseif dir == "Levels" then
     return self:readMapDataFile(filename)
-  end
-  if filename == nil then
-    dir, filename = "Data", dir
   end
 
   local data = assert(self.fs:readContents(dir .. pathsep .. filename))
