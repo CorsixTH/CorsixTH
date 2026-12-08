@@ -641,20 +641,20 @@ text_layout freetype_font::draw_text_wrapped(render_target* pCanvas,
     FT_Bool bUseKerning = FT_HAS_KERNING(font_face);
     FT_UInt iPreviousGlyphIndex = 0;
 
-    const char* sMessageStart = sMessage;
+    const char* sMessageCur = sMessage;
     const char* sMessageEnd = sMessage + iMessageLength;
-    const char* sLineStart = sMessageStart;
+    const char* sLineStart = sMessageCur;
     const char* sLineBreakPosition = sLineStart;
 
     unsigned int iPreviousCode = 0;
     bool bPreviousBreakable = false;
     prh_brk iPreviousPrhBrk = prh_brk::none;
 
-    while (sMessage != sMessageEnd) {
-      const char* sOldMessage = sMessage;
-      unsigned int iCode = next_utf8_codepoint(sMessage, sMessageEnd);
+    while (sMessageCur != sMessageEnd) {
+      const char* sOldMessage = sMessageCur;
+      unsigned int iCode = next_utf8_codepoint(sMessageCur, sMessageEnd);
       unsigned int iNextCode =
-          *reinterpret_cast<const unsigned char*>(sMessage);
+          *reinterpret_cast<const unsigned char*>(sMessageCur);
       bool bIsNewLine = (iCode == '\n' && iNextCode == '\n') ||
                         (iCode == '/' && iNextCode == '/');
       // Just replace single line breaks with space.
@@ -730,20 +730,20 @@ text_layout freetype_font::draw_text_wrapped(render_target* pCanvas,
             next_utf8_codepoint(sLineBreakPosition, sMessageEnd);
             iHandledRows++;
           }
-          sMessage = sLineStart = sLineBreakPosition;
+          sMessageCur = sLineStart = sLineBreakPosition;
           // Skip leading white space on a line
-          skip_utf8_whitespace(sMessage, sMessageEnd);
+          skip_utf8_whitespace(sMessageCur, sMessageEnd);
         } else {
           if (iHandledRows >= iSkipRows) {
             vLines.push_back(std::make_pair(sLineStart, sOldMessage));
           }
           if (bIsNewLine) {
             // skip // or \n\n
-            next_utf8_codepoint(sMessage, sMessageEnd);
-            next_utf8_codepoint(sMessage, sMessageEnd);
-            sLineStart = sLineBreakPosition = sMessage;
+            next_utf8_codepoint(sMessageCur, sMessageEnd);
+            next_utf8_codepoint(sMessageCur, sMessageEnd);
+            sLineStart = sLineBreakPosition = sMessageCur;
           } else {
-            sMessage = sLineStart = sLineBreakPosition = sOldMessage;
+            sMessageCur = sLineStart = sLineBreakPosition = sOldMessage;
           }
         }
         iHandledRows++;
@@ -752,7 +752,7 @@ text_layout freetype_font::draw_text_wrapped(render_target* pCanvas,
 
       // Save (unless we are skipping lines) and advance the pen.
       if (iHandledRows >= iSkipRows) {
-        vCharPositions[sOldMessage - sMessageStart] = ftvPen;
+        vCharPositions[sOldMessage - sMessage] = ftvPen;
       }
 
       iPreviousGlyphIndex = oGlyph.index;
@@ -760,7 +760,6 @@ text_layout freetype_font::draw_text_wrapped(render_target* pCanvas,
     }
     if (sLineStart != sMessageEnd)
       vLines.push_back(std::make_pair(sLineStart, sMessageEnd));
-    sMessage = sMessageStart;
 
     // Finalise the position of each character (alignment might change X,
     // and baseline / lines will change Y), and calculate overall height
