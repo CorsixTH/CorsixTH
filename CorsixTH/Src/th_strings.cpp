@@ -62,20 +62,6 @@ bool is_utf8_whitespace(unsigned int iCodePoint) {
   return std::iswspace(iCodePoint) || iCodePoint == ideographic_space_codepoint;
 }
 
-void skip_utf8_whitespace(const char*& sString, const char* end) {
-  if (sString >= end) {
-    return;
-  }
-  unsigned int iCode = decode_utf8(sString, end);
-  while (is_utf8_whitespace(iCode)) {
-    next_utf8_codepoint(sString, end);
-    if (sString == end) {
-      return;
-    }
-    iCode = decode_utf8(sString, end);
-  }
-}
-
 constexpr uint16_t unicode_to_cp437_table[0x60] = {
     0xFF, 0xAD, 0x9B, 0x9C, 0x3F, 0x9D, 0x3F, 0x3F, 0x3F, 0x3F, 0xA6, 0xAE,
     0xAA, 0x3F, 0x3F, 0x3F, 0xF8, 0xF1, 0xFD, 0x3F, 0x3F, 0x3F, 0x3F, 0xFA,
