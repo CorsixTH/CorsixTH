@@ -574,7 +574,8 @@ prh_brk get_prh_brk(unsigned int charcode) {
 // Normalize text before wrapping:
 // - Paragraph breaks ("//" or "\n\n", along with adjacent whitespace and
 //   consecutive paragraph breaks) are collapsed into a single '\n';
-// - Single '\n' is replaced with a space.
+// - Single '\n' is dropped when surrounded by characters in breakable Unicode
+//   blocks, and otherwise replaced with a space.
 std::vector<unsigned int> normalize_text(const char* str, size_t len) {
   std::vector<unsigned int> result;
   result.reserve(len);
@@ -605,7 +606,13 @@ std::vector<unsigned int> normalize_text(const char* str, size_t len) {
       }
 
       if (result.back() == '\n') {
-        result.back() = ' ';
+        if (result.size() >= 2 &&
+            is_in_breakable_block(result[result.size() - 2]) &&
+            is_in_breakable_block(iCode)) {
+          result.pop_back();
+        } else {
+          result.back() = ' ';
+        }
       }
     }
 
