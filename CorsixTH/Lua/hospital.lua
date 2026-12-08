@@ -24,9 +24,12 @@ local ReputationAccount = cth_require("reputation")
 class "Hospital"
 
 ---@class Hospital
----@operator call: Hospital
+---@overload fun(world: World, avail_rooms: table, name: string): Hospital
 local Hospital = _G["Hospital"] ---@type Hospital
 
+---@param world World
+---@param avail_rooms table
+---@param name string
 function Hospital:Hospital(world, avail_rooms, name)
   self.world = world
   local level_config = world.map.level_config

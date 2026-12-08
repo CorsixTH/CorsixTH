@@ -435,7 +435,9 @@ function array_join(array, separator)
   return result
 end
 
---! Merge tables in one table
+--- Merge content of tables in one table
+---@param ... any[]
+---@return any[]
 function table_merge(...)
   local result = {}
    for _, t in ipairs({...}) do
@@ -446,7 +448,10 @@ function table_merge(...)
   return result
 end
 
---! Checks if the table contains item
+--- Checks if the table contains item
+---@param table any[]
+---@param value any
+---@return boolean # Wether the value is in the table.
 function table_contains(table, value)
   for _, val in pairs(table) do
     if val == value then
@@ -560,7 +565,7 @@ function inspect(value, depth)
   print(serialize(value, {detect_cycles = true, max_depth = depth or 1, pretty = true}))
 end
 
--- Clones a table, but only the first level.
+--- Clones a table, but only the first level.
 function shallow_clone(tbl)
   if type(tbl) ~= "table" then return tbl end
   local meta = getmetatable(tbl)
@@ -597,24 +602,24 @@ function pause_gc_and_use_weak_keys(fn, ...)
   return unpack(res)
 end
 
---! Strip trailing slashes from a path.
---!param path (string) The path to strip.
---!return (string) The path without trailing slashes.
+--- Strip trailing slashes from a path.
+---@param path (string) The path to strip.
+---@return (string) # The path without trailing slashes.
 function stripTrailingSlashes(path)
   -- Remove one or more trailing / or \ characters
   return path:gsub("[/\\]+$", "")
 end
 
---! Checks if a given path is a directory.
---! param path (string) The path to check.
---! return (boolean) True if the path is a directory, false otherwise.
+--- Checks if a given path is a directory.
+---@param path (string) The path to check.
+---@return (boolean) # True if the path is a directory, false otherwise.
 function isDirectory(path)
   return lfs.attributes(path, "mode") == "directory"
 end
 
---! Checks if a given path is a directory and can be opened.
---! param path (string) The path to check.
---! return (boolean) True if the path is a directory and is accessible, false otherwise.
+--- Checks if a given path is a directory and can be opened.
+---@param path (string) The path to check.
+---@return (boolean) # True if the path is a directory and is accessible, false otherwise.
 function canOpenDirectory(path)
   local ok, _ = pcall(lfs.dir, path)
   return ok
@@ -623,8 +628,8 @@ function canOpenDirectory(path)
   -- (it does the same job of the "isDirectory()" function, but also checks if the directory can be opened)
 end
 
---! Open a URL shown in game in the OS's web browser, tailored to each OS variant
---!param url(string) Web address to navigate to
+--- Open a URL shown in game in the OS's web browser, tailored to each OS variant
+---@param url(string) Web address to navigate to
 function openURL(url)
   local platform = TheApp.os
   if platform == "windows" then
@@ -636,12 +641,12 @@ function openURL(url)
   end
 end
 
--- A function to set the menu hotkey strings, whether a string or table.
--- Usage: hotkey_value_label(hotkey name as string, hotkeys)
--- Ex: hotkey_value_label("ingame_loadMenu", hotkeys) will produce (SHIFT+L) by default.
---!param hotkey_name (string) Name of hotkey to be converted to string.
---!param hotkeys (table) The user's hotkeys
---!return (string) The hotkey returned in this format: (KEY+KEY)
+--- A function to set the menu hotkey strings, whether a string or table.
+--- Usage: hotkey_value_label(hotkey name as string, hotkeys)
+--- Ex: hotkey_value_label("ingame_loadMenu", hotkeys) will produce (SHIFT+L) by default.
+---@param hotkey_name (string) Name of hotkey to be converted to string.
+---@param hotkeys (table) The user's hotkeys
+---@return (string) The hotkey returned in this format: (KEY+KEY)
 function hotkey_value_label(hotkey_name, hotkeys)
   local hotkey_value = hotkeys and hotkeys[hotkey_name]
   if hotkey_value == nil then

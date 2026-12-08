@@ -709,7 +709,7 @@ function App:worldExited()
 end
 
 --- Initialise CorsixTH's main menu screen including relevant windows
---- @param message (string) Something to display to the user
+--- @param message (string?) Something to display to the user
 function App:loadMainMenu(message)
   if self.world then
     self:worldExited()
