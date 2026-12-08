@@ -58,12 +58,16 @@ const char* previous_utf8_codepoint(const char* sString) {
   return sString;
 }
 
+bool is_utf8_whitespace(unsigned int iCodePoint) {
+  return std::iswspace(iCodePoint) || iCodePoint == ideographic_space_codepoint;
+}
+
 void skip_utf8_whitespace(const char*& sString, const char* end) {
   if (sString >= end) {
     return;
   }
   unsigned int iCode = decode_utf8(sString, end);
-  while ((std::iswspace(iCode) || iCode == ideographic_space_codepoint)) {
+  while (is_utf8_whitespace(iCode)) {
     next_utf8_codepoint(sString, end);
     if (sString == end) {
       return;

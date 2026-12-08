@@ -571,6 +571,10 @@ prh_brk get_prh_brk(unsigned int charcode) {
   return prh_brk::none;
 }
 
+// Normalize text before wrapping:
+// - Paragraph breaks ("//" or "\n\n", along with adjacent whitespace and
+//   consecutive paragraph breaks) are collapsed into a single '\n';
+// - Single '\n' is replaced with a space.
 std::vector<unsigned int> normalize_text(const char* str, size_t len) {
   std::vector<unsigned int> result;
   result.reserve(len);
@@ -578,7 +582,38 @@ std::vector<unsigned int> normalize_text(const char* str, size_t len) {
 
   while (str < end) {
     unsigned int iCode = next_utf8_codepoint(str, end);
+
+    if (!result.empty()) {
+      if ((iCode == '\n' || iCode == '/') && result.back() == iCode) {
+        result.pop_back();
+
+        while (!result.empty() && is_utf8_whitespace(result.back())) {
+          result.pop_back();
+        }
+
+        result.push_back('\n');
+
+        while (str < end) {
+          iCode = next_utf8_codepoint(str, end);
+          if (!is_utf8_whitespace(iCode)) {
+            result.push_back(iCode);
+            break;
+          }
+        }
+
+        continue;
+      }
+
+      if (result.back() == '\n') {
+        result.back() = ' ';
+      }
+    }
+
     result.push_back(iCode);
+  }
+
+  while (!result.empty() && is_utf8_whitespace(result.back())) {
+    result.pop_back();
   }
 
   return result;
@@ -669,15 +704,8 @@ text_layout freetype_font::draw_text_wrapped(render_target* pCanvas,
     while (sMessageCur != sMessageEnd) {
       const unsigned int* sOldMessage = sMessageCur;
       unsigned int iCode = *sMessageCur;
+      bool bIsNewLine = iCode == '\n';
       ++sMessageCur;
-
-      unsigned int iNextCode = sMessageCur < sMessageEnd ? *sMessageCur : 0;
-      bool bIsNewLine = (iCode == '\n' && iNextCode == '\n') ||
-                        (iCode == '/' && iNextCode == '/');
-      // Just replace single line breaks with space.
-      if (!bIsNewLine && iCode == '\n') {
-        iCode = ' ';
-      }
 
       codepoint_glyph& oGlyph = mapGlyphs[iCode];
       if (oGlyph.glyph == nullptr) {
@@ -742,8 +770,8 @@ text_layout freetype_font::draw_text_wrapped(render_target* pCanvas,
               vLines.push_back(
                   std::make_pair(sLineBreakPosition, sLineBreakPosition));
             }
-            // skip // or \n\n
-            sLineBreakPosition += 2;
+            // skip \n
+            ++sLineBreakPosition;
             iHandledRows++;
           }
           sMessageCur = sLineStart = sLineBreakPosition;
@@ -758,8 +786,6 @@ text_layout freetype_font::draw_text_wrapped(render_target* pCanvas,
             vLines.push_back(std::make_pair(sLineStart, sOldMessage));
           }
           if (bIsNewLine) {
-            // skip // or \n\n
-            ++sMessageCur;
             sLineStart = sLineBreakPosition = sMessageCur;
           } else {
             sMessageCur = sLineStart = sLineBreakPosition = sOldMessage;
@@ -877,9 +903,6 @@ text_layout freetype_font::draw_text_wrapped(render_target* pCanvas,
       for (const unsigned int* s = itr->first; s < itr->second; ++s) {
         FT_Vector& ftvPos = vCharPositions[s - message.data()];
         unsigned int iCode = *s;
-        if (iCode == '\n') {
-          iCode = ' ';
-        }
         FT_BitmapGlyph pGlyph =
             reinterpret_cast<FT_BitmapGlyph>(mapGlyphs[iCode].glyph);
         FT_Pos x = pGlyph->left + (ftvPos.x >> 6);
