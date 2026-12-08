@@ -94,8 +94,8 @@ function App:setCommandLine(...)
 end
 
 --- Returns the full path of the local path given
---- @param folders (string | table) A string of one segment or an set of many segments of the path
---- @param trailing_slash (boolean) Whether the path needs to end with a local path separator
+--- @param folders? (string | table) A string of one segment or an set of many segments of the path. Defaults to empty.
+--- @param trailing_slash? (boolean) Whether the path needs to end with a local path separator. Defaults to false.
 --- @return (string) fullpath The OS dependent full path
 function App:getFullPath(folders, trailing_slash)
   if type(folders) ~= "table" then folders = {folders} end
@@ -700,7 +700,7 @@ function App:worldExited()
 end
 
 --- Initialise CorsixTH's main menu screen including relevant windows
---- @param message (string) Something to display to the user
+--- @param message? (string) Something to display to the user
 function App:loadMainMenu(message)
   if self.world then
     self:worldExited()
@@ -1197,7 +1197,7 @@ end
 --- Tries to open the given file or a file in OS's temp dir.
 --- Returns the file handler, and true if it was written to the intended file.
 --- @param file (string) The full path of the intended file
---- @param mode (string) The mode in which the file is opened, defaults to write
+--- @param mode? (string) The mode in which the file is opened, defaults to write
 --- @return any # File handle if data was written.
 --- @return boolean handle_is_valid
 function App:writeToFileOrTmp(file, mode)
@@ -1947,7 +1947,7 @@ end
 
 --- Check that a file at a full path exists, or find it, or expand filename to full paths
 --- @param test_file (string) A full path or a filename of a level or map file
---- @return (string) # A full path that exists
+--- @return (string?) # A full path that exists
 --- @private
 function App:_checkOrFind(test_file, campaign_dir)
   -- Check if test_file is a full path (file in a subfolder)
