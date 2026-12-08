@@ -97,8 +97,9 @@ function SDLAudio.setMusicVolume(vol) end
 local SDL = {}
 
 --- Init SDL subsystems. This function must be called before any other SDL functions.
+---@param ... "video"|"audio" The SDL subsystems to initialise.
 ---@return boolean # True if SDL is initialized, false otherwise.
-function SDL.init() end
+function SDL.init(...) end
 
 --- Send signal to quit the game.
 function SDL.quit() end
