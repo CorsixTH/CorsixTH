@@ -36,6 +36,7 @@ SOFTWARE.
 #include <algorithm>
 #include <cmath>
 #include <cstring>
+#include <cwctype>
 #include <map>
 #include <utility>
 #include <vector>
@@ -570,6 +571,19 @@ prh_brk get_prh_brk(unsigned int charcode) {
   return prh_brk::none;
 }
 
+std::vector<unsigned int> normalize_text(const char* str, size_t len) {
+  std::vector<unsigned int> result;
+  result.reserve(len);
+  const char* end = str + len;
+
+  while (str < end) {
+    unsigned int iCode = next_utf8_codepoint(str, end);
+    result.push_back(iCode);
+  }
+
+  return result;
+}
+
 FT_Pos pixel_align(FT_Pos position) { return ((position + 63) >> 6) << 6; }
 
 }  // namespace
@@ -632,8 +646,10 @@ text_layout freetype_font::draw_text_wrapped(render_target* pCanvas,
 
     // Split the message into lines, and determine the position within the
     // line for each character.
-    std::vector<std::pair<const char*, const char*> > vLines;
-    std::vector<FT_Vector> vCharPositions(iMessageLength);
+    std::vector<unsigned int> message =
+        normalize_text(sMessage, iMessageLength);
+    std::vector<std::pair<const unsigned int*, const unsigned int*>> vLines;
+    std::vector<FT_Vector> vCharPositions(message.size());
     std::map<unsigned int, codepoint_glyph> mapGlyphs;
     vLines.reserve(2);
 
@@ -641,20 +657,21 @@ text_layout freetype_font::draw_text_wrapped(render_target* pCanvas,
     FT_Bool bUseKerning = FT_HAS_KERNING(font_face);
     FT_UInt iPreviousGlyphIndex = 0;
 
-    const char* sMessageCur = sMessage;
-    const char* sMessageEnd = sMessage + iMessageLength;
-    const char* sLineStart = sMessageCur;
-    const char* sLineBreakPosition = sLineStart;
+    const unsigned int* sMessageCur = message.data();
+    const unsigned int* sMessageEnd = sMessageCur + message.size();
+    const unsigned int* sLineStart = sMessageCur;
+    const unsigned int* sLineBreakPosition = sLineStart;
 
     unsigned int iPreviousCode = 0;
     bool bPreviousBreakable = false;
     prh_brk iPreviousPrhBrk = prh_brk::none;
 
     while (sMessageCur != sMessageEnd) {
-      const char* sOldMessage = sMessageCur;
-      unsigned int iCode = next_utf8_codepoint(sMessageCur, sMessageEnd);
-      unsigned int iNextCode =
-          *reinterpret_cast<const unsigned char*>(sMessageCur);
+      const unsigned int* sOldMessage = sMessageCur;
+      unsigned int iCode = *sMessageCur;
+      ++sMessageCur;
+
+      unsigned int iNextCode = sMessageCur < sMessageEnd ? *sMessageCur : 0;
       bool bIsNewLine = (iCode == '\n' && iNextCode == '\n') ||
                         (iCode == '/' && iNextCode == '/');
       // Just replace single line breaks with space.
@@ -726,21 +743,23 @@ text_layout freetype_font::draw_text_wrapped(render_target* pCanvas,
                   std::make_pair(sLineBreakPosition, sLineBreakPosition));
             }
             // skip // or \n\n
-            next_utf8_codepoint(sLineBreakPosition, sMessageEnd);
-            next_utf8_codepoint(sLineBreakPosition, sMessageEnd);
+            sLineBreakPosition += 2;
             iHandledRows++;
           }
           sMessageCur = sLineStart = sLineBreakPosition;
           // Skip leading white space on a line
-          skip_utf8_whitespace(sMessageCur, sMessageEnd);
+          while (sMessageCur < sMessageEnd &&
+                 (std::iswspace(*sMessageCur) ||
+                  *sMessageCur == ideographic_space_codepoint)) {
+            ++sMessageCur;
+          }
         } else {
           if (iHandledRows >= iSkipRows) {
             vLines.push_back(std::make_pair(sLineStart, sOldMessage));
           }
           if (bIsNewLine) {
             // skip // or \n\n
-            next_utf8_codepoint(sMessageCur, sMessageEnd);
-            next_utf8_codepoint(sMessageCur, sMessageEnd);
+            ++sMessageCur;
             sLineStart = sLineBreakPosition = sMessageCur;
           } else {
             sMessageCur = sLineStart = sLineBreakPosition = sOldMessage;
@@ -752,7 +771,7 @@ text_layout freetype_font::draw_text_wrapped(render_target* pCanvas,
 
       // Save (unless we are skipping lines) and advance the pen.
       if (iHandledRows >= iSkipRows) {
-        vCharPositions[sOldMessage - sMessage] = ftvPen;
+        vCharPositions[sOldMessage - message.data()] = ftvPen;
       }
 
       iPreviousGlyphIndex = oGlyph.index;
@@ -780,11 +799,14 @@ text_layout freetype_font::draw_text_wrapped(render_target* pCanvas,
     for (auto itr = vLines.begin(); itr != vLines.end() && iNumRows < iMaxRows;
          ++itr) {
       // Calculate the X change resulting from alignment.
-      const char* sLastChar = previous_utf8_codepoint(itr->second);
-      codepoint_glyph& oLastGlyph =
-          mapGlyphs[decode_utf8(sLastChar, sMessageEnd)];
-      iLineWidth = vCharPositions[sLastChar - sMessage].x +
-                   oLastGlyph.metrics.horiBearingX + oLastGlyph.metrics.width;
+      if (itr->first != itr->second) {
+        const unsigned int* sLastChar = itr->second - 1;
+        codepoint_glyph& oLastGlyph = mapGlyphs[*sLastChar];
+        iLineWidth = vCharPositions[sLastChar - message.data()].x +
+                     oLastGlyph.metrics.horiBearingX + oLastGlyph.metrics.width;
+      } else {
+        iLineWidth = 0;
+      }
       if ((iLineWidth >> 6) < iWidth && eAlign != text_alignment::left) {
         iAlignDelta =
             ((iWidth * 64 - iLineWidth) * static_cast<int>(eAlign)) / 2;
@@ -794,9 +816,8 @@ text_layout freetype_font::draw_text_wrapped(render_target* pCanvas,
       // Calculate the line height and baseline position.
       FT_Pos iLineHeight = 0;
       FT_Pos iBaselinePos = 0;
-      for (const char* s = itr->first; s < itr->second;) {
-        codepoint_glyph& oGlyph =
-            mapGlyphs[next_utf8_codepoint(s, sMessageEnd)];
+      for (const unsigned int* s = itr->first; s < itr->second; ++s) {
+        codepoint_glyph& oGlyph = mapGlyphs[*s];
         FT_Pos iBearingY = oGlyph.metrics.horiBearingY;
         FT_Pos iCoBearingY = oGlyph.metrics.height - iBearingY;
         if (iBearingY > iBaselinePos) iBaselinePos = iBearingY;
@@ -811,9 +832,8 @@ text_layout freetype_font::draw_text_wrapped(render_target* pCanvas,
       iNormalLineHeight = std::max(iNormalLineHeight, iLineHeight);
 
       // Apply the character position changes.
-      for (const char* s = itr->first; s < itr->second;
-           next_utf8_codepoint(s, sMessageEnd)) {
-        FT_Vector& ftvPos = vCharPositions[s - sMessage];
+      for (const unsigned int* s = itr->first; s < itr->second; ++s) {
+        FT_Vector& ftvPos = vCharPositions[s - message.data()];
         ftvPos.x += iAlignDelta;
         ftvPos.y += iBaselinePos + iPriorLinesHeight;
       }
@@ -854,9 +874,9 @@ text_layout freetype_font::draw_text_wrapped(render_target* pCanvas,
     for (auto itr = vLines.begin();
          itr != vLines.end() && iDrawnLines < iMaxRows + iSkipRows; ++itr) {
       iDrawnLines++;
-      for (const char* s = itr->first; s < itr->second;) {
-        FT_Vector& ftvPos = vCharPositions[s - sMessage];
-        unsigned int iCode = next_utf8_codepoint(s, sMessageEnd);
+      for (const unsigned int* s = itr->first; s < itr->second; ++s) {
+        FT_Vector& ftvPos = vCharPositions[s - message.data()];
+        unsigned int iCode = *s;
         if (iCode == '\n') {
           iCode = ' ';
         }
