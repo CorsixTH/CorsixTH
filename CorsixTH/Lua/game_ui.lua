@@ -22,7 +22,7 @@ cth_require("ui")
 cth_require("announcer")
 local Window = cth_require("window")
 
-local UI = _G['UI'] ---@type UI
+local UI = cth_require("ui")
 
 --! Variant of UI for running games
 class "GameUI" (UI)
@@ -1428,3 +1428,5 @@ end
 function GameUI:getEffectiveZoom()
   return self.zoom_factor * TheApp.gfx:getWindowDisplayScale()
 end
+
+return GameUI

@@ -1374,3 +1374,5 @@ function UI:stopVideo() end
 --- Stub for compatibility with 0.65 savegames and below.
 function UI:toggleFullscreen() end
 ----- END Save game compatibility -----
+
+return UI

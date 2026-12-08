@@ -386,7 +386,7 @@ function App:init()
   end
 
   -- Load UI
-  cth_require("ui")
+  local UI = cth_require("ui")
   if good_install_folder then
     cth_require("game_ui")
     self.ui = UI(self, true)
@@ -714,7 +714,7 @@ function App:loadMainMenu(message)
   self.world = nil
   self.map = nil
 
-  local UI = _G["UI"] ---@type UI
+  local UI = cth_require("ui")
   local UIMainMenu = _G["UIMainMenu"] ---@type UIMainMenu
   local UITipOfTheDay = _G["UITipOfTheDay"] ---@type UITipOfTheDay
   local UIInformation = _G["UIInformation"] ---@type UIInformation
@@ -959,7 +959,7 @@ function App:_loadLevel(level, difficulty, level_name, level_file, level_intro, 
   self.audio:playSoundEffects(self.config.play_sounds)
 
   -- Load UI
-  local GameUI = _G["GameUI"] ---@type GameUI
+  local GameUI = cth_require("game_ui")
   self.ui = GameUI(self, self.world:getLocalPlayerHospital(), map_editor)
   self.world:setUI(self.ui) -- Function call allows world to set up its keyHandlers
 
