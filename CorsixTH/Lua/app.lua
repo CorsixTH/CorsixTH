@@ -118,6 +118,16 @@ function App:_initDiseases()
   self.diseases = res
 end
 
+function App:_initRooms()
+  local res = {}
+  local rooms = cth_require("rooms.all")
+  for _, v in ipairs(rooms) do
+    res[#res + 1] = v
+    res[v.id] = v
+  end
+  self.rooms = res
+end
+
 function App:init()
   -- App initialisation 1st goal: Get the loading screen up
 
@@ -376,8 +386,7 @@ function App:init()
       Object.processTypeDefinition(v)
     end
 
-    cth_require("room")
-    self.rooms = self:loadLuaFolder("rooms")
+    self:_initRooms()
     self.humanoid_actions = cth_require("humanoid_actions.all")
     self:_initDiseases()
 
