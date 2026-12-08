@@ -683,9 +683,10 @@ function Map:_drawDebugTiles(canvas, x, y, xpos, ypos)
   local xy = y * self.width + x
   if self.debug_flags then
     local flags = self.debug_flags[xy]
-    if flags.passable or flags.avoidTile then
-      -- Avoided tiles use yellow instead of the normal green passable fill.
-      self.cell_outline:draw(canvas, flags.avoidTile and 27 or 3, xpos, ypos)
+    if flags.avoidTile then -- Avoid takes precedence
+      self.cell_outline:draw(canvas, 27, xpos, ypos)
+    elseif flags.passable then
+      self.cell_outline:draw(canvas, 3, xpos, ypos)
     end
     if flags.hospital then
       self.cell_outline:draw(canvas, 8, xpos, ypos)
