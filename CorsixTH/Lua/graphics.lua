@@ -655,11 +655,11 @@ end
 --- * `apply_ui_scale` (boolean) Whether to apply the UI scale factor to the font
 ---   size.
 --- @param name (string) The name of the font from the language file. Always `unicode`.
---- @param sprite_table (userdata) The sprite table of the font this font is replacing. Used for default colour and metrics.
---- @param font_options (table) A table with font options.
---- @param y_sep (integer) **Deprecated**: use `font_options.y_sep` instead.
---- @param ttf_color (table) **Deprecated**: use `font_options.ttf_color` instead.
---- @param force_bitmap (boolean) **Deprecated**: use `font_options.force_bitmap` instead.
+--- @param sprite_table (THSpriteSheet) The sprite table of the font this font is replacing. Used for default colour and metrics.
+--- @param font_options? (table) A table with font options.
+--- @param y_sep? (integer) **Deprecated**: use `font_options.y_sep` instead.
+--- @param ttf_color? (table) **Deprecated**: use `font_options.ttf_color` instead.
+--- @param force_bitmap? (boolean) **Deprecated**: use `font_options.force_bitmap` instead.
 function Graphics:loadLanguageFont(name, sprite_table, font_options, y_sep, ttf_color, force_bitmap)
   -- Afterload fix for saves before 232
   if font_options == nil or type(font_options) == "number" then
