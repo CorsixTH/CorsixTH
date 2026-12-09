@@ -203,7 +203,9 @@ function UIMessage:onTick()
   end
 end
 
-function UIMessage:onWorldTick()
+--- Count down one game hour of the message's deadline, if it has one. When
+--- the time is up, the default choice is taken.
+function UIMessage:countDown()
   if self.timer then
     self.timer = self.timer - 1
     if self.timer <= 0 then
@@ -211,6 +213,10 @@ function UIMessage:onWorldTick()
       self:removeMessage(self.default_choice)
     end
   end
+end
+
+function UIMessage:onWorldTick()
+  self:countDown()
   if self.active then
     self.rotator[self.active].visible = false
     if self.active == 60 then

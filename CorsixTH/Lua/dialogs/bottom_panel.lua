@@ -30,6 +30,7 @@ local UIBottomPanel = _G["UIBottomPanel"] ---@type UIBottomPanel
 local MESSAGE_DOOR_FULLY_OPEN = 0
 local MESSAGE_DOOR_FULLY_SHUT = 22
 local FACTORY_ICON_WIDTH = 30
+local MAX_SHOWN_MESSAGES = 5
 
 ---@param ui UI
 function UIBottomPanel:UIBottomPanel(ui)
@@ -52,7 +53,8 @@ function UIBottomPanel:UIBottomPanel(ui)
   -- Visible fax panels on the left side of the bottom panel
   self.message_windows = {}
 
-  -- Queued fax panels waiting to be shown
+  -- Queued fax panels waiting to be shown. An entry gets 'started' once the
+  -- game has made it ready to be shown; from then on its deadline runs.
   self.message_queue = {}
 
   self.default_button_sound = "selectx.wav"
@@ -586,27 +588,76 @@ function UIBottomPanel:showMessageIcon(icon)
   return nil
 end
 
--- Return the index of the first fax message in the queue that is suitable to be
--- shown, and nil if there are none. A message is suitable to be shown if there
--- are less than 5 currently shown messages, no message of the same type is
--- already shown.
+--- Return the index of the first fax message in the queue that is ready to be
+--- shown (see UIBottomPanel:_startQueuedMessages), and nil if there are none.
+--- @return integer? index
 function UIBottomPanel:_findMessageToShow()
-  if #self.message_windows >= 5 then
-    return nil
-  end
-
-  local shown_types = {}
-  for _, fax_msg in ipairs(self.message_windows) do
-    shown_types[fax_msg.type] = true
-  end
-
   for i, fax_msg in ipairs(self.message_queue) do
-    if not shown_types[fax_msg.type] then
+    if fax_msg.started then
       return i
     end
   end
 
   return nil
+end
+
+--- Make queued messages ready to be shown, in the order they came, and start
+--- their deadlines. A message can be shown if fewer than 5 messages are shown
+--- or ready, and none of them has the same type. This runs every game hour,
+--- so a deadline starts at the same game time whatever the game speed. The
+--- door animation runs on screen ticks and only decides when the icon appears.
+function UIBottomPanel:_startQueuedMessages()
+  local count = 0
+  local types = {}
+  for _, icon in ipairs(self.message_windows) do
+    count = count + 1
+    types[icon.type] = true
+  end
+  for _, fax_msg in ipairs(self.message_queue) do
+    if fax_msg.started then
+      count = count + 1
+      types[fax_msg.type] = true
+    end
+  end
+
+  for _, fax_msg in ipairs(self.message_queue) do
+    if count >= MAX_SHOWN_MESSAGES then
+      return
+    end
+    if not fax_msg.started and not types[fax_msg.type] then
+      fax_msg.started = true
+      count = count + 1
+      types[fax_msg.type] = true
+    end
+  end
+end
+
+--- Count down the deadlines of messages that are ready to be shown but still
+--- wait for the door animation. Shown messages count down themselves
+--- (UIMessage:onWorldTick).
+function UIBottomPanel:_countDownQueuedMessages()
+  -- A message whose time is up takes its default choice and leaves the
+  -- queue, so go through a copy.
+  local ready = {}
+  for _, fax_msg in ipairs(self.message_queue) do
+    if fax_msg.started then
+      ready[#ready + 1] = fax_msg
+    end
+  end
+  for _, fax_msg in ipairs(ready) do
+    -- No drawer icon any more if the message has been removed meanwhile.
+    if fax_msg.drawer_icon then
+      fax_msg.drawer_icon:countDown()
+    end
+  end
+end
+
+--- Every game hour: count down the deadlines of messages that are ready but
+--- not shown yet, then make more messages ready.
+function UIBottomPanel:onWorldTick()
+  Window.onWorldTick(self)
+  self:_countDownQueuedMessages()
+  self:_startQueuedMessages()
 end
 
 -- Opens the first available message in the list of message_windows.

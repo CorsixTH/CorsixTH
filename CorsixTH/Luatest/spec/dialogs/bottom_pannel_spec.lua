@@ -103,4 +103,94 @@ describe("Bottom Panel:", function()
     assert.same({win}, bottom_panel.message_windows)
     assert.is_nil(bottom_panel:showMessageIcon(icon()))
   end)
+
+  describe("Message deadlines:", function()
+    -- A drawer icon that counts how often its deadline was counted down.
+    local function queueMessage(msg_type)
+      local icon = {type = msg_type, count_downs = 0}
+      icon.setXLimit = function() end
+      icon.onWorldTick = function() end
+      icon.countDown = function(self) self.count_downs = self.count_downs + 1 end
+      local queue = bottom_panel.message_queue
+      queue[#queue + 1] = {type = msg_type, drawer_icon = icon}
+      return icon
+    end
+
+    local function started()
+      local list = {}
+      for _, fax_msg in ipairs(bottom_panel.message_queue) do
+        if fax_msg.started then list[#list + 1] = fax_msg.drawer_icon end
+      end
+      return list
+    end
+
+    before_each(function()
+      bottom_panel.ui.playSound = function() end
+    end)
+
+    it("The door shows nothing before a game hour makes a message ready", function()
+      local icon = queueMessage("report")
+      for _ = 1, 100 do bottom_panel:_messageDoorTick() end
+      assert.same({}, bottom_panel.message_windows)
+
+      bottom_panel:onWorldTick()
+      assert.same({icon}, started())
+      for _ = 1, 100 do bottom_panel:_messageDoorTick() end
+      assert.same({icon}, bottom_panel.message_windows)
+      assert.equal(0, #bottom_panel.message_queue)
+    end)
+
+    it("A ready message counts down game hours, not door ticks", function()
+      local icon = queueMessage("emergency")
+      bottom_panel:onWorldTick() -- ready, its deadline starts now
+      assert.equal(0, icon.count_downs)
+      bottom_panel:onWorldTick()
+      bottom_panel:onWorldTick()
+      assert.equal(2, icon.count_downs)
+      -- Once shown, the icon counts down itself (UIMessage:onWorldTick).
+      for _ = 1, 100 do bottom_panel:_messageDoorTick() end
+      bottom_panel:onWorldTick()
+      assert.equal(2, icon.count_downs)
+    end)
+
+    it("At most five messages are ready or shown, one of each type", function()
+      local report1 = queueMessage("report")
+      local report2 = queueMessage("report")
+      local emergency = queueMessage("emergency")
+      local disease = queueMessage("disease")
+      local information = queueMessage("information")
+      local personality = queueMessage("personality")
+      local strike = queueMessage("strike")
+      bottom_panel:onWorldTick()
+      assert.same({report1, emergency, disease, information, personality}, started())
+
+      -- The first report is answered: the second one may come, still five.
+      bottom_panel:deleteMessage(nil, report1)
+      bottom_panel:onWorldTick()
+      assert.same({report2, emergency, disease, information, personality}, started())
+      assert.equal(0, report2.count_downs)
+      assert.equal(1, emergency.count_downs)
+      assert.equal(0, strike.count_downs)
+    end)
+
+    it("Shown messages count towards the five", function()
+      for i = 1, 5 do
+        bottom_panel.message_windows[i] = {type = "type" .. i}
+      end
+      local icon = queueMessage("report")
+      bottom_panel:onWorldTick()
+      assert.same({}, started())
+      assert.equal(0, icon.count_downs)
+    end)
+
+    it("A message removed by another one's choice is not counted down", function()
+      local first = queueMessage("report")
+      local second = queueMessage("emergency")
+      bottom_panel:onWorldTick()
+      first.countDown = function() bottom_panel:deleteMessage(nil, second) end
+      bottom_panel:onWorldTick()
+      assert.equal(0, second.count_downs)
+      assert.same({first}, started())
+    end)
+  end)
 end)
