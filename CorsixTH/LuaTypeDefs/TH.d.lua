@@ -128,6 +128,7 @@ local THRgba = {}
 ---@field ttf_height? integer The nominal height of the font, in pixels. If nil, the height will be detected from the sprite table.
 ---@field ttf_shadow? {offset_x?: integer, offset_y?: integer, color?: THRgba}|boolean If the ttf_shadow field is present, the font will be drawn with a shadow of the specified colour and offset. color is optional and defaults to opaque black. offset_x and offset_y are optional and default to 1. If the field is omitted entirely, no shadow is drawn. Alternately ttf_shadow can be set to true to draw a shadow with default parameters, or false to disable any shadow.
 ---@field apply_ui_scale? boolean Whether to apply the UI scale factor to the font size.
+---@field scale_factor? integer The scale to apply to the font
 local THFontOptions = {}
 
 ---@class THFont
@@ -1285,7 +1286,7 @@ function THAbstractWindow.townMapDraw(window, map, canvas, x, y, showHeat, scale
 ---@field line THLineSequence
 ---@field map THLevelMap
 ---@field pathfinder THPathfinder
----@field anims AnimationManager
+---@field anims THAnimationManager
 ---@field animation THAnimation
 ---@field spriteList THSpriteRenderList
 ---@field iso_fs THIsoFilesystem
