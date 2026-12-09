@@ -99,7 +99,7 @@ the other Lua code.</h3>
  <a href="_0_1_graphics.html#_0_1_graphics_1load_ghost">loadGhost</a>(<span class="p">dir</span>, <span class="p">name</span>, <span class="p">index</span>)
  </li>
  <li class="self">
- <a href="_0_1_graphics.html#_0_1_graphics_1load_language_font">loadLanguageFont</a>(<span class="p">name</span>, <span class="p">sprite_table</span>, <span class="p">font_options</span>, <span class="p">y_sep</span>, <span class="p">ttf_color</span>, <span class="p">force_bitmap</span>)
+ <a href="_0_1_graphics.html#_0_1_graphics_1load_language_font">loadLanguageFont</a>(<span class="p">name</span>, <span class="p">sprite_table</span>, <span class="p">font_options?</span>, <span class="p">y_sep?</span>, <span class="p">ttf_color?</span>, <span class="p">force_bitmap?</span>)
  </li>
  <li class="self">
  <a href="_0_1_graphics.html#_0_1_graphics_1load_main_cursor">loadMainCursor</a>(<span class="p">name</span>)
@@ -217,13 +217,13 @@ the other Lua code.</h3>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/graphics.lua#L531">line 531 of Lua/graphics.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/graphics.lua#L537">line 537 of Lua/graphics.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_graphics_1__is_language_supported_by_t_h_assets">function Graphics:_isLanguageSupportedByTHAssets()</a></h5>
  <p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/graphics.lua#L572">line 572 of Lua/graphics.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/graphics.lua#L578">line 578 of Lua/graphics.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -244,18 +244,18 @@ the other Lua code.</h3>
  </tr>
  <tr>
  <td class="n">name</td>
- <td class="t">string</td>
- <td class="d">The name of the palette file</td>
+ <td class="t">string?</td>
+ <td class="d">The name of the palette file. Default MPalette.dat</td>
  </tr>
  <tr>
  <td class="n">transparent_255</td>
- <td class="t">boolean</td>
- <td class="d">Whether the 255th entry in the palette should be transparent</td>
+ <td class="t">boolean?</td>
+ <td class="d">Whether the 255th entry in the palette should be transparent. Default false.</td>
  </tr>
  <tr>
  <td class="n">pal8bit</td>
- <td class="t">?</td>
- <td class="d">?</td>
+ <td class="t">boolean?</td>
+ <td class="d">Whether to use 8-bit (rrggbbaa) palette values. Default false.</td>
  </tr>
  </table>
  <strong>&nbsp;Returns:</strong>
@@ -267,12 +267,12 @@ the other Lua code.</h3>
  </tr>
  <tr>
  <td class="n"></td>
- <td class="t">string,</td>
+ <td class="t">THPalette,</td>
  <td class="d">string # The palette and a string representing the palette converted to greyscale</td>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/graphics.lua#L320">line 320 of Lua/graphics.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/graphics.lua#L323">line 323 of Lua/graphics.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -298,28 +298,7 @@ the other Lua code.</h3>
  <div class="method">
  <h5><a name="_0_1_graphics_1__load_true_type_font">function Graphics:_loadTrueTypeFont(<span class="p">name</span>, <span class="p">sprite_table</span>, <span class="p">font_options</span>)</a></h5>
  <p>
- Load a true type font
-The `font_options` are:
-* `x_sep` (integer) The horizontal separation of the font. Defaults to 0.
-* `y_sep` (integer) The vertical separation of the font. Defaults to 0.
-* `ttf_color` (table) The colour of the font in form .red, .green and .blue. If
-nil, the colour will be detected from the sprite table.
-* `force_bitmap` (boolean) Whether to force the font to be a bitmap font. If
-nil, this will be set to true for Font05V if the language uses Arabic
-numerals.
-* `ttf_width` (integer) The nominal width of the font, in pixels. If nil, the
-width will be detected from the sprite table.
-* `ttf_height` (integer) The nominal height of the font, in pixels. If nil, the
-height will be detected from the sprite table.
-* `ttf_shadow` (table|boolean) table with fields offset_x, offset_y and color.
-The color field has the same format as ttf_color. If this field is
-present, the font will be drawn with a shadow of the specified colour and
-offset. color is optional and defaults to opaque black. offset_x and
-offset_y are optional and default to 1. If the field is omitted entirely,
-no shadow is drawn. Alternately ttf_shadow can be set to true to draw a
-shadow with default parameters, or false to disable any shadow.
-* `apply_ui_scale` (boolean) Whether to apply the UI scale factor to the font
-size.<br/><br/>
+ Load a true type font<br/><br/>
  <strong>Parameters:</strong>
  <table class="params">
  <tr>
@@ -334,49 +313,49 @@ size.<br/><br/>
  </tr>
  <tr>
  <td class="n">sprite_table</td>
- <td class="t">userdata</td>
+ <td class="t">THSpriteSheet</td>
  <td class="d">The sprite table of the font this font is replacing. Used for default colour and metrics.</td>
  </tr>
  <tr>
  <td class="n">font_options</td>
- <td class="t">table</td>
+ <td class="t">THFontOptions</td>
  <td class="d">A table with font options.</td>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/graphics.lua#L689">line 689 of Lua/graphics.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/graphics.lua#L675">line 675 of Lua/graphics.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_graphics_1__make_blue_palette_for_floating_banknote">function Graphics:_makeBluePaletteForFloatingBanknote()</a></h5>
  <p>
  Build a copy of the main palette with green hues rotated to blue.<br/><br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/graphics.lua#L910">line 910 of Lua/graphics.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/graphics.lua#L836">line 836 of Lua/graphics.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_graphics_1__on_change_u_i_scale">function Graphics:_onChangeUIScale()</a></h5>
  <p>
  Reload any assets that depend on the actual ui scale<br/><br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/graphics.lua#L557">line 557 of Lua/graphics.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/graphics.lua#L563">line 563 of Lua/graphics.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_graphics_1all_palettes">function Graphics:allPalettes()</a></h5>
  <p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/graphics.lua#L361">line 361 of Lua/graphics.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/graphics.lua#L367">line 367 of Lua/graphics.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_graphics_1arabic_numerals">function Graphics:arabicNumerals()</a></h5>
  <p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/graphics.lua#L853">line 853 of Lua/graphics.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/graphics.lua#L779">line 779 of Lua/graphics.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_graphics_1draw_numbers_from_unicode">function Graphics:drawNumbersFromUnicode()</a></h5>
  <p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/graphics.lua#L860">line 860 of Lua/graphics.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/graphics.lua#L786">line 786 of Lua/graphics.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -408,12 +387,12 @@ credited to the balance. Original banknote art; only its palette differs.<br/><b
  </tr>
  <tr>
  <td class="n"></td>
- <td class="t">string</td>
+ <td class="t">THSpriteSheet</td>
  <td class="d"># The sprite sheet to draw the amount with</td>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/graphics.lua#L947">line 947 of Lua/graphics.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/graphics.lua#L873">line 873 of Lua/graphics.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -433,19 +412,19 @@ credited to the balance. Original banknote art; only its palette differs.<br/><b
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/graphics.lua#L353">line 353 of Lua/graphics.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/graphics.lua#L359">line 359 of Lua/graphics.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_graphics_1get_u_i_scale">function Graphics:getUIScale()</a></h5>
  <p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/graphics.lua#L1229">line 1229 of Lua/graphics.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/graphics.lua#L1158">line 1158 of Lua/graphics.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_graphics_1get_window_display_scale">function Graphics:getWindowDisplayScale()</a></h5>
  <p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/graphics.lua#L1244">line 1244 of Lua/graphics.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/graphics.lua#L1173">line 1173 of Lua/graphics.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -465,7 +444,7 @@ credited to the balance. Original banknote art; only its palette differs.<br/><b
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/graphics.lua#L472">line 472 of Lua/graphics.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/graphics.lua#L478">line 478 of Lua/graphics.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -490,13 +469,13 @@ credited to the balance. Original banknote art; only its palette differs.<br/><b
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/graphics.lua#L864">line 864 of Lua/graphics.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/graphics.lua#L790">line 790 of Lua/graphics.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_graphics_1load_builtin_font">function Graphics:loadBuiltinFont()</a></h5>
  <p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/graphics.lua#L447">line 447 of Lua/graphics.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/graphics.lua#L453">line 453 of Lua/graphics.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -537,28 +516,7 @@ credited to the balance. Original banknote art; only its palette differs.<br/><b
  <div class="method">
  <h5><a name="_0_1_graphics_1load_font">function Graphics:loadFont(<span class="p">sprite_table</span>, <span class="p">font_options</span>, <span class="p">y_sep</span>, <span class="p">ttf_color</span>, <span class="p">force_bitmap</span>)</a></h5>
  <p>
- Load a font for the given sprite table.
-The `font_options` are:
-* `x_sep` (integer) The horizontal separation of the font. Defaults to 0.
-* `y_sep` (integer) The vertical separation of the font. Defaults to 0.
-* `ttf_color` (table) The colour of the font in form .red, .green and .blue. If
-nil, the colour will be detected from the sprite table.
-* `force_bitmap` (boolean) Whether to force the font to be a bitmap font. If
-nil, this will be set to true for Font05V if the language uses Arabic
-numerals.
-* `ttf_width` (integer) The nominal width of the font, in pixels. If nil, the
-width will be detected from the sprite table.
-* `ttf_height` (integer) The nominal height of the font, in pixels. If nil, the
-height will be detected from the sprite table.
-* `ttf_shadow` (table|boolean) table with fields offset_x, offset_y and color.
-The color field has the same format as ttf_color. If this field is
-present, the font will be drawn with a shadow of the specified colour and
-offset. color is optional and defaults to opaque black. offset_x and
-offset_y are optional and default to 1. If the field is omitted entirely,
-no shadow is drawn. Alternately ttf_shadow can be set to true to draw a
-shadow with default parameters, or false to disable any shadow.
-* `apply_ui_scale` (boolean) Whether to apply the UI scale factor to the font
-size.<br/><br/>
+ Load a font for the given sprite table.<br/><br/>
  <strong>Parameters:</strong>
  <table class="params">
  <tr>
@@ -568,32 +526,32 @@ size.<br/><br/>
  </tr>
  <tr>
  <td class="n">sprite_table</td>
- <td class="t">userdata</td>
+ <td class="t">THSpriteSheet</td>
  <td class="d">The sprite table of the font this font is replacing. Used for default colour and metrics.</td>
  </tr>
  <tr>
  <td class="n">font_options</td>
- <td class="t">table</td>
+ <td class="t">THFontOptions?</td>
  <td class="d">A table with font options.</td>
  </tr>
  <tr>
  <td class="n">y_sep</td>
- <td class="t">?</td>
- <td class="d">?</td>
+ <td class="t">integer?</td>
+ <td class="d">Deprecated: use `font_options.y_sep` instead.</td>
  </tr>
  <tr>
  <td class="n">ttf_color</td>
- <td class="t">?</td>
- <td class="d">?</td>
+ <td class="t">THRgba?</td>
+ <td class="d">Deprecated: use `font_options.ttf_color` instead.</td>
  </tr>
  <tr>
  <td class="n">force_bitmap</td>
- <td class="t">?</td>
- <td class="d">?</td>
+ <td class="t">boolean?</td>
+ <td class="d">Deprecated: use `font_options.force_bitmap` instead.</td>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/graphics.lua#L787">line 787 of Lua/graphics.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/graphics.lua#L731">line 731 of Lua/graphics.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -601,28 +559,7 @@ size.<br/><br/>
  <p>
  Load a font and the corresponding sprite sheet in one operation.
 This is the same as calling loadFont(Graphics:loadSpriteTable(dir, name, complex, palette), font_options)
-except that force_bitmap is set to true automatically for some sprite tables.
-The `font_options` are:
-* `x_sep` (integer) The horizontal separation of the font. Defaults to 0.
-* `y_sep` (integer) The vertical separation of the font. Defaults to 0.
-* `ttf_color` (table) The colour of the font in form .red, .green and .blue. If
-nil, the colour will be detected from the sprite table.
-* `force_bitmap` (boolean) Whether to force the font to be a bitmap font. If
-nil, this will be set to true for Font05V if the language uses Arabic
-numerals.
-* `ttf_width` (integer) The nominal width of the font, in pixels. If nil, the
-width will be detected from the sprite table.
-* `ttf_height` (integer) The nominal height of the font, in pixels. If nil, the
-height will be detected from the sprite table.
-* `ttf_shadow` (table|boolean) table with fields offset_x, offset_y and color.
-The color field has the same format as ttf_color. If this field is
-present, the font will be drawn with a shadow of the specified colour and
-offset. color is optional and defaults to opaque black. offset_x and
-offset_y are optional and default to 1. If the field is omitted entirely,
-no shadow is drawn. Alternately ttf_shadow can be set to true to draw a
-shadow with default parameters, or false to disable any shadow.
-* `apply_ui_scale` (boolean) Whether to apply the UI scale factor to the font
-size.<br/><br/>
+except that force_bitmap is set to true automatically for some sprite tables.<br/><br/>
  <strong>Parameters:</strong>
  <table class="params">
  <tr>
@@ -642,22 +579,22 @@ size.<br/><br/>
  </tr>
  <tr>
  <td class="n">complex</td>
- <td class="t">boolean</td>
+ <td class="t">boolean?</td>
  <td class="d">Whether the sprite table is complex or not.</td>
  </tr>
  <tr>
  <td class="n">palette</td>
- <td class="t">string</td>
- <td class="d">The name of the palette file. If nil, the default palette will be used.</td>
+ <td class="t">THPalette?</td>
+ <td class="d">The palette to use for the sprite table.</td>
  </tr>
  <tr>
  <td class="n">font_options</td>
- <td class="t">table</td>
+ <td class="t">THFontOptions?</td>
  <td class="d">A table with font options:</td>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/graphics.lua#L745">line 745 of Lua/graphics.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/graphics.lua#L710">line 710 of Lua/graphics.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -696,34 +633,13 @@ or look for one in the CorsixTH folder, the grandparent of this file.<br/><br/>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/graphics.lua#L365">line 365 of Lua/graphics.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/graphics.lua#L371">line 371 of Lua/graphics.lua</a>.
  </p>
  </div>
  <div class="method">
- <h5><a name="_0_1_graphics_1load_language_font">function Graphics:loadLanguageFont(<span class="p">name</span>, <span class="p">sprite_table</span>, <span class="p">font_options</span>, <span class="p">y_sep</span>, <span class="p">ttf_color</span>, <span class="p">force_bitmap</span>)</a></h5>
+ <h5><a name="_0_1_graphics_1load_language_font">function Graphics:loadLanguageFont(<span class="p">name</span>, <span class="p">sprite_table</span>, <span class="p">font_options?</span>, <span class="p">y_sep?</span>, <span class="p">ttf_color?</span>, <span class="p">force_bitmap?</span>)</a></h5>
  <p>
- Load a true type font
-The `font_options` are:
-* `x_sep` (integer) The horizontal separation of the font. Defaults to 0.
-* `y_sep` (integer) The vertical separation of the font. Defaults to 0.
-* `ttf_color` (table) The colour of the font in form .red, .green and .blue. If
-nil, the colour will be detected from the sprite table.
-* `force_bitmap` (boolean) Whether to force the font to be a bitmap font. If
-nil, this will be set to true for Font05V if the language uses Arabic
-numerals.
-* `ttf_width` (integer) The nominal width of the font, in pixels. If nil, the
-width will be detected from the sprite table.
-* `ttf_height` (integer) The nominal height of the font, in pixels. If nil, the
-height will be detected from the sprite table.
-* `ttf_shadow` (table|boolean) table with fields offset_x, offset_y and color.
-The color field has the same format as ttf_color. If this field is
-present, the font will be drawn with a shadow of the specified colour and
-offset. color is optional and defaults to opaque black. offset_x and
-offset_y are optional and default to 1. If the field is omitted entirely,
-no shadow is drawn. Alternately ttf_shadow can be set to true to draw a
-shadow with default parameters, or false to disable any shadow.
-* `apply_ui_scale` (boolean) Whether to apply the UI scale factor to the font
-size.<br/><br/>
+ Load a true type font<br/><br/>
  <strong>Parameters:</strong>
  <table class="params">
  <tr>
@@ -738,32 +654,32 @@ size.<br/><br/>
  </tr>
  <tr>
  <td class="n">sprite_table</td>
- <td class="t">userdata</td>
+ <td class="t">THSpriteSheet</td>
  <td class="d">The sprite table of the font this font is replacing. Used for default colour and metrics.</td>
  </tr>
  <tr>
- <td class="n">font_options</td>
- <td class="t">table</td>
+ <td class="n">font_options?</td>
+ <td class="t">THFontOptions</td>
  <td class="d">A table with font options.</td>
  </tr>
  <tr>
- <td class="n">y_sep</td>
+ <td class="n">y_sep?</td>
  <td class="t">integer</td>
  <td class="d">**Deprecated**: use `font_options.y_sep` instead.</td>
  </tr>
  <tr>
- <td class="n">ttf_color</td>
+ <td class="n">ttf_color?</td>
  <td class="t">table</td>
  <td class="d">**Deprecated**: use `font_options.ttf_color` instead.</td>
  </tr>
  <tr>
- <td class="n">force_bitmap</td>
+ <td class="n">force_bitmap?</td>
  <td class="t">boolean</td>
  <td class="d">**Deprecated**: use `font_options.force_bitmap` instead.</td>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/graphics.lua#L634">line 634 of Lua/graphics.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/graphics.lua#L640">line 640 of Lua/graphics.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -790,7 +706,7 @@ size.<br/><br/>
  <h5><a name="_0_1_graphics_1load_menu_font">function Graphics:loadMenuFont()</a></h5>
  <p>
  Utility function to return preferred font for main menu ui<br/><br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/graphics.lua#L576">line 576 of Lua/graphics.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/graphics.lua#L582">line 582 of Lua/graphics.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -831,7 +747,7 @@ size.<br/><br/>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/graphics.lua#L375">line 375 of Lua/graphics.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/graphics.lua#L381">line 381 of Lua/graphics.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -857,7 +773,7 @@ size.<br/><br/>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/graphics.lua#L1220">line 1220 of Lua/graphics.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/graphics.lua#L1149">line 1149 of Lua/graphics.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -913,7 +829,7 @@ size.<br/><br/>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/graphics.lua#L407">line 407 of Lua/graphics.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/graphics.lua#L413">line 413 of Lua/graphics.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -939,7 +855,7 @@ size.<br/><br/>
  </tr>
  <tr>
  <td class="n">complex</td>
- <td class="t">boolean</td>
+ <td class="t">boolean?</td>
  <td class="d">Whether the sheet needs the complex loading path</td>
  </tr>
  <tr>
@@ -957,32 +873,32 @@ size.<br/><br/>
  </tr>
  <tr>
  <td class="n"></td>
- <td class="t">string</td>
+ <td class="t">THSpriteSheet</td>
  <td class="d"># The loaded sprite sheet</td>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/graphics.lua#L966">line 966 of Lua/graphics.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/graphics.lua#L892">line 892 of Lua/graphics.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_graphics_1on_change_language">function Graphics:onChangeLanguage()</a></h5>
  <p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/graphics.lua#L505">line 505 of Lua/graphics.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/graphics.lua#L511">line 511 of Lua/graphics.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_graphics_1on_change_resolution">function Graphics:onChangeResolution()</a></h5>
  <p>
  Call when the render size changes<br/><br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/graphics.lua#L547">line 547 of Lua/graphics.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/graphics.lua#L553">line 553 of Lua/graphics.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_graphics_1on_change_u_i_scale">function Graphics:onChangeUIScale()</a></h5>
  <p>
  Call when the configured ui_scale is changed<br/><br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/graphics.lua#L542">line 542 of Lua/graphics.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/graphics.lua#L548">line 548 of Lua/graphics.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -1002,7 +918,7 @@ size.<br/><br/>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/graphics.lua#L523">line 523 of Lua/graphics.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/graphics.lua#L529">line 529 of Lua/graphics.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -1022,7 +938,7 @@ size.<br/><br/>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/graphics.lua#L1003">line 1003 of Lua/graphics.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/graphics.lua#L932">line 932 of Lua/graphics.lua</a>.
  </p>
  </div>
 </div>

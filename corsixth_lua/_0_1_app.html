@@ -114,7 +114,7 @@
  <a href="_0_1_app.html#_0_1_app_1get_f_p_s">getFPS</a>()
  </li>
  <li class="self">
- <a href="_0_1_app.html#_0_1_app_1get_full_path">getFullPath</a>(<span class="p">folders</span>, <span class="p">trailing_slash</span>)
+ <a href="_0_1_app.html#_0_1_app_1get_full_path">getFullPath</a>(<span class="p">folders?</span>, <span class="p">trailing_slash?</span>)
  </li>
  <li class="self">
  <a href="_0_1_app.html#_0_1_app_1get_release_data">getReleaseData</a>(<span class="p">savegame_version</span>)
@@ -168,7 +168,7 @@
  <a href="_0_1_app.html#_0_1_app_1load_lua_folder">loadLuaFolder</a>(<span class="p">dir</span>, <span class="p">no_results</span>, <span class="p">append_to</span>)
  </li>
  <li class="self">
- <a href="_0_1_app.html#_0_1_app_1load_main_menu">loadMainMenu</a>(<span class="p">message</span>)
+ <a href="_0_1_app.html#_0_1_app_1load_main_menu">loadMainMenu</a>(<span class="p">message?</span>)
  </li>
  <li class="self">
  <a href="_0_1_app.html#_0_1_app_1map_edit">mapEdit</a>()
@@ -300,7 +300,7 @@
  <a href="_0_1_app.html#_0_1_app_1world_exited">worldExited</a>()
  </li>
  <li class="self">
- <a href="_0_1_app.html#_0_1_app_1write_to_file_or_tmp">writeToFileOrTmp</a>(<span class="p">file</span>, <span class="p">mode</span>)
+ <a href="_0_1_app.html#_0_1_app_1write_to_file_or_tmp">writeToFileOrTmp</a>(<span class="p">file</span>, <span class="p">mode?</span>)
  </li>
  </ul>
 </div>
@@ -425,12 +425,12 @@
  </tr>
  <tr>
  <td class="n"></td>
- <td class="t">string</td>
+ <td class="t">string?</td>
  <td class="d"># A full path that exists</td>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/app.lua#L1957">line 1957 of Lua/app.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/app.lua#L1954">line 1954 of Lua/app.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -503,14 +503,14 @@ is a part of a campaign. if not part of a campaign then campaign_info is nil.</t
  <h5><a name="_0_1_app_1abandon">function App:abandon()</a></h5>
  <p>
  Exits the game completely without saving the config i.e. Alt+F4 for Quit Application<br/><br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/app.lua#L2042">line 2042 of Lua/app.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/app.lua#L2039">line 2039 of Lua/app.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_app_1after_load">function App:afterLoad()</a></h5>
  <p>
  This function is automatically called after loading a game and serves for compatibility.<br/><br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/app.lua#L2052">line 2052 of Lua/app.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/app.lua#L2049">line 2049 of Lua/app.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -549,7 +549,7 @@ is a part of a campaign. if not part of a campaign then campaign_info is nil.</t
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/app.lua#L1931">line 1931 of Lua/app.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/app.lua#L1928">line 1928 of Lua/app.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -561,7 +561,7 @@ an update window.
 As pre-releases are not announced on the update table, the checker also assumes
 that any current version with a patch in its name (Beta, RC, etc) will be older
 than the update table's version if their major, minor, and revision components match.<br/><br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/app.lua#L2127">line 2127 of Lua/app.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/app.lua#L2124">line 2124 of Lua/app.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -644,7 +644,7 @@ the release method.
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/app.lua#L1852">line 1852 of Lua/app.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/app.lua#L1849">line 1849 of Lua/app.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -715,7 +715,7 @@ the release method.
  <h5><a name="_0_1_app_1exit">function App:exit()</a></h5>
  <p>
  Exits the game completely (no confirmation window)<br/><br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/app.lua#L2034">line 2034 of Lua/app.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/app.lua#L2031">line 2031 of Lua/app.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -767,7 +767,7 @@ the release method.
  <h5><a name="_0_1_app_1finish_video_update">function App:finishVideoUpdate()</a></h5>
  <p>
  Update / start any resources relying on a video object<br/><br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/app.lua#L2221">line 2221 of Lua/app.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/app.lua#L2218">line 2218 of Lua/app.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -786,7 +786,7 @@ the release method.
  <h5><a name="_0_1_app_1gamelog_header">function App:gamelogHeader()</a></h5>
  <p>
  Generate information about user's system and the program<br/><br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/app.lua#L2250">line 2250 of Lua/app.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/app.lua#L2247">line 2247 of Lua/app.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -806,7 +806,7 @@ the release method.
  <h5><a name="_0_1_app_1get_current_version">function App:getCurrentVersion()</a></h5>
  <p>
  Retrieve the current savegame version as defined in the application.<br/><br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/app.lua#L1811">line 1811 of Lua/app.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/app.lua#L1808">line 1808 of Lua/app.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -828,7 +828,7 @@ the release method.
  </p>
  </div>
  <div class="method">
- <h5><a name="_0_1_app_1get_full_path">function App:getFullPath(<span class="p">folders</span>, <span class="p">trailing_slash</span>)</a></h5>
+ <h5><a name="_0_1_app_1get_full_path">function App:getFullPath(<span class="p">folders?</span>, <span class="p">trailing_slash?</span>)</a></h5>
  <p>
  Returns the full path of the local path given<br/><br/>
  <strong>Parameters:</strong>
@@ -839,14 +839,14 @@ the release method.
  <th>Description</th>
  </tr>
  <tr>
- <td class="n">folders</td>
+ <td class="n">folders?</td>
  <td class="t">string | table</td>
- <td class="d">A string of one segment or an set of many segments of the path</td>
+ <td class="d">A string of one segment or an set of many segments of the path. Defaults to empty.</td>
  </tr>
  <tr>
- <td class="n">trailing_slash</td>
+ <td class="n">trailing_slash?</td>
  <td class="t">boolean</td>
- <td class="d">Whether the path needs to end with a local path separator</td>
+ <td class="d">Whether the path needs to end with a local path separator. Defaults to false.</td>
  </tr>
  </table>
  <strong>&nbsp;Returns:</strong>
@@ -898,7 +898,7 @@ inserted</td>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/app.lua#L1816">line 1816 of Lua/app.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/app.lua#L1813">line 1813 of Lua/app.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -932,7 +932,7 @@ inserted</td>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/app.lua#L1841">line 1841 of Lua/app.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/app.lua#L1838">line 1838 of Lua/app.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -952,7 +952,7 @@ inserted</td>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/app.lua#L2237">line 2237 of Lua/app.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/app.lua#L2234">line 2234 of Lua/app.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -1028,13 +1028,13 @@ TODO: Integrate other directory initialisations into this function<br/><br/>
  <div class="method">
  <h5><a name="_0_1_app_1is_update_check_available">function App:isUpdateCheckAvailable()</a></h5>
  <p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/app.lua#L2233">line 2233 of Lua/app.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/app.lua#L2230">line 2230 of Lua/app.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_app_1is_update_check_disabled_by_config">function App:isUpdateCheckDisabledByConfig()</a></h5>
  <p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/app.lua#L2229">line 2229 of Lua/app.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/app.lua#L2226">line 2226 of Lua/app.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -1054,7 +1054,7 @@ TODO: Integrate other directory initialisations into this function<br/><br/>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/app.lua#L1912">line 1912 of Lua/app.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/app.lua#L1909">line 1909 of Lua/app.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -1165,11 +1165,11 @@ return (boolean) The outcome of the pcall</td>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/app.lua#L1723">line 1723 of Lua/app.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/app.lua#L1720">line 1720 of Lua/app.lua</a>.
  </p>
  </div>
  <div class="method">
- <h5><a name="_0_1_app_1load_main_menu">function App:loadMainMenu(<span class="p">message</span>)</a></h5>
+ <h5><a name="_0_1_app_1load_main_menu">function App:loadMainMenu(<span class="p">message?</span>)</a></h5>
  <p>
  Initialise CorsixTH's main menu screen including relevant windows<br/><br/>
  <strong>Parameters:</strong>
@@ -1180,7 +1180,7 @@ return (boolean) The outcome of the pcall</td>
  <th>Description</th>
  </tr>
  <tr>
- <td class="n">message</td>
+ <td class="n">message?</td>
  <td class="t">string</td>
  <td class="d">Something to display to the user</td>
  </tr>
@@ -1193,7 +1193,7 @@ return (boolean) The outcome of the pcall</td>
  <h5><a name="_0_1_app_1map_edit">function App:mapEdit()</a></h5>
  <p>
  Begin the map editor<br/><br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/app.lua#L2029">line 2029 of Lua/app.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/app.lua#L2026">line 2026 of Lua/app.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -1628,20 +1628,20 @@ Call the UI to report the new window mode<br/><br/>
  <h5><a name="_0_1_app_1prepare_video_update">function App:prepareVideoUpdate()</a></h5>
  <p>
  Free up / stop any resources relying on the current video object<br/><br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/app.lua#L2215">line 2215 of Lua/app.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/app.lua#L2212">line 2212 of Lua/app.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_app_1quick_load">function App:quickLoad()</a></h5>
  <p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/app.lua#L1920">line 1920 of Lua/app.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/app.lua#L1917">line 1917 of Lua/app.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_app_1quick_save">function App:quickSave()</a></h5>
  <p>
  Omit the usual file extension so this file cannot be seen from the normal load and save screen and cannot be overwritten<br/><br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/app.lua#L1906">line 1906 of Lua/app.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/app.lua#L1903">line 1903 of Lua/app.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -1731,8 +1731,8 @@ A correct campaign definition contains "name", "description", "levels", and "win
  </tr>
  <tr>
  <td class="n">filename</td>
- <td class="t">string?</td>
- <td class="d">If specified, the file to load. If 'nil', the dir' parameter is the filename in the "Data" directory.</td>
+ <td class="t">string</td>
+ <td class="d">The file to load.</td>
  </tr>
  </table>
  </p><p>
@@ -1810,13 +1810,13 @@ Values in the returned table: "path", "level_file", "name", "map_file", "briefin
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/app.lua#L1694">line 1694 of Lua/app.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/app.lua#L1691">line 1691 of Lua/app.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_app_1reset">function App:reset()</a></h5>
  <p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/app.lua#L2047">line 2047 of Lua/app.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/app.lua#L2044">line 2044 of Lua/app.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -1844,7 +1844,7 @@ Values in the returned table: "path", "level_file", "name", "map_file", "briefin
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/app.lua#L1999">line 1999 of Lua/app.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/app.lua#L1996">line 1996 of Lua/app.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -1864,7 +1864,7 @@ Values in the returned table: "path", "level_file", "name", "map_file", "briefin
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/app.lua#L1902">line 1902 of Lua/app.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/app.lua#L1899">line 1899 of Lua/app.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -1967,7 +1967,7 @@ Values in the returned table: "path", "level_file", "name", "map_file", "briefin
  </p>
  </div>
  <div class="method">
- <h5><a name="_0_1_app_1write_to_file_or_tmp">function App:writeToFileOrTmp(<span class="p">file</span>, <span class="p">mode</span>)</a></h5>
+ <h5><a name="_0_1_app_1write_to_file_or_tmp">function App:writeToFileOrTmp(<span class="p">file</span>, <span class="p">mode?</span>)</a></h5>
  <p>
  Tries to open the given file or a file in OS's temp dir.
 Returns the file handler, and true if it was written to the intended file.<br/><br/>
@@ -1984,7 +1984,7 @@ Returns the file handler, and true if it was written to the intended file.<br/><
  <td class="d">The full path of the intended file</td>
  </tr>
  <tr>
- <td class="n">mode</td>
+ <td class="n">mode?</td>
  <td class="t">string</td>
  <td class="d">The mode in which the file is opened, defaults to write</td>
  </tr>
