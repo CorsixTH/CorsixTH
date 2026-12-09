@@ -25,15 +25,20 @@ SOFTWARE.
 #include "config.h"
 
 #include <SDL3/SDL.h>
+#ifdef WITH_FREETYPE
 #include <ft2build.h>  // IWYU pragma: keep
 // IWYU pragma: no_include "freetype/config/ftheader.h"
+#endif
 
 #include <climits>
+#include <string>
 
 #include "th_gfx_sdl.h"
+#ifdef WITH_FREETYPE
 #include FT_FREETYPE_H
 #include FT_IMAGE_H
 #include FT_TYPES_H
+#endif
 
 enum class text_alignment {
   left = 0,
@@ -195,6 +200,11 @@ class bitmap_font final : public font {
     THRawBitmap class, but with an alpha channel, and a single colour rather
     than a palette).
 */
+#ifdef WITH_FREETYPE
+
+//! A font rendered from a TrueType/OpenType font file with FreeType, and
+//! shaped with HarfBuzz. Only available when built with FreeType and
+//! HarfBuzz (WITH_FREETYPE).
 class freetype_font final : public font {
  public:
   freetype_font();
@@ -251,6 +261,30 @@ class freetype_font final : public font {
   void set_font_color(argb_colour color);
 
   void set_shadow_options(const font_shadow_options& options);
+
+  //! Set the language of the text drawn with this font.
+  /*!
+      The language is a BCP-47 language tag (e.g. "zh-Hans"), used for
+      selecting locale glyph variants (the OpenType locl feature) when
+      shaping. Changing it clears the text cache.
+      @param sLanguage The language tag, or an empty string (or nullptr)
+          for no specific language.
+  */
+  void set_language(const char* sLanguage);
+
+  //! Get the FreeType face of the font.
+  FT_Face face() const { return font_face; }
+
+  //! Get the language of the text drawn with this font.
+  const std::string& get_language() const { return language; }
+
+  //! Query if 1-bit monochrome or 8-bit grayscale rendering should be used.
+  /*!
+      @return true if 1-bit monochrome rendering should be used, false if
+          8-bit grayscale rendering should be used (though in the latter
+          case, 1-bit rendering might still get used).
+  */
+  bool is_monochrome() const;
 
   text_layout get_text_dimensions(const char* sMessage, size_t iMessageLength,
                                   int iMaxWidth = INT_MAX) const override;
@@ -315,19 +349,12 @@ class freetype_font final : public font {
   static constexpr int cache_size_log2{10};
   FT_Face font_face{nullptr};
   argb_colour font_color{0};
+  std::string language;
   font_shadow_options shadow_opts{};
   bool is_done_freetype_init{false};
   mutable cached_text cache[1 << cache_size_log2]{};
 
-  // The following five methods are implemented by the rendering engine.
-
-  //! Query if 1-bit monochrome or 8-bit grayscale rendering should be used.
-  /*!
-      @return true if 1-bit monochrome rendering should be used, false if
-          8-bit grayscale rendering should be used (though in the latter
-          case, 1-bit rendering might still get used).
-  */
-  bool is_monochrome() const;
+  // The following four methods are implemented by the rendering engine.
 
   //! Convert a cache canvas containing rendered text into a texture.
   /*!
@@ -366,5 +393,7 @@ class freetype_font final : public font {
   void draw_texture(render_target* pCanvas, cached_text* pCacheEntry, float iX,
                     float iY) const;
 };
+
+#endif  // WITH_FREETYPE
 
 #endif  // CORSIX_TH_TH_GFX_FONT_H_

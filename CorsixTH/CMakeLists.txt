@@ -106,6 +106,68 @@ if(NOT ATOMIC_BUILTIN)
   target_link_libraries(CorsixTH_lib PRIVATE atomic)
 endif()
 
+# FreeType and HarfBuzz are required for TTF (unicode) font support; if
+# either is missing, the game is built with bitmap fonts only. ICU adds
+# proper line breaking (bidi, UAX #14, dictionaries) on top of the TTF
+# fonts; without it, line breaking falls back to whitespace-only (see
+# th_gfx_layout.cpp). Both options are AUTO by default: the feature is
+# enabled when the libraries are found, and disabled with a notice
+# otherwise. ON requires the libraries and fails the build if they are
+# missing; OFF disables the feature without looking for the libraries.
+# These variables must be set before add_subdirectory(Src) below, which
+# configures config.h and the source file list.
+set(WITH_FREETYPE "AUTO" CACHE STRING "TTF font support (FreeType+HarfBuzz): ON, OFF or AUTO (detect)")
+set_property(CACHE WITH_FREETYPE PROPERTY STRINGS ON OFF AUTO)
+set(WITH_ICU_LAYOUTER "AUTO" CACHE STRING "ICU line breaking for TTF fonts: ON, OFF or AUTO (detect); requires WITH_FREETYPE")
+set_property(CACHE WITH_ICU_LAYOUTER PROPERTY STRINGS ON OFF AUTO)
+string(TOUPPER "${WITH_FREETYPE}" WITH_FREETYPE_MODE)
+string(TOUPPER "${WITH_ICU_LAYOUTER}" WITH_ICU_LAYOUTER_MODE)
+
+set(USE_FREETYPE OFF)
+set(USE_ICU_LAYOUTER OFF)
+if(NOT WITH_FREETYPE_MODE STREQUAL "OFF")
+  find_package(Freetype)
+  find_package(PkgConfig)
+  if(PkgConfig_FOUND)
+    pkg_check_modules(HARFBUZZ IMPORTED_TARGET harfbuzz)
+  endif()
+  if(FREETYPE_FOUND AND HARFBUZZ_FOUND)
+    if(VCPKG_TARGET_TRIPLET)
+      target_link_libraries(CorsixTH_lib PUBLIC Freetype::Freetype)
+    else()
+      target_link_libraries(CorsixTH_lib PUBLIC ${FREETYPE_LIBRARIES})
+      include_directories(${FREETYPE_INCLUDE_DIRS})
+    endif()
+    target_link_libraries(CorsixTH_lib PUBLIC PkgConfig::HARFBUZZ)
+    set(USE_FREETYPE ON)
+    message("  FreeType + HarfBuzz found (TTF font support enabled)")
+  elseif(WITH_FREETYPE_MODE STREQUAL "ON")
+    message(FATAL_ERROR "Error: WITH_FREETYPE=ON requires FreeType and HarfBuzz, which were not found")
+  else()
+    message("  FreeType and/or HarfBuzz not found; TTF font support disabled, bitmap fonts only")
+  endif()
+else()
+  message("  TTF font support disabled (WITH_FREETYPE=OFF), bitmap fonts only")
+endif()
+if(USE_FREETYPE)
+  if(NOT WITH_ICU_LAYOUTER_MODE STREQUAL "OFF")
+    find_package(ICU COMPONENTS i18n uc)
+    if(ICU_FOUND AND ICU_I18N_FOUND)
+      target_link_libraries(CorsixTH_lib PUBLIC ICU::i18n ICU::uc)
+      set(USE_ICU_LAYOUTER ON)
+      message("  ICU found")
+    elseif(WITH_ICU_LAYOUTER_MODE STREQUAL "ON")
+      message(FATAL_ERROR "Error: WITH_ICU_LAYOUTER=ON requires ICU, which was not found")
+    else()
+      message("  ICU not found; line breaking falls back to whitespace only")
+    endif()
+  else()
+    message("  ICU line breaking disabled (WITH_ICU_LAYOUTER=OFF); whitespace-only line breaking")
+  endif()
+elseif(WITH_ICU_LAYOUTER_MODE STREQUAL "ON")
+  message(FATAL_ERROR "Error: WITH_ICU_LAYOUTER=ON requires WITH_FREETYPE (ICU line breaking is part of the TTF font support)")
+endif()
+
 # Generate source files list
 # Note: Done after generating targets
 add_subdirectory(${PROJECT_SOURCE_DIR}/Src)
@@ -241,21 +303,6 @@ if(CORSIX_TH_USE_FFMPEG)
     message("  FFmpeg found")
   else()
     message(FATAL_ERROR "Error: FFmpeg library not found, even though it was selected to be included")
-  endif()
-endif()
-
-# Find Freetype2
-if(VCPKG_TARGET_TRIPLET)
-  find_package(Freetype REQUIRED)
-  target_link_libraries(CorsixTH_lib PUBLIC Freetype::Freetype)
-else()
-  find_package(Freetype REQUIRED)
-  if(FREETYPE_FOUND)
-    target_link_libraries(CorsixTH_lib PUBLIC ${FREETYPE_LIBRARIES})
-    include_directories(${FREETYPE_INCLUDE_DIRS})
-    message("  FreeType2 found")
-  else()
-    message(FATAL_ERROR "Error: FreeType2 library not found, it is required to build")
   endif()
 endif()
 
