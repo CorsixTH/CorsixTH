@@ -46,9 +46,7 @@ end
 ---@param ui UI
 ---@param world World
 function UIAnnualReport:UIAnnualReport(ui, world)
-
   self:UIFullscreen(ui)
-
   self.ui = ui
   local gfx   = ui.app.gfx
   self.won_amount = 0
@@ -57,7 +55,6 @@ function UIAnnualReport:UIAnnualReport(ui, world)
 
   if not pcall(function()
     local palette = gfx:getPalette("Award02V.pal")
-
     -- Right now the statistics are first
     --self.background = gfx:loadRaw("Fame01V", 640, 480)
     self.award_background = gfx:loadRaw("Award01V", 640, 480)
@@ -76,6 +73,7 @@ function UIAnnualReport:UIAnnualReport(ui, world)
     self:close()
     return
   end
+
   ------------------------ The current state the dialog is in.  ---------------------------
   -- Possible values are 1, 2 and 3 = fame, statistics and awards pages respectively
   -- TODO: The dialog has some preparations for the fame screen, but as long as there are no
@@ -139,32 +137,32 @@ function UIAnnualReport:UIAnnualReport(ui, world)
 
   -- Get and sort values used on the statistics screen.
   -- The six categories. The extra tables are used to be able to sort the values.
-    self.money_sort = {}
-    self.visitors_sort = {}
-    self.salary_sort = {}
-    self.deaths_sort = {}
-    self.cures_sort = {}
-    self.value_sort = {}
+  self.money_sort = {}
+  self.visitors_sort = {}
+  self.salary_sort = {}
+  self.deaths_sort = {}
+  self.cures_sort = {}
+  self.value_sort = {}
 
-    -- TODO: Right now there are no real competitors, they all have initial values.
-    for i, hospital in ipairs(world.hospitals) do
-      self.money_sort[i] = {value = math.floor(hospital.balance - hospital.loan), hosp_index = i}
-      self.visitors_sort[i] = {value = hospital.num_visitors, hosp_index = i}
-      self.deaths_sort[i] = {value = hospital.num_deaths, hosp_index = i}
-      self.cures_sort[i] = {value = hospital.num_cured, hosp_index = i}
-      self.value_sort[i] = {value = math.floor(hospital.value), hosp_index = i}
-      self.salary_sort[i] = {value = math.floor(hospital.player_salary), hosp_index = i}
-    end
+  -- TODO: Right now there are no real competitors, they all have initial values.
+  for i, hospital in ipairs(world.hospitals) do
+    self.money_sort[i] = {value = math.floor(hospital.balance - hospital.loan), hosp_index = i}
+    self.visitors_sort[i] = {value = hospital.num_visitors, hosp_index = i}
+    self.deaths_sort[i] = {value = hospital.num_deaths, hosp_index = i}
+    self.cures_sort[i] = {value = hospital.num_cured, hosp_index = i}
+    self.value_sort[i] = {value = math.floor(hospital.value), hosp_index = i}
+    self.salary_sort[i] = {value = math.floor(hospital.player_salary), hosp_index = i}
+  end
 
-    -- sort putting local player hospital first when values the same
-    local desc_order = function(a,b) return a.value > b.value or (a.value == b.value and a.hosp_index < b.hosp_index) end
-    local asc_order = function(a,b) return a.value < b.value or (a.value == b.value and a.hosp_index < b.hosp_index) end
-    table.sort(self.money_sort, desc_order)
-    table.sort(self.visitors_sort, desc_order)
-    table.sort(self.deaths_sort, asc_order)
-    table.sort(self.cures_sort, desc_order)
-    table.sort(self.value_sort, desc_order)
-    table.sort(self.salary_sort, desc_order)
+  -- sort putting local player hospital first when values the same
+  local desc_order = function(a,b) return a.value > b.value or (a.value == b.value and a.hosp_index < b.hosp_index) end
+  local asc_order = function(a,b) return a.value < b.value or (a.value == b.value and a.hosp_index < b.hosp_index) end
+  table.sort(self.money_sort, desc_order)
+  table.sort(self.visitors_sort, desc_order)
+  table.sort(self.deaths_sort, asc_order)
+  table.sort(self.cures_sort, desc_order)
+  table.sort(self.value_sort, desc_order)
+  table.sort(self.salary_sort, desc_order)
 
   TheApp.video:setBlueFilterActive(false)
 end
@@ -184,122 +182,168 @@ function UIAnnualReport:checkTrophiesAndAwards(world)
   local anybody_cured = hosp.num_cured_ty > 1
 
   -- Check CuresAward so that we know the new config settings are available
-  if prices and prices.TrophyMayorBonus then
-    self.won_amount = 0
-    self.rep_amount = 0
-    self.award_won_amount = 0
+  if not (prices and prices.TrophyMayorBonus) then return end
 
+  local extra_awards = self.ui.app.config.enable_extra_awards
+  self.won_amount = 0
+  self.rep_amount = 0
+  self.award_won_amount = 0
 
-    -- The trophies and certificated awards/penalties available at this time --
+  -- The trophies and certificated awards/penalties available at this time --
 
+  -------------------------------- Trophies ---------------------------------
+  -- Coke sales
+  if hosp.sodas_sold > prices.CansofCoke then
+    -- Bonus
+    self:addTrophy(_S.trophy_room.sold_drinks.trophies[math.random(1, 3)], "money", prices.CansofCokeBonus)
+    self.won_amount = self.won_amount + prices.CansofCokeBonus
+  end
+  -- Impressive VIP visits
+  if anybody_cured and hosp.num_vips_ty > 0 and hosp.pleased_vips_ty == hosp.num_vips_ty then
+    -- Bonus
+    local win_value = (prices.TrophyMayorBonus * hosp.pleased_vips_ty) + math.random(1, 5)
+    self:addTrophy(_S.trophy_room.happy_vips.trophies[math.random(1, 3)], "reputation", win_value)
+    self.rep_amount = self.rep_amount + win_value
+  end
+  -- Impressive Reputation in the year (above a threshold throughout the year)
+  if anybody_cured and hosp.has_impressive_reputation then
+    -- Bonus
+    self:addTrophy(_S.trophy_room.consistant_rep.trophies[math.random(1, 2)], "money", prices.TrophyReputationBonus)
+    self.won_amount = self.won_amount + prices.TrophyReputationBonus
+  end
+  -- Everyone treated successfully, no deaths, or around a 100% Cure rate in the year
+  if anybody_cured and hosp.num_deaths_this_year == 0 and hosp.not_cured_ty == 0 then
+    -- Bonus
+    self:addTrophy(_S.trophy_room.all_cured.trophies[math.random(1, 2)], "money", prices.TrophyAllCuredBonus)
+    self.won_amount = self.won_amount + prices.TrophyAllCuredBonus
+  elseif anybody_cured and hosp.num_deaths_this_year == 0 then
+    -- Bonus
+    self:addTrophy(_S.trophy_room.no_deaths.trophies[math.random(1, 3)], "money", prices.TrophyDeathBonus)
+    self.won_amount = self.won_amount + prices.TrophyDeathBonus
+  elseif anybody_cured and hosp.num_cured_ty > (hosp.not_cured_ty * 0.9) then
+    -- Bonus
+    self:addTrophy(_S.trophy_room.many_cured.trophies[math.random(1, 3)], "money", prices.TrophyCuresBonus)
+    self.won_amount = self.won_amount + prices.TrophyCuresBonus
+  end
 
-    -------------------------------- Trophies ---------------------------------
-
-
-    -- Coke sales
-    if hosp.sodas_sold > prices.CansofCoke then
-      -- Bonus
-      self:addTrophy(_S.trophy_room.sold_drinks.trophies[math.random(1, 3)], "money", prices.CansofCokeBonus)
-      self.won_amount = self.won_amount + prices.CansofCokeBonus
+  -- Staff happiness
+  local sh_score = 0
+  if extra_awards then
+    local sh_count, sh_total = 0, 0
+    for _, month in pairs(hosp.staff_happiness) do
+      if month > 0 then
+         sh_count = sh_count + 1
+         sh_total = sh_total + month
+      end
     end
-    -- Impressive VIP visits
-    if anybody_cured and hosp.num_vips_ty > 0 and hosp.pleased_vips_ty == hosp.num_vips_ty then
-      -- Bonus
-      local win_value = (prices.TrophyMayorBonus * hosp.pleased_vips_ty) + math.random(1, 5)
-      self:addTrophy(_S.trophy_room.happy_vips.trophies[math.random(1, 3)], "reputation", win_value)
-      self.rep_amount = self.rep_amount + win_value
+    if sh_count > 0 then sh_score = sh_total / sh_count * 100
+      if sh_score > prices.TrophyStaffHappiness then
+        self:addTrophy(_S.trophy_room.happy_staff.trophies[math.random(1, 3)], "money", prices.TrophyStaffHappinessBonus)
+        self.won_amount = self.won_amount + prices.TrophyStaffHappinessBonus
+      end
     end
-    -- Impressive Reputation in the year (above a threshold throughout the year)
-    if anybody_cured and hosp.has_impressive_reputation then
-      -- Bonus
-      self:addTrophy(_S.trophy_room.consistant_rep.trophies[math.random(1, 2)], "money", prices.TrophyReputationBonus)
-      self.won_amount = self.won_amount + prices.TrophyReputationBonus
+  end
+
+  -------------------- Certificate Awards or Penalties ---------------------
+  -- Reputation
+  if anybody_cured and hosp.reputation > prices.ReputationAward then
+    -- Bonus
+    self:addAward(_S.trophy_room.high_rep.awards[math.random(1, 2)], "money", prices.AwardReputationBonus)
+    self.award_won_amount = self.award_won_amount + prices.AwardReputationBonus
+  elseif hosp.reputation < prices.ReputationPoor then
+    -- Penalty
+    self:addAward(_S.trophy_room.high_rep.penalty[math.random(1, 2)], "money", prices.AwardReputationPenalty)
+    self.award_won_amount = self.award_won_amount + prices.AwardReputationPenalty
+  end
+
+  -- Hospital Value
+  if anybody_cured and hosp.value > prices.HospValueAward then
+    -- Bonus
+    local win_value = prices.HospValueBonus * math.random(1, 15)
+    self:addAward(_S.trophy_room.hosp_value.awards[1], "reputation", win_value)
+    self.rep_amount = self.rep_amount + win_value
+  elseif hosp.value < prices.HospValuePoor then
+    -- Penalty
+    local lose_value = prices.HospValuePenalty * math.random(1, 15)
+    self:addAward(_S.trophy_room.hosp_value.penalty[1], "reputation", lose_value)
+    self.rep_amount = self.rep_amount + lose_value
+  end
+
+  -- Should these next few be linked so that you can only get one or should you get more than one if you met the targets?
+
+  -- Cures
+  if anybody_cured and hosp.num_cured_ty > prices.CuresAward then
+    -- Bonus
+    self:addAward(_S.trophy_room.many_cured.awards[math.random(1, 2)], "money", prices.CuresBonus)
+    self.award_won_amount = self.award_won_amount + prices.CuresBonus
+  elseif hosp.num_cured_ty < prices.CuresPoor then
+    -- Penalty
+    self:addAward(_S.trophy_room.many_cured.penalty[math.random(1, 2)], "money", prices.CuresPenalty)
+    self.award_won_amount = self.award_won_amount + prices.CuresPenalty
+  end
+
+  -- Deaths
+  if anybody_cured and hosp.num_deaths_this_year == 0 and hosp.not_cured_ty == 0 then
+    -- Bonus
+    self:addAward(_S.trophy_room.no_deaths.awards[1], "money", prices.AllCuresBonus)
+    self.award_won_amount = self.award_won_amount + prices.AllCuresBonus
+  elseif anybody_cured and hosp.num_deaths_this_year < prices.DeathsAward then
+    -- Bonus
+    self:addAward(_S.trophy_room.no_deaths.awards[math.random(1, 2)], "money", prices.DeathsBonus)
+    self.award_won_amount = self.award_won_amount + prices.DeathsBonus
+  elseif hosp.num_deaths_this_year > prices.DeathsPoor then
+    -- Penalty
+    self:addAward(_S.trophy_room.no_deaths.penalty[math.random(1, 2)], "money", prices.DeathsPenalty)
+    self.award_won_amount = self.award_won_amount + prices.DeathsPenalty
+  end
+
+  -- Cures v Deaths
+  -- This value is not really a ratio since the level files cannot contain decimal values.
+  local cure_ratio = 100
+  if hosp.num_deaths_this_year > 0 then
+    cure_ratio = hosp.num_cured_ty / hosp.num_deaths_this_year
+  end
+  if anybody_cured and cure_ratio > prices.CuresVDeathsAward then
+    -- Bonus
+    self:addAward(_S.trophy_room.curesvdeaths.awards[1], "money", prices.CuresVDeathsBonus)
+    self.award_won_amount = self.award_won_amount + prices.CuresVDeathsBonus
+  elseif cure_ratio <= prices.CuresVDeathsPoor then
+    -- Penalty
+    self:addAward(_S.trophy_room.curesvdeaths.penalty[1], "money", prices.CuresVDeathsPenalty)
+    self.award_won_amount = self.award_won_amount + prices.CuresVDeathsPenalty
+  end
+
+  -- Happiness
+  if extra_awards then
+    -- Staff happiness
+    if sh_score > 0 then
+      if sh_score > prices.StaffHappinessAward then
+        self:addTrophy(_S.trophy_room.happy_staff.awards[math.random(1, 2)], "money", prices.AwardStaffHappinessBonus)
+        self.won_amount = self.won_amount + prices.AwardStaffHappinessBonus
+      elseif sh_score < prices.StaffHappinessPoor then
+        self:addTrophy(_S.trophy_room.happy_staff.penalty[1], "money", prices.AwardStaffHappinessPenalty)
+        self.won_amount = self.won_amount + prices.AwardStaffHappinessPenalty
+      end
     end
-    -- Everyone treated successfully, no deaths, or around a 100% Cure rate in the year
-    if anybody_cured and hosp.num_deaths_this_year == 0 and hosp.not_cured_ty == 0 then
-      -- Bonus
-      self:addTrophy(_S.trophy_room.all_cured.trophies[math.random(1, 2)], "money", prices.TrophyAllCuredBonus)
-      self.won_amount = self.won_amount + prices.TrophyAllCuredBonus
-    elseif anybody_cured and hosp.num_deaths_this_year == 0 then
-      -- Bonus
-      self:addTrophy(_S.trophy_room.no_deaths.trophies[math.random(1, 3)], "money", prices.TrophyDeathBonus)
-      self.won_amount = self.won_amount + prices.TrophyDeathBonus
-    elseif anybody_cured and hosp.num_cured_ty > (hosp.not_cured_ty * 0.9) then
-      -- Bonus
-      self:addTrophy(_S.trophy_room.many_cured.trophies[math.random(1, 3)], "money", prices.TrophyCuresBonus)
-      self.won_amount = self.won_amount + prices.TrophyCuresBonus
+    -- Patient happiness is measured on despawn, on death, and all current patients
+    local ph_count, ph_total = 0, 0
+    for _, measure in pairs(hosp.patient_happiness) do
+      ph_count = ph_count + 1
+      ph_total = ph_total + measure
     end
-
-
-    -------------------- Certificate Awards or Penalties ---------------------
-
-
-    -- Reputation
-    if anybody_cured and hosp.reputation > prices.ReputationAward then
-      -- Bonus
-      self:addAward(_S.trophy_room.high_rep.awards[math.random(1, 2)], "money", prices.AwardReputationBonus)
-      self.award_won_amount = self.award_won_amount + prices.AwardReputationBonus
-    elseif hosp.reputation < prices.ReputationPoor then
-      -- Penalty
-      self:addAward(_S.trophy_room.high_rep.penalty[math.random(1, 2)], "money", prices.AwardReputationPenalty)
-      self.award_won_amount = self.award_won_amount + prices.AwardReputationPenalty
+    for _, p in pairs(hosp.patients) do
+      ph_count = ph_count + 1
+      ph_total = ph_total + p:getAttribute("happiness")
     end
-
-    -- Hospital Value
-    if anybody_cured and hosp.value > prices.HospValueAward then
-      -- Bonus
-      local win_value = prices.HospValueBonus * math.random(1, 15)
-      self:addAward(_S.trophy_room.hosp_value.awards[1], "reputation", win_value)
-      self.rep_amount = self.rep_amount + win_value
-    elseif hosp.value < prices.HospValuePoor then
-      -- Penalty
-      local lose_value = prices.HospValuePenalty * math.random(1, 15)
-      self:addAward(_S.trophy_room.hosp_value.penalty[1], "reputation", lose_value)
-      self.rep_amount = self.rep_amount + lose_value
-    end
-
-    -- Should these next few be linked so that you can only get one or should you get more than one if you met the targets?
-
-    -- Cures
-    if anybody_cured and hosp.num_cured_ty > prices.CuresAward then
-      -- Bonus
-      self:addAward(_S.trophy_room.many_cured.awards[math.random(1, 2)], "money", prices.CuresBonus)
-      self.award_won_amount = self.award_won_amount + prices.CuresBonus
-    elseif hosp.num_cured_ty < prices.CuresPoor then
-      -- Penalty
-      self:addAward(_S.trophy_room.many_cured.penalty[math.random(1, 2)], "money", prices.CuresPenalty)
-      self.award_won_amount = self.award_won_amount + prices.CuresPenalty
-    end
-
-    -- Deaths
-    if anybody_cured and hosp.num_deaths_this_year == 0 and hosp.not_cured_ty == 0 then
-      -- Bonus
-      self:addAward(_S.trophy_room.no_deaths.awards[1], "money", prices.AllCuresBonus)
-      self.award_won_amount = self.award_won_amount + prices.AllCuresBonus
-    elseif anybody_cured and hosp.num_deaths_this_year < prices.DeathsAward then
-      -- Bonus
-      self:addAward(_S.trophy_room.no_deaths.awards[math.random(1, 2)], "money", prices.DeathsBonus)
-      self.award_won_amount = self.award_won_amount + prices.DeathsBonus
-    elseif hosp.num_deaths_this_year > prices.DeathsPoor then
-      -- Penalty
-      self:addAward(_S.trophy_room.no_deaths.penalty[math.random(1, 2)], "money", prices.DeathsPenalty)
-      self.award_won_amount = self.award_won_amount + prices.DeathsPenalty
-    end
-
-    -- Cures V Deaths
-    -- This value is not really a ratio since the level files cannot contain decimal values.
-    local cure_ratio = 100
-    if hosp.num_deaths_this_year > 0 then
-      cure_ratio = hosp.num_cured_ty / hosp.num_deaths_this_year
-    end
-    if anybody_cured and cure_ratio > prices.CuresVDeathsAward then
-      -- Bonus
-      self:addAward(_S.trophy_room.curesvdeaths.awards[1], "money", prices.CuresVDeathsBonus)
-      self.award_won_amount = self.award_won_amount + prices.CuresVDeathsBonus
-    elseif cure_ratio <= prices.CuresVDeathsPoor then
-      -- Penalty
-      self:addAward(_S.trophy_room.curesvdeaths.penalty[1], "money", prices.CuresVDeathsPenalty)
-      self.award_won_amount = self.award_won_amount + prices.CuresVDeathsPenalty
+    if ph_count > 0 then
+      local ph_score = ph_total / ph_count * 100
+      if ph_score > prices.PeepHappinessAward then
+        self:addTrophy(_S.trophy_room.happy_patients.awards[math.random(1, 2)], "money", prices.PeepHappinessBonus)
+        self.won_amount = self.won_amount + prices.PeepHappinessBonus
+      elseif ph_score < prices.PeepHappinessPoor then
+        self:addTrophy(_S.trophy_room.happy_patients.penalty[math.random(1, 2)], "money", prices.PeepHappinessPenalty)
+        self.won_amount = self.won_amount + prices.PeepHappinessPenalty
+      end
     end
   end
 end

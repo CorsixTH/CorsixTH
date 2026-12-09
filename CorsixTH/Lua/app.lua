@@ -32,8 +32,8 @@ local SDL = require("sdl")
 -- and add compatibility code in afterLoad functions
 -- Recommended: Also replace/Update the summary comment
 
--- Use level config values for staff room rest
-local SAVEGAME_VERSION = 273
+-- Add awards and trophies for staff and patient happiness
+local SAVEGAME_VERSION = 274
 
 --- Controls the main CorsixTH application
 class "App"

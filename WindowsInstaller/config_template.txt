@@ -277,6 +277,13 @@ enable_announcer_subtitles = false
 enable_insurance_blue_banknote = true
 
 -------------------------------------------------------------------------------
+-- By default, awards and trophies listed in an original Theme Hospital level
+-- file are available in CorsixTH (in progress). If you would like to only play
+-- with the awards available in Theme Hospital, change this option to false.
+--
+enable_extra_awards = true
+
+-------------------------------------------------------------------------------
 -- By default, the game autosaves every in-game month. If you would like to
 -- autosave more often, every week or every day, change this setting to 2 or 3.
 -- Please note that a typical save can take up to 1 megabyte or even more.
