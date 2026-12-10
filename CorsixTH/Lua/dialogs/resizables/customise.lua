@@ -66,6 +66,8 @@ function UICustomise:UICustomise(ui, mode)
     { name = "machine_menu_button" },
     -- Draw money paid by insurance in blue rather than green
     { name = "enable_insurance_blue_banknote" },
+    -- Allow extra awards and trophies
+    { name = "enable_extra_awards" },
   }
 
   self:buildDialog()

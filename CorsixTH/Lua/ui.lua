@@ -1110,6 +1110,9 @@ function UI:onMouseMove(x, y, dx, dy)
     return false
   end
 
+  local scrw, scrh = self.app.video:getRenderSize()
+  WM.showCursor(x < 0 or y < 0 or x > scrw or y > scrh or self.cursor and self.cursor.use)
+
   local repaint = UpdateCursorPosition(self.app.video, x, y)
 
   self.cursor_x = x
@@ -1374,3 +1377,5 @@ function UI:stopVideo() end
 --- Stub for compatibility with 0.65 savegames and below.
 function UI:toggleFullscreen() end
 ----- END Save game compatibility -----
+
+return UI

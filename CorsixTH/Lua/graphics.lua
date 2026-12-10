@@ -283,6 +283,9 @@ function Graphics:loadCursor(sheet, index, hot_x, hot_y)
   return cursor
 end
 
+--- Convert palette data to an equivalent greyscale palette.
+---@param pal string The palette data as a string of bytes
+---@return string # A palette as a string of bytes
 local function makeGreyscaleGhost(pal)
   local remap = {}
   local stride = #pal / 256
@@ -319,11 +322,14 @@ end
 
 --- Load a palette file
 --- @param dir (string) The directory of the palette relative to the HOSPITAL directory
---- @param name (string) The name of the palette file
---- @param transparent_255 (boolean) Whether the 255th entry in the palette should be transparent
---- @return string, string # The palette and a string representing the palette converted to greyscale
+--- @param name (string?) The name of the palette file. Default MPalette.dat
+--- @param transparent_255 (boolean?) Whether the 255th entry in the palette should be transparent. Default false.
+--- @param pal8bit (boolean?) Whether to use 8-bit (rrggbbaa) palette values. Default false.
+--- @return THPalette, string # The palette and a string representing the palette converted to greyscale
 function Graphics:_loadPalette(dir, name, transparent_255, pal8bit)
   name = name or "MPalette.dat"
+  transparent_255 = transparent_255 or false
+  pal8bit = pal8bit or false
 
   if self.cache.palette[name] then
     local li = self.load_info[self.cache.palette[name]]
@@ -633,36 +639,16 @@ end
 
 --- Load a true type font
 ---
---- The `font_options` are:
---- * `x_sep` (integer) The horizontal separation of the font. Defaults to 0.
---- * `y_sep` (integer) The vertical separation of the font. Defaults to 0.
---- * `ttf_color` (table) The colour of the font in form .red, .green and .blue. If
----   nil, the colour will be detected from the sprite table.
---- * `force_bitmap` (boolean) Whether to force the font to be a bitmap font. If
----   nil, this will be set to true for Font05V if the language uses Arabic
----   numerals.
---- * `ttf_width` (integer) The nominal width of the font, in pixels. If nil, the
----   width will be detected from the sprite table.
---- * `ttf_height` (integer) The nominal height of the font, in pixels. If nil, the
----   height will be detected from the sprite table.
---- * `ttf_shadow` (table|boolean) table with fields offset_x, offset_y and color.
----   The color field has the same format as ttf_color. If this field is
----   present, the font will be drawn with a shadow of the specified colour and
----   offset. color is optional and defaults to opaque black. offset_x and
----   offset_y are optional and default to 1. If the field is omitted entirely,
----   no shadow is drawn. Alternately ttf_shadow can be set to true to draw a
----   shadow with default parameters, or false to disable any shadow.
---- * `apply_ui_scale` (boolean) Whether to apply the UI scale factor to the font
----   size.
 --- @param name (string) The name of the font from the language file. Always `unicode`.
---- @param sprite_table (userdata) The sprite table of the font this font is replacing. Used for default colour and metrics.
---- @param font_options (table) A table with font options.
---- @param y_sep (integer) **Deprecated**: use `font_options.y_sep` instead.
---- @param ttf_color (table) **Deprecated**: use `font_options.ttf_color` instead.
---- @param force_bitmap (boolean) **Deprecated**: use `font_options.force_bitmap` instead.
+--- @param sprite_table (THSpriteSheet) The sprite table of the font this font is replacing. Used for default colour and metrics.
+--- @param font_options? (THFontOptions) A table with font options.
+--- @param y_sep? (integer) **Deprecated**: use `font_options.y_sep` instead.
+--- @param ttf_color? (table) **Deprecated**: use `font_options.ttf_color` instead.
+--- @param force_bitmap? (boolean) **Deprecated**: use `font_options.force_bitmap` instead.
 function Graphics:loadLanguageFont(name, sprite_table, font_options, y_sep, ttf_color, force_bitmap)
   -- Afterload fix for saves before 232
   if font_options == nil or type(font_options) == "number" then
+    ---@type THFontOptions
     local fo = {
       x_sep = font_options,
       y_sep = y_sep,
@@ -688,30 +674,9 @@ end
 
 --- Load a true type font
 ---
---- The `font_options` are:
---- * `x_sep` (integer) The horizontal separation of the font. Defaults to 0.
---- * `y_sep` (integer) The vertical separation of the font. Defaults to 0.
---- * `ttf_color` (table) The colour of the font in form .red, .green and .blue. If
----   nil, the colour will be detected from the sprite table.
---- * `force_bitmap` (boolean) Whether to force the font to be a bitmap font. If
----   nil, this will be set to true for Font05V if the language uses Arabic
----   numerals.
---- * `ttf_width` (integer) The nominal width of the font, in pixels. If nil, the
----   width will be detected from the sprite table.
---- * `ttf_height` (integer) The nominal height of the font, in pixels. If nil, the
----   height will be detected from the sprite table.
---- * `ttf_shadow` (table|boolean) table with fields offset_x, offset_y and color.
----   The color field has the same format as ttf_color. If this field is
----   present, the font will be drawn with a shadow of the specified colour and
----   offset. color is optional and defaults to opaque black. offset_x and
----   offset_y are optional and default to 1. If the field is omitted entirely,
----   no shadow is drawn. Alternately ttf_shadow can be set to true to draw a
----   shadow with default parameters, or false to disable any shadow.
---- * `apply_ui_scale` (boolean) Whether to apply the UI scale factor to the font
----   size.
 --- @param name (string) The name of the font from the language file. Always 'unicode'.
---- @param sprite_table (userdata) The sprite table of the font this font is replacing. Used for default colour and metrics.
---- @param font_options (table) A table with font options.
+--- @param sprite_table (THSpriteSheet) The sprite table of the font this font is replacing. Used for default colour and metrics.
+--- @param font_options (THFontOptions) A table with font options.
 function Graphics:_loadTrueTypeFont(name, sprite_table, font_options)
   local cache_key = language_font_cache_key(name, font_options)
   local cache = self.cache.language_fonts[cache_key]
@@ -747,32 +712,11 @@ end
 --- This is the same as calling loadFont(Graphics:loadSpriteTable(dir, name, complex, palette), font_options)
 --- except that force_bitmap is set to true automatically for some sprite tables.
 ---
---- The `font_options` are:
---- * `x_sep` (integer) The horizontal separation of the font. Defaults to 0.
---- * `y_sep` (integer) The vertical separation of the font. Defaults to 0.
---- * `ttf_color` (table) The colour of the font in form .red, .green and .blue. If
----   nil, the colour will be detected from the sprite table.
---- * `force_bitmap` (boolean) Whether to force the font to be a bitmap font. If
----   nil, this will be set to true for Font05V if the language uses Arabic
----   numerals.
---- * `ttf_width` (integer) The nominal width of the font, in pixels. If nil, the
----   width will be detected from the sprite table.
---- * `ttf_height` (integer) The nominal height of the font, in pixels. If nil, the
----   height will be detected from the sprite table.
---- * `ttf_shadow` (table|boolean) table with fields offset_x, offset_y and color.
----   The color field has the same format as ttf_color. If this field is
----   present, the font will be drawn with a shadow of the specified colour and
----   offset. color is optional and defaults to opaque black. offset_x and
----   offset_y are optional and default to 1. If the field is omitted entirely,
----   no shadow is drawn. Alternately ttf_shadow can be set to true to draw a
----   shadow with default parameters, or false to disable any shadow.
---- * `apply_ui_scale` (boolean) Whether to apply the UI scale factor to the font
----   size.
 --- @param dir (string) The directory of the sprite table relative to the HOSPITAL directory.
 --- @param name (string) The name of the sprite table file without the .dat extension.
---- @param complex (boolean) Whether the sprite table is complex or not.
---- @param palette (string) The name of the palette file. If nil, the default palette will be used.
---- @param font_options (table) A table with font options:
+--- @param complex (boolean?) Whether the sprite table is complex or not.
+--- @param palette (THPalette?) The palette to use for the sprite table.
+--- @param font_options (THFontOptions?) A table with font options:
 function Graphics:loadFontAndSpriteTable(dir, name, complex, palette, font_options)
   local sprite_table = self:loadSpriteTable(dir, name, complex, palette)
 
@@ -785,30 +729,11 @@ function Graphics:loadFontAndSpriteTable(dir, name, complex, palette, font_optio
 end
 
 --- Load a font for the given sprite table.
----
---- The `font_options` are:
---- * `x_sep` (integer) The horizontal separation of the font. Defaults to 0.
---- * `y_sep` (integer) The vertical separation of the font. Defaults to 0.
---- * `ttf_color` (table) The colour of the font in form .red, .green and .blue. If
----   nil, the colour will be detected from the sprite table.
---- * `force_bitmap` (boolean) Whether to force the font to be a bitmap font. If
----   nil, this will be set to true for Font05V if the language uses Arabic
----   numerals.
---- * `ttf_width` (integer) The nominal width of the font, in pixels. If nil, the
----   width will be detected from the sprite table.
---- * `ttf_height` (integer) The nominal height of the font, in pixels. If nil, the
----   height will be detected from the sprite table.
---- * `ttf_shadow` (table|boolean) table with fields offset_x, offset_y and color.
----   The color field has the same format as ttf_color. If this field is
----   present, the font will be drawn with a shadow of the specified colour and
----   offset. color is optional and defaults to opaque black. offset_x and
----   offset_y are optional and default to 1. If the field is omitted entirely,
----   no shadow is drawn. Alternately ttf_shadow can be set to true to draw a
----   shadow with default parameters, or false to disable any shadow.
---- * `apply_ui_scale` (boolean) Whether to apply the UI scale factor to the font
----   size.
---- @param sprite_table (userdata) The sprite table of the font this font is replacing. Used for default colour and metrics.
---- @param font_options (table) A table with font options.
+---@param sprite_table (THSpriteSheet) The sprite table of the font this font is replacing. Used for default colour and metrics.
+---@param font_options (THFontOptions?) A table with font options.
+---@param y_sep (integer?) Deprecated: use `font_options.y_sep` instead.
+---@param ttf_color (THRgba?) Deprecated: use `font_options.ttf_color` instead.
+---@param force_bitmap (boolean?) Deprecated: use `font_options.force_bitmap` instead.
 function Graphics:loadFont(sprite_table, font_options, y_sep, ttf_color, force_bitmap)
 
   -- afterLoad fix. Saves before 215 would double the y_sep argument, but did not have ttf_col
@@ -818,6 +743,7 @@ function Graphics:loadFont(sprite_table, font_options, y_sep, ttf_color, force_b
 
   -- Afterload fix for saves before 232
   if font_options == nil or type(font_options) == "number" then
+    ---@type THFontOptions
     local fo = {
       x_sep = font_options,
       y_sep = y_sep,
@@ -908,7 +834,7 @@ function Graphics:loadAnimations(dir, prefix)
 end
 
 --- Build a copy of the main palette with green hues rotated to blue.
---- @return (string) # The shifted palette
+--- @return (THPalette) # The shifted palette
 function Graphics:_makeBluePaletteForFloatingBanknote()
   -- Only entries where green clearly leads the other channels are touched, so
   -- anything else - greys and the black background of the art in particular -
@@ -950,7 +876,7 @@ end
 --- a player can tell at a glance that the money will not be directly
 --- credited to the balance. Original banknote art; only its palette differs.
 --- @param insurance (boolean) Whether the payment went through insurance
---- @return (string) # The sprite sheet to draw the amount with
+--- @return (THSpriteSheet) # The sprite sheet to draw the amount with
 function Graphics:getFloatingBanknoteSpriteTable(insurance)
   if not insurance or not self.app.config.enable_insurance_blue_banknote then
     return self:loadSpriteTable("Data", "Money01V")
@@ -966,10 +892,12 @@ end
 --- Load a sprite table, optionally with a palette of its own.
 --- @param dir (string) The directory of the sheet relative to the HOSPITAL directory
 --- @param name (string) The name of the sheet file
---- @param complex (boolean) Whether the sheet needs the complex loading path
+--- @param complex (boolean?) Whether the sheet needs the complex loading path
 --- @param palette (THPalette?) Palette to draw the sheet with, or nil for the default
---- @return (string) # The loaded sprite sheet
+--- @return (THSpriteSheet) # The loaded sprite sheet
 function Graphics:loadSpriteTable(dir, name, complex, palette)
+  complex = complex or false
+
   -- A sheet with a custom palette is a distinct sheet from the same-named sheet
   -- drawn with the default one, so the cache is keyed by palette as well as by
   -- name. Without that, asking for the same art in two colours would hand back
@@ -980,6 +908,7 @@ function Graphics:loadSpriteTable(dir, name, complex, palette)
     return cached
   end
 
+  ---@param sheet THSpriteSheet
   local function sheet_reloader(sheet)
     sheet:setPalette(palette or self.cache.palette["MPalette.dat"])
     local data_tab, data_dat
@@ -1137,12 +1066,12 @@ function AnimationManager:setMarkerRaw(anim, fn, arg1, arg2, ...)
   local frame = self.anims:getFirstFrame(anim)
 
   --- Set marker position for frame
-  --- param x1y1 (boolean) Use values given by `x1` and `y1` only if true, otherwise use linear interpolation between `x1/y1` and `x2/y2`.
+  --- @param x1y1 (boolean) Use values given by `x1` and `y1` only if true, otherwise use linear interpolation between `x1/y1` and `x2/y2`.
   --- @param x1 (integer) Tile or pixel position.
   --- @param y1 (integer) Tile of pixels position.
   --- @param x2 (integer?) Optional pixel postion.
   --- @param y2 (integer?) Optional pixel postion.
-  --- @param n (number) Fraction between start and end frame of linear interpolation
+  --- @param n (number?) Fraction between start and end frame of linear interpolation
   local function setMarkerFramePosition(x1y1, x1, y1, x2, y2, n)
     assert(type(x1) == "number" and type(y1) == "number",
         "Anim " .. anim .. ", frame " .. frame .. " has missing marker position")

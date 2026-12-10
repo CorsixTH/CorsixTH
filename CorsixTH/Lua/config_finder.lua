@@ -167,6 +167,7 @@ local function new_config_defaults()
     enable_screen_shake = true,
     enable_announcer_subtitles = false,
     enable_insurance_blue_banknote = true,
+    enable_extra_awards = true,
     autosave_frequency = 1,
     midi_api = nil,
     midi_port = nil,
@@ -582,6 +583,13 @@ param(config_values, 'enable_announcer_subtitles') .. [=[
 -- display style, where all payments are in green, you can disable this option.
 --]=] .. '\n' ..
 param(config_values, 'enable_insurance_blue_banknote') .. [=[
+
+-------------------------------------------------------------------------------
+-- By default, awards and trophies listed in an original Theme Hospital level
+-- file are available in CorsixTH (in progress). If you would like to only play
+-- with the awards available in Theme Hospital, change this option to false.
+--]=] .. '\n' ..
+param(config_values, 'enable_extra_awards') .. [=[
 
 -------------------------------------------------------------------------------
 -- By default, the game autosaves every in-game month. If you would like to
