@@ -29,19 +29,22 @@ class "UISaveGame" (UIFileBrowser)
 ---@overload fun(ui: UI): UISaveGame
 local UISaveGame = _G["UISaveGame"] ---@type UISaveGame
 
-local col_textbox = { ---@type THRgba
+---@type THRgba
+local col_textbox = {
   red = 0,
   green = 0,
   blue = 0,
 }
 
-local col_highlight = { ---@type THRgba
+---@type THRgba
+local col_highlight = {
   red = 174,
   green = 166,
   blue = 218,
 }
 
-local col_shadow = { ---@type THRgba
+---@type THRgba
+local col_shadow = {
   red = 134,
   green = 126,
   blue = 178,

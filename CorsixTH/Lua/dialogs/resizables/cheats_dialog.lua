@@ -29,31 +29,36 @@ class "UICheats" (UIResizable)
 ---@overload fun(ui: UI): UICheats
 local UICheats = _G["UICheats"] ---@type UICheats
 
-local col_bg = { ---@type THRgba
+---@type THRgba
+local col_bg = {
   red = 154,
   green = 146,
   blue = 198,
 }
 
-local col_caption = { ---@type THRgba
+---@type THRgba
+local col_caption = {
   red = 174,
   green = 166,
   blue = 218,
 }
 
-local col_border = { ---@type THRgba
+---@type THRgba
+local col_border = {
   red = 134,
   green = 126,
   blue = 178,
 }
 
-local col_cheated_no = { ---@type THRgba
+---@type THRgba
+local col_cheated_no = {
   red = 36,
   green = 154,
   blue = 36,
 }
 
-local col_cheated_yes = { ---@type THRgba
+---@type THRgba
+local col_cheated_yes = {
   red = 224,
   green = 36,
   blue = 36,

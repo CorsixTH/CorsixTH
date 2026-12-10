@@ -182,12 +182,14 @@ local col_caption = {
 ---@param show_dates (boolean) Whether to show date last modified
 ---@param submit_text (string?) Optional alternative labelling of the OK button
 function UIFileBrowser:UIFileBrowser(ui, mode, title, vertical_size, root, show_dates, submit_text)
-  self.col_bg = {  ---@type THRgba
+  ---@type THRgba
+  self.col_bg = {
     red = 154,
     green = 146,
     blue = 198,
   }
-  self.col_scrollbar = { ---@type THRgba
+  ---@type THRgba
+  self.col_scrollbar = {
     red = 164,
     green = 156,
     blue = 208,

@@ -28,7 +28,8 @@ class "UICustomGame" (UIMenuList)
 ---@overload fun(path: string, items: table): UICustomGame
 local UICustomGame = _G["UICustomGame"] ---@type UICustomGame
 
-local col_scrollbar = { ---@type THRgba
+---@type THRgba
+local col_scrollbar = {
   red = 164,
   green = 156,
   blue = 208,

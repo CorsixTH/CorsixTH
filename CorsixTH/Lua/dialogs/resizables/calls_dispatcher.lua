@@ -28,19 +28,22 @@ class "UICallsDispatcher" (UIResizable)
 ---@overload fun(ui: UI): UICallsDispatcher
 local UICallsDispatcher = _G["UICallsDispatcher"] ---@type UICallsDispatcher
 
-local col_bg = { ---@type THRgba
+---@type THRgba
+local col_bg = {
   red = 154,
   green = 146,
   blue = 198,
 }
 
-local col_button = { ---@type THRgba
+---@type THRgba
+local col_button = {
   red = 84,
   green = 200,
   blue = 84,
 }
 
-local col_shadow = { ---@type THRgba
+---@type THRgba
+local col_shadow = {
   red = 134,
   green = 126,
   blue = 178,
