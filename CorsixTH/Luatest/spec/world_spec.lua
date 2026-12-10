@@ -576,6 +576,21 @@ describe("world.lua: ", function()
       assert.are.equal(slow.game_date:tostring(), fast.game_date:tostring())
     end)
 
+    it("ticks an earthquake every game hour, with its sound once per tick", function()
+      local world, log = makeTickWorld(47, 8)
+      world.earthquake = {tick = function(_, play_sound)
+        log[#log + 1] = "earthquake " .. (play_sound and "with sound" or "quiet")
+      end}
+
+      world:onTick()
+
+      assert.same({"earthquake with sound", "hour 1-01-01T48", "earthquake quiet",
+          "hour 1-01-01T49", "earthquake quiet", "end of day", "hour 1-01-02T00",
+          "earthquake quiet", "hour 1-01-02T01", "earthquake quiet", "hour 1-01-02T02",
+          "earthquake quiet", "hour 1-01-02T03", "earthquake quiet", "hour 1-01-02T04",
+          "earthquake quiet", "hour 1-01-02T05"}, log)
+    end)
+
     it("plays no more hours of the tick once the game is paused", function()
       local world, log = makeTickWorld(10, 8)
       world.hospitals[1].tick = function()

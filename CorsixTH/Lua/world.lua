@@ -944,15 +944,14 @@ function World:onTick()
     end
     self.tick_timer = self.tick_rate
 
-    -- If the game is not paused then an earthquake may be taking place
-    if not self:isCurrentSpeed("Pause") then
-      self.earthquake:tick()
-    end
-
     -- Play the hours of the tick one at a time, each with its own date and
     -- the end of day after the last hour of the day, so a tick of several
     -- hours (Speed Up) plays the same as that many ticks of one hour.
-    for _ = 1, self.hours_per_tick do
+    for hour = 1, self.hours_per_tick do
+      -- An earthquake may be taking place. Its sound plays once per tick,
+      -- not for every hour of a Speed Up tick.
+      self.earthquake:tick(hour == 1)
+
       local new_game_date = self.game_date:plusHours(1)
       -- End of day/month/year, after the last hour of the day was played
       if self.game_date:dayOfMonth() ~= new_game_date:dayOfMonth() then
