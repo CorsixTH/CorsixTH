@@ -927,9 +927,6 @@ local start_date = Date()
 
 --- World ticks (every 18ms) are translated to game ticks (or hours) depending
 --- on the current speed of the game. There are 50 hours in a TH day.
---- The hours of a tick are played one at a time, each with its own date and
---- the end of day after the last hour of the day, so a tick of several hours
---- (Speed Up) plays the same as that many ticks of one hour.
 function World:onTick()
   if self.map.level_number == "MAP EDITOR" then return end
 
@@ -952,6 +949,9 @@ function World:onTick()
       self.earthquake:tick()
     end
 
+    -- Play the hours of the tick one at a time, each with its own date and
+    -- the end of day after the last hour of the day, so a tick of several
+    -- hours (Speed Up) plays the same as that many ticks of one hour.
     for _ = 1, self.hours_per_tick do
       local new_game_date = self.game_date:plusHours(1)
       -- End of day/month/year, after the last hour of the day was played
@@ -1009,9 +1009,7 @@ function World:onTick()
         self.ui:onWorldTick()
       end
       self.dispatcher:onTick()
-      -- A window opened in this hour paused the game (the annual report, a
-      -- fax, a pay rise request): play no more hours now, as with one hour
-      -- per tick.
+      -- A window event during the current hour may have paused the game
       if self:isPaused() then break end
     end
   end
