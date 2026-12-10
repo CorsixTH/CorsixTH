@@ -602,10 +602,9 @@ function UIBottomPanel:_findMessageToShow()
 end
 
 --- Make queued messages ready to be shown, in the order they came, and start
---- their deadlines. A message can be shown if fewer than 5 messages are shown
---- or ready, and none of them has the same type. This runs every game hour,
---- so a deadline starts at the same game time whatever the game speed. The
---- door animation runs on screen ticks and only decides when the icon appears.
+--- their deadlines. A message can be made ready if fewer than
+--- MAX_SHOWN_MESSAGES messages are shown or ready, and none of them has the
+--- same type.
 function UIBottomPanel:_startQueuedMessages()
   local count = 0
   local types = {}
@@ -633,8 +632,8 @@ function UIBottomPanel:_startQueuedMessages()
 end
 
 --- Count down the deadlines of messages that are ready to be shown but still
---- wait for the door animation. Shown messages count down themselves
---- (UIMessage:onWorldTick).
+--- wait for the door animation. Shown messages count down themselves.
+---@see UIMessage:onWorldTick
 function UIBottomPanel:_countDownQueuedMessages()
   -- A message whose time is up takes its default choice and leaves the
   -- queue, so go through a copy.
@@ -652,10 +651,10 @@ function UIBottomPanel:_countDownQueuedMessages()
   end
 end
 
---- Every game hour: count down the deadlines of messages that are ready but
---- not shown yet, then make more messages ready.
 function UIBottomPanel:onWorldTick()
   Window.onWorldTick(self)
+  -- Fax deadlines start and count down in game hours, not in screen ticks
+  -- like the door animation, so they end at the same game time at any speed.
   self:_countDownQueuedMessages()
   self:_startQueuedMessages()
 end
