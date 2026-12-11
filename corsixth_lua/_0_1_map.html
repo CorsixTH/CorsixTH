@@ -78,7 +78,7 @@
  <a href="_0_1_map.html#_0_1_map_1get_room_id">getRoomId</a>(<span class="p">x</span>, <span class="p">y</span>)
  </li>
  <li class="self">
- <a href="_0_1_map.html#_0_1_map_1load">load</a>(<span class="p">level</span>, <span class="p">difficulty</span>, <span class="p">level_name</span>, <span class="p">map_file</span>, <span class="p">level_intro</span>, <span class="p">map_editor</span>)
+ <a href="_0_1_map.html#_0_1_map_1load">load</a>(<span class="p">level</span>, <span class="p">difficulty</span>, <span class="p">level_name</span>, <span class="p">map_file</span>, <span class="p">level_intro</span>, <span class="p">map_editor</span>, <span class="p">time_limit</span>)
  </li>
  <li class="self">
  <a href="_0_1_map.html#_0_1_map_1load_debug_text">loadDebugText</a>(<span class="p">first</span>, <span class="p">last</span>, <span class="p">bits_</span>)
@@ -305,7 +305,7 @@ for this).<br/><br/>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/map.lua#L682">line 682 of Lua/map.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/map.lua#L690">line 690 of Lua/map.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -313,7 +313,7 @@ for this).<br/><br/>
  <p>
  Expandable private function to fix tile issues on loading a map.<br/><br/>
  Each fix should be rendered in a local function.<br/><br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/map.lua#L802">line 802 of Lua/map.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/map.lua#L810">line 810 of Lua/map.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -357,7 +357,7 @@ for this).<br/><br/>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/map.lua#L270">line 270 of Lua/map.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/map.lua#L278">line 278 of Lua/map.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -382,20 +382,20 @@ for this).<br/><br/>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/map.lua#L862">line 862 of Lua/map.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/map.lua#L870">line 870 of Lua/map.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_map_1after_save">function Map:afterSave()</a></h5>
  <p>
  Restore the temporarily stored debug information after saving<br/><br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/map.lua#L488">line 488 of Lua/map.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/map.lua#L496">line 496 of Lua/map.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_map_1clear_debug_text">function Map:clearDebugText()</a></h5>
  <p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/map.lua#L500">line 500 of Lua/map.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/map.lua#L508">line 508 of Lua/map.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -447,7 +447,7 @@ for this).<br/><br/>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/map.lua#L724">line 724 of Lua/map.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/map.lua#L732">line 732 of Lua/map.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -498,7 +498,7 @@ for this).<br/><br/>
  <h5><a name="_0_1_map_1get_difficulty">function Map:getDifficulty()</a></h5>
  <p>
  Get the difficulty of the level. Custom levels and campaign always have medium difficulty.<br/><br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/map.lua#L307">line 307 of Lua/map.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/map.lua#L315">line 315 of Lua/map.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -532,7 +532,7 @@ for this).<br/><br/>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/map.lua#L785">line 785 of Lua/map.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/map.lua#L793">line 793 of Lua/map.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -566,7 +566,7 @@ for this).<br/><br/>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/map.lua#L795">line 795 of Lua/map.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/map.lua#L803">line 803 of Lua/map.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -592,7 +592,7 @@ for this).<br/><br/>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/map.lua#L506">line 506 of Lua/map.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/map.lua#L514">line 514 of Lua/map.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -635,7 +635,7 @@ for this).<br/><br/>
  </p>
  </div>
  <div class="method">
- <h5><a name="_0_1_map_1load">function Map:load(<span class="p">level</span>, <span class="p">difficulty</span>, <span class="p">level_name</span>, <span class="p">map_file</span>, <span class="p">level_intro</span>, <span class="p">map_editor</span>)</a></h5>
+ <h5><a name="_0_1_map_1load">function Map:load(<span class="p">level</span>, <span class="p">difficulty</span>, <span class="p">level_name</span>, <span class="p">map_file</span>, <span class="p">level_intro</span>, <span class="p">map_editor</span>, <span class="p">time_limit</span>)</a></h5>
  <p>
  Loads the specified level. If a string is passed it looks for the file with the same name
  in the "Levels" and/or "Campaigns" folder of CorsixTH, if it is a number it tries to load
@@ -678,6 +678,11 @@ has been loaded.</td>
  <td class="n">map_editor</td>
  <td class="t">?</td>
  <td class="d">?</td>
+ </tr>
+ <tr>
+ <td class="n">time_limit</td>
+ <td class="t">boolean</td>
+ <td class="d">True for the demo player's choice of a time limit in the new game window</td>
  </tr>
  </table>
  <strong>&nbsp;Returns:</strong>
@@ -725,7 +730,7 @@ has been loaded.</td>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/map.lua#L585">line 585 of Lua/map.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/map.lua#L593">line 593 of Lua/map.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -771,20 +776,20 @@ it is assumed that we're looking in the theme_hospital_install path.</td>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/map.lua#L388">line 388 of Lua/map.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/map.lua#L396">line 396 of Lua/map.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_map_1on_tick">function Map:onTick()</a></h5>
  <p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/map.lua#L638">line 638 of Lua/map.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/map.lua#L646">line 646 of Lua/map.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_map_1prepare_for_save">function Map:prepareForSave()</a></h5>
  <p>
  Keep debug information in temporary local vars, do not save them<br/><br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/map.lua#L476">line 476 of Lua/map.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/map.lua#L484">line 484 of Lua/map.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -812,7 +817,7 @@ it is assumed that we're looking in the theme_hospital_install path.</td>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/map.lua#L378">line 378 of Lua/map.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/map.lua#L386">line 386 of Lua/map.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -833,7 +838,7 @@ it is assumed that we're looking in the theme_hospital_install path.</td>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/map.lua#L649">line 649 of Lua/map.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/map.lua#L657">line 657 of Lua/map.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -884,7 +889,7 @@ it is assumed that we're looking in the theme_hospital_install path.</td>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/map.lua#L656">line 656 of Lua/map.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/map.lua#L664">line 664 of Lua/map.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -904,7 +909,7 @@ it is assumed that we're looking in the theme_hospital_install path.</td>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/map.lua#L660">line 660 of Lua/map.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/map.lua#L668">line 668 of Lua/map.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -939,7 +944,7 @@ it is assumed that we're looking in the theme_hospital_install path.</td>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/map.lua#L665">line 665 of Lua/map.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/map.lua#L673">line 673 of Lua/map.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -1018,7 +1023,7 @@ it is assumed that we're looking in the theme_hospital_install path.</td>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/map.lua#L315">line 315 of Lua/map.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/map.lua#L323">line 323 of Lua/map.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -1045,31 +1050,31 @@ it is assumed that we're looking in the theme_hospital_install path.</td>
  <div class="method">
  <h5><a name="_0_1_map_1update_debug_overlay_camera">function Map:updateDebugOverlayCamera()</a></h5>
  <p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/map.lua#L553">line 553 of Lua/map.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/map.lua#L561">line 561 of Lua/map.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_map_1update_debug_overlay_flags">function Map:updateDebugOverlayFlags()</a></h5>
  <p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/map.lua#L523">line 523 of Lua/map.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/map.lua#L531">line 531 of Lua/map.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_map_1update_debug_overlay_heat">function Map:updateDebugOverlayHeat()</a></h5>
  <p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/map.lua#L532">line 532 of Lua/map.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/map.lua#L540">line 540 of Lua/map.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_map_1update_debug_overlay_heliport">function Map:updateDebugOverlayHeliport()</a></h5>
  <p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/map.lua#L569">line 569 of Lua/map.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/map.lua#L577">line 577 of Lua/map.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_map_1update_debug_overlay_parcels">function Map:updateDebugOverlayParcels()</a></h5>
  <p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/map.lua#L541">line 541 of Lua/map.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/map.lua#L549">line 549 of Lua/map.lua</a>.
  </p>
  </div>
 </div>
