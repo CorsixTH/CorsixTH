@@ -67,8 +67,9 @@ function Earthquake:Earthquake(world, convert)
   end
 end
 
---- Perform actions to simulate an active earthquake.
-function Earthquake:tick()
+--- Perform actions to simulate an active earthquake for one game hour.
+---@param play_sound (boolean) Whether to play the earthquake sound in this hour.
+function Earthquake:tick(play_sound)
   if not self.active or self.disabled then return end
   local hosp = self.world:getLocalPlayerHospital()
   -- Check if this is the day that the earthquake is supposed to stop
@@ -93,12 +94,12 @@ function Earthquake:tick()
 
   -- End of warning quake
   if self.warning_timer >= warning_period - warning_length and
-      self.warning_timer - self.world.hours_per_tick < warning_period - warning_length then
+      self.warning_timer - 1 < warning_period - warning_length then
     hosp:tickEarthquake("end")
   end
 
   if self.warning_timer > 0 then
-    self.warning_timer = self.warning_timer - self.world.hours_per_tick
+    self.warning_timer = self.warning_timer - 1
     -- Nothing more to do during inactive warning period
     if self.warning_timer < warning_period - warning_length then
       return
@@ -121,7 +122,9 @@ function Earthquake:tick()
     hosp:tickEarthquake("large_damage")
   end
 
-  hosp:tickEarthquake("sound")
+  if play_sound then
+    hosp:tickEarthquake("sound")
+  end
 
   -- Do not continue to damage phase while in a warning quake
   if self.warning_timer > 0 then
@@ -129,7 +132,7 @@ function Earthquake:tick()
   end
 
   -- Check if damage phase should go ahead
-  self.damage_timer = self.damage_timer - self.world.hours_per_tick
+  self.damage_timer = self.damage_timer - 1
   if self.damage_timer > 0 then return end
 
   for _, room in pairs(self.world.rooms) do
