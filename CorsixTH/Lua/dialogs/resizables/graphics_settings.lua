@@ -37,14 +37,67 @@ local col = {
   textbox        = Colours.Textbox,
 }
 
+---Determine if given resolution would result in integer scaling on fullscreen
+---@param width integer resolution width
+---@param height integer resolution height
+---@return boolean
+local best_override_resolution = function(width, height)
+  local dw, dh = TheApp.video:getDisplayRenderSize()
+  local sw = dw / width
+  local sh = dh / height
+
+  if sw == math.floor(sw) then
+    -- Exactly matches integer scale ratio
+    if sw == sh then
+      return true
+    end
+
+    -- letter boxes with integer scale ratio
+    if height * sw < dh then
+      return true
+    end
+  end
+
+  if sh == math.floor(sh) then
+    -- pillar boxes with integer scale ratio
+    if width * sh < dw then
+      return true
+    end
+  end
+
+  return false
+end
+
 local available_override_resolutions = function()
-  return {
+  local opts = {
     {text = _S.graphics_window.option_off },
     {text = "640x480 (4:3)",     width = 640,  height = 480  },
+    {text = "720x540 (4:3)",     width = 720,  height = 540  },
     {text = "800x600 (4:3)",     width = 800,  height = 600  },
+    {text = "960x720 (4:3)",     width = 800,  height = 600  },
     {text = "720x480 (3:2)",     width = 720,  height = 480  },
+    {text = "640x512 (5:4)",     width = 640,  height = 512  },
+    {text = "960x540 (16:9)",    width = 960,  height = 540  },
     {text = "1280x720 (16:9)",   width = 1280, height = 720  },
+    {text = "960x600 (16:10)",   width = 960,  height = 600  },
+    {text = "1280x800 (16:10)",  width = 1280, height = 800  },
   }
+  for _, v in ipairs(opts) do
+    if v.width and best_override_resolution(v.width, v.height) then
+      v.text = v.text .. "*"
+    end
+  end
+  return opts
+end
+
+local available_override_resolution_scale_modes = function()
+  local sm = {
+    { text = _S.graphics_window.scale_mode_none, tooltip = _S.tooltip.graphics_window.scale_mode_none, id = 0 },
+    { text = _S.graphics_window.scale_mode_integer, tooltip = _S.tooltip.graphics_window.scale_mode_integer, id = 1 },
+    { text = _S.graphics_window.scale_mode_nearest, tooltip = _S.tooltip.graphics_window.scale_mode_nearest, id = 2 },
+    { text = _S.graphics_window.scale_mode_linear, tooltip = _S.tooltip.graphics_window.scale_mode_linear, id = 3 },
+  }
+  return sm
 end
 
 -- Generate predefined window sizes the player can choose from; as well as
@@ -240,19 +293,36 @@ function UIGraphicSettings:UIGraphicSettings(ui, mode)
     { name = "ui_scale", func = self.dropdownUIScale, raised = true },
     { name = "cursor_scale", func = self.dropdownCursorScale, raised = true },
     { name = "original_aspect_ratio", func = self.buttonOriginalAspectRatio, raised = true },
+    { name = "hidpi", func = self.buttonHidpi, raised = true },
     { name = "override_resolution", func = self.dropdownOverrideResolution, raised = true },
+    { name = "override_resolution_scale_mode", func = self.dropdownOverrideResolutionScaleMode, raised = true },
   }
 
   self:buildDialog()
 
+  local config = app.config
+
   -- Post dialog build
   -- Set the window size button and scale labels
   self:_processWindowResizeEvent()
-  self.buttons.ui_scale:setLabel(app.config.ui_scale == 0 and
-      _S.graphics_window.scale_auto or app.config.ui_scale * 100 .. "%")
-  self.buttons.cursor_scale:setLabel(app.config.cursor_scale == 0 and
-      _S.graphics_window.scale_auto or app.config.cursor_scale * 100 .. "%")
+  self.buttons.ui_scale:setLabel(config.ui_scale == 0 and
+      _S.graphics_window.scale_auto or config.ui_scale * 100 .. "%")
+  self.buttons.cursor_scale:setLabel(config.cursor_scale == 0 and
+      _S.graphics_window.scale_auto or config.cursor_scale * 100 .. "%")
+  self.buttons.hidpi:setLabel(config.hidpi and _S.graphics_window.option_on or _S.graphics_window.option_off)
+  self.buttons.original_aspect_ratio:setLabel(TheApp.modes.aspect_ratio_4_3 and _S.graphics_window.option_on or _S.graphics_window.option_off)
   self:_processOverrideResolution()
+  self:_setOverrideResolutionScaleModeLabel()
+end
+
+function UIGraphicSettings:_setOverrideResolutionScaleModeLabel()
+  for _, v in ipairs(available_override_resolution_scale_modes()) do
+    if v.id == self.app.config.override_resolution_scale_mode then
+      self.buttons.override_resolution_scale_mode:setLabel(v.text)
+      return
+    end
+  end
+  return ""
 end
 
 function UIGraphicSettings:buttonFullscreen()
@@ -275,12 +345,22 @@ function UIGraphicSettings:buttonOriginalAspectRatio()
   self.ui:onChangeResolution()
 end
 
+function UIGraphicSettings:buttonHidpi()
+  self.app.config.hidpi = not self.app.config.hidpi
+  self.buttons.hidpi:toggle()
+  self.app:saveConfig()
+  self.buttons.hidpi:setLabel(TheApp.config.hidpi and _S.graphics_window.option_on or _S.graphics_window.option_off)
+  local msg = {_S.graphics_window.restart_required}
+  self.ui:addWindow(UIInformation(self.ui, msg))
+end
+
 function UIGraphicSettings:dropdownWindowSize(activate)
   if activate and not self.window_size_dropdown then
     self.available_window_sizes = available_window_sizes()
     self:dropdownUIScale(false)
     self:dropdownCursorScale(false)
     self:dropdownOverrideResolution(false)
+    self:dropdownOverrideResolutionScaleMode(false)
     self.window_size_dropdown = UIDropdown(self.ui, self, self.buttons.window_size, self.available_window_sizes, self.selectWindowSize, col.setting_active, col.scrollbar, col.disabled)
     self:addWindow(self.window_size_dropdown)
   else
@@ -321,6 +401,7 @@ function UIGraphicSettings:dropdownUIScale(activate)
     self:dropdownWindowSize(false)
     self:dropdownCursorScale(false)
     self:dropdownOverrideResolution(false)
+    self:dropdownOverrideResolutionScaleMode(false)
     self.scale_ui_dropdown = UIDropdown(self.ui, self, self.buttons.ui_scale, self.available_ui_scales, self.selectUIScale, col.setting_active, col.scrollbar)
     self:addWindow(self.scale_ui_dropdown)
   else
@@ -338,6 +419,7 @@ function UIGraphicSettings:dropdownCursorScale(activate)
     self:dropdownWindowSize(false)
     self:dropdownUIScale(false)
     self:dropdownOverrideResolution(false)
+    self:dropdownOverrideResolutionScaleMode(false)
     self.cursor_scale_dropdown = UIDropdown(self.ui, self, self.buttons.cursor_scale, self.available_cursor_scales, self.selectCursorScale, col.setting_active, col.scrollbar)
     self:addWindow(self.cursor_scale_dropdown)
   else
@@ -388,6 +470,7 @@ function UIGraphicSettings:dropdownOverrideResolution(activate)
     self:dropdownWindowSize(false)
     self:dropdownUIScale(false)
     self:dropdownCursorScale(false)
+    self:dropdownOverrideResolutionScaleMode(false)
     self.override_resolution_dropdown = UIDropdown(self.ui, self, self.buttons.override_resolution, self.override_resolutions, self.selectOverrideResolution, col.setting_active, col.scrollbar, col.disabled)
     self:addWindow(self.override_resolution_dropdown)
   else
@@ -426,6 +509,34 @@ function UIGraphicSettings:_processOverrideResolution()
             config.override_resolution_width .. 'x' .. config.override_resolution_height)
 
   self.buttons.original_aspect_ratio:enable(not config.override_resolution)
+end
+
+function UIGraphicSettings:dropdownOverrideResolutionScaleMode(activate)
+  if activate and not self.override_resolution_scale_mode_dropdown then
+    self.override_resolution_scale_modes = available_override_resolution_scale_modes()
+    self:dropdownWindowSize(false)
+    self:dropdownCursorScale(false)
+    self:dropdownUIScale(false)
+    self:dropdownOverrideResolution(false)
+    self.override_resolution_scale_mode_dropdown = UIDropdown(self.ui, self, self.buttons.override_resolution_scale_mode, self.override_resolution_scale_modes, self.selectOverrideResolutionScaleMode, col.setting_active, col.scrollbar)
+    self:addWindow(self.override_resolution_scale_mode_dropdown)
+  else
+    self.buttons.override_resolution_scale_mode:setToggleState(false)
+    if self.override_resolution_scale_mode_dropdown then
+      self.override_resolution_scale_mode_dropdown:close()
+      self.override_resolution_scale_mode_dropdown = nil
+    end
+  end
+end
+
+function UIGraphicSettings:selectOverrideResolutionScaleMode(number)
+  self.override_resolution_scale_mode_dropdown = nil
+  if number == nil then
+    return
+  end
+  local res = self.override_resolution_scale_modes[number]
+  self.ui:setVideoOption("resolution_scale_mode", res.id, "override_resolution_scale_mode")
+  self:_setOverrideResolutionScaleModeLabel()
 end
 
 function UIGraphicSettings:onChangeResolution()

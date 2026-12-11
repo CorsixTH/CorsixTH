@@ -771,6 +771,26 @@ function UI:setVideoMode(mode, value)
   return success
 end
 
+--- Set one of the video options (not modes) to the given value
+---@param option (string) The option to set
+---@param value (integer) The value to set the option to
+---@param config_key (string?) The key in config for the option, defaults to the value set for option
+function UI:setVideoOption(option, value, config_key)
+  config_key = config_key or option
+
+  self.app:prepareVideoUpdate()
+  local video_opts = self.app:getVideoOptions({ [option] = value })
+  local error_message = self.app.video:update(video_opts)
+  self.app:finishVideoUpdate()
+
+  if error_message then
+    print("Warning: Could not set " .. option .. " to " .. value)
+  else
+    self.app.config[config_key] = value
+    self.app:saveConfig()
+  end
+end
+
 --- Private function to determine the key pressed based on current modifiers
 --- @param rawchar (string) The key pressed as given by SDL
 --- @param modifiers (table) Current key modifiers, e.g. numlock

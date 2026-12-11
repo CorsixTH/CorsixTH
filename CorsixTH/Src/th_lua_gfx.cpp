@@ -816,6 +816,25 @@ render_target_creation_params l_surface_creation_params(lua_State* L,
   lua_pop(L, 2);
   params.resolution = resolution;
 
+  lua_getfield(L, iArgStart, "resolution_scale_mode");
+  switch (luaL_optinteger(L, -1, 0)) {
+    case 0:
+      params.resolution_scale_mode = scale_mode::none;
+      break;
+    case 1:
+      params.resolution_scale_mode = scale_mode::integer;
+      break;
+    case 2:
+      params.resolution_scale_mode = scale_mode::nearest;
+      break;
+    case 3:
+      params.resolution_scale_mode = scale_mode::linear;
+      break;
+    default:
+      luaL_error(L, "Invalid value for resolution_scale_mode");
+  }
+  lua_pop(L, 1);
+
   // Parse the modes
   lua_getfield(L, iArgStart, "modes");
   int modes_idx = iArgStart + 1;
@@ -996,6 +1015,16 @@ int l_surface_get_render_size(lua_State* L) {
 
   render_target* pCanvas = luaT_testuserdata<render_target>(L);
   auto [width, height] = pCanvas->get_size();
+  lua_pushinteger(L, width);
+  lua_pushinteger(L, height);
+  return 2;
+}
+
+int l_surface_get_display_render_size(lua_State* L) {
+  ZoneScoped;
+
+  render_target* pCanvas = luaT_testuserdata<render_target>(L);
+  auto [width, height] = pCanvas->get_display_size();
   lua_pushinteger(L, width);
   lua_pushinteger(L, height);
   return 2;
@@ -1253,6 +1282,7 @@ void lua_register_gfx(const lua_register_state* pState) {
     lcb.add_function(l_surface_push_clip, "pushClip");
     lcb.add_function(l_surface_pop_clip, "popClip");
     lcb.add_function(l_surface_get_render_size, "getRenderSize");
+    lcb.add_function(l_surface_get_display_render_size, "getDisplayRenderSize");
     lcb.add_function(l_surface_get_window_size, "getWindowSize");
     lcb.add_function(l_surface_get_max_window_size, "getMaxWindowSize");
     lcb.add_function(l_surface_get_display_scale, "getWindowDisplayScale");

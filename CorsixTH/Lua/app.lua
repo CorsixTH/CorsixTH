@@ -2243,8 +2243,9 @@ function App:getVideoOptions(overrides)
       min_width = overrides.min_width or App.MIN_WINDOW_WIDTH,
       min_height = overrides.min_height or App.MIN_WINDOW_HEIGHT,
       modes = overrides.modes or self.modes,
-      resolution_width = overrides.override_resolution_width or self.config.override_resolution_width,
-      resolution_height = overrides.override_resolution_height or self.config.override_resolution_height,
+      resolution_width = overrides.resolution_width or self.config.override_resolution_width,
+      resolution_height = overrides.resolution_height or self.config.override_resolution_height,
+      resolution_scale_mode = overrides.resolution_scale_mode or self.config.override_resolution_scale_mode,
     }
 end
 

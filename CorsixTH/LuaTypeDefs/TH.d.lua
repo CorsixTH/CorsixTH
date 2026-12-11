@@ -239,6 +239,9 @@ function THCursor:use(canvas) end
 ---@return boolean success
 function THCursor.setPosition(canvas, x, y) end
 
+---@enum THResolutionScaleMode
+local THResolutionScaleMode = { none = 0, integer = 1, nearest = 2, linear = 3 }
+
 ---@class THRenderTargetCreationParams
 ---@field width? integer Window width (window pixels)
 ---@field height? integer Window height (window pixels)
@@ -246,6 +249,7 @@ function THCursor.setPosition(canvas, x, y) end
 ---@field min_height? integer Minimum window height (window pixels)
 ---@field resolution_width? integer Render width (resolution pixels)
 ---@field resolution_height? integer Render height (resolution pixels)
+---@field resolution_scale_mode? THResolutionScaleMode scale mode
 ---@field modes? {[string]: boolean} Display mode options
 local THRenderTargetCreationParams = {}
 
@@ -317,6 +321,12 @@ function THRenderTarget:popClip() end
 ---@return integer width target width in render pixels
 ---@return integer height target height in render pixels
 function THRenderTarget:getRenderSize() end
+
+---Get the resolution of the current window's display (monitor) in render
+---pixels.
+---@return integer width display width in render pixels
+---@return integer height display height in render pixels
+function THRenderTarget:getDisplayRenderSize() end
 
 ---@return integer width width of target in window pixels
 ---@return integer height height of target in window pixels
