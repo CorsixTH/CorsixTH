@@ -182,6 +182,10 @@ end
 --- If it is not found it tries to use the font file from the compile setting WITH_FONT,
 --- or look for one in the CorsixTH folder, the grandparent of this file.
 function Graphics:loadFontFile()
+  if TH.freetype_font == nil then
+    print("This build has no TTF font support; unicode fonts are unavailable.")
+    return
+  end
   local lfs = require("lfs")
   local function check(path) return lfs.attributes(path, "mode") == "file" end
   local config_path, compile_path = self.app.config.unicode_font, TH.GetCompileOptions().font
@@ -620,14 +624,15 @@ local shadow_to_cache_key = function(ttf_shadow)
 end
 
 local language_font_cache_key = function(name, font_options)
-  return string.format("%s,%d,%d,%s,%s,%s,%s",
+  return string.format("%s,%d,%d,%s,%s,%s,%s,%s",
     name or "nil",
     font_options.x_sep or 0,
     font_options.y_sep or 0,
     ttf_col_to_cache_key(font_options.ttf_color),
     font_options.force_bitmap and "T" or "F",
     shadow_to_cache_key(font_options.ttf_shadow),
-    font_options.apply_ui_scale and "s" or "f")
+    font_options.apply_ui_scale and "s" or "f",
+    font_options.ttf_language or "nil")
 end
 
 local sprite_table_cache_key = function(name, palette)
@@ -678,6 +683,22 @@ end
 --- @param sprite_table (THSpriteSheet) The sprite table of the font this font is replacing. Used for default colour and metrics.
 --- @param font_options (THFontOptions) A table with font options.
 function Graphics:_loadTrueTypeFont(name, sprite_table, font_options)
+  if TH.freetype_font == nil then
+    -- Build without FreeType/HarfBuzz: fall back to the bitmap font, which
+    -- is likely to be missing glyphs for this language.
+    print("Warning: this build has no TTF font support; text may be " ..
+      "missing glyphs.")
+    return self:loadFont(sprite_table, font_options)
+  end
+  -- The language of the text influences shaping (locale glyph variants).
+  -- Language codes look like "zh(s)" or "en", so drop any parenthetical.
+  -- The strings table is not initialized while the loading screen font is
+  -- made, so fonts made before it get no language.
+  local strings = self.app.strings
+  local lang_code = strings.getLangCode and strings:getLangCode() or nil
+  if lang_code ~= nil then
+    font_options.ttf_language = lang_code:gsub("%b()", "")
+  end
   local cache_key = language_font_cache_key(name, font_options)
   local cache = self.cache.language_fonts[cache_key]
   local font = cache and cache[sprite_table]

@@ -1,6 +1,13 @@
 # Modify the config.h based upon our selection of options
 configure_file(${CMAKE_SOURCE_DIR}/CorsixTH/Src/config.h.in ${CMAKE_BINARY_DIR}/CorsixTH/Src/config.h)
 
+if(USE_FREETYPE)
+  target_compile_definitions(CorsixTH_lib PRIVATE WITH_FREETYPE)
+endif()
+if(USE_ICU_LAYOUTER)
+  target_compile_definitions(CorsixTH_lib PRIVATE WITH_ICU_LAYOUTER)
+endif()
+
 target_sources(
   CorsixTH_lib
   PRIVATE
@@ -70,6 +77,16 @@ target_sources(
     ${CMAKE_CURRENT_SOURCE_DIR}/xmi2mid.h
     ${CMAKE_BINARY_DIR}/CorsixTH/Src/config.h
 )
+
+if(USE_FREETYPE)
+  target_sources(
+    CorsixTH_lib
+    PRIVATE
+      ${CMAKE_CURRENT_SOURCE_DIR}/th_gfx_layout.cpp
+      ${CMAKE_CURRENT_SOURCE_DIR}/th_gfx_layout.h
+  )
+endif()
+
 target_include_directories(CorsixTH_lib PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
 
 target_sources(CorsixTH PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/main.cpp ${CMAKE_CURRENT_SOURCE_DIR}/main.h)

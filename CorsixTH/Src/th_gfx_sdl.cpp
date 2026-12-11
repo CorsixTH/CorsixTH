@@ -2023,6 +2023,7 @@ void line_sequence::depersist(lua_persist_reader* pReader) {
   }
 }
 
+#ifdef WITH_FREETYPE
 bool freetype_font::is_monochrome() const { return false; }
 
 void freetype_font::free_texture(cached_text* pCacheEntry) const {
@@ -2086,3 +2087,4 @@ void freetype_font::draw_texture(render_target* pCanvas,
                       static_cast<float>(pCacheEntry->height)};
   pCanvas->draw(pCacheEntry->texture, nullptr, &rcDest, 0);
 }
+#endif  // WITH_FREETYPE

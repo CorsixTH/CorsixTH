@@ -23,7 +23,9 @@ SOFTWARE.
 #include "config.h"
 
 #include <SDL3/SDL.h>
+#ifdef WITH_FREETYPE
 #include <ft2build.h>  // IWYU pragma: keep
+#endif
 
 #include <cmath>
 // IWYU pragma: no_include "freetype/config/ftheader.h"
@@ -44,17 +46,22 @@ SOFTWARE.
 #include "th_gfx_sdl.h"
 #include "th_lua.h"
 #include "th_lua_internal.h"
+#ifdef WITH_FREETYPE
 #include FT_ERRORS_H
 #include FT_TYPES_H
+#endif
 
 namespace {
 font* luaT_getfont(lua_State* L) {
+#ifdef WITH_FREETYPE
   font* p = luaT_touserdata_base<font, bitmap_font, freetype_font>(
       L, 1, {"bitmap_font", "freetype_font"});
+#else
+  font* p = luaT_touserdata_base<font, bitmap_font>(L, 1, {"bitmap_font"});
+#endif
 #ifdef DEBUG
-  if (p != nullptr && dynamic_cast<bitmap_font*>(p) == nullptr &&
-      dynamic_cast<freetype_font*>(p) == nullptr) {
-    std::fprintf(stderr, "font found which is not freetype or bitmap: %p\n", p);
+  if (p != nullptr && dynamic_cast<bitmap_font*>(p) == nullptr) {
+    std::fprintf(stderr, "font found which is not bitmap: %p\n", p);
   }
 #endif
   return p;
@@ -334,31 +341,6 @@ int l_bitmap_font_set_scale(lua_State* L) {
   return 1;
 }
 
-void l_freetype_throw_error_code(lua_State* L, FT_Error e) {
-  if (e != FT_Err_Ok) {
-    switch (e) {
-#undef __FTERRORS_H__
-#define FT_ERRORDEF(e, v, s) \
-  case e:                    \
-    lua_pushliteral(L, s);   \
-    break;
-#define FT_ERROR_START_LIST
-#define FT_ERROR_END_LIST
-#include FT_ERRORS_H
-      default:
-        lua_pushliteral(L, "Unrecognised FreeType2 error");
-        break;
-    };
-    lua_error(L);
-  }
-}
-
-int l_freetype_font_new(lua_State* L) {
-  freetype_font* pFont = luaT_stdnew<freetype_font>(L, luaT_environindex, true);
-  l_freetype_throw_error_code(L, pFont->initialise());
-  return 1;
-}
-
 //! Read the color from the top of the Lua stack.
 //! The color may be either a number representing an ARGB color, or a table
 //! with fields "red", "green", "blue" and "alpha". If alpha is omitted it
@@ -388,6 +370,33 @@ argb_colour read_color_from_lua(lua_State* L, argb_colour defaultColor) {
   return color;
 }
 
+#ifdef WITH_FREETYPE
+
+void l_freetype_throw_error_code(lua_State* L, FT_Error e) {
+  if (e != FT_Err_Ok) {
+    switch (e) {
+#undef __FTERRORS_H__
+#define FT_ERRORDEF(e, v, s) \
+  case e:                    \
+    lua_pushliteral(L, s);   \
+    break;
+#define FT_ERROR_START_LIST
+#define FT_ERROR_END_LIST
+#include FT_ERRORS_H
+      default:
+        lua_pushliteral(L, "Unrecognised FreeType2 error");
+        break;
+    };
+    lua_error(L);
+  }
+}
+
+int l_freetype_font_new(lua_State* L) {
+  freetype_font* pFont = luaT_stdnew<freetype_font>(L, luaT_environindex, true);
+  l_freetype_throw_error_code(L, pFont->initialise());
+  return 1;
+}
+
 //! Set the font options for a freetype font.
 //!
 //! The lua stack contains three arguments:
@@ -406,6 +415,10 @@ argb_colour read_color_from_lua(lua_State* L, argb_colour defaultColor) {
 //!    <dt>ttf_height</dt>
 //!    <dd>Desired nominal character height, in pixels. If omitted, the height
 //!    is calculated from the sprite sheet.</dd>
+//!    <dt>ttf_language</dt>
+//!    <dd>A BCP-47 language tag (e.g. "zh-Hans") of the text to be drawn with
+//!    the font, used for locale glyph variants (the OpenType locl feature).
+//!    If omitted, no specific language is applied.</dd>
 //!    <dt>ttf_shadow</dt>
 //!    <dd>A table with fields "offset_x", "offset_y" and "color". The color
 //!        field has the same format as ttf_color. If this field is present, the
@@ -445,6 +458,12 @@ int l_freetype_font_set_font_options(lua_State* L) {
   lua_getfield(L, 3, "ttf_height");
   if (lua_isnumber(L, -1)) {
     height = static_cast<int>(lua_tointeger(L, -1));
+  }
+  lua_pop(L, 1);
+
+  lua_getfield(L, 3, "ttf_language");
+  if (lua_isstring(L, -1)) {
+    pFont->set_language(lua_tostring(L, -1));
   }
   lua_pop(L, 1);
 
@@ -506,6 +525,8 @@ int l_freetype_font_clear_cache(lua_State* L) {
   pFont->clear_cache();
   return 0;
 }
+
+#endif  // WITH_FREETYPE
 
 int l_font_get_size(lua_State* L) {
   font* pFont = luaT_getfont(L);
@@ -1234,6 +1255,7 @@ void lua_register_gfx(const lua_register_state* pState) {
     lcb.add_function(l_bitmap_font_set_scale, "setScaleFactor");
   }
 
+#ifdef WITH_FREETYPE
   // FreeTypeFont
   {
     lua_class_binding<freetype_font> lcb(pState, "freetype_font",
@@ -1246,6 +1268,7 @@ void lua_register_gfx(const lua_register_state* pState) {
     lcb.add_function(l_freetype_font_get_copyright, "getCopyrightNotice");
     lcb.add_function(l_freetype_font_clear_cache, "clearCache");
   }
+#endif
 
   // Layers
   {

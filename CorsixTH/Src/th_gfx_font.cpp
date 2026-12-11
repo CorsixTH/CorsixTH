@@ -24,15 +24,20 @@ SOFTWARE.
 
 #include "config.h"
 
+#ifdef WITH_FREETYPE
 #include <ft2build.h>  // IWYU pragma: keep
 // IWYU pragma: no_include "freetype/config/ftheader.h"
+#endif
 
 #include "th_strings.h"
+#ifdef WITH_FREETYPE
 #include FT_FREETYPE_H
 #include FT_ERRORS_H
 #include FT_GLYPH_H
 #include FT_IMAGE_H
 #include FT_TYPES_H
+#include "th_gfx_layout.h"
+#endif
 #include <algorithm>
 #include <cmath>
 #include <cstring>
@@ -217,6 +222,8 @@ text_layout bitmap_font::draw_text_wrapped(render_target* pCanvas,
   return oDrawArea;
 }
 
+#ifdef WITH_FREETYPE
+
 FT_Library freetype_font::freetype_library = nullptr;
 int freetype_font::freetype_init_count = 0;
 
@@ -374,6 +381,13 @@ void freetype_font::set_shadow_options(const font_shadow_options& options) {
   shadow_opts = options;
 }
 
+void freetype_font::set_language(const char* sLanguage) {
+  if (sLanguage == nullptr) sLanguage = "";
+  if (language == sLanguage) return;
+  language = sLanguage;
+  clear_cache();
+}
+
 text_layout freetype_font::get_text_dimensions(const char* sMessage,
                                                size_t iMessageLength,
                                                int iMaxWidth) const {
@@ -391,30 +405,7 @@ namespace {
 struct codepoint_glyph {
   FT_Glyph_Metrics metrics;
   FT_Glyph glyph;
-  FT_UInt index;
 };
-
-enum class CJK_breakable { nonbreakable = 0, break_after, break_before };
-
-// Determine if the character code is a suitable Chinese/Japanese/Korean
-// character for a line break.
-CJK_breakable isCjkBreakCharacter(unsigned int charcode) {
-  if (charcode == ideographic_space_codepoint ||
-      charcode == 0x3001 ||  // Ideographic comma
-      charcode == 0x3002 ||  // Ideographic full stop
-      charcode == 0x301e ||  // Double prime quotation mark
-      charcode == 0xff09 ||  // Fullwidth right parenthesis
-      charcode == 0xff0c ||  // Fullwidth comma
-      charcode == 0xff0d ||  // Fullwidth hyphen-minus
-      charcode == 0xff1a ||  // Fullwidth Colon
-      charcode == 0xff1b ||  // Fullwidth semicolon
-      charcode == 0xff1f)    // Fullwidth question mark
-    return CJK_breakable::break_after;
-  if (charcode == 0x301d ||  // Reversed double prime quotation mark
-      charcode == 0xff08)    // Fullwidth left parenthesis
-    return CJK_breakable::break_before;
-  return CJK_breakable::nonbreakable;
-}
 
 FT_Pos pixel_align(FT_Pos position) { return ((position + 63) >> 6) << 6; }
 
@@ -476,40 +467,17 @@ text_layout freetype_font::draw_text_wrapped(render_target* pCanvas,
     pEntry->width = iWidth;
     pEntry->alignment = eAlign;
 
-    // Split the message into lines, and determine the position within the
-    // line for each character.
-    std::vector<std::pair<const char*, const char*> > vLines;
-    std::vector<FT_Vector> vCharPositions(iMessageLength);
-    std::map<unsigned int, codepoint_glyph> mapGlyphs;
-    vLines.reserve(2);
+    // Lay out the message: normalization, shaping, and line breaking.
+    std::vector<layout_line> oLines =
+        layout_text(*this, sMessage, iMessageLength, width_before_shadow);
+    std::map<FT_UInt, codepoint_glyph> mapGlyphs;
 
-    FT_Vector ftvPen = {0, 0};
-    FT_Bool bUseKerning = FT_HAS_KERNING(font_face);
-    FT_UInt iPreviousGlyphIndex = 0;
-
-    const char* sMessageStart = sMessage;
-    const char* sMessageEnd = sMessage + iMessageLength;
-    const char* sLineStart = sMessageStart;
-    const char* sLineBreakPosition = sLineStart;
-
-    while (sMessage != sMessageEnd) {
-      const char* sOldMessage = sMessage;
-      unsigned int iCode = next_utf8_codepoint(sMessage, sMessageEnd);
-      unsigned int iNextCode =
-          *reinterpret_cast<const unsigned char*>(sMessage);
-      bool bIsNewLine = (iCode == '\n' && iNextCode == '\n') ||
-                        (iCode == '/' && iNextCode == '/');
-      // Just replace single line breaks with space.
-      if (!bIsNewLine && iCode == '\n') {
-        iCode = ' ';
-      }
-
-      codepoint_glyph& oGlyph = mapGlyphs[iCode];
+    // Load the glyph and metrics of a glyph index, lazily and cached.
+    auto oGetGlyph = [this, &mapGlyphs](FT_UInt iIndex) -> codepoint_glyph& {
+      codepoint_glyph& oGlyph = mapGlyphs[iIndex];
       if (oGlyph.glyph == nullptr) {
-        oGlyph.index = FT_Get_Char_Index(font_face, iCode);
-
         /* FT_Error iError = */
-        FT_Load_Glyph(font_face, oGlyph.index, FT_LOAD_DEFAULT);
+        FT_Load_Glyph(font_face, iIndex, FT_LOAD_DEFAULT);
         // TODO: iError != FT_Err_Ok
 
         /* iError = */
@@ -518,132 +486,65 @@ text_layout freetype_font::draw_text_wrapped(render_target* pCanvas,
 
         oGlyph.metrics = font_face->glyph->metrics;
       }
+      return oGlyph;
+    };
 
-      // Apply kerning
-      if (bUseKerning && iPreviousGlyphIndex && oGlyph.index) {
-        FT_Vector ftvKerning;
-        FT_Get_Kerning(font_face, iPreviousGlyphIndex, oGlyph.index,
-                       FT_KERNING_DEFAULT, &ftvKerning);
-        ftvPen.x += ftvKerning.x;
-        ftvPen.y += ftvKerning.y;
-      }
-
-      // Make an automatic line break if one is needed.
-      long line_width_with_glyph =
-          (ftvPen.x + oGlyph.metrics.horiBearingX + oGlyph.metrics.width + 63) /
-          64;
-      if (line_width_with_glyph >= width_before_shadow || bIsNewLine) {
-        if (bIsNewLine) {
-          sLineBreakPosition = sOldMessage;
-        }
-        ftvPen.x = ftvPen.y = 0;
-        iPreviousGlyphIndex = 0;
-        if (sLineStart != sLineBreakPosition) {
-          // Only really save if we have skipped enough lines
-          if (iHandledRows >= iSkipRows) {
-            vLines.push_back(std::make_pair(sLineStart, sLineBreakPosition));
-          }
-          if (bIsNewLine) {
-            if (iHandledRows + 1 >= iSkipRows) {
-              vLines.push_back(
-                  std::make_pair(sLineBreakPosition, sLineBreakPosition));
-            }
-            // skip // or \n\n
-            next_utf8_codepoint(sLineBreakPosition, sMessageEnd);
-            next_utf8_codepoint(sLineBreakPosition, sMessageEnd);
-            iHandledRows++;
-          }
-          sMessage = sLineStart = sLineBreakPosition;
-          // Skip leading white space on a line
-          skip_utf8_whitespace(sMessage, sMessageEnd);
-        } else {
-          if (iHandledRows >= iSkipRows) {
-            vLines.push_back(std::make_pair(sLineStart, sOldMessage));
-          }
-          if (bIsNewLine) {
-            // skip // or \n\n
-            next_utf8_codepoint(sMessage, sMessageEnd);
-            next_utf8_codepoint(sMessage, sMessageEnd);
-            sLineStart = sLineBreakPosition = sMessage;
-          } else {
-            sMessage = sLineStart = sLineBreakPosition = sOldMessage;
-          }
-        }
-        iHandledRows++;
-        continue;
-      }
-
-      // Determine if a line can be broken at the current position.
-      if (iCode == ' ') {
-        sLineBreakPosition = sOldMessage;
-      } else {
-        switch (isCjkBreakCharacter(iCode)) {
-          case CJK_breakable::break_after:
-            // break after this codepoint (cjk codepoints are 3 bytes in
-            // utf-8)
-            sLineBreakPosition = sOldMessage + 3;
-            break;
-          case CJK_breakable::break_before:
-            // break before this codepoint
-            sLineBreakPosition = sOldMessage;
-            break;
-          default:
-            break;
-        }
-      }
-
-      // Save (unless we are skipping lines) and advance the pen.
-      if (iHandledRows >= iSkipRows) {
-        vCharPositions[sOldMessage - sMessageStart] = ftvPen;
-      }
-
-      iPreviousGlyphIndex = oGlyph.index;
-      ftvPen.x += oGlyph.metrics.horiAdvance;
-    }
-    if (sLineStart != sMessageEnd)
-      vLines.push_back(std::make_pair(sLineStart, sMessageEnd));
-    sMessage = sMessageStart;
-
-    // Finalise the position of each character (alignment might change X,
-    // and baseline / lines will change Y), and calculate overall height
-    // and widest line.
+    // Calculate overall height and widest line, and the position of each
+    // line (alignment might change X, and baseline / lines change Y).
     FT_Pos iPriorLinesHeight = 0;
-    FT_Pos iLineWidth = 0, iAlignDelta = 0, iWidestLine = 0;
+    int iWidestLine = 0;
+    int iLastLineWidth = 0;
     const FT_Pos iLineSpacing = 2 << 6;
-    codepoint_glyph& oGlyph = mapGlyphs['l'];
-    FT_Pos iBearingY = oGlyph.metrics.horiBearingY;
-    FT_Pos iNormalLineHeight = oGlyph.metrics.height - iBearingY;
+    FT_Pos iNormalLineHeight;
+    {
+      codepoint_glyph& oGlyph = oGetGlyph(FT_Get_Char_Index(font_face, 'l'));
+      FT_Pos iBearingY = oGlyph.metrics.horiBearingY;
+      iNormalLineHeight = oGlyph.metrics.height - iBearingY;
 
-    iBearingY = pixel_align(iBearingY);
-    iNormalLineHeight += iBearingY;
-    iNormalLineHeight += iLineSpacing;
+      iBearingY = pixel_align(iBearingY);
+      iNormalLineHeight += iBearingY;
+      iNormalLineHeight += iLineSpacing;
 
-    iNormalLineHeight = pixel_align(iNormalLineHeight);
+      iNormalLineHeight = pixel_align(iNormalLineHeight);
+    }
 
-    for (auto itr = vLines.begin(); itr != vLines.end() && iNumRows < iMaxRows;
-         ++itr) {
+    // The rows of the message which are to be handled, with their position
+    // relative to the top of the text.
+    struct positioned_line {
+      const layout_line* line;
+      int align_delta;
+      FT_Pos top;       // Top of the row, in 26.6 pixels
+      FT_Pos baseline;  // Baseline of the row, in 26.6 pixels
+    };
+    std::vector<positioned_line> vRows;
+    vRows.reserve(oLines.size());
+
+    int iHandledRows = 0;
+    for (const layout_line& oLine : oLines) {
+      bool bHandled = iHandledRows >= iSkipRows;
+      ++iHandledRows;
+      if (!bHandled) continue;
+      if (iNumRows >= iMaxRows) break;
+
       // Calculate the X change resulting from alignment.
-      const char* sLastChar = previous_utf8_codepoint(itr->second);
-      codepoint_glyph& oLastGlyph =
-          mapGlyphs[decode_utf8(sLastChar, sMessageEnd)];
-      iLineWidth = vCharPositions[sLastChar - sMessage].x +
-                   oLastGlyph.metrics.horiBearingX + oLastGlyph.metrics.width;
-      if ((iLineWidth >> 6) < iWidth && eAlign != text_alignment::left) {
-        iAlignDelta =
-            ((iWidth * 64 - iLineWidth) * static_cast<int>(eAlign)) / 2;
+      int iLineWidth = oLine.get_width();
+      int iAlignDelta = 0;
+      if (iLineWidth < iWidth && eAlign != text_alignment::left) {
+        iAlignDelta = ((iWidth - iLineWidth) * static_cast<int>(eAlign)) / 2;
       }
       if (iLineWidth > iWidestLine) iWidestLine = iLineWidth;
 
       // Calculate the line height and baseline position.
       FT_Pos iLineHeight = 0;
       FT_Pos iBaselinePos = 0;
-      for (const char* s = itr->first; s < itr->second;) {
-        codepoint_glyph& oGlyph =
-            mapGlyphs[next_utf8_codepoint(s, sMessageEnd)];
-        FT_Pos iBearingY = oGlyph.metrics.horiBearingY;
-        FT_Pos iCoBearingY = oGlyph.metrics.height - iBearingY;
-        if (iBearingY > iBaselinePos) iBaselinePos = iBearingY;
-        if (iCoBearingY > iLineHeight) iLineHeight = iCoBearingY;
+      for (const layout_glyph_run& oRun : oLine.runs) {
+        for (uint32_t iGlyph : oRun.glyph_ids) {
+          const FT_Glyph_Metrics& oMetrics = oGetGlyph(iGlyph).metrics;
+          FT_Pos iBearingY = oMetrics.horiBearingY;
+          FT_Pos iCoBearingY = oMetrics.height - iBearingY;
+          if (iBearingY > iBaselinePos) iBaselinePos = iBearingY;
+          if (iCoBearingY > iLineHeight) iLineHeight = iCoBearingY;
+        }
       }
 
       iBaselinePos = pixel_align(iBaselinePos);
@@ -653,76 +554,68 @@ text_layout freetype_font::draw_text_wrapped(render_target* pCanvas,
 
       iNormalLineHeight = std::max(iNormalLineHeight, iLineHeight);
 
-      // Apply the character position changes.
-      for (const char* s = itr->first; s < itr->second;
-           next_utf8_codepoint(s, sMessageEnd)) {
-        FT_Vector& ftvPos = vCharPositions[s - sMessage];
-        ftvPos.x += iAlignDelta;
-        ftvPos.y += iBaselinePos + iPriorLinesHeight;
-      }
-      // Empty lines is a special case
-      if (itr->first == itr->second) {
+      vRows.push_back(positioned_line{&oLine, iAlignDelta, iPriorLinesHeight,
+                                      iBaselinePos});
+
+      // Blank lines are a special case
+      if (oLine.is_blank()) {
         iPriorLinesHeight += iNormalLineHeight;
       } else {
         iPriorLinesHeight += iLineHeight;
       }
       iNumRows++;
+      iLastLineWidth = iLineWidth + iAlignDelta;
     }
     if (iPriorLinesHeight > 0) iPriorLinesHeight -= iLineSpacing;
     pEntry->height = static_cast<int>(1 + (iPriorLinesHeight >> 6));
-    pEntry->widest_line_width = static_cast<int>(1 + (iWidestLine >> 6));
+    pEntry->widest_line_width = 1 + iWidestLine;
     if (shadow_opts.enabled) {
       pEntry->widest_line_width += std::abs(shadow_opts.offset_x);
       pEntry->height += std::abs(shadow_opts.offset_y);
     }
     if (iWidth == INT_MAX) pEntry->width = pEntry->widest_line_width;
     pEntry->row_count = iNumRows;
-    pEntry->last_x = 1 + (static_cast<int>(iLineWidth + iAlignDelta) >> 6);
+    pEntry->last_x = 1 + iLastLineWidth;
 
     // Get a bitmap for each glyph.
     bool bIsMonochrome = is_monochrome();
     FT_Render_Mode eRenderMode =
         bIsMonochrome ? FT_RENDER_MODE_MONO : FT_RENDER_MODE_NORMAL;
-    for (auto itr = mapGlyphs.begin(), itrEnd = mapGlyphs.end(); itr != itrEnd;
-         ++itr) {
-      FT_Glyph_To_Bitmap(&itr->second.glyph, eRenderMode, nullptr, 1);
+    for (auto& oEntry : mapGlyphs) {
+      FT_Glyph_To_Bitmap(&oEntry.second.glyph, eRenderMode, nullptr, 1);
     }
 
     // Prepare a canvas for rendering.
     pEntry->data = new uint8_t[pEntry->width * pEntry->height];
     std::memset(pEntry->data, 0, pEntry->width * pEntry->height);
 
-    int iDrawnLines = 0;
-    // Render each character to the canvas.
-    for (auto itr = vLines.begin();
-         itr != vLines.end() && iDrawnLines < iMaxRows + iSkipRows; ++itr) {
-      iDrawnLines++;
-      for (const char* s = itr->first; s < itr->second;) {
-        FT_Vector& ftvPos = vCharPositions[s - sMessage];
-        unsigned int iCode = next_utf8_codepoint(s, sMessageEnd);
-        if (iCode == '\n') {
-          iCode = ' ';
-        }
-        FT_BitmapGlyph pGlyph =
-            reinterpret_cast<FT_BitmapGlyph>(mapGlyphs[iCode].glyph);
-        FT_Pos x = pGlyph->left + (ftvPos.x >> 6);
-        FT_Pos y = (ftvPos.y >> 6) - pGlyph->top;
-        // We may have asked for grayscale but been given monochrome,
-        // hence use the bitmap's pixel_mode rather than bIsMonochrome.
-        switch (pGlyph->bitmap.pixel_mode) {
-          case FT_PIXEL_MODE_GRAY:
-            render_gray(pEntry, &pGlyph->bitmap, x, y);
-            break;
-          case FT_PIXEL_MODE_MONO:
-            render_mono(pEntry, &pGlyph->bitmap, x, y);
-            break;
+    // Render each glyph of each line to the canvas.
+    for (const positioned_line& oRow : vRows) {
+      for (const layout_glyph_run& oRun : oRow.line->runs) {
+        for (size_t i = 0; i < oRun.glyph_ids.size(); ++i) {
+          FT_BitmapGlyph pGlyph = reinterpret_cast<FT_BitmapGlyph>(
+              oGetGlyph(oRun.glyph_ids[i]).glyph);
+          FT_Pos x = oRow.align_delta + oRun.x_offset +
+                     oRun.glyph_positions[i].first + pGlyph->left;
+          FT_Pos y = ((oRow.top + oRow.baseline) >> 6) - pGlyph->top +
+                     oRun.glyph_positions[i].second;
+          // We may have asked for grayscale but been given monochrome,
+          // hence use the bitmap's pixel_mode rather than bIsMonochrome.
+          switch (pGlyph->bitmap.pixel_mode) {
+            case FT_PIXEL_MODE_GRAY:
+              render_gray(pEntry, &pGlyph->bitmap, x, y);
+              break;
+            case FT_PIXEL_MODE_MONO:
+              render_mono(pEntry, &pGlyph->bitmap, x, y);
+              break;
+          }
         }
       }
     }
 
     // Free all glyphs.
-    for (auto itr = mapGlyphs.begin(); itr != mapGlyphs.end(); ++itr) {
-      FT_Done_Glyph(itr->second.glyph);
+    for (auto& oEntry : mapGlyphs) {
+      FT_Done_Glyph(oEntry.second.glyph);
     }
 
     pEntry->is_valid = true;
@@ -800,3 +693,5 @@ void freetype_font::render_gray(cached_text* pCacheEntry, FT_Bitmap* pBitmap,
     }
   }
 }
+
+#endif  // WITH_FREETYPE

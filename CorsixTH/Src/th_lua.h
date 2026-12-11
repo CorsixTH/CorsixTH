@@ -517,6 +517,28 @@ int luaT_get_userdata_classname(lua_State* L, int idx, const char** class_name,
 // metatable: { __index = method_table, ... }
 // method_table: { ... }
 // method_table metatable: { __class_name = class_name }
+template <typename B, typename T1>
+B* luaT_touserdata_base(lua_State* L, int idx,
+                        const std::initializer_list<const char*>& class_names) {
+  static_assert(std::is_base_of<B, T1>::value, "B must be a base class for T1");
+
+  const char* class_name = nullptr;
+  void* p;
+
+  int stack = luaT_get_userdata_classname(L, idx, &class_name, &p);
+  if (class_name == nullptr) {
+    return nullptr;
+  }
+
+  if (std::strcmp(class_name, *class_names.begin()) == 0) {
+    lua_pop(L, stack);
+    return static_cast<T1*>(p);
+  }
+  std::printf("Warn: Unknown class name for usertype %s\n", class_name);
+  lua_pop(L, stack);
+  return nullptr;
+}
+
 template <typename B, typename T1, typename T2>
 B* luaT_touserdata_base(lua_State* L, int idx,
                         const std::initializer_list<const char*>& class_names) {
