@@ -44,6 +44,9 @@ adviser.goals.lose.kill = "Kill another %d patients to lose the level!"
 -- Improve tooltips in staff window to mention hidden features
 tooltip.staff_window.face = "This person's face - click to open management screen"
 tooltip.staff_window.center_view = "Left click to zoom to staff, right click to cycle through staff members"
+-- And the new feature of the attention to the detail bar
+tooltip.staff_window.attention = "Attention to Detail"
+tooltip.hire_staff_window.attention = "Attention to Detail"
 
 -- Improve tooltips in Build Rooms menu
 tooltip.rooms.inflation = "A Doctor uses the Inflation Room to cure patients with Bloaty Head"
@@ -640,6 +643,7 @@ customise_window = {
   machine_menu_button = "Machine menu button",
   enable_insurance_blue_banknote = "Insurance Blue Banknote",
   enable_extra_awards = "Extra yearly awards",
+  enable_attention_display = "Show attention to detail",
 }
 
 tooltip.customise_window = {
@@ -653,6 +657,7 @@ tooltip.customise_window = {
   machine_menu_button = "If you would like to have a machine menu button in bottom panel, turn this option on. Keep in mind that this button will not be available in small screen resolutions",
   enable_insurance_blue_banknote = "Patient payments made via an insurance company feature a blue floating banknote animation, allowing for immediate visual distinction from payments made directly to the hospital. If you prefer the original display style, where all payments are in green, you can disable this option",
   enable_extra_awards = "In the original Theme Hospital, certain awards and trophies were not implemented. If you would like to play with these in the game, turn this option on",
+  enable_attention_display = "Show a doctor's attention to detail attribute in the staff hire and staff display windows",
   back = "Close this menu and go back to the Settings Menu",
 }
 
