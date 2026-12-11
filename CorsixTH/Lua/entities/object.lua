@@ -267,6 +267,25 @@ function Object:getRenderAttachTile()
   return x, y
 end
 
+--- Where a humanoid using this object should be drawn.
+---@param use_x number x of the use position, as the calling action defines it
+---@param use_y number y of the use position
+---@return number? # x of the tile to draw the user at
+---@return number? # y of the tile to draw the user at
+function Object:getUseAnimationTile(use_x, use_y)
+  -- An object whose orientation sets use_animate_from_use_position is normally
+  -- drawn at the position the user was standing at. But an object that renders split
+  -- draws the use animation twice over: the humanoid draws the whole of it, and each
+  -- split animation draws a crop of the same one anchored to the render attach tile.
+  -- Those only compose into a single image if the humanoid is drawn at that tile too, so
+  -- for a split object the render attach tile wins.
+  local orient = self.object_type.orientations[self.direction]
+  if orient.use_animate_from_use_position and not self.split_anims then
+    return use_x, use_y
+  end
+  return self:getRenderAttachTile()
+end
+
 --! Call on object used. After object used increment use values accordingly.
 function Object:incrementUsedCount()
   self.times_used = self.times_used + 1
