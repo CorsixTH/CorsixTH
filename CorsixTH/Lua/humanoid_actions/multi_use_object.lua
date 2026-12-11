@@ -178,14 +178,10 @@ local function action_multi_use_phase(action, humanoid, phase)
   humanoid:setAnimation(anim, action.mirror_flags)
 
   -- Compute the position of the animated humanoid.
-  local tx, ty
   local obj_orient = object.object_type.orientations[object.direction]
-  if obj_orient.use_animate_from_use_position then
-    tx = object.tile_x + obj_orient.use_position[1]
-    ty = object.tile_y + obj_orient.use_position[2]
-  else
-    tx, ty = object:getRenderAttachTile()
-  end
+  local tx, ty = object:getUseAnimationTile(
+    object.tile_x + obj_orient.use_position[1],
+    object.tile_y + obj_orient.use_position[2])
   local offset = obj_orient.animation_offset
   humanoid:setTilePositionSpeed(tx, ty, offset[1], offset[2])
 

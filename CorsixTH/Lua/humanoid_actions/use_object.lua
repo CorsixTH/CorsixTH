@@ -131,13 +131,9 @@ local function setHumanoidTileSpeed(action, humanoid)
   local object = action.object
   local obj_orient = object.object_type.orientations[object.direction]
 
-  -- Decide the animation tile.
-  local tx, ty
-  if obj_orient.use_animate_from_use_position then
-    tx, ty = action.old_tile_x, action.old_tile_y
-  else
-    tx, ty = object:getRenderAttachTile()
-  end
+  -- Decide the animation tile. The rule is on Object, since it is a property of the
+  -- object and is shared with MultiUseObjectAction.
+  local tx, ty = object:getUseAnimationTile(action.old_tile_x, action.old_tile_y)
   if class.is(humanoid, Handyman) and
       obj_orient.added_handyman_animate_offset_while_in_use then
     tx = tx + obj_orient.added_handyman_animate_offset_while_in_use[1]
