@@ -104,7 +104,7 @@ function UIJukebox:togglePlayPause()
     self.app:saveConfig()
     self.audio:playRandomBackgroundTrack()
   else
-    self.audio:pauseBackgroundTrack()
+    self.audio:togglePauseMusic()
     -- Just pausing does not imply that the player will want to have music turned off
     -- the next time he or she starts the game.
   end

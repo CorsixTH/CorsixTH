@@ -531,11 +531,11 @@ end
 
 function Audio:onStartPause()
   -- Pause the background music, so that it follows the game pause.
-  self:pauseMusic()
+  self:_pauseMusic(true)
 end
 
 function Audio:onEndPause()
-  self:unpauseMusic()
+  self:_unpauseMusicIfOwned(true)
   if TheApp.config.play_sounds then
     self:tellInterestedEntitiesTheyCanNowPlaySounds()
   end
@@ -623,32 +623,32 @@ function Audio:isPlayingWithMidiPlayer()
   return self.midi_player and type(self.background_music) == 'number'
 end
 
---! Pause the background music.
---! Only music that is actually playing is touched, so a track the player had
---! already paused from the jukebox is left as they left it.
-function Audio:pauseMusic()
+--- Pause the background music, claiming it for the given owner.
+--- Only music that is actually playing is touched, so a track the player
+--- already paused from the jukebox is left as they left it.
+---@param owner boolean Whether the game pause owns this pause.
+function Audio:_pauseMusic(owner)
   if not self.background_music or self.background_paused then return end
-  if self:pauseBackgroundTrack() then
-    self.background_paused_by_game_pause = true
+  if self:togglePauseMusic() then
+    self.background_paused_by_game_pause = owner
   end
 end
 
---! Resume the background music.
---! Only music that is actually paused by the pause.
-function Audio:unpauseMusic()
-  if self.background_paused_by_game_pause then
-    -- Resume a track if it was paused by the game
-    self.background_paused_by_game_pause = nil
-    if self.background_music then
-      self:pauseBackgroundTrack()
-    end
+--- Resume the background music if it was paused by the given owner.
+--- Music the player paused or restarted themselves is left alone.
+---@param owner boolean Only resumes if this owner owns the pause.
+function Audio:_unpauseMusicIfOwned(owner)
+  if self.background_paused_by_game_pause ~= owner then return end
+  self.background_paused_by_game_pause = nil
+  if self.background_music then
+    self:togglePauseMusic()
   end
 end
 
---! Pauses or unpauses background music depending on the current state.
---! Returns whether music is currently paused or not after the call.
---! If nil is returned music might either be playing or completely stopped.
-function Audio:pauseBackgroundTrack()
+--- Toggle the pause state of the background music.
+--- If nil is returned music might either be playing or completely stopped.
+---@return boolean Whether the music is now paused after the call.
+function Audio:togglePauseMusic()
   assert(self.background_music, "Trying to pause music while music is stopped")
 
   -- Whoever changes the pause state last owns it.
@@ -703,7 +703,7 @@ end
 function Audio:stopBackgroundTrack()
   if self.background_paused then
     -- Resume first in order to clear the saved volume.
-    self:pauseBackgroundTrack()
+    self:togglePauseMusic()
   end
   SDL.audio.stopMusic()
   if self.midi_player then
@@ -729,6 +729,7 @@ function Audio:getFileData(index)
   return data
 end
 
+--- Clears the game pause claim on the background music.
 function Audio:clearGamePauseClaim()
   self.background_paused_by_game_pause = nil
   self.background_paused = nil

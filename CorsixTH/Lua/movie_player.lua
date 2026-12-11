@@ -91,7 +91,7 @@ local destroyMovie = function(me)
   end
   if me.holding_bg_music then
     -- If possible we want to continue playing music where we were
-    me.audio:pauseBackgroundTrack()
+    me.audio:togglePauseMusic()
     me.holding_bg_music = false
   end
   if me.sound then
@@ -344,7 +344,7 @@ function MoviePlayer:playAdvanceMovie(level)
   end
 
   if self.audio.background_music then
-    self.holding_bg_music = self.audio:pauseBackgroundTrack()
+    self.holding_bg_music = self.audio:togglePauseMusic()
   end
 
   if level == 12 then
@@ -401,7 +401,7 @@ function MoviePlayer:playMovie(filename, wait_for_stop, callback)
   self.audio.load_music = false
   if self.moviePlayer:hasAudioTrack() then
     if self.audio.background_music then
-      self.holding_bg_music = self.audio:pauseBackgroundTrack()
+      self.holding_bg_music = self.audio:togglePauseMusic()
     end
   end
 

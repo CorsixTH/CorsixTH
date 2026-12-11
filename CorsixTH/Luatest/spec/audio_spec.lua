@@ -24,7 +24,7 @@ paused it. The jukebox, the movie player and the game pause all share one pause
 flag, so these tests are as much about who does *not* get overridden as about
 who does.
 
-The real pauseBackgroundTrack is used throughout, with SDL as the only thing
+The real togglePauseMusic is used throughout, with SDL as the only thing
 faked. Stubbing the toggle itself would test the stub rather than the rule that
 the game pause must not resume music somebody else owns.
 ]]
@@ -64,7 +64,7 @@ describe("Audio:", function()
   --! Stand in for the jukebox or the movie player, which toggle the music
   -- without going near the game pause.
   local function toggle_from_elsewhere()
-    audio:pauseBackgroundTrack()
+    audio:togglePauseMusic()
   end
 
   before_each(function()
