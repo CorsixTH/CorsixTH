@@ -215,15 +215,6 @@ function UIMessage:countDown()
   end
 end
 
---- Give the message's deadline more game hours, if it has one. A deadline of
---- 0 (the level won fax) is left as it is.
----@param hours integer
-function UIMessage:extendDeadline(hours)
-  if self.timer and self.timer > 0 then
-    self.timer = self.timer + hours
-  end
-end
-
 function UIMessage:onWorldTick()
   self:countDown()
   if self.active then
