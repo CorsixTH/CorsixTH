@@ -16,5 +16,11 @@ var th__gfx__sdl_8h =
     [ "sprite_sheet", "classsprite__sheet.html", "classsprite__sheet" ],
     [ "cursor", "classcursor.html", "classcursor" ],
     [ "line_sequence", "classline__sequence.html", "classline__sequence" ],
-    [ "argb_colour", "th__gfx__sdl_8h.html#a1d012a1f446c53db9b54034691b0cfe8", null ]
+    [ "argb_colour", "th__gfx__sdl_8h.html#a1d012a1f446c53db9b54034691b0cfe8", null ],
+    [ "scale_mode", "th__gfx__sdl_8h.html#a82922f370f519a0c9c726099de464edc", [
+      [ "none", "th__gfx__sdl_8h.html#a82922f370f519a0c9c726099de464edca334c4a4c42fdb79d7ebc3e73b517e6f8", null ],
+      [ "integer", "th__gfx__sdl_8h.html#a82922f370f519a0c9c726099de464edca157db7df530023575515d366c9b672e8", null ],
+      [ "nearest", "th__gfx__sdl_8h.html#a82922f370f519a0c9c726099de464edcad879c351426770bc0b13c3628db1e636", null ],
+      [ "linear", "th__gfx__sdl_8h.html#a82922f370f519a0c9c726099de464edca9a932b3cb396238423eb2f33ec17d6aa", null ]
+    ] ]
 ];

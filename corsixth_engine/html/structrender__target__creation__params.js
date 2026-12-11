@@ -9,5 +9,6 @@ var structrender__target__creation__params =
     [ "override_resolution", "structrender__target__creation__params.html#a46bda17b38ea4ab6d3656a7917fe44da", null ],
     [ "present_immediate", "structrender__target__creation__params.html#aab53a7369291f16c8501f714ba2c8703", null ],
     [ "resolution", "structrender__target__creation__params.html#a082883e8b4a22a3454fb27f0b98e2da2", null ],
+    [ "resolution_scale_mode", "structrender__target__creation__params.html#a818c61d1898da1d0ede64c49913c48a0", null ],
     [ "size", "structrender__target__creation__params.html#acb445ef89c44fcfdcd10bbedb468bd26", null ]
 ];

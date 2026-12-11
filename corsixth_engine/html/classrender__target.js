@@ -18,6 +18,7 @@ var classrender__target =
     [ "fill_rect", "classrender__target.html#ac9cdb9ed3991687e5574fb78241a3a19", null ],
     [ "finish_nonoverlapping_draws", "classrender__target.html#ad95575ec31c54386dc63332fb3b716a2", null ],
     [ "get_display_scale", "classrender__target.html#a41c70945d95431027263bbb5e1997c39", null ],
+    [ "get_display_size", "classrender__target.html#a777c8c4c72c9347d7e708033992e1f36", null ],
     [ "get_last_error", "classrender__target.html#a1e482e67b31366344b3826306930e182", null ],
     [ "get_max_window_size", "classrender__target.html#abb219be60b5edf8e7eba61ecd60cf957", null ],
     [ "get_renderer", "classrender__target.html#a48d50db15329d94523a03c58ec8cdea5", null ],

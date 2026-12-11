@@ -23,7 +23,7 @@
  <div class="content">
  <h2 class="class">UIGraphicSettings Class</h2>
 <div class="class_info">
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/resizables/graphics_settings.lua#L217">line 217 of Lua/dialogs/resizables/graphics_settings.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/resizables/graphics_settings.lua#L270">line 270 of Lua/dialogs/resizables/graphics_settings.lua</a>.
  <br/><strong>Inheritance:</strong> <a href="_0_1_u_i_graphic_settings.html">UIGraphicSettings</a>
  » <a href="_0_1_u_i_resizable.html">UIResizable</a>
  » <a href="_0_1_window.html">Window</a>
@@ -48,6 +48,9 @@
  </li>
  <li class="self">
  <a href="_0_1_u_i_graphic_settings.html#_0_1_u_i_graphic_settings_1__process_window_resize_event">_processWindowResizeEvent</a>()
+ </li>
+ <li class="self">
+ <a href="_0_1_u_i_graphic_settings.html#_0_1_u_i_graphic_settings_1__set_override_resolution_scale_mode_label">_setOverrideResolutionScaleModeLabel</a>()
  </li>
  <li class="inherited">
  <a href="_0_1_u_i_resizable.html#_0_1_u_i_resizable_1__start_new_column">_startNewColumn</a>()
@@ -101,6 +104,9 @@
  <a href="_0_1_u_i_graphic_settings.html#_0_1_u_i_graphic_settings_1button_fullscreen">buttonFullscreen</a>()
  </li>
  <li class="self">
+ <a href="_0_1_u_i_graphic_settings.html#_0_1_u_i_graphic_settings_1button_hidpi">buttonHidpi</a>()
+ </li>
+ <li class="self">
  <a href="_0_1_u_i_graphic_settings.html#_0_1_u_i_graphic_settings_1button_original_aspect_ratio">buttonOriginalAspectRatio</a>()
  </li>
  <li class="self">
@@ -120,6 +126,9 @@
  </li>
  <li class="self">
  <a href="_0_1_u_i_graphic_settings.html#_0_1_u_i_graphic_settings_1dropdown_override_resolution">dropdownOverrideResolution</a>(<span class="p">activate</span>)
+ </li>
+ <li class="self">
+ <a href="_0_1_u_i_graphic_settings.html#_0_1_u_i_graphic_settings_1dropdown_override_resolution_scale_mode">dropdownOverrideResolutionScaleMode</a>(<span class="p">activate</span>)
  </li>
  <li class="self">
  <a href="_0_1_u_i_graphic_settings.html#_0_1_u_i_graphic_settings_1dropdown_u_i_scale">dropdownUIScale</a>(<span class="p">activate</span>)
@@ -252,6 +261,9 @@
  </li>
  <li class="self">
  <a href="_0_1_u_i_graphic_settings.html#_0_1_u_i_graphic_settings_1select_override_resolution">selectOverrideResolution</a>(<span class="p">number</span>)
+ </li>
+ <li class="self">
+ <a href="_0_1_u_i_graphic_settings.html#_0_1_u_i_graphic_settings_1select_override_resolution_scale_mode">selectOverrideResolutionScaleMode</a>(<span class="p">number</span>)
  </li>
  <li class="self">
  <a href="_0_1_u_i_graphic_settings.html#_0_1_u_i_graphic_settings_1select_u_i_scale">selectUIScale</a>(<span class="p">number</span>)
@@ -430,6 +442,10 @@
  </li>
  <li><span class="p">override_resolution_dropdown</span>
  </li>
+ <li><span class="p">override_resolution_scale_mode_dropdown</span>
+ </li>
+ <li><span class="p">override_resolution_scale_modes</span>
+ </li>
  <li><span class="p">override_resolutions</span>
  </li>
  <li><span class="p">panel_sprites</span>
@@ -510,13 +526,13 @@
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/resizables/graphics_settings.lua#L224">line 224 of Lua/dialogs/resizables/graphics_settings.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/resizables/graphics_settings.lua#L277">line 277 of Lua/dialogs/resizables/graphics_settings.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_u_i_graphic_settings_1__process_override_resolution">function UIGraphicSettings:_processOverrideResolution()</a></h5>
  <p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/resizables/graphics_settings.lua#L421">line 421 of Lua/dialogs/resizables/graphics_settings.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/resizables/graphics_settings.lua#L504">line 504 of Lua/dialogs/resizables/graphics_settings.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -524,19 +540,31 @@
  <p>
  Handle required button changes from a window resize event from the user (via UI
 or adjusting window boundaries)<br/><br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/resizables/graphics_settings.lua#L436">line 436 of Lua/dialogs/resizables/graphics_settings.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/resizables/graphics_settings.lua#L547">line 547 of Lua/dialogs/resizables/graphics_settings.lua</a>.
+ </p>
+ </div>
+ <div class="method">
+ <h5><a name="_0_1_u_i_graphic_settings_1__set_override_resolution_scale_mode_label">function UIGraphicSettings:_setOverrideResolutionScaleModeLabel()</a></h5>
+ <p>
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/resizables/graphics_settings.lua#L318">line 318 of Lua/dialogs/resizables/graphics_settings.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_u_i_graphic_settings_1button_fullscreen">function UIGraphicSettings:buttonFullscreen()</a></h5>
  <p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/resizables/graphics_settings.lua#L258">line 258 of Lua/dialogs/resizables/graphics_settings.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/resizables/graphics_settings.lua#L328">line 328 of Lua/dialogs/resizables/graphics_settings.lua</a>.
+ </p>
+ </div>
+ <div class="method">
+ <h5><a name="_0_1_u_i_graphic_settings_1button_hidpi">function UIGraphicSettings:buttonHidpi()</a></h5>
+ <p>
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/resizables/graphics_settings.lua#L348">line 348 of Lua/dialogs/resizables/graphics_settings.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_u_i_graphic_settings_1button_original_aspect_ratio">function UIGraphicSettings:buttonOriginalAspectRatio()</a></h5>
  <p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/resizables/graphics_settings.lua#L268">line 268 of Lua/dialogs/resizables/graphics_settings.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/resizables/graphics_settings.lua#L338">line 338 of Lua/dialogs/resizables/graphics_settings.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -544,7 +572,7 @@ or adjusting window boundaries)<br/><br/>
  <p>
  Close window<br/><br/>
  <strong>Overrides:</strong> <a href="_0_1_window.html#_0_1_window_1close">Window:close</a>.<br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/resizables/graphics_settings.lua#L444">line 444 of Lua/dialogs/resizables/graphics_settings.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/resizables/graphics_settings.lua#L555">line 555 of Lua/dialogs/resizables/graphics_settings.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -564,7 +592,7 @@ or adjusting window boundaries)<br/><br/>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/resizables/graphics_settings.lua#L335">line 335 of Lua/dialogs/resizables/graphics_settings.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/resizables/graphics_settings.lua#L416">line 416 of Lua/dialogs/resizables/graphics_settings.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -584,7 +612,27 @@ or adjusting window boundaries)<br/><br/>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/resizables/graphics_settings.lua#L385">line 385 of Lua/dialogs/resizables/graphics_settings.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/resizables/graphics_settings.lua#L467">line 467 of Lua/dialogs/resizables/graphics_settings.lua</a>.
+ </p>
+ </div>
+ <div class="method">
+ <h5><a name="_0_1_u_i_graphic_settings_1dropdown_override_resolution_scale_mode">function UIGraphicSettings:dropdownOverrideResolutionScaleMode(<span class="p">activate</span>)</a></h5>
+ <p>
+ <strong>Parameters:</strong>
+ <table class="params">
+ <tr>
+ <th class="n">Name</th>
+ <th class="t">Type</th>
+ <th>Description</th>
+ </tr>
+ <tr>
+ <td class="n">activate</td>
+ <td class="t">?</td>
+ <td class="d">?</td>
+ </tr>
+ </table>
+ </p><p>
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/resizables/graphics_settings.lua#L514">line 514 of Lua/dialogs/resizables/graphics_settings.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -604,7 +652,7 @@ or adjusting window boundaries)<br/><br/>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/resizables/graphics_settings.lua#L318">line 318 of Lua/dialogs/resizables/graphics_settings.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/resizables/graphics_settings.lua#L398">line 398 of Lua/dialogs/resizables/graphics_settings.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -624,14 +672,14 @@ or adjusting window boundaries)<br/><br/>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/resizables/graphics_settings.lua#L278">line 278 of Lua/dialogs/resizables/graphics_settings.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/resizables/graphics_settings.lua#L357">line 357 of Lua/dialogs/resizables/graphics_settings.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_u_i_graphic_settings_1on_change_resolution">function UIGraphicSettings:onChangeResolution()</a></h5>
  <p>
  <strong>Overrides:</strong> <a href="_0_1_window.html#_0_1_window_1on_change_resolution">Window:onChangeResolution</a>.<br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/resizables/graphics_settings.lua#L431">line 431 of Lua/dialogs/resizables/graphics_settings.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/resizables/graphics_settings.lua#L542">line 542 of Lua/dialogs/resizables/graphics_settings.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -651,7 +699,7 @@ or adjusting window boundaries)<br/><br/>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/resizables/graphics_settings.lua#L374">line 374 of Lua/dialogs/resizables/graphics_settings.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/resizables/graphics_settings.lua#L456">line 456 of Lua/dialogs/resizables/graphics_settings.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -671,7 +719,27 @@ or adjusting window boundaries)<br/><br/>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/resizables/graphics_settings.lua#L402">line 402 of Lua/dialogs/resizables/graphics_settings.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/resizables/graphics_settings.lua#L485">line 485 of Lua/dialogs/resizables/graphics_settings.lua</a>.
+ </p>
+ </div>
+ <div class="method">
+ <h5><a name="_0_1_u_i_graphic_settings_1select_override_resolution_scale_mode">function UIGraphicSettings:selectOverrideResolutionScaleMode(<span class="p">number</span>)</a></h5>
+ <p>
+ <strong>Parameters:</strong>
+ <table class="params">
+ <tr>
+ <th class="n">Name</th>
+ <th class="t">Type</th>
+ <th>Description</th>
+ </tr>
+ <tr>
+ <td class="n">number</td>
+ <td class="t">?</td>
+ <td class="d">?</td>
+ </tr>
+ </table>
+ </p><p>
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/resizables/graphics_settings.lua#L532">line 532 of Lua/dialogs/resizables/graphics_settings.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -691,7 +759,7 @@ or adjusting window boundaries)<br/><br/>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/resizables/graphics_settings.lua#L361">line 361 of Lua/dialogs/resizables/graphics_settings.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/resizables/graphics_settings.lua#L443">line 443 of Lua/dialogs/resizables/graphics_settings.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -711,14 +779,14 @@ or adjusting window boundaries)<br/><br/>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/resizables/graphics_settings.lua#L295">line 295 of Lua/dialogs/resizables/graphics_settings.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/resizables/graphics_settings.lua#L375">line 375 of Lua/dialogs/resizables/graphics_settings.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_u_i_graphic_settings_1update_u_i_scale_availability_state">function UIGraphicSettings:updateUIScaleAvailabilityState()</a></h5>
  <p>
  Check if UI scale scale button should be enabled, and update the tooltip.<br/><br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/resizables/graphics_settings.lua#L352">line 352 of Lua/dialogs/resizables/graphics_settings.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/resizables/graphics_settings.lua#L434">line 434 of Lua/dialogs/resizables/graphics_settings.lua</a>.
  </p>
  </div>
 </div>
