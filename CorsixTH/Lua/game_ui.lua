@@ -20,9 +20,26 @@ SOFTWARE. --]]
 
 cth_require("ui")
 cth_require("announcer")
-local Window = cth_require("window")
 
 local UI = cth_require("ui")
+local UIAdviser = cth_require("dialogs.adviser")
+local UIBuildRoom = cth_require("dialogs.build_room")
+local UIBottomPanel = cth_require("dialogs.bottom_panel")
+local UIConfirmDialog = cth_require("dialogs.confirm_dialog")
+local UIEditRoom = cth_require("dialogs.edit_room")
+local UIInformation = cth_require("dialogs.information")
+local UIFurnishCorridor = cth_require("dialogs.furnish_corridor")
+local UIHireStaff = cth_require("dialogs.hire_staff")
+local UIMenuBar = cth_require("dialogs.menu")
+local UIPatient = cth_require("dialogs.patient")
+local UIPlaceObjects = cth_require("dialogs.place_objects")
+local Subtitles = cth_require("dialogs.subtitles")
+local UIWatch = cth_require("dialogs.watch")
+local UIMapEditor = cth_require("dialogs.resizables.map_editor")
+local UICheats = cth_require("dialogs.resizables.cheats_dialog")
+local Humanoid = cth_require("entities.humanoid")
+local Room = cth_require("room")
+local Window = cth_require("window")
 
 --! Variant of UI for running games
 class "GameUI" (UI)
