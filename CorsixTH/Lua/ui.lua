@@ -38,24 +38,8 @@ local SDL = require("sdl")
 local WM = SDL.wm
 local lfs = require("lfs")
 
-local function invert(t)
-  local r = {}
-  for k, v in pairs(t) do
-    if type(v) == "table" then
-      for _, val in ipairs(v) do
-        r[val] = k
-      end
-    else
-      r[v] = k
-    end
-  end
-  return r
-end
-
 function UI:initKeyAndButtonCodes()
   local key_remaps = {}
-  local button_remaps = {}
-  local key_to_button_remaps = {}
   local key_norms = setmetatable({
     [" "] = "space",
     esc = "escape",
@@ -63,37 +47,6 @@ function UI:initKeyAndButtonCodes()
     k = tostring(k):lower()
     return rawget(t, k) or k
   end})
-  --[===[
-  do
-    local ourpath = debug.getinfo(1, "S").source:sub(2, -7)
-    local result, err = loadfile_envcall(ourpath .. "key_mapping.txt")
-    if not result then
-      print("Cannot load key mapping:" .. err)
-    else
-      local env = {
-        key_remaps = function(t)
-          for k, v in pairs(t) do
-            key_remaps[key_norms[k]] = key_norms[v]
-          end
-        end,
-        button_remaps = function(t)
-          for k, v in pairs(t) do
-            k = key_norms[k]
-            if k == "left" or k == "middle" or k == "right" then
-              button_remaps[k] = key_norms[v]
-            else
-              key_to_button_remaps[k] = key_norms[v]
-            end
-          end
-        end,
-      }
-      setmetatable(env, {__index = function(_, k)
-        return k
-      end})
-      result(env)
-    end
-  end
-  ]===]
 
   local keypad = {
     ["Keypad 0"] = "insert",
@@ -114,30 +67,12 @@ function UI:initKeyAndButtonCodes()
   end
 
   self.key_remaps = key_remaps
-  self.key_to_button_remaps = key_to_button_remaps
 
   self.button_codes = {
-    left = 1,
-    middle = 2,
-    right = 3,
+    [1] = "left",
+    [2] = "middle",
+    [3] = "right"
   }
-
-  -- Apply button remaps directly to codes, as mouse button codes are reliable
-  -- (keyboard key codes are not).
-  local original_button_codes = {}
-  for input, behave_as in pairs(button_remaps) do
-    local code = original_button_codes[input] or self.button_codes[input] or {}
-    if not original_button_codes[input] then
-      original_button_codes[input] = code
-      self.button_codes[input] = nil
-    end
-    if not original_button_codes[behave_as] then
-      original_button_codes[behave_as] = self.button_codes[behave_as]
-    end
-    self.button_codes[behave_as] = code
-  end
-
-  self.button_codes = invert(self.button_codes)
 end
 
 local LOADED_DIALOGS = false
@@ -796,11 +731,6 @@ end
 function UI:onKeyDown(rawchar, modifiers)
   local handled = false
   local rawchar_transformed, key = self:_determineKeyPressed(rawchar, modifiers)
-  local btn_maps = self.key_to_button_remaps
-  if btn_maps and btn_maps[key] then
-    -- Buttons remaps to mouse
-    return self:onMouseDown(btn_maps[key], self.cursor_x, self.cursor_y)
-  end
 
   -- Remove numlock modifier
   modifiers["numlockactive"] = nil

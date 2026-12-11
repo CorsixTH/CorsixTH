@@ -343,7 +343,6 @@ function GameUI:resync(ui)
   end
 
   self.key_remaps = ui.key_remaps
-  self.key_to_button_remaps = ui.key_to_button_remaps
 end
 
 function GameUI:updateKeyScroll()
