@@ -18,6 +18,9 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE. --]]
 
+local UIInformation = cth_require("dialogs.information")
+local UIOptions = cth_require("dialogs.resizables.options")
+local UILuaConsole = cth_require("dialogs.resizables.lua_console")
 local Window = cth_require("window")
 local pathsep = package.config:sub(1, 1)
 
