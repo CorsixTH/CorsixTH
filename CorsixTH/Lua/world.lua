@@ -796,6 +796,9 @@ function World:setSpeed(new_speed)
 
   if new_speed == "Pause" then
     self.ui.hospital:tickEarthquake("pause")
+    if self:shouldPauseMusicWithGame() then
+      TheApp.audio:onStartPause()
+    end
   end
 
   local old_speed = self:getCurrentSpeed()
@@ -904,6 +907,13 @@ end
 function World:isUserActionProhibited()
   if self:isMustPauseActive() then return true end
   return self:isCurrentSpeed("Pause") and not self.user_actions_allowed
+end
+
+--- Whether pausing the game should pause the background music too.
+---@return boolean # True if the music should pause with the game
+function World:shouldPauseMusicWithGame()
+  if not self:isGameUserPaused() then return false end
+  return not TheApp.config.allow_user_actions_while_paused
 end
 
 -- Outside (air) temperatures based on climate data for Oxford, taken from
