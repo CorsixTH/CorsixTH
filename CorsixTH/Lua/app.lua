@@ -895,9 +895,10 @@ end
 --- error to the player
 --- @param error_prefix (string) (Optional) Prefixes the error relevant to what was loaded
 --- return (boolean) The outcome of the pcall
-function App:loadLevel(level, difficulty, level_name, level_file, level_intro, map_editor, error_prefix, campaign_info)
+function App:loadLevel(level, difficulty, level_name, level_file, level_intro, map_editor,
+    error_prefix, campaign_info, time_limit)
   local status, err = pcall(self._loadLevel, self, level, difficulty, level_name,
-      level_file, level_intro, map_editor, campaign_info)
+      level_file, level_intro, map_editor, campaign_info, time_limit)
   tracy.Message("Loading level: " .. (level_name or level or "map editor"))
   if not status then
     err = error_prefix and error_prefix .. err or "Error while loading level: " .. err
@@ -922,8 +923,10 @@ end
 --- @param map_editor (boolean) True for opening the map editor
 --- @param campaign_info (string[]) Information about campaign in case loading level
 -- is a part of a campaign. if not part of a campaign then campaign_info is nil.
+--- @param time_limit (boolean) True for the demo player's choice of a time limit in the new game window
 --- @private
-function App:_loadLevel(level, difficulty, level_name, level_file, level_intro, map_editor, campaign_info)
+function App:_loadLevel(level, difficulty, level_name, level_file, level_intro, map_editor,
+    campaign_info, time_limit)
   if self.world then
     self:worldExited()
   end
@@ -931,7 +934,8 @@ function App:_loadLevel(level, difficulty, level_name, level_file, level_intro, 
   -- Check that we can load the data before unloading current map
   local Map = _G["Map"] ---@type Map
   local new_map = Map(self)
-  local map_objects, errors = new_map:load(level, difficulty, level_name, level_file, level_intro, map_editor)
+  local map_objects, errors = new_map:load(level, difficulty, level_name, level_file,
+      level_intro, map_editor, time_limit)
   if not map_objects then
     local UIInformation = _G["UIInformation"] ---@type UIInformation
     self.ui:addWindow(UIInformation(self.ui, { errors }))

@@ -60,33 +60,29 @@ function UINewGame:UINewGame(ui)
   self.modal_class = "main menu"
   self.on_top = true
   self:setDefaultPosition(0.5, 0.25)
-
-  if TheApp.using_demo_files then
-    -- We're using the demo version of TH. Load directly and activate the tutorial.
-    -- Those who use the demo files probably want that anyway.
-    self.start_tutorial = true
-    self:startGame("full")
-    self:close()
-    return
-  end
-
   self.border_sprites = app.gfx:loadSpriteTable("Bitmap", "aux_ui", true)
   self.start_tutorial = false
   self.difficulty = 1
-
 
   local avail_diff = {
     {text = _S.new_game_window.medium, tooltip = { _S.tooltip.new_game_window.medium,
      nil, 130 }, param = "full"}
   }
-  if TheApp.fs:fileExists("Levels", "Easy01.SAM") then
-    table.insert(avail_diff, 1, {text = _S.new_game_window.easy, tooltip = { _S.tooltip.new_game_window.easy,
-     nil, 100 }, param = "easy"})
-    self.difficulty = 2
-  end
-  if TheApp.fs:fileExists("Levels", "Hard01.SAM") then
-    avail_diff[#avail_diff + 1] = {text = _S.new_game_window.hard, tooltip = { _S.tooltip.new_game_window.hard,
-     nil, 175 }, param = "hard"}
+
+  if TheApp.using_demo_files then
+    -- We're using the demo version of TH. There is only full (medium) difficulty.
+    -- They probably want the tutorial
+    self.start_tutorial = true
+  else
+    if TheApp.fs:fileExists("Levels", "Easy01.SAM") then
+      table.insert(avail_diff, 1, {text = _S.new_game_window.easy, tooltip = { _S.tooltip.new_game_window.easy,
+       nil, 100 }, param = "easy"})
+      self.difficulty = 2
+    end
+    if TheApp.fs:fileExists("Levels", "Hard01.SAM") then
+      avail_diff[#avail_diff + 1] = {text = _S.new_game_window.hard, tooltip = { _S.tooltip.new_game_window.hard,
+       nil, 175 }, param = "hard"}
+    end
   end
   self.available_difficulties = avail_diff
 
@@ -114,21 +110,38 @@ function UINewGame:UINewGame(ui)
     --[[persistable:new_game_abort_name]]function() self.name_textbox:setText(self.player_name) end)
     :allowedInput({"alpha", "numbers", "misc"}):characterLimit(15):setText(self.player_name)
 
-  -- Difficulty
-  self:addBevelPanel(20, 80, 140, 30, col.caption, col.bg, col.bg)
-    :setLabel(_S.new_game_window.difficulty).lowered = true
-  self:addBevelPanel(165, 80, 140, 30, col.setting, nil, nil, nil, col.setting_active):setLabel(self.available_difficulties[self.difficulty].text)
-    :makeToggleButton(0, 0, 135, 30, nil, self.dropdownDifficulty):setTooltip(_S.tooltip.new_game_window.difficulty)
+  if TheApp.using_demo_files then
+    -- Time limited demo with a lose condition reached after one year
+    self:addBevelPanel(20, 80, 140, 30, col.caption, col.bg, col.bg)
+      :setTooltip(_S.tooltip.new_game_window.demo_time_limit)
+      :setLabel(_S.new_game_window.demo_time_limit)
+    self:addBevelPanel(165, 80, 140, 30, col.setting)
+      :setLabel(_S.new_game_window.option_off)
+      :makeToggleButton(0, 0, 135, 40, nil, self.buttonTimeLimit)
+      :setTooltip(_S.tooltip.new_game_window.demo_time_limit)
+  else
+    -- Difficulty
+    self:addBevelPanel(20, 80, 140, 30, col.caption, col.bg, col.bg)
+      :setLabel(_S.new_game_window.difficulty).lowered = true
+    self:addBevelPanel(165, 80, 140, 30, col.setting, nil, nil, nil, col.setting_active)
+      :setLabel(self.available_difficulties[self.difficulty].text)
+      :makeToggleButton(0, 0, 135, 30, nil, self.dropdownDifficulty)
+      :setTooltip(_S.tooltip.new_game_window.difficulty)
+  end
 
   -- Tutorial
   self:addBevelPanel(20, 115, 140, 30, col.caption, col.bg, col.bg)
-    :setLabel(_S.new_game_window.tutorial).lowered = true
+    :setLabel(_S.new_game_window.tutorial).lowered = not self.start_tutorial
   self:addBevelPanel(165, 115, 140, 30, col.setting):setLabel(_S.new_game_window.option_off)
-    :makeToggleButton(0, 0, 135, 30, nil, self.buttonTutorial):setTooltip(_S.tooltip.new_game_window.tutorial)
+    :makeToggleButton(0, 0, 135, 30, nil, self.buttonTutorial)
+    :setLabel(_S.new_game_window[self.start_tutorial and "option_on" or "option_off"])
+    :setToggleState(self.start_tutorial)
 
   -- Start and Cancel
-  self:addBevelPanel(20, 165, 140, 40, col.button):setLabel(_S.new_game_window.start):makeButton(0, 0, 135, 40, nil, self.buttonStart):setTooltip(_S.tooltip.new_game_window.start)
-  self:addBevelPanel(165, 165, 140, 40, col.button):setLabel(_S.new_game_window.cancel):makeButton(0, 0, 135, 40, nil, self.buttonCancel):setTooltip(_S.tooltip.new_game_window.cancel)
+  self:addBevelPanel(20, 165, 140, 40, col.button):setLabel(_S.new_game_window.start)
+    :makeButton(0, 0, 135, 40, nil, self.buttonStart):setTooltip(_S.tooltip.new_game_window.start)
+  self:addBevelPanel(165, 165, 140, 40, col.button):setLabel(_S.new_game_window.cancel)
+    :makeButton(0, 0, 135, 40, nil, self.buttonCancel):setTooltip(_S.tooltip.new_game_window.cancel)
 end
 
 function UINewGame:saveToConfig()
@@ -138,6 +151,11 @@ end
 
 function UINewGame:buttonTutorial(checked, button)
   self.start_tutorial = checked
+  button.panel_for_sprite:setLabel(checked and _S.new_game_window.option_on or _S.new_game_window.option_off)
+end
+
+function UINewGame:buttonTimeLimit(checked, button)
+  self.time_limit = checked
   button.panel_for_sprite:setLabel(checked and _S.new_game_window.option_on or _S.new_game_window.option_off)
 end
 
@@ -171,7 +189,7 @@ end
 
 function UINewGame:startGame(difficulty)
   if self.ui.app:loadLevel(1, difficulty, nil, nil, nil, nil,
-      _S.errors.load_level_prefix, nil) and self.ui.app.world then
+      _S.errors.load_level_prefix, nil, self.time_limit)  and self.ui.app.world then
     self.ui.app.moviePlayer:playAdvanceMovie(1)
 
     -- Initiate campaign progression. The UI above may now have changed.
