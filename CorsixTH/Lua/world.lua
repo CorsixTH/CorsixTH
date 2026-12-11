@@ -949,42 +949,45 @@ function World:onTick()
       self.earthquake:tick()
     end
 
-    local new_game_date = self.game_date:plusHours(self.hours_per_tick)
-    -- End of day/month/year
-    if self.game_date:dayOfMonth() ~= new_game_date:dayOfMonth() then
-      for _, hospital in ipairs(self.hospitals) do
-        hospital:onEndDay()
-      end
-      self:onEndDay()
-      if self.game_date:isLastDayOfMonth() then
+    -- Play the hours of the tick one at a time, each with its own date and
+    -- the end of day after the last hour of the day, so a tick of several
+    -- hours (Speed Up) plays the same as that many ticks of one hour.
+    for _ = 1, self.hours_per_tick do
+      local new_game_date = self.game_date:plusHours(1)
+      -- End of day/month/year, after the last hour of the day was played
+      if self.game_date:dayOfMonth() ~= new_game_date:dayOfMonth() then
         for _, hospital in ipairs(self.hospitals) do
-          hospital:onEndMonth()
+          hospital:onEndDay()
         end
-        -- Let the hospitals do what they need to do at end of month first.
-        if self:onEndMonth() then
-          -- Bail out as the game has already been ended.
-          return
-        end
+        self:onEndDay()
+        if self.game_date:isLastDayOfMonth() then
+          for _, hospital in ipairs(self.hospitals) do
+            hospital:onEndMonth()
+          end
+          -- Let the hospitals do what they need to do at end of month first.
+          if self:onEndMonth() then
+            -- Bail out as the game has already been ended.
+            return
+          end
 
-        if self.game_date:isLastDayOfYear() then
-          -- It is crucial that the annual report gets to initialize before onEndYear is called.
-          -- Yearly statistics are reset there.
-          local UIAnnualReport = _G["UIAnnualReport"] ---@type UIAnnualReport
-          self.ui:addWindow(UIAnnualReport(self.ui, self))
-          self:onEndYear()
+          if self.game_date:isLastDayOfYear() then
+            -- It is crucial that the annual report gets to initialize before onEndYear is called.
+            -- Yearly statistics are reset there.
+            local UIAnnualReport = _G["UIAnnualReport"] ---@type UIAnnualReport
+            self.ui:addWindow(UIAnnualReport(self.ui, self))
+            self:onEndYear()
+          end
         end
       end
-    end
-    self.game_date = new_game_date
+      self.game_date = new_game_date
 
-    for i = 1, self.hours_per_tick do
       self.anims:tick()
       for _, hospital in ipairs(self.hospitals) do
         hospital:tick()
       end
       -- A patient might arrive to the player hospital.
       -- TODO: Multiplayer support.
-      local spawn_count = self.spawn_hours[self.game_date:hourOfDay() + i - 1]
+      local spawn_count = self.spawn_hours[self.game_date:hourOfDay()]
       if spawn_count and self.hospitals[1].opened then
         -- TODO: Should check target hospital, not hospital 1
         for _ = 1, spawn_count do
@@ -1006,6 +1009,8 @@ function World:onTick()
         self.ui:onWorldTick()
       end
       self.dispatcher:onTick()
+      -- A window event during the current hour may have paused the game
+      if self:isPaused() then break end
     end
   end
   if self.hours_per_tick > 0 and self.floating_dollars then
