@@ -777,20 +777,14 @@ end
 --- Private function to determine the key pressed based on current modifiers
 --- @param rawchar (string) The key pressed as given by SDL
 --- @param modifiers (table) Current key modifiers, e.g. numlock
---- @param btn_maps (table) Used for keydown events only, a table of keys that are designated to perform mouse actions.
---- @return (string | false) # Modified raw character, or false if remapped to a button.
---- @return (string?) # And lowercase or remapped key
+--- @return (string) # Modified raw or original character
+--- @return (string) # And lowercase or remapped key
 --- @private
-function UI:_determineKeyPressed(rawchar, modifiers, btn_maps)
+function UI:_determineKeyPressed(rawchar, modifiers)
   -- Apply key-remapping and normalisation
   rawchar = string.sub(rawchar,1,6) == "Keypad" and
             modifiers["numlockactive"] and string.sub(rawchar,8) or rawchar
   local key = rawchar:lower()
-  if btn_maps and btn_maps[key] then
-    -- Buttons remaps to mouse
-    self:onMouseDown(btn_maps[key], self.cursor_x, self.cursor_y)
-    return false
-  end
   key = self.key_remaps[key] or key
 
   return rawchar, key
@@ -801,9 +795,12 @@ end
 --- @param modifiers (table) The current applied modifiers to key input e.g. numlock
 function UI:onKeyDown(rawchar, modifiers)
   local handled = false
-  local rawchar_transformed, key = self:_determineKeyPressed(
-      rawchar, modifiers, self.key_to_button_remaps)
-  if not rawchar_transformed then return end
+  local rawchar_transformed, key = self:_determineKeyPressed(rawchar, modifiers)
+  local btn_maps = self.key_to_button_remaps
+  if btn_maps and btn_maps[key] then
+    -- Buttons remaps to mouse
+    return self:onMouseDown(btn_maps[key], self.cursor_x, self.cursor_y)
+  end
 
   -- Remove numlock modifier
   modifiers["numlockactive"] = nil
