@@ -35,6 +35,7 @@ describe("Bottom Panel:", function()
 
     require("window")
     require("dialogs/bottom_panel")
+    require("dialogs/message")
     default_hotkeys = require("config_finder").hotkeys_defaults()
   end)
 
@@ -107,10 +108,13 @@ describe("Bottom Panel:", function()
   describe("Message deadlines:", function()
     -- A drawer icon that counts how often its deadline was counted down.
     local function queueMessage(msg_type)
-      local icon = {type = msg_type, count_downs = 0}
+      local icon = {type = msg_type, count_downs = 0, extra_hours = 0}
       icon.setXLimit = function() end
       icon.onWorldTick = function() end
       icon.countDown = function(self) self.count_downs = self.count_downs + 1 end
+      icon.extendDeadline = function(self, hours)
+        self.extra_hours = self.extra_hours + hours
+      end
       local queue = bottom_panel.message_queue
       queue[#queue + 1] = {type = msg_type, drawer_icon = icon}
       return icon
@@ -151,6 +155,27 @@ describe("Bottom Panel:", function()
       for _ = 1, 100 do bottom_panel:_messageDoorTick() end
       bottom_panel:onWorldTick()
       assert.equal(2, icon.count_downs)
+    end)
+
+    it("A message gets 7 more hours for the door once, when it gets ready", function()
+      local icon = queueMessage("emergency")
+      local waiting = queueMessage("emergency")
+      bottom_panel:onWorldTick()
+      assert.equal(7, icon.extra_hours)
+      bottom_panel:onWorldTick()
+      assert.equal(7, icon.extra_hours)
+      assert.equal(0, waiting.extra_hours)
+    end)
+
+    it("Only a deadline of more than 0 hours gets more hours", function()
+      local function extended(timer)
+        local message = {timer = timer}
+        UIMessage.extendDeadline(message, 7)
+        return message.timer
+      end
+      assert.equal(807, extended(800))
+      assert.equal(0, extended(0))
+      assert.is_nil(extended(nil))
     end)
 
     it("At most five messages are ready or shown, one of each type", function()

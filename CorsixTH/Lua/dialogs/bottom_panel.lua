@@ -31,6 +31,10 @@ local MESSAGE_DOOR_FULLY_OPEN = 0
 local MESSAGE_DOOR_FULLY_SHUT = 22
 local FACTORY_ICON_WIDTH = 30
 local MAX_SHOWN_MESSAGES = 5
+-- Game hours added to a fax deadline when the fax gets ready: about the time
+-- the message door takes to open at Normal speed (22 screen ticks at 3 per
+-- game hour), so that the door does not shorten the time to answer.
+local DOOR_OPENING_HOURS = 7
 
 ---@param ui UI
 function UIBottomPanel:UIBottomPanel(ui)
@@ -602,9 +606,9 @@ function UIBottomPanel:_findMessageToShow()
 end
 
 --- Make queued messages ready to be shown, in the order they came, and start
---- their deadlines. A message can be made ready if fewer than
---- MAX_SHOWN_MESSAGES messages are shown or ready, and none of them has the
---- same type.
+--- their deadlines, with DOOR_OPENING_HOURS added. A message can be made ready
+--- if fewer than MAX_SHOWN_MESSAGES messages are shown or ready, and none of
+--- them has the same type.
 function UIBottomPanel:_startQueuedMessages()
   local count = 0
   local types = {}
@@ -625,6 +629,7 @@ function UIBottomPanel:_startQueuedMessages()
     end
     if not fax_msg.started and not types[fax_msg.type] then
       fax_msg.started = true
+      fax_msg.drawer_icon:extendDeadline(DOOR_OPENING_HOURS)
       count = count + 1
       types[fax_msg.type] = true
     end
