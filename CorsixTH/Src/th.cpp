@@ -110,6 +110,13 @@ void CopyStringMIK(const uint8_t*& sIn, uint8_t*& sOut) {
   } while (cChar != 0);
 }
 
+// 1998 official Traditional Chinese release does not use Big5 encoding, but
+// GB2312 just like the Simplified Chinese release; only the embedded glyphs the
+// game uses are in traditional shapes.
+//
+// No more traditional-simplified conversions here: lua translations are used
+// for two Chinese variants (so Chinese users can play with European or USA
+// version). The strings from original data files are for debug purpose only.
 void CopyStringCP936(const uint8_t*& sIn, uint8_t*& sOut) {
   uint8_t cChar1, cChar2;
   do {
