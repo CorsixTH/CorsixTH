@@ -49,9 +49,11 @@ class "World"
 ---@class World
 ---@field app App The application.
 ---@field free_build_mode boolean Whether the level is played without money.
----@operator call: World
+---@overload fun(app: App, free_build_mode: boolean): World
 local World = _G["World"] ---@type World
 
+---@param app App
+---@param free_build_mode boolean
 function World:World(app, free_build_mode)
   local CallsDispatcher = _G["CallsDispatcher"] ---@type CallsDispatcher
   local EntityMap = _G["EntityMap"] ---@type EntityMap

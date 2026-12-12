@@ -26,27 +26,31 @@ local FilteredFileTreeNode = UIFileBrowser.FilteredFileTreeNode
 class "UISaveGame" (UIFileBrowser)
 
 ---@class UISaveGame: UIFileBrowser
----@operator call: UISaveGame
+---@overload fun(ui: UI): UISaveGame
 local UISaveGame = _G["UISaveGame"] ---@type UISaveGame
 
+---@type THRgba
 local col_textbox = {
   red = 0,
   green = 0,
   blue = 0,
 }
 
+---@type THRgba
 local col_highlight = {
   red = 174,
   green = 166,
   blue = 218,
 }
 
+---@type THRgba
 local col_shadow = {
   red = 134,
   green = 126,
   blue = 178,
 }
 
+---@param ui UI
 function UISaveGame:UISaveGame(ui)
   local treenode = FilteredFileTreeNode(ui.app.savegame_dir, ".sav")
   treenode.label = "Saves"

@@ -38,6 +38,12 @@ local orient_mirror = {
   south = "east",
 }
 
+---@param hospital Hospital The hospitalowning the object.
+---@param object_type any
+---@param x integer X position of the object.
+---@param y integer Y position of the object.
+---@param direction (CompassDirection | integer) Direction of the object.
+---@param etc ("map object"?)
 function Object:Object(hospital, object_type, x, y, direction, etc)
   assert(class.is(hospital, Hospital), "First argument is not a Hospital instance.")
 
@@ -63,9 +69,8 @@ function Object:Object(hospital, object_type, x, y, direction, etc)
   self:setTile(x, y)
 end
 
---! Initializes the footprint, finds out what to draw and checks for
---  split animations.
---!param direction The orientation in which the object is facing.
+--- Initializes the footprint, finds out what to draw and checks for split animations.
+---@param direction CompassDirection The orientation in which the object is facing.
 function Object:initOrientation(direction)
   self.direction = direction
   local object_type = self.object_type
@@ -115,7 +120,7 @@ function Object:initOrientation(direction)
   self:setAnimation(anim, flags)
 end
 
---! Add methods to a class for creating and controlling a slave object
+--- Add methods to a class for creating and controlling a slave object
 function Object.slaveMixinClass(class_method_table)
   local name = class.name(class_method_table)
   local super = class.superclass(class_method_table)
@@ -152,7 +157,7 @@ function Object.slaveMixinClass(class_method_table)
   slave_to_master("updateDynamicInfo")
   slave_to_master("getDynamicInfo")
 
-  -- Master -> Slave notifications
+  --- Master -> Slave notifications
   local function master_to_slave(method)
     local super_method = super[method]
     class_method_table[method] = function(self, ...)
@@ -247,12 +252,11 @@ function Object:setAnimation(animation, flags)
   end
 end
 
---! Get the primary tile which the object is attached to for rendering
---[[! For objects which attach to a single tile for rendering, this method will
-return the X and Y Lua world coordinates of that tile. For objects which split
-their rendering over multiple tiles, one of them is arbitrarily designated as
-the primary tile, and its coordinates are returned.
-]]
+--- Get the primary tile which the object is attached to for rendering.
+--- For objects which attach to a single tile for rendering, this method will
+--- return the X and Y Lua world coordinates of that tile. For objects which split
+--- their rendering over multiple tiles, one of them is arbitrarily designated as
+--- the primary tile, and its coordinates are returned.
 function Object:getRenderAttachTile()
   local x, y = self.tile_x, self.tile_y
   local offset = self.object_type.orientations
@@ -267,12 +271,12 @@ function Object:getRenderAttachTile()
   return x, y
 end
 
---! Call on object used. After object used increment use values accordingly.
+--- Call on object used. After object used increment use values accordingly.
 function Object:incrementUsedCount()
   self.times_used = self.times_used + 1
 end
 
---! Updates the object's dynamic info
+--- Updates the object's dynamic info
 function Object:updateDynamicInfo()
   local object = self.object_type
   if object.dynamic_info then
@@ -280,10 +284,11 @@ function Object:updateDynamicInfo()
   end
 end
 
---! This function returns a tiles offset coordinates for
---! object use position
---! param usage_position_name (string) usage position name
---! return (table) table with {x, y, usage_position_name} table
+---@alias UsagePositionWithName {["x"]: integer, ["y"]: integer, ["usage_position_name"]: string}
+
+--- This function returns a tiles offset coordinates for object use position
+---@param usage_position_name (string) usage position name
+---@return (UsagePositionWithName?)
 function Object:_getUsageTile(usage_position_name)
   local object_x, object_y = self.tile_x, self.tile_y
   local orientations = self.object_type.orientations
@@ -295,12 +300,12 @@ function Object:_getUsageTile(usage_position_name)
   end
 end
 
---! This function returns an absolute world coordinates for use position.
---! param object_x (integer) world tile x coordinate.
---! param object_y (integer) world tile y coordinate.
---! param object_layout (table) object orientation description with footprint.
---! param usage_position_name (string) usage position name.
---! return (array) array with '{x, y, usage_position_name}' tables inside.
+--- This function returns an absolute world coordinates for use position.
+---@param object_x (integer) world tile x coordinate.
+---@param object_y (integer) world tile y coordinate.
+---@param object_layout (table) object orientation description with footprint.
+---@param usage_position_name (string) usage position name.
+---@return (UsagePositionWithName[]) # Array with '{x, y, usage_position_name}' tables inside.
 function Object:getXYforUsePosition(object_x, object_y, object_layout, usage_position_name)
   local usage_tile_offset = object_layout[usage_position_name]
   if usage_tile_offset then
@@ -324,8 +329,8 @@ function Object:getXYforUsePosition(object_x, object_y, object_layout, usage_pos
   end
 end
 
---! This function returns an array with use positions names
---! return (array) use positions names
+--- This function returns an array with use positions names
+---@return (string[]) # Use positions names
 function Object:usePositionNames()
   return {
     "use_position",
@@ -337,13 +342,12 @@ function Object:usePositionNames()
   }
 end
 
---! This function returns a table with tiles offset coordinates for
---! object use positions
+-- This function returns a table with tiles offset coordinates for object use positions
 --! return (table) use positions offsets
 function Object:getAllUsageTiles()
   local result_table = {}
   local object_use_positions_names = Object:usePositionNames()
-  for key, use_position_name in pairs(object_use_positions_names) do
+  for _, use_position_name in pairs(object_use_positions_names) do
     local usage_tile = self:_getUsageTile(use_position_name)
     result_table = table_merge(result_table, usage_tile)
   end

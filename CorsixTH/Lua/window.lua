@@ -29,7 +29,17 @@ class "Window"
 ---@field Scrollbar Scrollbar
 ---@field Textbox Textbox
 ---@field HotkeyBox HotkeyBox
----@operator call: Window
+---@field x integer
+---@field y integer
+---@field width integer
+---@field height integer
+---@field private x_original integer Saved x value for recalculating position after resolution change.
+---@field private y_original integer Saved y value for recalculating position after resolution change.
+---@field protected  parent Window
+---@field private dragging boolean
+---@field on_top boolean
+---@field protected ui UI
+---@overload fun(): Window
 local Window = _G["Window"] ---@type Window
 
 -- NB: pressed mouse buttons are denoted with a "mouse_" prefix in buttons_down,
@@ -187,7 +197,13 @@ end
 class "Panel"
 
 ---@class Panel
----@operator call: Panel
+---@field x integer
+---@field y integer
+---@field width integer
+---@field height integer
+---@field private colour THRgba
+---@field private custom_draw any
+---@overload fun(): Panel
 local Panel = _G["Panel"] ---@type Panel
 
 --- The visual parts of most ingame dialogs are sprites from a sprite sheet.
@@ -359,7 +375,7 @@ function Panel:clipLine(line, limit)
 end
 
 --- Draw function for the label on a panel
----@param canvas (Panel|nil) The canvas to draw on (can be nil for test)
+---@param canvas (THRenderTarget?) The canvas to draw on (can be nil for test)
 ---@param x (number) x position to start drawing on
 ---@param y (number) y position to start drawing on
 ---@param limit (number[]) limit after which line and which character on that line to stop drawing in format (integer, integer)
@@ -414,8 +430,8 @@ function Panel:setPosition(x, y)
 end
 
 --- Set the size of a panel.
----@param width (int) New width of the panel.
----@param height (int) New height of the panel.
+---@param width (integer) New width of the panel.
+---@param height (integer) New height of the panel.
 function Panel:setSize(width, height)
   self.w = width
   self.h = height
@@ -535,7 +551,7 @@ end
 ---@param y (integer) The Y pixel position to start the panel at.
 ---@param w (integer) The width of the panel, in pixels.
 ---@param h (integer) The height of the panel, in pixels.
----@param colour? (THRgba) The colour for the panel in for .red, .green, and .blue.
+---@param colour (THRgba) The colour for the panel in for .red, .green, and .blue.
 ---@param highlight_colour? (THRgba) The colour for the highlight.
 ---@param shadow_colour? (THRgba) The colour for the shadow.
 ---@param disabled_colour? (THRgba) The colour for the disabled panel.
@@ -660,7 +676,7 @@ end
 class "Button"
 
 ---@class Button
----@operator call: Button
+---@overload fun(): Button
 local Button = _G["Button"] ---@type Button
 
 function Button:Button()
@@ -914,7 +930,7 @@ end
 class "Scrollbar"
 
 ---@class Scrollbar
----@operator call: Scrollbar
+---@overload fun(): Scrollbar
 local Scrollbar = _G["Scrollbar"] ---@type Scrollbar
 
 function Scrollbar:Scrollbar()
@@ -929,7 +945,7 @@ function Scrollbar:Scrollbar()
 end
 
 --- Set the range of items to be scrolled by the scrollbar
----@param min_value (nuumber)
+---@param min_value (number)
 ---@param max_value (number)
 ---@param page_size (number)
 ---@param value (number)
@@ -1030,7 +1046,7 @@ end
 class "Textbox"
 
 ---@class Textbox
----@operator call: Textbox
+---@overload fun(): Textbox
 local Textbox = _G["Textbox"] ---@type Textbox
 
 function Textbox:Textbox()
@@ -1446,7 +1462,7 @@ end
 class "HotkeyBox"
 
 ---@class HotkeyBox
----@operator call: HotkeyBox
+---@overload fun(): HotkeyBox
 local HotkeyBox = _G["HotkeyBox"] ---@type HotkeyBox
 
 function HotkeyBox:HotkeyBox()

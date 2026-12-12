@@ -23,14 +23,19 @@ local UIResizable = cth_require("dialogs.resizable")
 --! Customise window used in the main menu and ingame.
 class "UICustomise" (UIResizable)
 
+---@alias CustomizeMode "menu" At least "menu".
+
 ---@class UICustomise: UIResizable
----@operator call: UICustomise
+---@overload fun(ui: UI, mode: CustomizeMode): UICustomise
 local UICustomise = _G["UICustomise"] ---@type UICustomise
 
+---@type {["bg"] : THRgba}
 local col = {
-  bg             = Colours.PanelDefault,
+  bg = Colours.PanelDefault,
 }
 
+---@param ui UI
+---@param mode CustomizeMode
 function UICustomise:UICustomise(ui, mode)
   self:UIResizable(ui, 360, 375, col.bg)
 
