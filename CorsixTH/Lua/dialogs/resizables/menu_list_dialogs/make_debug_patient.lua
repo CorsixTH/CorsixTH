@@ -23,9 +23,10 @@ local UIMenuList = cth_require("dialogs.resizables.menu_list_dialog")
 class "UIMakeDebugPatient" (UIMenuList)
 
 ---@class UIMakeDebugPatient: UIMenuList
----@operator call: UIMakeDebugPatient
+---@overload fun(ui: UI): UIMakeDebugPatient
 local UIMakeDebugPatient = _G["UIMakeDebugPatient"] ---@type UIMakeDebugPatient
 
+---@param ui UI
 function UIMakeDebugPatient:UIMakeDebugPatient(ui)
   local items = {}
   local hosp = TheApp.world:getLocalPlayerHospital()

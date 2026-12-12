@@ -159,10 +159,11 @@ end
 --! A file browser with a scrollbar. Used by load_game and save_game.
 class "UIFileBrowser" (UIResizable)
 
+---@alias FileBrowserMode "menu" | "game"
 
 ---@class UIFileBrowser: UIResizable
 ---@field FilteredFileTreeNode FilteredFileTreeNode
----@overload fun(ui: UI, mode: "menu" | "game", title: string, vertical_size: number, root: Button, show_dates: boolean, submit_text: string?): UIFileBrowser
+---@overload fun(ui: UI, mode: FileBrowserMode, title: string, vertical_size: number, root: Button, show_dates: boolean, submit_text: string?): UIFileBrowser
 local UIFileBrowser = _G["UIFileBrowser"] ---@type UIFileBrowser
 
 ---@type THRgba
@@ -174,19 +175,21 @@ local col_caption = {
 
 ---Constructs the dialog.
 ---@param ui (UI) The active ui.
----@param mode ("menu" | "game") Either "menu" or "game" depending on which mode the game is in right now.
+---@param mode (FileBrowserMode) Either "menu" or "game" depending on which mode the game is in right now.
 ---@param title (string) The desired title of the dialog.
 ---@param vertical_size (number)
 ---@param root Button
 ---@param show_dates (boolean) Whether to show date last modified
 ---@param submit_text (string?) Optional alternative labelling of the OK button
 function UIFileBrowser:UIFileBrowser(ui, mode, title, vertical_size, root, show_dates, submit_text)
-  self.col_bg = {  ---@type THRgba
+  ---@type THRgba
+  self.col_bg = {
     red = 154,
     green = 146,
     blue = 198,
   }
-  self.col_scrollbar = { ---@type THRgba
+  ---@type THRgba
+  self.col_scrollbar = {
     red = 164,
     green = 156,
     blue = 208,
@@ -240,14 +243,14 @@ end
 function UIFileBrowser:choiceMade(name)
 end
 
---! Function stub for dialogs with user input option. This will be called for
---! updating inputs, override it for a proper implementation in the derived class.
---!param label (string) Name of the file chosen
+--- Function stub for dialogs with user input option. This will be called for
+--- updating inputs, override it for a proper implementation in the derived class.
+---@param label (string) Name of the file chosen
 function UIFileBrowser:setInputValue(label)
 end
 
---! Check selection is a valid file, and not a directory
---!param node (table) user selected element
+--- Check selection is a valid file, and not a directory
+---@param node (table) user selected element
 function UIFileBrowser:checkChoice(node)
   return node.is_valid_file and (lfs.attributes(node.path, "mode") ~= "directory")
 end

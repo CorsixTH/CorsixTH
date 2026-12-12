@@ -32,10 +32,14 @@ local col = {
 --! Window to set the zoom speed of the scroll wheel while in-game.
 class "UIZoomSpeed" (UIResizable)
 
+---@alias ZoomSpeedCallback fun(number: integer)
+
 ---@class UIZoomSpeed: UIResizable
----@operator call: UIZoomSpeed
+---@overload fun(ui: UI, callback: ZoomSpeedCallback): UIZoomSpeed
 local UIZoomSpeed = _G["UIZoomSpeed"] ---@type UIZoomSpeed
 
+---@param ui UI
+---@param callback ZoomSpeedCallback
 function UIZoomSpeed:UIZoomSpeed(ui, callback)
   self:UIResizable(ui, 200, 140, col.bg)
 
@@ -106,9 +110,11 @@ end
 class "UIScrollSpeed" (UIResizable)
 
 ---@class UIScrollSpeed: UIResizable
----@operator call: UIScrollSpeed
+---@overload fun(ui: UI, scroll_speed: integer): UIScrollSpeed
 local UIScrollSpeed = _G["UIScrollSpeed"] ---@type UIScrollSpeed
 
+---@param ui UI
+---@param callback fun(scroll_speed: integer)
 function UIScrollSpeed:UIScrollSpeed(ui, callback)
   self:UIResizable(ui, 200, 140, col.bg)
 
@@ -176,9 +182,11 @@ end
 class "UIShiftScrollSpeed" (UIResizable)
 
 ---@class UIShiftScrollSpeed: UIResizable
----@operator call: UIShiftScrollSpeed
+---@overload fun(ui: UI, shift_scrollspeed_number: integer): UIShiftScrollSpeed
 local UIShiftScrollSpeed = _G["UIShiftScrollSpeed"] ---@type UIShiftScrollSpeed
 
+---@param ui UI
+---@param callback fun(shift_scrollspeed_number: integer)
 function UIShiftScrollSpeed:UIShiftScrollSpeed(ui, callback)
   self:UIResizable(ui, 200, 140, col.bg)
 
@@ -245,10 +253,14 @@ end
 --! Accessibility window used in the main menu and ingame.
 class "UIAccessibility" (UIResizable)
 
+---@alias AccessabilityMode "menu" At least "menu".
+
 ---@class UIAccessibility: UIResizable
----@operator call: UIAccessibility
+---@overload fun(ui: UI, mode: AccessabilityMode): UIAccessibility
 local UIAccessibility = _G["UIAccessibility"] ---@type UIAccessibility
 
+---@param ui UI
+---@param mode AccessabilityMode
 function UIAccessibility:UIAccessibility(ui, mode)
   self:UIResizable(ui, 305, 255, col.bg)
 

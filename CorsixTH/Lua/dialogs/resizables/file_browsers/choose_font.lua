@@ -30,9 +30,11 @@ local FilteredFileTreeNode = UIFileBrowser.FilteredFileTreeNode
 class "UIChooseFont" (UIFileBrowser)
 
 ---@class UIChooseFont: UIFileBrowser
----@operator call: UIChooseFont
+---@overload fun(ui: UI, mode: FileBrowserMode): UIChooseFont
 local UIChooseFont = _G["UIChooseFont"] ---@type UIChooseFont
 
+---@param ui UI
+---@param mode FileBrowserMode
 function UIChooseFont:UIChooseFont(ui, mode)
   -- Create the root item (or items, on Windows).
   local root

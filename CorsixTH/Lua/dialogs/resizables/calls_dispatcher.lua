@@ -25,27 +25,31 @@ local Window = cth_require("window")
 class "UICallsDispatcher" (UIResizable)
 
 ---@class UICallsDispatcher: UIResizable
----@operator call: UICallsDispatcher
+---@overload fun(ui: UI): UICallsDispatcher
 local UICallsDispatcher = _G["UICallsDispatcher"] ---@type UICallsDispatcher
 
+---@type THRgba
 local col_bg = {
   red = 154,
   green = 146,
   blue = 198,
 }
 
+---@type THRgba
 local col_button = {
   red = 84,
   green = 200,
   blue = 84,
 }
 
+---@type THRgba
 local col_shadow = {
   red = 134,
   green = 126,
   blue = 178,
 }
 
+---@param ui UI
 function UICallsDispatcher:UICallsDispatcher(ui)
   local app = ui.app
   self:UIResizable(ui, 320, 350, col_bg)
