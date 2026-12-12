@@ -79,7 +79,7 @@ enum class CJK_breakable { nonbreakable = 0, break_after, break_before };
 // Determine if the character code is a suitable Chinese/Japanese/Korean
 // character for a line break.
 CJK_breakable is_cjk_break_character(unsigned int charcode) {
-  if (charcode == ideographic_space_codepoint ||
+  if (charcode == 0x3000 ||  // Ideographic space
       charcode == 0x3001 ||  // Ideographic comma
       charcode == 0x3002 ||  // Ideographic full stop
       charcode == 0x301e ||  // Double prime quotation mark
