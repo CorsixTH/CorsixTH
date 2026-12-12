@@ -93,6 +93,13 @@ glyph_text layout_text(const font& font, const char* str, size_t len,
       y += kerning.second;
     }
 
+    // Determine if a line can be broken at the current position.
+    CJK_breakable cjk_breakable = is_cjk_break_character(cp);
+    if (cp == ' ' || cjk_breakable == CJK_breakable::break_before) {
+      break_pos = prev;
+      break_glyphs_cnt = line.size();
+    }
+
     // Make an automatic line break if one is needed.
     int line_width_next = x + glyph.horiBearingX + glyph.width;
     if (is_newline || line_width_next >= width) {
@@ -130,25 +137,10 @@ glyph_text layout_text(const font& font, const char* str, size_t len,
       continue;
     }
 
-    // Determine if a line can be broken at the current position.
-    if (cp == ' ') {
-      break_pos = prev;
-      break_glyphs_cnt = line.size();
-    } else {
-      switch (is_cjk_break_character(cp)) {
-        case CJK_breakable::break_after:
-          // break after this codepoint (cjk codepoints are 3 bytes in utf-8)
-          break_pos = prev + 3;
-          break_glyphs_cnt = line.size() + 1;
-          break;
-        case CJK_breakable::break_before:
-          // break before this codepoint
-          break_pos = prev;
-          break_glyphs_cnt = line.size();
-          break;
-        default:
-          break;
-      }
+    if (cjk_breakable == CJK_breakable::break_after) {
+      // break after this codepoint (cjk codepoints are 3 bytes in utf-8)
+      break_pos = prev + 3;
+      break_glyphs_cnt = line.size() + 1;
     }
 
     glyph_index_prev = glyph.index;
