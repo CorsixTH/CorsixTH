@@ -1316,12 +1316,13 @@ function App:dispatch(evt_type, ...)
   end
 end
 
-function App:onTick(...)
+---@return boolean? do_frame If true request a draw call
+function App:onTick()
   if (not self.moviePlayer.playing) then
     if self.world then
-      self.world:onTick(...)
+      self.world:onTick()
     end
-    self.ui:onTick(...)
+    self.ui:onTick()
   end
   return true -- tick events always result in a repaint
 end
@@ -1385,92 +1386,145 @@ function App:getFPS()
   end
 end
 
-function App:onKeyDown(...)
-  return self.ui:onKeyDown(...)
+---@param key string Raw key
+---@param modifiers KeyModifiers Modifiers held, such as shift, ctrl, alt
+---@param is_repeat boolean Key event is repeating (e.g. from held down key)
+---@return boolean? do_frame If true request a draw call
+function App:onKeyDown(key, modifiers, is_repeat)
+  return self.ui:onKeyDown(key, modifiers, is_repeat)
 end
 
-function App:onKeyUp(...)
-  return self.ui:onKeyUp(...)
+---@param key string Raw key
+---@param modifiers KeyModifiers Modifiers held, such as shift, ctrl, alt
+---@return boolean? do_frame If true request a draw call
+function App:onKeyUp(key, modifiers)
+  return self.ui:onKeyUp(key, modifiers)
 end
 
-function App:onEditingText(...)
-  return self.ui:onEditingText(...)
+---@param text string The editing text
+---@param start integer The cursor position of the edit, -1 if not set
+---@param length integer The length of selected text, -1 if not set
+---@return boolean? do_frame If true request a draw call
+function App:onEditingText(text, start, length)
+  return self.ui:onEditingText(text, start, length)
 end
 
-function App:onTextInput(...)
-  return self.ui:onTextInput(...)
+---@param text string The input text (utf-8)
+---@return boolean? do_frame If true request a draw call
+function App:onTextInput(text)
+  return self.ui:onTextInput(text)
 end
 
-function App:onMouseUp(...)
-  return self.ui:onMouseUp(...)
+---@param btn integer Mouse button index
+---@param x number X coordinate
+---@param y number Y coordinate
+---@return boolean? do_frame If true request a draw call
+function App:onMouseUp(btn, x, y)
+  return self.ui:onMouseUp(btn, x, y)
 end
 
-function App:onMouseDown(...)
-  return self.ui:onMouseDown(...)
+---@param btn integer Mouse button index
+---@param x number X coordinate
+---@param y number Y coordinate
+---@return boolean? do_frame If true request a draw call
+function App:onMouseDown(btn, x, y)
+  return self.ui:onMouseDown(btn, x, y)
 end
 
-function App:onMouseMove(...)
-  return self.ui:onMouseMove(...)
+---@param x number X coordinate
+---@param y number Y coordinate
+---@param dx number X coordinate relative to last position
+---@param dy number Y coordinate relative to last position
+---@return boolean? do_frame If true request a draw call
+function App:onMouseMove(x, y, dx, dy)
+  return self.ui:onMouseMove(x, y, dx, dy)
 end
 
-function App:onMouseWheel(...)
-  return self.ui:onMouseWheel(...)
+---@param x number Horizontal scroll amount (negative for left)
+---@param y number Vertical scroll amount (negative for towards user)
+---@param touch boolean Triggered by touch device like trackpad
+---@param flipped boolean x and y are reversed
+---@return boolean? do_frame If true request a draw call
+function App:onMouseWheel(x, y, touch, flipped)
+  return self.ui:onMouseWheel(x, y, touch, flipped)
 end
 
-function App:onWindowActive(...)
-  return self.ui:onWindowActive(...)
+---@param active integer 1 if focus is gained and 0 if it is lost
+---@return boolean? do_frame If true request a draw call
+function App:onWindowActive(active)
+  return self.ui:onWindowActive(active)
 end
 
 --- Window has been resized by the user.
 --- Call the UI to report the new window size
-function App:onWindowResized(...)
-  return self.ui:onWindowResized(...)
+---@param w integer Width in window pixels
+---@param h integer Height in window pixels
+---@param state SDLWindowState The state of the window
+---@return boolean? do_frame If true request a draw call
+function App:onWindowResized(w, h, state)
+  return self.ui:onWindowResized(w, h, state)
 end
 
 --- Render size has changed.
 --- Call the UI to adjust to the new render size
-function App:onWindowPixelSizeChanged(...)
-  return self.ui:onWindowPixelSizeChanged(...)
+---@param w integer New renderer width
+---@param h integer New renderer height
+---@return boolean? do_frame If true request a draw call
+function App:onWindowPixelSizeChanged(w, h)
+  return self.ui:onWindowPixelSizeChanged(w, h)
 end
 
-function App:onWindowDisplayScaleChanged(...)
-  return self.ui:onWindowDisplayScaleChanged(...)
+--- Display scale changed for the window
+---@param scale number New display scale
+---@return boolean? do_frame If true request a draw call
+function App:onWindowDisplayScaleChanged(scale)
+  return self.ui:onWindowDisplayScaleChanged(scale)
 end
 
 --- Window has been maximize by the user.
 --- Call the UI to report the new window mode
-function App:onWindowMaximised(...)
-  return self.ui:onWindowMaximised(...)
+---@return boolean? do_frame If true request a draw call
+function App:onWindowMaximised()
+  return self.ui:onWindowMaximised()
 end
 
 --- Window has been restored (remove maximize/minimize) by the user.
 --- Call the UI to report the new window mode
-function App:onWindowRestored(...)
-  return self.ui:onWindowRestored(...)
+---@return boolean? do_frame If true request a draw call
+function App:onWindowRestored()
+  return self.ui:onWindowRestored()
 end
 
-function App:onMusicOver(...)
-  return self.audio:onMusicOver(...)
+---@return boolean? do_frame If true request a draw call
+function App:onMusicOver()
+  return self.audio:onMusicOver()
 end
 
-function App:onMovieOver(...)
-  self.moviePlayer:onMovieOver(...)
+---@return boolean? do_frame If true request a draw call
+function App:onMovieOver()
+  self.moviePlayer:onMovieOver()
 end
 
-function App:onSoundOver(...)
-  return self.audio:onSoundPlayed(...)
+---@param callback_id integer ID that was passed in when the sound was played
+---@return boolean? do_frame If true request a draw call
+function App:onSoundOver(callback_id)
+  return self.audio:onSoundPlayed(callback_id)
 end
 
-function App:onPinchBegin(...)
-  return self.ui:onPinchUpdate(...)
+---@return boolean? do_frame If true request a draw call
+function App:onPinchBegin()
+  return self.ui:onPinchBegin()
 end
 
-function App:onPinchUpdate(...)
-  return self.ui:onPinchUpdate(...)
+---@param scale number Scale change since the last pinch update
+---@return boolean? do_frame If true request a draw call
+function App:onPinchUpdate(scale)
+  return self.ui:onPinchUpdate(scale)
 end
 
-function App:onPinchEnd(...)
-  return self.ui:onPinchEnd(...)
+---@return boolean? do_frame If true request a draw call
+function App:onPinchEnd()
+  return self.ui:onPinchEnd()
 end
 
 function App:isThemeHospitalPath(path)

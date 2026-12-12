@@ -18,6 +18,9 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE. --]]
 
+local UIInformation = cth_require("dialogs.information")
+local UIOptions = cth_require("dialogs.resizables.options")
+local UILuaConsole = cth_require("dialogs.resizables.lua_console")
 local Window = cth_require("window")
 local pathsep = package.config:sub(1, 1)
 
@@ -35,24 +38,8 @@ local SDL = require("sdl")
 local WM = SDL.wm
 local lfs = require("lfs")
 
-local function invert(t)
-  local r = {}
-  for k, v in pairs(t) do
-    if type(v) == "table" then
-      for _, val in ipairs(v) do
-        r[val] = k
-      end
-    else
-      r[v] = k
-    end
-  end
-  return r
-end
-
 function UI:initKeyAndButtonCodes()
   local key_remaps = {}
-  local button_remaps = {}
-  local key_to_button_remaps = {}
   local key_norms = setmetatable({
     [" "] = "space",
     esc = "escape",
@@ -60,37 +47,6 @@ function UI:initKeyAndButtonCodes()
     k = tostring(k):lower()
     return rawget(t, k) or k
   end})
-  --[===[
-  do
-    local ourpath = debug.getinfo(1, "S").source:sub(2, -7)
-    local result, err = loadfile_envcall(ourpath .. "key_mapping.txt")
-    if not result then
-      print("Cannot load key mapping:" .. err)
-    else
-      local env = {
-        key_remaps = function(t)
-          for k, v in pairs(t) do
-            key_remaps[key_norms[k]] = key_norms[v]
-          end
-        end,
-        button_remaps = function(t)
-          for k, v in pairs(t) do
-            k = key_norms[k]
-            if k == "left" or k == "middle" or k == "right" then
-              button_remaps[k] = key_norms[v]
-            else
-              key_to_button_remaps[k] = key_norms[v]
-            end
-          end
-        end,
-      }
-      setmetatable(env, {__index = function(_, k)
-        return k
-      end})
-      result(env)
-    end
-  end
-  ]===]
 
   local keypad = {
     ["Keypad 0"] = "insert",
@@ -111,30 +67,12 @@ function UI:initKeyAndButtonCodes()
   end
 
   self.key_remaps = key_remaps
-  self.key_to_button_remaps = key_to_button_remaps
 
   self.button_codes = {
-    left = 1,
-    middle = 2,
-    right = 3,
+    [1] = "left",
+    [2] = "middle",
+    [3] = "right"
   }
-
-  -- Apply button remaps directly to codes, as mouse button codes are reliable
-  -- (keyboard key codes are not).
-  local original_button_codes = {}
-  for input, behave_as in pairs(button_remaps) do
-    local code = original_button_codes[input] or self.button_codes[input] or {}
-    if not original_button_codes[input] then
-      original_button_codes[input] = code
-      self.button_codes[input] = nil
-    end
-    if not original_button_codes[behave_as] then
-      original_button_codes[behave_as] = self.button_codes[behave_as]
-    end
-    self.button_codes[behave_as] = code
-  end
-
-  self.button_codes = invert(self.button_codes)
 end
 
 local LOADED_DIALOGS = false
@@ -794,33 +732,27 @@ end
 --- Private function to determine the key pressed based on current modifiers
 --- @param rawchar (string) The key pressed as given by SDL
 --- @param modifiers (table) Current key modifiers, e.g. numlock
---- @param btn_maps (table) Used for keydown events only, a table of keys that are designated to perform mouse actions.
---- @return (string | false) # Modified raw character, or false if remapped to a button.
---- @return (string?) # And lowercase or remapped key
+--- @return (string) # Modified raw or original character
+--- @return (string) # And lowercase or remapped key
 --- @private
-function UI:_determineKeyPressed(rawchar, modifiers, btn_maps)
+function UI:_determineKeyPressed(rawchar, modifiers)
   -- Apply key-remapping and normalisation
   rawchar = string.sub(rawchar,1,6) == "Keypad" and
             modifiers["numlockactive"] and string.sub(rawchar,8) or rawchar
   local key = rawchar:lower()
-  if btn_maps and btn_maps[key] then
-    -- Buttons remaps to mouse
-    self:onMouseDown(btn_maps[key], self.cursor_x, self.cursor_y)
-    return false
-  end
   key = self.key_remaps[key] or key
 
   return rawchar, key
 end
 
 --- Called when the user presses a key on the keyboard
---- @param rawchar (string) The name of the key the user pressed.
---- @param modifiers (table) The current applied modifiers to key input e.g. numlock
-function UI:onKeyDown(rawchar, modifiers)
+---@param rawchar string
+---@param modifiers KeyModifiers
+---@param _is_repeat boolean Key event is repeating (e.g. from held down key)
+---@return boolean? do_frame If true request a draw call
+function UI:onKeyDown(rawchar, modifiers, _is_repeat)
   local handled = false
-  local rawchar_transformed, key = self:_determineKeyPressed(
-      rawchar, modifiers, self.key_to_button_remaps)
-  if not rawchar_transformed then return end
+  local rawchar_transformed, key = self:_determineKeyPressed(rawchar, modifiers)
 
   -- Remove numlock modifier
   modifiers["numlockactive"] = nil
@@ -865,6 +797,7 @@ end
 --- Called when the user releases a key on the keyboard
 --- @param rawchar (string) The name of the key the user pressed.
 --- @param modifiers (table) The current applied modifiers to key input e.g. numlock
+---@return boolean? do_frame If true request a draw call
 function UI:onKeyUp(rawchar, modifiers)
   local _, key = self:_determineKeyPressed(rawchar, modifiers)
   self.buttons_down[key] = nil
@@ -915,6 +848,10 @@ function UI:onKeyUp(rawchar, modifiers)
   self.key_press_handled = nil
 end
 
+---@param text string The editing text
+---@param start integer The cursor position of the edit, -1 if not set
+---@param length integer The length of selected text, -1 if not set
+---@return boolean? do_frame If true request a draw call
 function UI:onEditingText(text, start, length)
   -- Does nothing at the moment. We are handling text input ourselves.
 end
@@ -922,6 +859,8 @@ end
 --- Called in-between onKeyDown and onKeyUp. The argument 'text' is a
 --- string containing the input localized according to the keyboard layout
 --- the user uses.
+---@param text string
+---@return boolean? do_frame If true request a draw call
 function UI:onTextInput(text)
   -- It's time for any active textbox to get input.
   for _, box in ipairs(self.textboxes) do
@@ -946,10 +885,14 @@ function UI:onTextInput(text)
   end
 end
 
+---@param code integer Mouse button index
+---@param x number X coordinate
+---@param y number Y coordinate
+---@return boolean? do_frame If true request a draw call
 function UI:onMouseDown(code, x, y)
   self:setMouseReleased(false)
   local repaint = false
-  local button = self.button_codes[code] or code
+  local button = self.button_codes[code] or "left"
   if self.app.moviePlayer.playing then
     self.app.moviePlayer:onMouseDown(button, x, y)
     self.movie_click = true
@@ -970,9 +913,13 @@ function UI:onMouseDown(code, x, y)
   return Window.onMouseDown(self, button, x, y) or repaint
 end
 
+---@param code integer Mouse button index
+---@param x number X coordinate
+---@param y number Y coordinate
+---@return boolean? do_frame If true request a draw call
 function UI:onMouseUp(code, x, y)
   local repaint = false
-  local button = self.button_codes[code] or code
+  local button = self.button_codes[code] or "left"
   self.down_count = self.down_count - 1
   if self.down_count <= 0 then
     if self.cursor_entity == nil and self.cursor == self.down_cursor then
@@ -1006,7 +953,12 @@ function UI:onMouseUp(code, x, y)
   return repaint
 end
 
-function UI:onMouseWheel(x, y)
+---@param x number Horizontal scroll amount (negative for left)
+---@param y number Vertical scroll amount (negative for towards user)
+---@param _touch boolean Triggered by touch device like trackpad
+---@param _flipped boolean x and y are reversed
+---@return boolean? do_frame If true request a draw call
+function UI:onMouseWheel(x, y, _touch, _flipped)
   Window.onMouseWheel(self, x, y)
 end
 
@@ -1050,13 +1002,13 @@ end
 local UpdateCursorPosition = TH.cursor.setPosition
 
 --- Called when focus changes on game window.
---- @param gain (number) 1 for in-focus, 0 for out-of-focus
+---@param gain (number) 1 for in-focus, 0 for out-of-focus
 function UI:onWindowActive(gain)
   self:setWindowActiveStatus(gain == 1)
 end
 
 --- Stores the game window active status
---- @param state (boolean) true for in-focus, false for out-of-focus
+---@param state (boolean) true for in-focus, false for out-of-focus
 function UI:setWindowActiveStatus(state)
   self.app.window_active_status = state
 end
@@ -1068,9 +1020,9 @@ function UI:getWindowActiveStatus()
 end
 
 --- Window has been resized by the user
---- @param width (integer) New window width
---- @param height (integer) New window height
---- @param state (integer) Window state: 0 - window, 1 - fullscreen, 2 - maximised, 3 - minimized
+---@param width (integer) New window width
+---@param height (integer) New window height
+---@param state (SDLWindowState) Window state: 0 - window, 1 - fullscreen, 2 - maximised, 3 - minimised
 function UI:onWindowResized(width, height, state)
   if state == 0 then
     self.app.config.width = width
@@ -1083,17 +1035,18 @@ function UI:onWindowResized(width, height, state)
 end
 
 --- Render area size has been changed
--- This could be because the user resized the window or updated the size
--- through settings, or on a system where the window size is independent of the
--- render size the window could have been dragged from a HiDPI monitor to a
--- standard DPI monitor.
---
---- @param width (integer) New renderer width
---- @param height (integer) New renderer height
+--- This could be because the user resized the window or updated the size
+--- through settings, or on a system where the window size is independent of the
+--- render size the window could have been dragged from a HiDPI monitor to a
+--- standard DPI monitor.
+---@param width (integer) New renderer width
+---@param height (integer) New renderer height
 function UI:onWindowPixelSizeChanged(width, height)
   self:onChangeResolution()
 end
 
+--- Display scale changed for the window
+---@param scale number New display scale
 function UI:onWindowDisplayScaleChanged(scale)
   self.app.gfx:onChangeWindowDisplayScale(scale)
 
@@ -1125,6 +1078,11 @@ function UI:onWindowRestored()
   self.app:saveConfig()
 end
 
+---@param x number X coordinate
+---@param y number Y coordinate
+---@param dx number X coordinate relative to last position
+---@param dy number Y coordinate relative to last position
+---@return boolean? do_frame If true request a draw call
 function UI:onMouseMove(x, y, dx, dy)
   if self.mouse_released then
     return false
@@ -1152,20 +1110,18 @@ function UI:onMouseMove(x, y, dx, dy)
   return repaint
 end
 
---- Process `SDL_PINCH_BEGIN` events.
---- @return (boolean) event processed indicator
+---@return boolean? do_frame If true request a draw call
 function UI:onPinchBegin()
   return false
 end
 
---- Process `SDL_PINCH_UPDATE` events.
---- @return (boolean) event processed indicator
-function UI:onPinchUpdate()
+---@param _scale number Scale change since the last pinch update
+---@return boolean? do_frame If true request a draw call
+function UI:onPinchUpdate(_scale)
   return false
 end
 
---- Process `SDL_PINCH_END` events.
---- @return (boolean) event processed indicator
+---@return boolean? do_frame If true request a draw call
 function UI:onPinchEnd()
   return false
 end
