@@ -49,7 +49,7 @@
  (inherited from <a href="_0_1_u_i_resizable.html">UIResizable</a>)
  </li>
  <li class="inherited">
- <a href="_0_1_window.html#_0_1_window_1add_bevel_panel">addBevelPanel</a>(<span class="p">x</span>, <span class="p">y</span>, <span class="p">w</span>, <span class="p">h</span>, <span class="p">colour?</span>, <span class="p">highlight_colour?</span>, <span class="p">shadow_colour?</span>, <span class="p">disabled_colour?</span>, <span class="p">lowered_colour?</span>, <span class="p">apply_ui_scale?</span>)
+ <a href="_0_1_window.html#_0_1_window_1add_bevel_panel">addBevelPanel</a>(<span class="p">x</span>, <span class="p">y</span>, <span class="p">w</span>, <span class="p">h</span>, <span class="p">colour</span>, <span class="p">highlight_colour?</span>, <span class="p">shadow_colour?</span>, <span class="p">disabled_colour?</span>, <span class="p">lowered_colour?</span>, <span class="p">apply_ui_scale?</span>)
  (inherited from <a href="_0_1_window.html">Window</a>)
  </li>
  <li class="inherited">
@@ -487,37 +487,31 @@
  <tr>
  <td class="n">items</td>
  <td class="t">table</td>
- <td class="d">A list of items for the list to display, where each item is a table with at least
-the field text, and optionally fields font and/or tooltip, which is a table containing text, x and y positions.</td>
+ <td class="d">A list of items for the list to display, where each item is a table with at least the field text, and optionally fields font and/or tooltip, which is a table containing text, x and y positions.</td>
  </tr>
  <tr>
  <td class="n">callback</td>
- <td class="t">function</td>
- <td class="d">A function to be called when an item is selected. It is called with two parameters:
-The parent window and the index of the selected item</td>
+ <td class="t">DropdownCallback</td>
+ <td class="d">A function to be called when an item is selected. It is called with the parent window and the index of the selected item</td>
  </tr>
  <tr>
  <td class="n">colour</td>
- <td class="t">table</td>
- <td class="d">Colour of the dropdown's list items, in the form of {red = ..., green = ..., blue = ...}.
-Optional if parent_window is a UIResizable</td>
+ <td class="t">THRgba?</td>
+ <td class="d">Colour of the dropdown's list items. Optional if parent_window is a UIResizable</td>
  </tr>
  <tr>
  <td class="n">scrollbar_colour</td>
- <td class="t">table</td>
- <td class="d">Colour of the scrollbar's 'thumb', and
-button hover in the form of {red = ..., green = ..., blue = ...}.
-Optional if parent_window is a UIResizable</td>
+ <td class="t">THRgba?</td>
+ <td class="d">Colour of the scrollbar's 'thumb', and button hover. Optional if parent_window is a UIResizable</td>
  </tr>
  <tr>
  <td class="n">disabled_colour</td>
- <td class="t">table</td>
- <td class="d">Colour of the disabled items in the form of {red = ..., green = ..., blue = ...}.
-Optional.</td>
+ <td class="t">THRgba?</td>
+ <td class="d">Colour of the disabled items. Optional.</td>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/resizables/dropdown.lua#L31">line 31 of Lua/dialogs/resizables/dropdown.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/resizables/dropdown.lua#L33">line 33 of Lua/dialogs/resizables/dropdown.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -543,14 +537,14 @@ Optional.</td>
  </table>
  </p><p>
  <strong>Overrides:</strong> <a href="_0_1_window.html#_0_1_window_1begin_drag">Window:beginDrag</a>.<br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/resizables/dropdown.lua#L149">line 149 of Lua/dialogs/resizables/dropdown.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/resizables/dropdown.lua#L145">line 145 of Lua/dialogs/resizables/dropdown.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_u_i_dropdown_1close">function UIDropdown:close()</a></h5>
  <p>
  <strong>Overrides:</strong> <a href="_0_1_window.html#_0_1_window_1close">Window:close</a>.<br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/resizables/dropdown.lua#L141">line 141 of Lua/dialogs/resizables/dropdown.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/resizables/dropdown.lua#L137">line 137 of Lua/dialogs/resizables/dropdown.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -595,7 +589,7 @@ Optional.</td>
  </table>
  </p><p>
  <strong>Overrides:</strong> <a href="_0_1_u_i_resizable.html#_0_1_u_i_resizable_1on_mouse_down">UIResizable:onMouseDown</a>.<br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/resizables/dropdown.lua#L156">line 156 of Lua/dialogs/resizables/dropdown.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/resizables/dropdown.lua#L152">line 152 of Lua/dialogs/resizables/dropdown.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -631,7 +625,7 @@ Optional.</td>
  </table>
  </p><p>
  <strong>Overrides:</strong> <a href="_0_1_window.html#_0_1_window_1on_mouse_move">Window:onMouseMove</a>.<br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/resizables/dropdown.lua#L198">line 198 of Lua/dialogs/resizables/dropdown.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/resizables/dropdown.lua#L194">line 194 of Lua/dialogs/resizables/dropdown.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -658,7 +652,7 @@ Optional.</td>
  </table>
  </p><p>
  <strong>Overrides:</strong> <a href="_0_1_window.html#_0_1_window_1on_mouse_wheel">Window:onMouseWheel</a>.<br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/resizables/dropdown.lua#L169">line 169 of Lua/dialogs/resizables/dropdown.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/resizables/dropdown.lua#L165">line 165 of Lua/dialogs/resizables/dropdown.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -678,14 +672,14 @@ Optional.</td>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/resizables/dropdown.lua#L131">line 131 of Lua/dialogs/resizables/dropdown.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/resizables/dropdown.lua#L127">line 127 of Lua/dialogs/resizables/dropdown.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_u_i_dropdown_1update_buttons">function UIDropdown:updateButtons()</a></h5>
  <p>
  Updates buttons when scrolling.<br/><br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/resizables/dropdown.lua#L111">line 111 of Lua/dialogs/resizables/dropdown.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/resizables/dropdown.lua#L107">line 107 of Lua/dialogs/resizables/dropdown.lua</a>.
  </p>
  </div>
 </div>
