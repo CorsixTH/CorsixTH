@@ -25,14 +25,13 @@ local ReputationAccount = cth_require("reputation")
 class "Epidemic"
 
 ---@class Epidemic
----@operator call: Epidemic
+---@overload fun(hospital: Hospital, contagious_patient: Patient): Epidemic
 local Epidemic = _G["Epidemic"] ---@type Epidemic
 
 --- Manages the epidemics that occur in hospitals. Generally, any epidemic
 --- logic that happens outside this class will call functions contained here.
 --- @param hospital Hospital
 --- @param contagious_patient Patient
---- @return Epidemic
 function Epidemic:Epidemic(hospital, contagious_patient)
   self.hospital = hospital
   self.world = self.hospital.world

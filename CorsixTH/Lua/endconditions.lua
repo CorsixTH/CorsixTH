@@ -48,7 +48,7 @@ local get_custom_criteria = {
 class "EndConditions"
 
 ---@class EndConditions
----@operator call: EndConditions
+---@overload fun(level_config: table, level_number: integer, free_build: boolean): EndConditions
 local EndConditions = _G["EndConditions"] ---@type EndConditions
 
 --- Collect the end conditions for this level, if they exist

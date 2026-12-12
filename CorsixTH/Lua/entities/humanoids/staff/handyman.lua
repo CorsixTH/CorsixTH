@@ -29,12 +29,12 @@ local Staff = _G['Staff'] ---@type Staff
 class "Handyman" (Staff)
 
 ---@class Handyman: Staff
----@operator call: Handyman
+---@overload fun(animation: THAnimation): Handyman
 local Handyman = _G["Handyman"] ---@type Handyman
 
---!param ... Arguments to base class constructor.
-function Handyman:Handyman(...)
-  self:Staff(...)
+---@param animation THAnimation
+function Handyman:Handyman(animation)
+  self:Staff(animation)
   self.leave_sounds = {"sack006.wav"}
 end
 

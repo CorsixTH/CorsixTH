@@ -93,9 +93,15 @@ local days_unreachable = 10
 class "Plant" (Object)
 
 ---@class Plant: Object
----@operator call: Plant
+---@overload fun(hospital: Hospital, object_type: any, x:integer, y:integer, direction: CompassDirection | integer, etc: string?): Plant
 local Plant = _G["Plant"] ---@type Plant
 
+---@param hospital Hospital The hospital owning the object.
+---@param object_type any
+---@param x integer X position of the object.
+---@param y integer Y position of the object.
+---@param direction (CompassDirection | integer) Direction of the object.
+---@param etc (string?)
 function Plant:Plant(hospital, object_type, x, y, direction, etc)
   -- It doesn't matter which direction the plant is facing. It will be rotated so that an approaching
   -- handyman uses the correct usage animation when appropriate.

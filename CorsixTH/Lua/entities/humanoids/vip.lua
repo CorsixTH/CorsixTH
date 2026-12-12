@@ -62,11 +62,12 @@ local Humanoid = _G['Humanoid'] ---@type Humanoid
 class "Vip" (Humanoid)
 
 ---@class Vip: Humanoid
----@operator call: Vip
+---@overload fun(animation: THAnimation): Vip
 local Vip = _G["Vip"] ---@type Vip
 
-function Vip:Vip(...)
-  self:Humanoid(...)
+---@param animation THAnimation
+function Vip:Vip(animation)
+  self:Humanoid(animation)
   self.hover_cursor = TheApp.gfx:loadMainCursor("default")
   self.action_string = ""
   self.name = ""

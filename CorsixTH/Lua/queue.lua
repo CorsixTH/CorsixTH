@@ -31,7 +31,7 @@ SOFTWARE. --]]
 class "Queue"
 
 ---@class Queue
----@operator call: Queue
+---@overload fun(): Queue
 local Queue = _G["Queue"] ---@type Queue
 
 --! Constructor of a queue.
@@ -49,9 +49,9 @@ function Queue:Queue()
   self.bench_threshold = 0
 end
 
---! A humanoid is expected in a queue.
---!param humanoid - any humanoid expected for the room
---!param callback - register a callback for when queue is 'destroyed'
+---A humanoid is expected in a queue.
+---@param humanoid Humanoid Any humanoid expected for the room
+---@param callback function Register a callback for when queue is 'destroyed'
 function Queue:expect(humanoid, callback)
   if not self.expected[humanoid] then
     self.expected[humanoid] = callback
@@ -62,8 +62,8 @@ function Queue:expect(humanoid, callback)
   end
 end
 
---! A humanoid is canceled as expected in a queue.
---!param humanoid - Humanoid that is not coming to this queue.
+---A humanoid is canceled as expected in a queue.
+---@param humanoid Humanoid Humanoid that is not coming to this queue.
 function Queue:unexpect(humanoid)
   if self.expected[humanoid] then
     self.expected[humanoid] = nil
@@ -74,14 +74,14 @@ function Queue:unexpect(humanoid)
   end
 end
 
---! Lower the max queue length.
---!param amount (int) Decrement length value of the queue.
+---Lower the max queue length.
+---@param amount (integer) Decrement length value of the queue.
 function Queue:decreaseMaxSize(amount)
   self.max_size = math.max(0, self.max_size - amount)
 end
 
---! Increase max queue length.
---!param amount (int) Increment length value of the queue.
+---Increase max queue length.
+---@param amount (integer) Increment length value of the queue.
 function Queue:increaseMaxSize(amount)
   self.max_size = math.min(30, self.max_size + amount)
 end
@@ -90,15 +90,15 @@ function Queue:setBenchThreshold(standing_count)
   self.bench_threshold = standing_count
 end
 
---! Set max queue length.
---!param queue_count (int) New max queue length to set.
+---Set max queue length.
+---@param queue_count (integer) New max queue length to set.
 function Queue:setMaxQueue(queue_count)
   self.max_size = queue_count
 end
 
---! Total size of the queue, which are various people wanting in or out of the room.
---! For a true patient queue count, use Queue:reportedSize.
---!return (int) Number of various people in the queue.
+---Total size of the queue, which are various people wanting in or out of the room.
+---For a true patient queue count, use Queue:reportedSize.
+---@return (integer) Number of various people in the queue.
 function Queue:size()
   -- Remember, the size includes people waiting to leave and staff waiting to enter
   -- For just the patients waiting to be served, use Queue:reportedSize()

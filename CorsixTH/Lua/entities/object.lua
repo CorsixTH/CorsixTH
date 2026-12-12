@@ -28,7 +28,7 @@ class "Object" (Entity)
 ---@class Object: Entity
 ---@field reserved_for (Humanoid?) Humanoid that has claimed the object.
 ---@field permanent_flags (integer) Permanent drawing flags of the object.
----@operator call: Object
+---@overload fun(hospital: Hospital, object_type: any, x:integer, y:integer, direction: CompassDirection | integer, etc: string?): Object
 local Object = _G["Object"] ---@type Object
 
 local orient_mirror = {
@@ -38,12 +38,12 @@ local orient_mirror = {
   south = "east",
 }
 
----@param hospital Hospital The hospitalowning the object.
+---@param hospital Hospital The hospital owning the object.
 ---@param object_type any
 ---@param x integer X position of the object.
 ---@param y integer Y position of the object.
 ---@param direction (CompassDirection | integer) Direction of the object.
----@param etc ("map object"?)
+---@param etc (string?)
 function Object:Object(hospital, object_type, x, y, direction, etc)
   assert(class.is(hospital, Hospital), "First argument is not a Hospital instance.")
 

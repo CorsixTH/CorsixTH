@@ -42,9 +42,15 @@ object.orientations = {
 class "Helicopter" (Object)
 
 ---@class Helicopter: Object
----@operator call: Helicopter
+---@overload fun(hospital: Hospital, object_type: any, x:integer, y:integer, direction: CompassDirection | integer, etc: string?): Helicopter
 local Helicopter = _G["Helicopter"] ---@type Helicopter
 
+---@param hospital Hospital The hospital owning the object.
+---@param object_type any
+---@param x integer X position of the object.
+---@param y integer Y position of the object.
+---@param direction (CompassDirection | integer) Direction of the object.
+---@param etc (string?)
 function Helicopter:Helicopter(hospital, object_type, direction, etc)
   local x, y = hospital:getHeliportPosition()
   -- Helicopter needs to land below tile to be positioned correctly

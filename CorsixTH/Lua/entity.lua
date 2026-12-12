@@ -44,11 +44,12 @@ class "Entity"
 ---@field num_animation_ticks integer?
 ---@field timer_time integer Countdown timer in ticks for firing `self.timer_function`.
 ---@field timer_function function Function that takes self, is executed when `timer_time` reaches 0.
----@operator call: Entity
+---@overload fun(animation: THAnimation): Entity
 local Entity = _G["Entity"] ---@type Entity
 
 local TH = require("TH")
 
+---@param animation THAnimation
 function Entity:Entity(animation)
   -- World of the entity, set by World:newEntity()
   self.world = nil
