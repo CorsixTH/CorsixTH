@@ -570,7 +570,7 @@ function Graphics:_onChangeUIScale()
 end
 
 --- Font reload function.
---- @param font # The font to (force) reloading.
+--- @param font THFont The font to (force) reloading.
 local function font_reloader(font)
   font:clearCache()
 end

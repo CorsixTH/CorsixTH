@@ -525,7 +525,7 @@ end
 
 --- Updates the dynamic info for each matching machine found in the player's
 ---hospital rooms.
---- @param machine_id # The machine ID for determining matches.
+--- @param machine_id any The machine ID for determining matches.
 function ResearchDepartment:updateMachinesDynamicInfo(machine_id)
   for _, room in pairs(self.world.rooms) do
     if room.hospital == self.hospital then

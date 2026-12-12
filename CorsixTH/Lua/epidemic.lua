@@ -716,7 +716,7 @@ function Epidemic:showAppropriateAdviceMessages()
 end
 
 --- Are no infected patients, cured or still infected in the hospital?
---- @returns (boolean) # true if so, false otherwise.
+--- @return (boolean) # true if so, false otherwise.
 function Epidemic:hasNoInfectedPatients()
   return #self.infected_patients == 0
 end
