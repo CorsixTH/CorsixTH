@@ -27,6 +27,14 @@ SOFTWARE. --]]
 ---@field public numlockactive? boolean
 local KeyModifiers = {}
 
+---@enum SDLWindowState
+local SDLWindowState = {
+  window = 0,
+  fullscreen = 1,
+  maximised = 2,
+  minimised = 3,
+}
+
 ---@class SDLMusic
 local SDLMusic = {}
 

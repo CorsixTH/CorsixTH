@@ -726,9 +726,11 @@ function UI:_determineKeyPressed(rawchar, modifiers)
 end
 
 --- Called when the user presses a key on the keyboard
---- @param rawchar (string) The name of the key the user pressed.
---- @param modifiers (table) The current applied modifiers to key input e.g. numlock
-function UI:onKeyDown(rawchar, modifiers)
+---@param rawchar string
+---@param modifiers KeyModifiers
+---@param _is_repeat boolean Key event is repeating (e.g. from held down key)
+---@return boolean? do_frame If true request a draw call
+function UI:onKeyDown(rawchar, modifiers, _is_repeat)
   local handled = false
   local rawchar_transformed, key = self:_determineKeyPressed(rawchar, modifiers)
 
@@ -775,6 +777,7 @@ end
 --- Called when the user releases a key on the keyboard
 --- @param rawchar (string) The name of the key the user pressed.
 --- @param modifiers (table) The current applied modifiers to key input e.g. numlock
+---@return boolean? do_frame If true request a draw call
 function UI:onKeyUp(rawchar, modifiers)
   local _, key = self:_determineKeyPressed(rawchar, modifiers)
   self.buttons_down[key] = nil
@@ -825,6 +828,10 @@ function UI:onKeyUp(rawchar, modifiers)
   self.key_press_handled = nil
 end
 
+---@param text string The editing text
+---@param start integer The cursor position of the edit, -1 if not set
+---@param length integer The length of selected text, -1 if not set
+---@return boolean? do_frame If true request a draw call
 function UI:onEditingText(text, start, length)
   -- Does nothing at the moment. We are handling text input ourselves.
 end
@@ -832,6 +839,8 @@ end
 --- Called in-between onKeyDown and onKeyUp. The argument 'text' is a
 --- string containing the input localized according to the keyboard layout
 --- the user uses.
+---@param text string
+---@return boolean? do_frame If true request a draw call
 function UI:onTextInput(text)
   -- It's time for any active textbox to get input.
   for _, box in ipairs(self.textboxes) do
@@ -856,10 +865,14 @@ function UI:onTextInput(text)
   end
 end
 
+---@param code integer Mouse button index
+---@param x number X coordinate
+---@param y number Y coordinate
+---@return boolean? do_frame If true request a draw call
 function UI:onMouseDown(code, x, y)
   self:setMouseReleased(false)
   local repaint = false
-  local button = self.button_codes[code] or code
+  local button = self.button_codes[code] or "left"
   if self.app.moviePlayer.playing then
     self.app.moviePlayer:onMouseDown(button, x, y)
     self.movie_click = true
@@ -880,9 +893,13 @@ function UI:onMouseDown(code, x, y)
   return Window.onMouseDown(self, button, x, y) or repaint
 end
 
+---@param code integer Mouse button index
+---@param x number X coordinate
+---@param y number Y coordinate
+---@return boolean? do_frame If true request a draw call
 function UI:onMouseUp(code, x, y)
   local repaint = false
-  local button = self.button_codes[code] or code
+  local button = self.button_codes[code] or "left"
   self.down_count = self.down_count - 1
   if self.down_count <= 0 then
     if self.cursor_entity == nil and self.cursor == self.down_cursor then
@@ -916,7 +933,12 @@ function UI:onMouseUp(code, x, y)
   return repaint
 end
 
-function UI:onMouseWheel(x, y)
+---@param x number Horizontal scroll amount (negative for left)
+---@param y number Vertical scroll amount (negative for towards user)
+---@param _touch boolean Triggered by touch device like trackpad
+---@param _flipped boolean x and y are reversed
+---@return boolean? do_frame If true request a draw call
+function UI:onMouseWheel(x, y, _touch, _flipped)
   Window.onMouseWheel(self, x, y)
 end
 
@@ -960,13 +982,13 @@ end
 local UpdateCursorPosition = TH.cursor.setPosition
 
 --- Called when focus changes on game window.
---- @param gain (number) 1 for in-focus, 0 for out-of-focus
+---@param gain (number) 1 for in-focus, 0 for out-of-focus
 function UI:onWindowActive(gain)
   self:setWindowActiveStatus(gain == 1)
 end
 
 --- Stores the game window active status
---- @param state (boolean) true for in-focus, false for out-of-focus
+---@param state (boolean) true for in-focus, false for out-of-focus
 function UI:setWindowActiveStatus(state)
   self.app.window_active_status = state
 end
@@ -978,9 +1000,9 @@ function UI:getWindowActiveStatus()
 end
 
 --- Window has been resized by the user
---- @param width (integer) New window width
---- @param height (integer) New window height
---- @param state (integer) Window state: 0 - window, 1 - fullscreen, 2 - maximised, 3 - minimized
+---@param width (integer) New window width
+---@param height (integer) New window height
+---@param state (SDLWindowState) Window state: 0 - window, 1 - fullscreen, 2 - maximised, 3 - minimised
 function UI:onWindowResized(width, height, state)
   if state == 0 then
     self.app.config.width = width
@@ -993,17 +1015,18 @@ function UI:onWindowResized(width, height, state)
 end
 
 --- Render area size has been changed
--- This could be because the user resized the window or updated the size
--- through settings, or on a system where the window size is independent of the
--- render size the window could have been dragged from a HiDPI monitor to a
--- standard DPI monitor.
---
---- @param width (integer) New renderer width
---- @param height (integer) New renderer height
+--- This could be because the user resized the window or updated the size
+--- through settings, or on a system where the window size is independent of the
+--- render size the window could have been dragged from a HiDPI monitor to a
+--- standard DPI monitor.
+---@param width (integer) New renderer width
+---@param height (integer) New renderer height
 function UI:onWindowPixelSizeChanged(width, height)
   self:onChangeResolution()
 end
 
+--- Display scale changed for the window
+---@param scale number New display scale
 function UI:onWindowDisplayScaleChanged(scale)
   self.app.gfx:onChangeWindowDisplayScale(scale)
 
@@ -1035,6 +1058,11 @@ function UI:onWindowRestored()
   self.app:saveConfig()
 end
 
+---@param x number X coordinate
+---@param y number Y coordinate
+---@param dx number X coordinate relative to last position
+---@param dy number Y coordinate relative to last position
+---@return boolean? do_frame If true request a draw call
 function UI:onMouseMove(x, y, dx, dy)
   if self.mouse_released then
     return false
@@ -1062,20 +1090,18 @@ function UI:onMouseMove(x, y, dx, dy)
   return repaint
 end
 
---- Process `SDL_PINCH_BEGIN` events.
---- @return (boolean) event processed indicator
+---@return boolean? do_frame If true request a draw call
 function UI:onPinchBegin()
   return false
 end
 
---- Process `SDL_PINCH_UPDATE` events.
---- @return (boolean) event processed indicator
-function UI:onPinchUpdate()
+---@param _scale number Scale change since the last pinch update
+---@return boolean? do_frame If true request a draw call
+function UI:onPinchUpdate(_scale)
   return false
 end
 
---- Process `SDL_PINCH_END` events.
---- @return (boolean) event processed indicator
+---@return boolean? do_frame If true request a draw call
 function UI:onPinchEnd()
   return false
 end

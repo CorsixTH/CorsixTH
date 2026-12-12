@@ -383,6 +383,10 @@ function GameUI:toggleTransparent()
   self:setWallsTransparent(self.toggled_transparency)
 end
 
+---@param rawchar string
+---@param modifiers KeyModifiers
+---@param is_repeat boolean Key event is repeating (e.g. from held down key)
+---@return boolean? do_frame If true request a draw call
 function GameUI:onKeyDown(rawchar, modifiers, is_repeat)
   if UI.onKeyDown(self, rawchar, modifiers, is_repeat) then
     -- Key has been handled already
@@ -401,6 +405,9 @@ function GameUI:onKeyDown(rawchar, modifiers, is_repeat)
   end
 end
 
+---@param rawchar string
+---@param modifiers modifiers
+---@return boolean? do_frame If true request a draw call
 function GameUI:onKeyUp(rawchar, modifiers)
   if UI.onKeyUp(self, rawchar, modifiers) then
     return true
@@ -622,8 +629,8 @@ local UpdateCursorPosition = TH.cursor.setPosition
 
 local highlight_x, highlight_y
 
---! Called when focus changes on game window.
---!param gain (number) 1 for in-focus, 0 for out-of-focus
+--- Called when focus changes on game window.
+---@param gain (integer) 1 for in-focus, 0 for out-of-focus
 function GameUI:onWindowActive(gain)
   if gain == 0 then
     self.tick_scroll_amount_mouse = false
@@ -631,7 +638,11 @@ function GameUI:onWindowActive(gain)
   UI.onWindowActive(self, gain)
 end
 
--- TODO: try to remove duplication with UI:onMouseMove
+---@param x number X coordinate
+---@param y number Y coordinate
+---@param dx number X coordinate relative to last position
+---@param dy number Y coordinate relative to last position
+---@return boolean? do_frame If true request a draw call
 function GameUI:onMouseMove(x, y, dx, dy)
   if self.mouse_released then
     return false
@@ -736,13 +747,17 @@ function GameUI:onMouseMove(x, y, dx, dy)
   return repaint
 end
 
+---@param code integer Mouse button index
+---@param x number X coordinate
+---@param y number Y coordinate
+---@return boolean? do_frame If true request a draw call
 function GameUI:onMouseUp(code, x, y)
   if self.app.moviePlayer.playing or self.movie_click then
     return UI.onMouseUp(self, code, x, y)
   end
 
   -- Controlling debug patients movement with a cursor
-  local button = self.button_codes[code]
+  local button = self.button_codes[code] or "left"
   if button == "right" and not self.map_editor and highlight_x then
     local window = self:getWindow(UIPatient)
     local patient = (window and window.patient.is_debug and window.patient) or self.hospital:getDebugPatient()
@@ -815,26 +830,20 @@ function GameUI:onMouseUp(code, x, y)
   return UI.onMouseUp(self, code, x, y)
 end
 
---! Process SDL_EVENT_PINCH_BEGIN.
---!
---!return (boolean) event processed indicator
+---@return boolean? do_frame If true request a draw call
 function GameUI:onPinchBegin()
   self.current_momentum.z = 0
 end
 
---! Process SDL_EVENT_PINCH_UPDATE.
---!
---!return (boolean) event processed indicator
---!param scale (number) The scale change since the last SDL_EVENT_PINCH_UPDATE.
---!                     Scale < 1 is "zoom out". Scale > 1 is "zoom in"
+---@param scale number Scale change since the last pinch update
+---@return boolean? do_frame If true request a draw call
 function GameUI:onPinchUpdate(scale)
   self.current_momentum.z = self.current_momentum.z + (scale - 1) * pinch_zoom_sensitivity
   return true
 end
 
 --! Process SDL_EVENT_PINCH_END.
---!
---!return (boolean) event processed indicator
+---@return boolean? do_frame If true request a draw call
 function GameUI:onPinchEnd()
 end
 
@@ -849,12 +858,11 @@ function GameUI:onWindowDisplayScaleChanged(scale)
   end
 end
 
---! Process SDL_EVENT_MOUSE_WHEEL
---!
---!param x (number) the amount scrolled horizontally (+x = right, -x = left)
---!param y (number) the amount scrolled vertically (+y = up/away, -y = down/towards)
---!param touch (boolean) whether the mouse wheel is from a touch gesture
---!param flipped (boolean) whether the axis are flipped such as MacOS natural scrolling
+---@param x number Horizontal scroll amount (negative for left)
+---@param y number Vertical scroll amount (negative for towards user)
+---@param touch boolean Triggered by touch device like trackpad
+---@param flipped boolean x and y are reversed
+---@return boolean? do_frame If true request a draw call
 function GameUI:onMouseWheel(x, y, touch, flipped)
   local inside_window = false
   if self.windows then
