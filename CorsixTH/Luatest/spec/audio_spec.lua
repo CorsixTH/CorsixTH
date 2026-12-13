@@ -98,31 +98,22 @@ describe("Audio:", function()
 
   it("does nothing when there is no music", function()
     make_audio({no_music = true})
-    audio:onStartPause()
-    audio:onEndPause()
+    audio:pauseMusic()
     assert.are_same({}, sdl_calls)
   end)
 
-  it("pauses the music with the game and claims it", function()
+  it("resumes the music when same owner is passed", function()
     make_audio()
-    audio:onStartPause()
-    assert.is_true(audio.background_paused)
-    assert.is_true(audio.background_paused_by_game_pause)
-    assert.equal(1, toggles())
-  end)
-
-  it("resumes the music with the game", function()
-    make_audio()
-    audio:onStartPause()
-    audio:onEndPause()
-    assert.is_nil(audio.background_paused)
-    assert.is_nil(audio.background_paused_by_game_pause)
+    local owner = {}
+    audio:pauseMusic(owner)
+    audio:unpauseMusicIfOwned(owner)
     assert.equal(2, toggles())
   end)
 
   it("does not resume the music when the game did not pause it", function()
     make_audio()
-    audio:onEndPause()
+    local owner = {}
+    audio:unpauseMusicIfOwned(owner)
     assert.are_same({}, sdl_calls)
   end)
 
@@ -130,49 +121,46 @@ describe("Audio:", function()
     -- The player paused it from the jukebox, then paused the game. Pausing the
     -- game must not resume what they stopped, and unpausing must not start it.
     make_audio({paused = true})
-    audio:onStartPause()
-    assert.is_true(audio.background_paused)
-    assert.is_nil(audio.background_paused_by_game_pause)
+    local owner = {}
+    audio:pauseMusic(owner)
     assert.equal(0, toggles())
 
-    audio:onEndPause()
+    audio:unpauseMusicIfOwned(owner)
     assert.equal(0, toggles())
-    assert.is_true(audio.background_paused)
   end)
 
   it("leaves music the player resumed during the pause alone", function()
     -- The jukebox is reachable while paused, so the player can press play.
     make_audio()
-    audio:onStartPause()
+    local owner = {}
+    audio:pauseMusic(owner)
     toggle_from_elsewhere()
-    assert.is_nil(audio.background_paused)
 
     -- Unpausing must not toggle again, which would pause it.
-    audio:onEndPause()
+    audio:unpauseMusicIfOwned(owner)
     assert.equal(2, toggles())
-    assert.is_nil(audio.background_paused)
   end)
 
   it("leaves music the player paused again during the pause alone", function()
     -- Paused by the game, then the player stops it and starts it again from
     -- the jukebox, leaving it paused. That is their choice, not ours.
     make_audio()
-    audio:onStartPause()
+    local owner = {}
+    audio:pauseMusic(owner)
     toggle_from_elsewhere()
     toggle_from_elsewhere()
-    assert.is_true(audio.background_paused)
 
-    audio:onEndPause()
+    audio:unpauseMusicIfOwned(owner)
     assert.equal(3, toggles())
-    assert.is_true(audio.background_paused)
   end)
 
   it("does not resume music that has since stopped", function()
     make_audio()
-    audio:onStartPause()
+    local owner = {}
+    audio:pauseMusic(owner)
     audio.background_music = nil
 
-    audio:onEndPause()
+    audio:unpauseMusicIfOwned(owner)
     assert.equal(1, toggles())
   end)
 
@@ -180,20 +168,20 @@ describe("Audio:", function()
     -- The real toggle mutes as well as pausing, because SDL can report music
     -- as paused while it is still playing. Both must be undone on resume.
     make_audio()
-    audio:onStartPause()
+    local owner = {}
+    audio:pauseMusic(owner)
     assert.are_same({"pause", "volume 0"}, sdl_calls)
 
     sdl_calls = {}
-    audio:onEndPause()
+    audio:unpauseMusicIfOwned(owner)
     assert.are_same({"resume", "volume 0.5"}, sdl_calls)
   end)
 
   it("lets a track chosen during a pause disconnect from the game pause", function()
     -- The game pauses the music and claims it.
     make_audio()
-    audio:onStartPause()
-    assert.is_true(audio.background_paused_by_game_pause)
-    assert.is_true(audio.background_paused)
+    local owner = {}
+    audio:pauseMusic(owner)
 
     -- The player picks the next track from the jukebox while still paused.
     audio.app.config.play_music = true
@@ -206,22 +194,17 @@ describe("Audio:", function()
       if call == "play" then played = true end
     end
     assert.is_true(played)
-    assert.is_nil(audio.background_paused_by_game_pause)
-    assert.is_nil(audio.background_paused)
 
     -- Unpausing must not resume a track the player chose.
-    audio:onEndPause()
-    assert.is_nil(audio.background_paused_by_game_pause)
-    assert.is_nil(audio.background_paused)
+    audio:unpauseMusicIfOwned(owner)
     assert.has_no(sdl_calls, "resume")
   end)
 
   it("lets an XMI track chosen during a pause disconnect from the game pause", function()
     -- The game pauses the music and claims it.
     make_audio()
-    audio:onStartPause()
-    assert.is_true(audio.background_paused_by_game_pause)
-    assert.is_true(audio.background_paused)
+    local owner = {}
+    audio:pauseMusic(owner)
 
     -- XMI track played through the (fluid) midi player while still paused.
     audio.app.config.play_music = true
@@ -233,13 +216,8 @@ describe("Audio:", function()
     }
     audio:playBackgroundTrack(1)
 
-    -- The new track started, and the game no longer owns it.
-    assert.is_nil(audio.background_paused_by_game_pause)
-    assert.is_nil(audio.background_paused)
-
     -- Unpausing must not resume a track the player chose.
-    audio:onEndPause()
-    assert.is_nil(audio.background_paused_by_game_pause)
-    assert.is_nil(audio.background_paused)
+    audio:unpauseMusicIfOwned(owner)
+    assert.has_no(sdl_calls, "resume")
   end)
 end)
