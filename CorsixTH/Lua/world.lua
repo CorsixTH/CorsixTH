@@ -52,6 +52,7 @@ class "World"
 ---@overload fun(app: App, free_build_mode: boolean): World
 local World = _G["World"] ---@type World
 
+--- Owner token for passing to audio. Intended to be left empty.
 local pause_game_token = {}
 
 ---@param app App

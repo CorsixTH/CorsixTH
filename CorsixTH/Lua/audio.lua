@@ -610,10 +610,14 @@ function Audio:isPlayingWithMidiPlayer()
   return self.midi_player and type(self.background_music) == 'number'
 end
 
---- Pause the background music, claiming it for the given owner.
---- Only music that is actually playing is touched, so a track the player
---- already paused from the jukebox is left as they left it.
----@param owner any An owner token.
+--- Pause the background music, claiming it for the given owner if specified.
+---
+--- The music will only be paused if it is already in a playing state. The
+--- ownership will also only be claimed if this call caused the music to be
+--- paused.
+---@see Audio.unpauseMusicIfOwned
+---@see Audio.togglePauseMusic
+---@param owner? any An owner token.
 function Audio:pauseMusic(owner)
   if not self.background_music or self.background_paused then return end
   if self:togglePauseMusic() then
@@ -622,7 +626,15 @@ function Audio:pauseMusic(owner)
 end
 
 --- Resume the background music if it was paused by the given owner.
---- Music the player paused or restarted themselves is left alone.
+---
+--- Combined with pauseMusic these two methods can ensure that music paused
+--- by one operation, say the pausing of the game, does not interfere with
+--- music that had already been paused by another action, such as through the
+--- jukebox.
+---
+--- Any operation which should have complete/direct control should use
+---@see Audio.pauseMusic
+---@see Audio.togglePauseMusic
 ---@param owner any Only resumes if this owner owns the pause.
 function Audio:unpauseMusicIfOwned(owner)
   if self.pause_music_owner ~= owner then return end
