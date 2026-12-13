@@ -24,8 +24,10 @@ local UIResizable = cth_require("dialogs.resizable")
 --! Customise window used in the main menu and ingame.
 class "UIFolder" (UIResizable)
 
+---@alias FolderMode "menu" At least the "menu" string literal.
+
 ---@class UIFolder: UIResizable
----@operator call: UIFolder
+---@overload fun(ui: UI, mode: FolderMode): UIFolder
 local UIFolder = _G["UIFolder"] ---@type UIFolder
 
 local col = {
@@ -36,6 +38,8 @@ local col = {
    button = Colours.PanelDefault
 }
 
+---@param ui UI
+---@param mode FolderMode
 function UIFolder:UIFolder(ui, mode)
   self:UIResizable(ui, 420, 240, col.bg)
 

@@ -21,7 +21,14 @@ SOFTWARE. --]]
 class "StaffProfile"
 
 ---@class StaffProfile
----@operator call: StaffProfile
+---@field world World
+---@field is_psychiatrist boolean
+---@field is_surgeon boolean
+---@field is_researcher boolean
+---@field is_junior boolean
+---@field is_consultant boolean
+---@field skill number Fraction [0.0, 1.0] representing the skill of the staff member.
+---@overload fun(world: World, humanoid_class: any, local_string: THStringProxy): StaffProfile
 local StaffProfile = _G["StaffProfile"] ---@type StaffProfile
 
 function StaffProfile:StaffProfile(world, humanoid_class, local_string)
@@ -132,8 +139,8 @@ function StaffProfile:randomise(month)
         self[m[2]] = math.random() < rate and 1.0 or m[3]
       end
 
-      -- is_consultant is forced to nil if is_junior is already 1
-      self.is_consultant = not self.is_junior and self.is_consultant or nil
+      -- is_consultant is forced to false if is_junior is already true
+      self.is_consultant = not self.is_junior and self.is_consultant
 
       -- put the doctor in the right skill level box
       if self.is_junior then
@@ -216,10 +223,10 @@ function StaffProfile:parseSkillLevel()
   local level_config = self.world.map.level_config
 
   local junior_skill = level_config.gbv.DoctorThreshold / 1000
-  self.is_junior = self.skill <= junior_skill and 1 or nil
+  self.is_junior = self.skill <= junior_skill
 
   local consultant_skill = level_config.gbv.ConsultantThreshold / 1000
-  self.is_consultant = self.skill >= consultant_skill and 1 or nil
+  self.is_consultant = self.skill >= consultant_skill
 end
 
 local conf_id = {

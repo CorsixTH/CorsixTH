@@ -18,46 +18,58 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE. --]]
 
-local Room = _G['Room'] ---@type Room
+local Room = cth_require("room")
 
-local room = {}
-room.id = "operating_theatre"
-room.vip_must_visit = true
-room.level_config_id = 10
-room.class = "OperatingTheatreRoom"
-room.name = _S.rooms_short.operating_theatre
-room.long_name = _S.rooms_long.operating_theatre
-room.tooltip = _S.tooltip.rooms.operating_theatre
-room.objects_additional = { "extinguisher", "radiator", "plant", "bin" }
-room.objects_needed = {
-  operating_table = 1,
-  surgeon_screen = 1,
-  op_sink1 = 1,
-  x_ray_viewer = 1
+---@type RoomProperties
+local room_properties = {
+  id = "operating_theatre",
+  vip_must_visit = true,
+  level_config_id = 10,
+  class = "OperatingTheatreRoom",
+  name = _S.rooms_short.operating_theatre,
+  long_name = _S.rooms_long.operating_theatre,
+  tooltip = _S.tooltip.rooms.operating_theatre,
+  objects_additional = { "extinguisher", "radiator", "plant", "bin" },
+  objects_needed = {
+    operating_table = 1,
+    surgeon_screen = 1,
+    op_sink1 = 1,
+    x_ray_viewer = 1
+  },
+  build_preview_animation = 5080,
+  categories = {
+    treatment = 3,
+  },
+  minimum_size = 6,
+  wall_type = "white",
+  floor_tile = 21,
+  swing_doors = true,
+  required_staff = {
+    Surgeon = 2,
+  },
+  call_sound = "reqd010.wav", -- TODO: There is also an unused sound
+  -- "Another surgeon needed [...]", reqd011.wav
+  -- handyman_call_sound = "maint007.wav" TODO: No sound for this room?
 }
-room.build_preview_animation = 5080
-room.categories = {
-  treatment = 3,
-}
-room.minimum_size = 6
-room.wall_type = "white"
-room.floor_tile = 21
-room.swing_doors = true
-room.required_staff = {
-  Surgeon = 2,
-}
-room.call_sound = "reqd010.wav" -- TODO: There is also an unused sound
--- "Another surgeon needed [...]", reqd011.wav
--- room.handyman_call_sound = "maint007.wav" TODO: No sound for this room?
 
 class "OperatingTheatreRoom" (Room)
 
 ---@class OperatingTheatreRoom: Room
----@operator call: OperatingTheatreRoom
+---@overload fun(x: integer, y: integer, w: integer, h: integer, id: any, room_info: any, world: World, door: Object, door2: Object?): OperatingTheatreRoom
 local OperatingTheatreRoom = _G["OperatingTheatreRoom"] ---@type OperatingTheatreRoom
 
-function OperatingTheatreRoom:OperatingTheatreRoom(...)
-  self:Room(...)
+---@param x integer X position of the base corner of the room.
+---@param y integer Y Position of the base corner of the room.
+---@param w integer Width of the room.
+---@param h integer Height of the room.
+---@param id any ID of the room.
+---@param room_info any
+---@param world World World object
+---@param hospital Hospital Hospital owning the room.
+---@param door Object  Primary door for room
+---@param door2 Object? Optional secondary door (e.g. swing doors)
+function OperatingTheatreRoom:OperatingTheatreRoom(x, y, w, h, id, room_info, world, hospital, door, door2)
+  self:Room(x, y, w, h, id, room_info, world, hospital, door, door2)
   self.staff_member_set = {}
 end
 
@@ -379,4 +391,4 @@ function OperatingTheatreRoom:canHumanoidEnter(humanoid)
   return can
 end
 
-return room
+return room_properties

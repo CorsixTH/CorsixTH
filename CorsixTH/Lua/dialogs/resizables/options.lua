@@ -24,11 +24,25 @@ local UIResizable = cth_require("dialogs.resizable")
 --! Options window used in the main menu and ingame.
 class "UIOptions" (UIResizable)
 
+---@alias UIOptionsMode "menu" At least "menu".
+
 ---@class UIOptions: UIResizable
----@operator call: UIOptions
+---@overload fun(ui: UI, mode: UIOptionsMode): UIOptions
 local UIOptions = _G["UIOptions"] ---@type UIOptions
 
+---@alias UIOptionsColours
+---| "bg"
+---| "button"
+---| "setting"
+---| "setting_active"
+---| "scrollbar"
+---| "disabled"
+---| "title"
+---| "caption"
+---| "textbox"
+
 -- Colour definitions
+---@type table<UIOptionsColours, THRgba>
 local col = {
   bg             = Colours.PanelDefault,
   button         = Colours.PanelDefault,
@@ -64,6 +78,8 @@ local current_autosave_frequency = function()
   return ""
 end
 
+---@param ui UI
+---@param mode UIOptionsMode
 function UIOptions:UIOptions(ui, mode)
   self:UIResizable(ui, 335, 370, col.bg)
 
@@ -85,7 +101,7 @@ function UIOptions:UIOptions(ui, mode)
     { name = "autosave_frequency", func = self.dropdownAutosaveFrequency, raised = true },
   }
   if app:isUpdateCheckAvailable() then
-    table.insert(self.entry_list, 1, { name = "check_for_updates", func = self.buttonUpdates })
+    table.insert(self.entry_list, 1, { name = "check_for_updates", func = self.buttonUpdates, custom_labels = true })
   end
 
   self:buildDialog()
@@ -225,7 +241,7 @@ end
 function UIOptions:buttonUpdates()
   self:toggleUpdateCheck()
   local new_updates_string = self.ui.app.config.check_for_updates and
-      _S.options_window.option_enabled or _S.options_window.option_disabled
+      _S.options_window.check_for_updates_on or _S.options_window.check_for_updates_off
   self.buttons.check_for_updates:setLabel(new_updates_string)
 end
 

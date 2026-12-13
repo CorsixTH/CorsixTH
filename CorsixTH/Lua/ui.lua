@@ -25,6 +25,8 @@ local pathsep = package.config:sub(1, 1)
 class "UI" (Window)
 
 ---@class UI: Window
+---@field app App
+---@field hospital Hospital The hospital of the user.
 ---@operator call: UI
 local UI = _G["UI"] ---@type UI
 
@@ -137,6 +139,9 @@ end
 
 local LOADED_DIALOGS = false
 
+---Constructor of the UI class.
+---@param app App
+---@param minimal boolean
 function UI:UI(app, minimal)
   self:Window()
   self:initKeyAndButtonCodes()
@@ -232,8 +237,8 @@ end
 --- @param name (string) The name of the sound to be played. Can include wildcards (*).
 --- @param played_callback (function?) A function to be called when the sound has finished playing. Can be nil.
 --- @param played_callback_delay (integer?) An optional delay in milliseconds before the played_callback is called.
---- @param loops (integer) Number of times to play the audio. -1 for infinite.
---- @return (table) # A `sound` table for passing into functions that act on the playing sound.
+--- @param loops (integer?) Number of times to play the audio. -1 for infinite.
+--- @return (table?) # A `sound` table for passing into functions that act on the playing sound.
 function UI:playSound(name, played_callback, played_callback_delay, loops)
   if self.app.config.play_sounds then
     return self.app.audio:playSound(name, nil, false, played_callback, played_callback_delay, loops)
@@ -766,6 +771,26 @@ function UI:setVideoMode(mode, value)
   return success
 end
 
+--- Set one of the video options (not modes) to the given value
+---@param option (string) The option to set
+---@param value (integer) The value to set the option to
+---@param config_key (string?) The key in config for the option, defaults to the value set for option
+function UI:setVideoOption(option, value, config_key)
+  config_key = config_key or option
+
+  self.app:prepareVideoUpdate()
+  local video_opts = self.app:getVideoOptions({ [option] = value })
+  local error_message = self.app.video:update(video_opts)
+  self.app:finishVideoUpdate()
+
+  if error_message then
+    print("Warning: Could not set " .. option .. " to " .. value)
+  else
+    self.app.config[config_key] = value
+    self.app:saveConfig()
+  end
+end
+
 --- Private function to determine the key pressed based on current modifiers
 --- @param rawchar (string) The key pressed as given by SDL
 --- @param modifiers (table) Current key modifiers, e.g. numlock
@@ -1105,6 +1130,9 @@ function UI:onMouseMove(x, y, dx, dy)
     return false
   end
 
+  local scrw, scrh = self.app.video:getRenderSize()
+  WM.showCursor(x < 0 or y < 0 or x > scrw or y > scrh or self.cursor and self.cursor.use)
+
   local repaint = UpdateCursorPosition(self.app.video, x, y)
 
   self.cursor_x = x
@@ -1369,3 +1397,5 @@ function UI:stopVideo() end
 --- Stub for compatibility with 0.65 savegames and below.
 function UI:toggleFullscreen() end
 ----- END Save game compatibility -----
+
+return UI

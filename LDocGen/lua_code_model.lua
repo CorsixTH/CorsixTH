@@ -45,6 +45,16 @@ end
 function LuaVariable:LuaVariable()
   self:LuaNode()
   self.type = nil
+  self.is_optional = false
+end
+
+function LuaVariable:setIsOptional(is_optional)
+  self.is_optional = is_optional
+  return self
+end
+
+function LuaVariable:isOptional()
+  return self.is_optional
 end
 
 function LuaNode:setFile(file, line)

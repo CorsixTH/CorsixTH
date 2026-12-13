@@ -18,11 +18,13 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE. --]]
 
-local disease = {}
-disease.id = "diag_general_diag"
-disease.expertise_id = 41
-disease.name = _S.diseases.diag_general_diag.name
-disease.cure_price = 150
-disease.pseudo = true
-
-return disease
+---@type Diagnosis
+local d = {
+  id = "diag_general_diag",
+  expertise_id = 41,
+  name = _S.diseases.diag_general_diag.name,
+  cure_price = 150,
+  pseudo = true,
+  requires_machine = false,
+}
+return d

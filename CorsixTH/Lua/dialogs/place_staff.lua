@@ -27,9 +27,14 @@ local math_floor
 class "UIPlaceStaff" (Window)
 
 ---@class UIPlaceStaff: Window
----@operator call: UIPlaceStaff
+---@overload fun(ui: UI, profile: StaffProfile, x: integer, y: integer): UIPlaceStaff
 local UIPlaceStaff = _G["UIPlaceStaff"] ---@type UIPlaceStaff
 
+---Constructor of the UIPlaceStaff class.
+---@param ui UI
+---@param profile StaffProfile
+---@param x integer
+---@param y integer
 function UIPlaceStaff:UIPlaceStaff(ui, profile, x, y)
   self.ui = ui
   self.world = ui.app.world

@@ -18,40 +18,53 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE. --]]
 
-local Room = _G['Room'] ---@type Room
+local Room = cth_require("room")
 
-local room = {}
-room.id = "x_ray"
-room.vip_must_visit = false
-room.level_config_id = 16
-room.class = "XRayRoom"
-room.name = _S.rooms_short.x_ray
-room.long_name = _S.rooms_long.x_ray
-room.tooltip = _S.tooltip.rooms.x_ray
-room.objects_additional = { "extinguisher", "radiator", "plant", "bin" }
-room.objects_needed = { x_ray = 1, radiation_shield = 1 }
-room.build_preview_animation = 5076
-room.categories = {
-  diagnosis = 7,
+---@type StaffRequirements
+local needed_staff = { Doctor = 1, }
+
+---@type RoomProperties
+local room_properties = {
+  id = "x_ray",
+  vip_must_visit = false,
+  level_config_id = 16,
+  class = "XRayRoom",
+  name = _S.rooms_short.x_ray,
+  long_name = _S.rooms_long.x_ray,
+  tooltip = _S.tooltip.rooms.x_ray,
+  objects_additional = { "extinguisher", "radiator", "plant", "bin" },
+  objects_needed = { x_ray = 1, radiation_shield = 1 },
+  build_preview_animation = 5076,
+  categories = {
+    diagnosis = 7,
+  },
+  minimum_size = 6,
+  wall_type = "yellow",
+  floor_tile = 19,
+  required_staff = needed_staff,
+  maximum_staff = needed_staff,
+  call_sound = "reqd013.wav",
+  handyman_call_sound = "maint005.wav",
 }
-room.minimum_size = 6
-room.wall_type = "yellow"
-room.floor_tile = 19
-room.required_staff = {
-  Doctor = 1,
-}
-room.maximum_staff = room.required_staff
-room.call_sound = "reqd013.wav"
-room.handyman_call_sound = "maint005.wav"
 
 class "XRayRoom" (Room)
 
 ---@class XRayRoom: Room
----@operator call: XRayRoom
+---@overload fun(x: integer, y: integer, w: integer, h: integer, id: any, room_info: any, world: World, door: Object, door2: Object?): XRayRoom
 local XRayRoom = _G["XRayRoom"] ---@type XRayRoom
 
-function XRayRoom:XRayRoom(...)
-  self:Room(...)
+---@param x integer X position of the base corner of the room.
+---@param y integer Y Position of the base corner of the room.
+---@param w integer Width of the room.
+---@param h integer Height of the room.
+---@param id string ID of the room.
+---@param room_info any
+---@param world World World object
+---@param hospital Hospital Hospital owning the room.
+---@param door Object  Primary door for room
+---@param door2 Object? Optional secondary door (e.g. swing doors)
+function XRayRoom:XRayRoom(x, y, w, h, id, room_info, world, hospital, door, door2)
+  self:Room(x, y, w, h, id, room_info, world, hospital, door, door2)
 end
 
 function XRayRoom:commandEnteringPatient(patient)
@@ -92,4 +105,4 @@ function XRayRoom:commandEnteringPatient(patient)
   return Room.commandEnteringPatient(self, patient)
 end
 
-return room
+return room_properties

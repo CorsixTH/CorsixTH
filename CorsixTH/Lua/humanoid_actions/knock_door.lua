@@ -23,12 +23,13 @@ local HumanoidAction = cth_require("humanoid_action")
 class "KnockDoorAction" (HumanoidAction)
 
 ---@class KnockDoorAction: HumanoidAction
----@operator call: KnockDoorAction
+---@overload fun(humanoid: Humanoid, door: Object, direction: CompassDirection): KnockDoorAction
 local KnockDoorAction = _G["KnockDoorAction"] ---@type KnockDoorAction
 
 --- Constructor for knocking on the door action.
+--- @param humanoid Humanoid Humanoid that performs the action (usually a patient).
 --- @param door (Object) Door to knock on.
---- @param direction (string) Direction of facing.
+--- @param direction (CompassDirection) Direction of facing.
 function KnockDoorAction:KnockDoorAction(humanoid, door, direction)
   local Humanoid = _G["Humanoid"] ---@type Humanoid
   local Door = _G["Door"] ---@type Door

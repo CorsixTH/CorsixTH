@@ -22,8 +22,12 @@ local HumanoidAction = cth_require("humanoid_action")
 
 class "CallCheckPointAction" (HumanoidAction)
 
+---@alias CheckpointCall { ["key"] : string }
+
 ---@class CallCheckPointAction: HumanoidAction
----@operator call: CallCheckPointAction
+---@field call CheckpointCall?
+---@field on_remove function
+---@overload fun(call: CheckpointCall, on_remove: function): CallCheckPointAction
 local CallCheckPointAction = _G["CallCheckPointAction"] ---@type CallCheckPointAction
 
 function CallCheckPointAction:CallCheckPointAction(call, on_remove)

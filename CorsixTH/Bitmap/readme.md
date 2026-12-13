@@ -33,6 +33,7 @@ bootstrap_font.bmp : a homemade bitmap font which can be used for drawing text
 | 15 | fullscreen_border_bottomleft.bmp |
 | 16 | fullscreen_border_bottom.bmp |
 | 17 | fullscreen_border_bottomright.bmp |
+| 27 | flag_avoid_tile.bmp |
 
 
 -------------------------------------------------------------------------------

@@ -26,7 +26,7 @@ local Window = cth_require("window")
 class "UIResizable" (Window)
 
 ---@class UIResizable: Window
----@operator call: UIResizable
+---@overload fun(ui: UI, width: integer, height: integer, colour: THRgba, no_borders: boolean?, background_bevel: boolean?): UIResizable
 local UIResizable = _G["UIResizable"] ---@type UIResizable
 
 local border_offset_x = 9
@@ -55,6 +55,13 @@ local col = {
   textbox        = Colours.Textbox,
 }
 
+---Constructor of the UIResizable
+---@param ui UI
+---@param width integer
+---@param height integer
+---@param colour THRgba
+---@param no_borders boolean?
+---@param background_bevel boolean?
 function UIResizable:UIResizable(ui, width, height, colour, no_borders, background_bevel)
   self:Window()
 

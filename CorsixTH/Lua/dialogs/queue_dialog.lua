@@ -24,9 +24,14 @@ local Window = cth_require("window")
 class "UIQueuePopup" (Window)
 
 ---@class UIQueuePopup: Window
----@operator call: UIQueuePopup
+---@overload fun(ui: UI, x: integer, y: integer, patient: Patient): UIQueuePopup
 local UIQueuePopup = _G["UIQueuePopup"] ---@type UIQueuePopup
 
+---Constructor of the UIQueuePopup class.
+---@param ui UI
+---@param x integer
+---@param y integer
+---@param patient Patient
 function UIQueuePopup:UIQueuePopup(ui, x, y, patient)
   self:Window()
   self.esc_closes = true
@@ -81,9 +86,11 @@ end
 class "UIQueue" (Window)
 
 ---@class UIQueue: Window
----@operator call: UIQueue
+---@overload fun(ui:UI, queue: Queue): UIQueue
 local UIQueue = _G["UIQueue"] ---@type UIQueue
 
+---@param ui UI
+---@param queue Queue The queue
 function UIQueue:UIQueue(ui, queue)
   self:Window()
 

@@ -24,7 +24,7 @@ local Window = cth_require("window")
 class "SubtitleQueue"
 
 ---@class SubtitleQueue
----@operator call: SubtitleQueue
+---@overload fun(): SubtitleQueue
 local SubtitleQueue = _G["SubtitleQueue"] ---@type SubtitleQueue
 
 --! SubtitleQueue constructor
@@ -57,7 +57,7 @@ end
 class "Subtitles" (Window)
 
 ---@class Subtitles: Window
----@operator call: Subtitles
+---@overload fun(): Subtitles
 local Subtitles = _G["Subtitles"] ---@type Subtitles
 
 --! Subtitles constructor
@@ -70,8 +70,8 @@ function Subtitles:Subtitles()
   self.queue = SubtitleQueue()
 end
 
---! Pushes an announcer audio file's associated subtitle text to the queue for display
---!param name (string) Filename of the announcer sound to display
+--- Pushes an announcer audio file's associated subtitle text to the queue for display
+---@param name (string) Filename of the announcer sound to display
 function Subtitles:queueSubtitle(name)
   if _S.subtitles ~= nil then
     local subtitleString = _S.subtitles[string.gsub(string.lower(name), ".wav", "")]
@@ -98,8 +98,8 @@ function Subtitles:draw(canvas, x, y)
   end
 end
 
---! Subtitle area's tick handler
--- Removes a subtitle from the queue if it has reached its tick lifetime
+--- Subtitle area's tick handler
+--- Removes a subtitle from the queue if it has reached its tick lifetime
 function Subtitles:onTick()
   if not self.queue:isEmpty() then
     for _, subtitle in ipairs(self.queue.subtitles) do

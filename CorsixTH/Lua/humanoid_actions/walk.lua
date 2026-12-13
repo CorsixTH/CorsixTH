@@ -25,12 +25,12 @@ local TheApp = _G["TheApp"] ---@type App
 class "WalkAction" (HumanoidAction)
 
 ---@class WalkAction: HumanoidAction
----@field x_path (integer[]) X coordinates of the path.
----@field y_path (integer[]) Y coordinates of the path.
+---@field path_x (integer[]) X coordinates of the path.
+---@field path_y (integer[]) Y coordinates of the path.
 ---@field x (integer) X coordinate of the destination tile.
 ---@field y (integer) Y coordinate of the destination tile.
 ---@field trimmed (boolean?) Optional parameter to finish action on re-route
----@operator call: WalkAction
+---@overload fun(x: integer, y: integer, trimmed: boolean): WalkAction
 local WalkAction = _G["WalkAction"] ---@type WalkAction
 
 --- Action to walk to a given position.

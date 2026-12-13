@@ -18,40 +18,53 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE. --]]
 
-local Room = _G['Room'] ---@type Room
+local Room = cth_require("room")
 
-local room = {}
-room.id = "psych"
-room.vip_must_visit = false
-room.level_config_id = 8
-room.class = "PsychRoom"
-room.name = _S.rooms_short.psychiatric
-room.long_name = _S.rooms_long.psychiatric
-room.tooltip = _S.tooltip.rooms.psychiatry
-room.objects_additional = { "extinguisher", "radiator", "plant", "bin", "bookcase", "skeleton" }
-room.objects_needed = { screen = 1, couch = 1, comfortable_chair = 1 }
-room.build_preview_animation = 924
-room.categories = {
-  treatment = 1,
-  diagnosis = 8,
+---@type StaffRequirements
+local needed_staff = { Psychiatrist = 1, }
+
+---@type RoomProperties
+local room_properties = {
+  id = "psych",
+  vip_must_visit = false,
+  level_config_id = 8,
+  class = "PsychRoom",
+  name = _S.rooms_short.psychiatric,
+  long_name = _S.rooms_long.psychiatric,
+  tooltip = _S.tooltip.rooms.psychiatry,
+  objects_additional = { "extinguisher", "radiator", "plant", "bin", "bookcase", "skeleton" },
+  objects_needed = { screen = 1, couch = 1, comfortable_chair = 1 },
+  build_preview_animation = 924,
+  categories = {
+    treatment = 1,
+    diagnosis = 8,
+  },
+  minimum_size = 5,
+  wall_type = "white",
+  floor_tile = 18,
+  required_staff = needed_staff,
+  maximum_staff = needed_staff,
+  call_sound = "reqd003.wav",
 }
-room.minimum_size = 5
-room.wall_type = "white"
-room.floor_tile = 18
-room.required_staff = {
-  Psychiatrist = 1,
-}
-room.maximum_staff = room.required_staff
-room.call_sound = "reqd003.wav"
 
 class "PsychRoom" (Room)
 
 ---@class PsychRoom: Room
----@operator call: PsychRoom
+---@overload fun(x: integer, y: integer, w: integer, h: integer, id: any, room_info: any, world: World, door: Object, door2: Object?): PsychRoom
 local PsychRoom = _G["PsychRoom"] ---@type PsychRoom
 
-function PsychRoom:PsychRoom(...)
-  self:Room(...)
+---@param x integer X position of the base corner of the room.
+---@param y integer Y Position of the base corner of the room.
+---@param w integer Width of the room.
+---@param h integer Height of the room.
+---@param id any ID of the room.
+---@param room_info any
+---@param world World World object
+---@param hospital Hospital Hospital owning the room.
+---@param door Object  Primary door for room
+---@param door2 Object? Optional secondary door (e.g. swing doors)
+function PsychRoom:PsychRoom(x, y, w, h, id, room_info, world, hospital, door, door2)
+  self:Room(x, y, w, h, id, room_info, world, hospital, door, door2)
 end
 
 function PsychRoom:roomFinished()
@@ -139,4 +152,4 @@ function PsychRoom:commandEnteringPatient(patient)
 end
 
 
-return room
+return room_properties

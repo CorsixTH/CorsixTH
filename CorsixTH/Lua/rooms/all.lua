@@ -1,0 +1,27 @@
+---@type RoomProperties[]
+local m = {
+  cth_require("rooms.blood_machine_room"),
+  cth_require("rooms.cardiogram"),
+  cth_require("rooms.decontamination"),
+  cth_require("rooms.dna_fixer"),
+  cth_require("rooms.electrolysis"),
+  cth_require("rooms.fracture_clinic"),
+  cth_require("rooms.general_diag"),
+  cth_require("rooms.gp"),
+  cth_require("rooms.hair_restoration"),
+  cth_require("rooms.inflation"),
+  cth_require("rooms.jelly_vat"),
+  cth_require("rooms.operating_theatre"),
+  cth_require("rooms.pharmacy"),
+  cth_require("rooms.psych"),
+  cth_require("rooms.research"),
+  cth_require("rooms.scanner_room"),
+  cth_require("rooms.slack_tongue"),
+  cth_require("rooms.staff_room"),
+  cth_require("rooms.toilets"),
+  cth_require("rooms.training"),
+  cth_require("rooms.ultrascan"),
+  cth_require("rooms.ward"),
+  cth_require("rooms.x_ray_room"),
+}
+return m

@@ -24,47 +24,55 @@ local Window = cth_require("window")
 --! Custom key bindings
 class "UIHotkeyAssign" (UIResizable)
 
+---@alias HotkeyAssignMode "menu" At least "menu" is a used value.
+
 ---@class UIHotkeyAssign: UIResizable
----@operator call: UIHotkeyAssign
+---@overload fun(ui: UI, mode: HotkeyAssignMode): UIHotkeyAssign
 local UIHotkeyAssign = _G["UIHotkeyAssign"] ---@type UIHotkeyAssign
 
 --! Child window for setting key bindings
 class "UIHotkeyAssignKeyPane" (Window)
 
 ---@class UIHotkeyAssignKeyPane: Window
----@operator call: UIHotkeyAssignKeyPane
+---@overload fun(x: integer, y: integer, ui: UI, key_options: table, app_hotkeys: table): UIHotkeyAssignKeyPane
 local UIHotkeyAssignKeyPane = _G["UIHotkeyAssignKeyPane"] ---@type UIHotkeyAssignKeyPane
 
+---@type THRgba
 local col_bg = {
   red = 154,
   green = 146,
   blue = 198,
 }
 
+---@type THRgba
 local col_hotkeybox = {
   red = 81,
   green = 76,
   blue = 150,
 }
 
+---@type THRgba
 local col_hotkeybox_lowered = {
   red = 41,
   green = 36,
   blue = 90,
 }
 
+---@type THRgba
 local col_highlight = {
   red = 174,
   green = 166,
   blue = 218,
 }
 
+---@type THRgba
 local col_shadow = {
   red = 134,
   green = 126,
   blue = 178,
 }
 
+---@type THRgba
 local col_caption = {
   red = 174,
   green = 166,
@@ -93,11 +101,10 @@ local key_hierarchy = {
   "keypad 7", "keypad 8", "keypad 9", "keypad .",
 }
 
---! Removes qualifiers like left and right from modifier keys
---! e.g. left shift becomes shift.
---!
---!param noted_keys (table) Array of keys to normalize
---!return (table) New array of normalized keys
+--- Removes qualifiers like left and right from modifier keys
+--- e.g. left shift becomes shift.
+---@param noted_keys (table) Array of keys to normalize
+---@return (table) # New array of normalized keys
 local function normalize_modifiers(noted_keys)
   local res = shallow_clone(noted_keys)
 
@@ -128,8 +135,8 @@ local function normalize_modifiers(noted_keys)
   return res
 end
 
---! Return an array of the keys from the given array, sorted into a
---! deterministic order.
+--- Return an array of the keys from the given array, sorted into a
+--- deterministic order.
 local function sort_noted_keys(noted_keys)
   -- Go through the new noted_keys and order it according to the key hairarchy.
   local result = {}
@@ -147,11 +154,10 @@ local function sort_noted_keys(noted_keys)
   return result
 end
 
---! Return an array with the modifier keys removed.
---! Used when assigning the scroll keys.
---!
---!param noted_keys (table) Array of keys to check for modifiers
---!return (table) New array of keys without modifiers
+--- Return an array with the modifier keys removed.
+--- Used when assigning the scroll keys.
+---@param noted_keys (table) Array of keys to check for modifiers
+---@return (table) # New array of keys without modifiers
 local function remove_modifiers(noted_keys)
   local res = shallow_clone(noted_keys)
 
@@ -181,12 +187,12 @@ local function remove_modifiers(noted_keys)
   return res
 end
 
---! Determine if the given key sequence is already being used for an action in
---! the app.
---!
---!param keys (table) A sorted array of the key sequence to test
---!param app (App) The App
---!return (boolean,string) Whether the key is used, and if so, for what action
+--- Determine if the given key sequence is already being used for an action in
+--- the app.
+---@param keys (table) A sorted array of the key sequence to test
+---@param app (App) The App
+---@return (boolean) # Whether the key is used
+---@return (string?) # The action if the key is used
 local function is_hotkey_used(keys, app)
   -- Find out if there is another hotkey with the same key assignment.
   -- Make sure it's not the same key we are currently mapping.
@@ -209,15 +215,14 @@ local function is_hotkey_used(keys, app)
   return false
 end
 
---! Assign the given key sequence to a hotkey.
---!
---! Validates a given key sequence and applies it to the given hotkey.
---! If the key sequence is already used, first swap that hotkey with the given
---! one to prevent duplicates.
---!
---!param hotkey (string) The hotkey to change
---!param hotkey_buttons_table (table) Configuration table of all hotkeys
---!param app (App) The App
+--- Assign the given key sequence to a hotkey.
+---
+--- Validates a given key sequence and applies it to the given hotkey.
+--- If the key sequence is already used, first swap that hotkey with the given
+--- one to prevent duplicates.
+---@param hotkey (string) The hotkey to change
+---@param hotkey_buttons_table (table) Configuration table of all hotkeys
+---@param app (App) The App
 local function hotkey_input(hotkey, hotkey_buttons_table, app)
   --[[
   TODO:
@@ -285,6 +290,8 @@ local function hotkey_input(hotkey, hotkey_buttons_table, app)
   hotkey_buttons_table[hotkey]:setText( string.upper( array_join(app.hotkeys[hotkey], "+") ) )
 end
 
+---@param ui UI
+---@param mode HotkeyAssignMode Mode of the UIHotkeyAssign window.
 function UIHotkeyAssign:UIHotkeyAssign(ui, mode)
   self:UIResizable(ui, 640, 480, col_bg)
 
@@ -578,6 +585,11 @@ function UIHotkeyAssign:showKeyPane(pane)
   end
 end
 
+---@param x integer
+---@param y integer
+---@param ui UI
+---@param key_options table
+---@param app_hotkeys table
 function UIHotkeyAssignKeyPane:UIHotkeyAssignKeyPane(x, y, ui, key_options, app_hotkeys)
   self:Window()
 

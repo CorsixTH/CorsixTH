@@ -113,10 +113,10 @@ function THSpriteSheet:isVisible(sprite) end
 ---@alias THFontAlign "left"|"center"|"centre"|"middle"|"right"
 
 ---@class THRgba
----@field red integer
----@field blue integer
----@field green integer
----@field alpha integer
+---@field red? integer default 0
+---@field blue? integer default 0
+---@field green? integer default 0
+---@field alpha? integer default 255
 local THRgba = {}
 
 ---@class THFontOptions
@@ -128,6 +128,7 @@ local THRgba = {}
 ---@field ttf_height? integer The nominal height of the font, in pixels. If nil, the height will be detected from the sprite table.
 ---@field ttf_shadow? {offset_x?: integer, offset_y?: integer, color?: THRgba}|boolean If the ttf_shadow field is present, the font will be drawn with a shadow of the specified colour and offset. color is optional and defaults to opaque black. offset_x and offset_y are optional and default to 1. If the field is omitted entirely, no shadow is drawn. Alternately ttf_shadow can be set to true to draw a shadow with default parameters, or false to disable any shadow.
 ---@field apply_ui_scale? boolean Whether to apply the UI scale factor to the font size.
+---@field scale_factor? integer The scale to apply to the font
 local THFontOptions = {}
 
 ---@class THFont
@@ -238,6 +239,9 @@ function THCursor:use(canvas) end
 ---@return boolean success
 function THCursor.setPosition(canvas, x, y) end
 
+---@enum THResolutionScaleMode
+local THResolutionScaleMode = { none = 0, integer = 1, nearest = 2, linear = 3 }
+
 ---@class THRenderTargetCreationParams
 ---@field width? integer Window width (window pixels)
 ---@field height? integer Window height (window pixels)
@@ -245,6 +249,7 @@ function THCursor.setPosition(canvas, x, y) end
 ---@field min_height? integer Minimum window height (window pixels)
 ---@field resolution_width? integer Render width (resolution pixels)
 ---@field resolution_height? integer Render height (resolution pixels)
+---@field resolution_scale_mode? THResolutionScaleMode scale mode
 ---@field modes? {[string]: boolean} Display mode options
 local THRenderTargetCreationParams = {}
 
@@ -316,6 +321,12 @@ function THRenderTarget:popClip() end
 ---@return integer width target width in render pixels
 ---@return integer height target height in render pixels
 function THRenderTarget:getRenderSize() end
+
+---Get the resolution of the current window's display (monitor) in render
+---pixels.
+---@return integer width display width in render pixels
+---@return integer height display height in render pixels
+function THRenderTarget:getDisplayRenderSize() end
 
 ---@return integer width width of target in window pixels
 ---@return integer height height of target in window pixels
@@ -888,6 +899,16 @@ function THAnimation:draw(canvas, x, y) end
 ---@param effect AnimationEffect
 function THAnimation:setPatientEffect(effect) end
 
+--- Enable or disable highlighting of the animation.
+--- The animation cycles through solid, 50%, and 75% opacity.
+---@param mode integer? # highlight mode, defaults to fade
+---@return THAnimation # self
+function THAnimation:setHighlight(mode) end
+
+--- Disable highlighting of the animation.
+---@return THAnimation # self
+function THAnimation:clearHighlight() end
+
 ---@class THSpriteRenderList
 ---@overload fun(): THSpriteRenderList
 local THSpriteRenderList = {}
@@ -1275,7 +1296,7 @@ function THAbstractWindow.townMapDraw(window, map, canvas, x, y, showHeat, scale
 ---@field line THLineSequence
 ---@field map THLevelMap
 ---@field pathfinder THPathfinder
----@field anims AnimationManager
+---@field anims THAnimationManager
 ---@field animation THAnimation
 ---@field spriteList THSpriteRenderList
 ---@field iso_fs THIsoFilesystem

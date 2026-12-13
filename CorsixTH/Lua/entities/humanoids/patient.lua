@@ -379,6 +379,7 @@ end
 
 --! Patient died, process the event.
 function Patient:die()
+  self.hospital.patient_happiness[#self.hospital.patient_happiness + 1] = self:getAttribute("happiness")
   self.set_to_die = false
   if self.cured then return end
 

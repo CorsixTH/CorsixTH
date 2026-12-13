@@ -23,16 +23,15 @@ local rnc = require("rnc")
 local lfs = require("lfs")
 local SDL = require("sdl")
 local TH = require("TH")
-local ipairs
-    = ipairs
 
 --! Layer which handles the Lua-facing side of loading and playing audio.
 class "Audio"
 
 ---@class Audio
----@operator call: Audio
+---@overload fun(app: App): Audio
 local Audio = _G["Audio"] ---@type Audio
 
+---@param app App
 function Audio:Audio(app)
   self.app = app
 

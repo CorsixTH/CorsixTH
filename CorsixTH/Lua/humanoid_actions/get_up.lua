@@ -23,7 +23,7 @@ local HumanoidAction = cth_require("humanoid_action")
 class "GetUpAction" (HumanoidAction)
 
 ---@class GetUpAction: HumanoidAction
----@operator call: GetUpAction
+---@overload fun(): GetUpAction
 local GetUpAction = _G["GetUpAction"] ---@type GetUpAction
 
 function GetUpAction:GetUpAction()

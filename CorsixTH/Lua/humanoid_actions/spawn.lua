@@ -22,16 +22,18 @@ local HumanoidAction = cth_require("humanoid_action")
 
 class "SpawnAction" (HumanoidAction)
 
+---@alias SpawnMode  "spawn" | "despawn"
+
 ---@class SpawnAction: HumanoidAction
----@field mode ("spawn" | "despawn") Mode of spawning
----@field point ({x: integer, y: integer, direction: string?}) Position and optional face direction of spawning or despawning.
+---@field mode (SpawnMode) Mode of spawning
+---@field point (PositionOptDir) Position and optional face direction of spawning or despawning.
 ---@field offset ({x: integer, y: integer}?) Optional offset.
----@operator call: SpawnAction
+---@overload fun(mode: SpawnMode, point: PositionOptDir): SpawnAction
 local SpawnAction = _G["SpawnAction"] ---@type SpawnAction
 
 --- Spawn an entity.
---- @param mode (string) Mode of spawning: "spawn" or "despawn"
---- @param point ({x: integer, y: integer, direction: string?}) Position and optional face direction of spawning or despawning.
+--- @param mode (SpawnMode) Mode of spawning: "spawn" or "despawn"
+--- @param point (PositionOptDir) Position and optional face direction of spawning or despawning.
 function SpawnAction:SpawnAction(mode, point)
   assert(mode == "spawn" or mode == "despawn", "Invalid value for parameter 'mode'")
   assert(type(point) == "table" and

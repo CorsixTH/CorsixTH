@@ -24,7 +24,7 @@ class "SweepFloorAction" (HumanoidAction)
 
 ---@class SweepFloorAction: HumanoidAction
 ---@field litter (Litter) The litter to sweep.
----@operator call: SweepFloorAction
+---@overload fun(litter: Litter): SweepFloorAction
 local SweepFloorAction = _G["SweepFloorAction"] ---@type SweepFloorAction
 
 function SweepFloorAction:SweepFloorAction(litter)

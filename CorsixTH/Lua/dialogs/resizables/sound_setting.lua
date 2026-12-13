@@ -23,8 +23,10 @@ local UIResizable = cth_require("dialogs.resizable")
 
 class "UISoundSettings" (UIResizable)
 
+---@alias SoundSettingsMode "menu" | "game"
+
 ---@class UISoundSettings: UIResizable
----@operator call: UISoundSettings
+---@overload fun(ui: UI, mode: SoundSettingsMode): UISoundSettings
 local UISoundSettings = _G["UISoundSettings"] ---@type UISoundSettings
 
 local col = {
@@ -44,10 +46,9 @@ local function midi_port_options(app)
   return res
 end
 
---! Construct new UISoundSettings window
---!param ui (UI) The game ui
---!param mode (string) 'menu' or 'game', depending on whether the window is
---  displayed from the main menu or in game.
+--- Construct new UISoundSettings window
+---@param ui (UI) The game ui
+---@param mode (string) 'menu' or 'game', depending on whether the window is displayed from the main menu or in game.
 function UISoundSettings:UISoundSettings(ui, mode)
   self:UIResizable(ui, 605, 295, col.bg)
 

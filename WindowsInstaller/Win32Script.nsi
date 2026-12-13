@@ -24,7 +24,7 @@
 ;---------------------------------- Definitions for the game -----------------------------------
 
 !define PRODUCT_NAME "CorsixTH"
-!define PRODUCT_VERSION "0.70.2"
+!define PRODUCT_VERSION "0.70.3"
 !define PRODUCT_UNINST_KEY "Software\Microsoft\Windows\CurrentVersion\Uninstall\${PRODUCT_NAME}"
 !define PRODUCT_UNINST_ROOT_KEY "HKLM"
 !define PRODUCT_STARTMENU_REGVAL "NSIS:StartMenuDir"
@@ -213,6 +213,15 @@ Section "MainSection" SEC01
   SetOutPath "$INSTDIR"
   SetOverwrite ifnewer
 
+  ; Remove old dependencies, so we only install the ones we need
+  Delete "$INSTDIR\*.dll"
+  Delete "$INSTDIR\*.pdb"
+  Delete "$INSTDIR\*.lib"
+  Delete "$INSTDIR\*.lua"
+  RMDir /r "$INSTDIR\mime"
+  RMDir /r "$INSTDIR\socket"
+  RMDir /r "$INSTDIR\ssl"
+
   ${If} ${FileExists} "$INSTDIR\Lua"
     RMDir /r "$INSTDIR\Lua"
     CreateDirectory "$INSTDIR\Lua"
@@ -222,7 +231,9 @@ Section "MainSection" SEC01
   Delete "$INSTDIR\FluidR3_GM.sf2"
   Delete "$INSTDIR\FluidR3.sf3"
 
-  ${If} ${RunningX64}
+  ${If} ${IsNativeARM64}
+    File /nonfatal /r arm64\*.*
+  ${ElseIf} ${IsNativeAMD64}
     File /nonfatal /r x64\*.*
   ${Else}
     File /nonfatal /r x86\*.*

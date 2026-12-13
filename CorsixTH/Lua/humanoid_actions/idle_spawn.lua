@@ -22,8 +22,12 @@ local HumanoidAction = cth_require("humanoid_action")
 
 class "IdleSpawnAction" (HumanoidAction)
 
+---@alias CompassDirection "north" | "south" | "west" | "east"
+---@alias PositionDir { ["x"] : integer, ["y"] : integer, ["direction"] : CompassDirection}
+---@alias PositionOptDir { ["x"] : integer, ["y"] : integer, ["direction"] : CompassDirection?}
+
 ---@class IdleSpawnAction: HumanoidAction
----@operator call: IdleSpawnAction
+---@overload fun(anim: integer, PositionDir: PositionDir): IdleSpawnAction
 local IdleSpawnAction = _G["IdleSpawnAction"] ---@type IdleSpawnAction
 
 function IdleSpawnAction:IdleSpawnAction(anim, point_dir)

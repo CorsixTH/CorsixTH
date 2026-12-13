@@ -23,7 +23,7 @@ local HumanoidAction = cth_require("humanoid_action")
 class "SeekReceptionAction" (HumanoidAction)
 
 ---@class SeekReceptionAction: HumanoidAction
----@operator call: SeekReceptionAction
+---@overload fun(): SeekReceptionAction
 local SeekReceptionAction = _G["SeekReceptionAction"] ---@type SeekReceptionAction
 
 -- Distance from queue that patient can join a reception desk queue.
@@ -93,6 +93,8 @@ local function action_seek_reception_start(action, humanoid)
       end
     end
   end
+
+  local WalkAction = _G["WalkAction"] ---@type WalkAction
   if best_desk then
     -- We found a desk to go to!
     local orientation = best_desk.object_type.orientations[best_desk.direction]
@@ -117,8 +119,8 @@ local function action_seek_reception_start(action, humanoid)
       humanoid:setNextAction(QueueAction(x, y, best_desk.queue):setMustHappen(action.must_happen)
           :setFaceDirection(face_x, face_y))
     else
-      local WalkAction = _G["WalkAction"] ---@type WalkAction
-      local walk = WalkAction(x, y, true):setMustHappen(action.must_happen)
+      local walk = WalkAction(x, y, true)
+      walk:setMustHappen(action.must_happen)
       humanoid:queueAction(walk, 0)
 
       trimQueuingTail(humanoid, walk.path_x, walk.path_y)

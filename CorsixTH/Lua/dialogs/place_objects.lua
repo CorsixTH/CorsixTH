@@ -20,8 +20,7 @@ SOFTWARE. --]]
 
 local TH = require("TH")
 local Window = cth_require("window")
-local ipairs, math_floor
-    = ipairs, math.floor
+
 
 -- Visually, it looks better to have the object being placed not attached to a
 -- tile (so that it is always on top of walls, etc.), but for debugging it can
@@ -31,18 +30,21 @@ local ATTACH_BLUEPRINT_TO_TILE = false
 --! The dialog shown when placing objects.
 class "UIPlaceObjects" (Window)
 
+---@alias ObjectToPlace {["object"] : string, ["qty"]: integer, ["existing_object"]: Object?}
+
 ---@class UIPlaceObjects: Window
----@operator call: UIPlaceObjects
+---@overload fun(ui: UI, object_list: ObjectToPlace[], pay_for: boolean): UIPlaceObjects
 local UIPlaceObjects = _G["UIPlaceObjects"] ---@type UIPlaceObjects
 
 --- Constructor for the class.
 --- @param ui (UI) The active ui.
---- @param object_list (table[]) A list of tables with objects to place. Keys are
+--- @param object_list (ObjectToPlace[]) A list of tables with objects to place. Keys are
 --- * `object`: The object_type of the object
 --- * `qty`: Number of objects.
 --- * `existing_object`: If not nil, an already existing object that is about to be moved.
 ---   In particular, if that object has a variable called `current_frame` then that frame
 ---   will be used when drawing the object as it is being moved.
+---  @param pay_for boolean
 function UIPlaceObjects:UIPlaceObjects(ui, object_list, pay_for)
   self:Window()
 
@@ -661,7 +663,7 @@ function UIPlaceObjects:onMouseMove(x, y, dx, dy)
   if inside_objects_area then
     -- Check if player hovers over a button, not between.
     if (header_height + y) % bar_height < 21 * s then
-      current_hover_id = math_floor((y - header_height)/bar_height) + 1
+      current_hover_id = math.floor((y - header_height)/bar_height) + 1
       if self.active_hover_index ~= current_hover_id then
         if self.hover_sound then
           self.ui:stopSound(self.hover_sound)
@@ -1083,7 +1085,7 @@ function UIPlaceObjects:calculateBestPlacementPosition(x, y)
     end
     -- TODO: East, South
   end
-  bestx, besty = math_floor(bestx), math_floor(besty)
+  bestx, besty = math.floor(bestx), math.floor(besty)
   if bestx < 1 or besty < 1 or
       bestx > self.map.width or besty > self.map.height then
     bestx, besty = nil, nil

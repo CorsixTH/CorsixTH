@@ -23,7 +23,7 @@ local HumanoidAction = cth_require("humanoid_action")
 class "PeeAction" (HumanoidAction)
 
 ---@class PeeAction: HumanoidAction
----@operator call: PeeAction
+---@overload fun(): PeeAction
 local PeeAction = _G["PeeAction"] ---@type PeeAction
 
 function PeeAction:PeeAction()

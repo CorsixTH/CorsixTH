@@ -18,34 +18,46 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE. --]]
 
-local Room = _G['Room'] ---@type Room
+local Room = cth_require("room")
 
-local room = {}
-room.id = "toilets"
-room.vip_must_visit = false
-room.level_config_id = 29
-room.class = "ToiletRoom"
-room.name = _S.rooms_short.toilets
-room.long_name = _S.rooms_long.toilets
-room.tooltip = _S.tooltip.rooms.toilets
-room.objects_additional = { "extinguisher", "radiator", "plant", "bin", "loo", "sink" }
-room.objects_needed = { loo = 1, sink = 1 }
-room.build_preview_animation = 5098
-room.categories = {
-  facilities = 3,
+---@type RoomProperties
+local room_properties = {
+  id = "toilets",
+  vip_must_visit = false,
+  level_config_id = 29,
+  class = "ToiletRoom",
+  name = _S.rooms_short.toilets,
+  long_name = _S.rooms_long.toilets,
+  tooltip = _S.tooltip.rooms.toilets,
+  objects_additional = { "extinguisher", "radiator", "plant", "bin", "loo", "sink" },
+  objects_needed = { loo = 1, sink = 1 },
+  build_preview_animation = 5098,
+  categories = {
+    facilities = 3,
+  },
+  minimum_size = 4,
+  wall_type = "green",
+  floor_tile = 21,
 }
-room.minimum_size = 4
-room.wall_type = "green"
-room.floor_tile = 21
 
 class "ToiletRoom" (Room)
 
 ---@class ToiletRoom: Room
----@operator call: ToiletRoom
+---@overload fun(x: integer, y: integer, w: integer, h: integer, id: any, room_info: any, world: World, door: Object, door2: Object?): ToiletRoom
 local ToiletRoom = _G["ToiletRoom"] ---@type ToiletRoom
 
-function ToiletRoom:ToiletRoom(...)
-  self:Room(...)
+---@param x integer X position of the base corner of the room.
+---@param y integer Y Position of the base corner of the room.
+---@param w integer Width of the room.
+---@param h integer Height of the room.
+---@param id any ID of the room.
+---@param room_info any
+---@param world World World object
+---@param hospital Hospital Hospital owning the room.
+---@param door Object  Primary door for room
+---@param door2 Object? Optional secondary door (e.g. swing doors)
+function ToiletRoom:ToiletRoom(x, y, w, h, id, room_info, world, hospital, door, door2)
+  self:Room(x, y, w, h, id, room_info, world, hospital, door, door2)
   self.door.queue:setBenchThreshold(3)
 end
 
@@ -172,9 +184,9 @@ end
 
 function ToiletRoom:afterLoad(old, new)
   if old < 110 then
-    room.free_loos = nil
+    room_properties.free_loos = nil
   end
   Room.afterLoad(self, old, new)
 end
 
-return room
+return room_properties

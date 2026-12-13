@@ -32,8 +32,8 @@ local SDL = require("sdl")
 -- and add compatibility code in afterLoad functions
 -- Recommended: Also replace/Update the summary comment
 
--- Saves keep integers and floats apart
-local SAVEGAME_VERSION = 272
+-- Add awards and trophies for staff and patient happiness
+local SAVEGAME_VERSION = 274
 
 --- Controls the main CorsixTH application
 class "App"
@@ -94,13 +94,38 @@ function App:setCommandLine(...)
 end
 
 --- Returns the full path of the local path given
---- @param folders (string | table) A string of one segment or an set of many segments of the path
---- @param trailing_slash (boolean) Whether the path needs to end with a local path separator
+--- @param folders? (string | table) A string of one segment or an set of many segments of the path. Defaults to empty.
+--- @param trailing_slash? (boolean) Whether the path needs to end with a local path separator. Defaults to false.
 --- @return (string) fullpath The OS dependent full path
 function App:getFullPath(folders, trailing_slash)
   if type(folders) ~= "table" then folders = {folders} end
   local ending = trailing_slash and pathsep or ""
   return debug.getinfo(1, "S").source:sub(2, -12) .. table.concat(folders, pathsep) .. ending
+end
+
+function App:_initDiseases()
+  local res = {}
+  local diseases = cth_require('diseases.all')
+  local diagnosis = cth_require('diagnosis.all')
+  for _, v in ipairs(diseases) do
+    res[#res + 1] = v
+    res[v.id] = v
+  end
+  for _, v in ipairs(diagnosis) do
+    res[#res + 1] = v
+    res[v.id] = v
+  end
+  self.diseases = res
+end
+
+function App:_initRooms()
+  local res = {}
+  local rooms = cth_require("rooms.all")
+  for _, v in ipairs(rooms) do
+    res[#res + 1] = v
+    res[v.id] = v
+  end
+  self.rooms = res
 end
 
 function App:init()
@@ -361,20 +386,16 @@ function App:init()
       Object.processTypeDefinition(v)
     end
 
-    cth_require("room")
-    self.rooms = self:loadLuaFolder("rooms")
-
+    self:_initRooms()
     self.humanoid_actions = cth_require("humanoid_actions.all")
-
-    local diseases = self:loadLuaFolder("diseases")
-    self.diseases = self:loadLuaFolder("diagnosis", nil, diseases)
+    self:_initDiseases()
 
     -- Load world before UI
     cth_require("world")
   end
 
   -- Load UI
-  cth_require("ui")
+  local UI = cth_require("ui")
   if good_install_folder then
     cth_require("game_ui")
     self.ui = UI(self, true)
@@ -688,7 +709,7 @@ function App:worldExited()
 end
 
 --- Initialise CorsixTH's main menu screen including relevant windows
---- @param message (string) Something to display to the user
+--- @param message? (string) Something to display to the user
 function App:loadMainMenu(message)
   if self.world then
     self:worldExited()
@@ -702,7 +723,7 @@ function App:loadMainMenu(message)
   self.world = nil
   self.map = nil
 
-  local UI = _G["UI"] ---@type UI
+  local UI = cth_require("ui")
   local UIMainMenu = _G["UIMainMenu"] ---@type UIMainMenu
   local UITipOfTheDay = _G["UITipOfTheDay"] ---@type UITipOfTheDay
   local UIInformation = _G["UIInformation"] ---@type UIInformation
@@ -874,9 +895,10 @@ end
 --- error to the player
 --- @param error_prefix (string) (Optional) Prefixes the error relevant to what was loaded
 --- return (boolean) The outcome of the pcall
-function App:loadLevel(level, difficulty, level_name, level_file, level_intro, map_editor, error_prefix, campaign_info)
+function App:loadLevel(level, difficulty, level_name, level_file, level_intro, map_editor,
+    error_prefix, campaign_info, time_limit)
   local status, err = pcall(self._loadLevel, self, level, difficulty, level_name,
-      level_file, level_intro, map_editor, campaign_info)
+      level_file, level_intro, map_editor, campaign_info, time_limit)
   tracy.Message("Loading level: " .. (level_name or level or "map editor"))
   if not status then
     err = error_prefix and error_prefix .. err or "Error while loading level: " .. err
@@ -901,8 +923,10 @@ end
 --- @param map_editor (boolean) True for opening the map editor
 --- @param campaign_info (string[]) Information about campaign in case loading level
 -- is a part of a campaign. if not part of a campaign then campaign_info is nil.
+--- @param time_limit (boolean) True for the demo player's choice of a time limit in the new game window
 --- @private
-function App:_loadLevel(level, difficulty, level_name, level_file, level_intro, map_editor, campaign_info)
+function App:_loadLevel(level, difficulty, level_name, level_file, level_intro, map_editor,
+    campaign_info, time_limit)
   if self.world then
     self:worldExited()
   end
@@ -910,7 +934,8 @@ function App:_loadLevel(level, difficulty, level_name, level_file, level_intro, 
   -- Check that we can load the data before unloading current map
   local Map = _G["Map"] ---@type Map
   local new_map = Map(self)
-  local map_objects, errors = new_map:load(level, difficulty, level_name, level_file, level_intro, map_editor)
+  local map_objects, errors = new_map:load(level, difficulty, level_name, level_file,
+      level_intro, map_editor, time_limit)
   if not map_objects then
     local UIInformation = _G["UIInformation"] ---@type UIInformation
     self.ui:addWindow(UIInformation(self.ui, { errors }))
@@ -947,7 +972,7 @@ function App:_loadLevel(level, difficulty, level_name, level_file, level_intro, 
   self.audio:playSoundEffects(self.config.play_sounds)
 
   -- Load UI
-  local GameUI = _G["GameUI"] ---@type GameUI
+  local GameUI = cth_require("game_ui")
   self.ui = GameUI(self, self.world:getLocalPlayerHospital(), map_editor)
   self.world:setUI(self.ui) -- Function call allows world to set up its keyHandlers
 
@@ -1185,7 +1210,7 @@ end
 --- Tries to open the given file or a file in OS's temp dir.
 --- Returns the file handler, and true if it was written to the intended file.
 --- @param file (string) The full path of the intended file
---- @param mode (string) The mode in which the file is opened, defaults to write
+--- @param mode? (string) The mode in which the file is opened, defaults to write
 --- @return any # File handle if data was written.
 --- @return boolean handle_is_valid
 function App:writeToFileOrTmp(file, mode)
@@ -1505,7 +1530,8 @@ function App:checkInstallFolder()
     local possible_folders = { "ThemeHospital", "Theme Hospital", "HOSP", "TH97",
       [[GOG Galaxy\Games\Theme Hospital]], [[GOG.com\Theme Hospital]],
       [[GOG Games\Theme Hospital]], [[Origin Games\Theme Hospital\data\Game]],
-      [[EA Games\Theme Hospital\data\Game]], [[Steam\steamapps\common\Theme Hospital]]
+      [[EA Games\Theme Hospital\data\Game]], [[Steam\steamapps\common\Theme Hospital]],
+      [[SteamLibrary\steamapps\common\Theme Hospital]]
     }
     for _, dir in pairs(possible_locations) do
       if status then break end
@@ -1651,15 +1677,12 @@ end
 
 --- Read a data file of the application into memory (possibly with decompression).
 --- @param dir (string) Directory to read from. "Bitmap" and "Levels" are meta-directories, and get resolved to real directories in the function.
---- @param filename (string?) If specified, the file to load. If 'nil', the dir' parameter is the filename in the "Data" directory.
+--- @param filename (string) The file to load.
 function App:readDataFile(dir, filename)
   if dir == "Bitmap" then
     return self:readBitmapDataFile(filename)
   elseif dir == "Levels" then
     return self:readMapDataFile(filename)
-  end
-  if filename == nil then
-    dir, filename = "Data", dir
   end
 
   local data = assert(self.fs:readContents(dir .. pathsep .. filename))
@@ -1783,6 +1806,7 @@ local release_table = {
   {major = 0, minor = 70, revision = 0, patch = "", version = 253},
   {major = 0, minor = 70, revision = 1, patch = "", version = 254},
   {major = 0, minor = 70, revision = 2, patch = "", version = 255},
+  {major = 0, minor = 70, revision = 3, patch = "", version = 256},
 }
 
 --- Retrieve the current savegame version as defined in the application.
@@ -1933,7 +1957,7 @@ end
 
 --- Check that a file at a full path exists, or find it, or expand filename to full paths
 --- @param test_file (string) A full path or a filename of a level or map file
---- @return (string) # A full path that exists
+--- @return (string?) # A full path that exists
 --- @private
 function App:_checkOrFind(test_file, campaign_dir)
   -- Check if test_file is a full path (file in a subfolder)
@@ -2219,8 +2243,9 @@ function App:getVideoOptions(overrides)
       min_width = overrides.min_width or App.MIN_WINDOW_WIDTH,
       min_height = overrides.min_height or App.MIN_WINDOW_HEIGHT,
       modes = overrides.modes or self.modes,
-      resolution_width = overrides.override_resolution_width or self.config.override_resolution_width,
-      resolution_height = overrides.override_resolution_height or self.config.override_resolution_height,
+      resolution_width = overrides.resolution_width or self.config.override_resolution_width,
+      resolution_height = overrides.resolution_height or self.config.override_resolution_height,
+      resolution_scale_mode = overrides.resolution_scale_mode or self.config.override_resolution_scale_mode,
     }
 end
 

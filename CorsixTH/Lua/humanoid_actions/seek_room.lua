@@ -22,12 +22,14 @@ local HumanoidAction = cth_require("humanoid_action")
 
 class "SeekRoomAction" (HumanoidAction)
 
+---@alias RoomType string
+
 ---@class SeekRoomAction: HumanoidAction
----@operator call: SeekRoomAction
+---@overload fun(room_type: RoomType): SeekRoomAction
 local SeekRoomAction = _G["SeekRoomAction"] ---@type SeekRoomAction
 
 --- Find another room (and go to it).
---- @param room_type (string) Type of the new room.
+--- @param room_type (RoomType) Type of the new room.
 function SeekRoomAction:SeekRoomAction(room_type)
   assert(type(room_type) == "string", "Invalid value for parameter 'room_type'")
 

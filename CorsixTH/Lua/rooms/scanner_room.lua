@@ -18,42 +18,55 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE. --]]
 
-local Room = _G['Room'] ---@type Room
+local Room = cth_require("room")
 
-local room = {}
-room.id = "scanner"
-room.vip_must_visit = false
-room.level_config_id = 13
-room.class = "ScannerRoom"
-room.name = _S.rooms_short.scanner
-room.long_name = _S.rooms_long.scanner
-room.tooltip = _S.tooltip.rooms.scanner
-room.objects_additional = { "extinguisher", "radiator", "plant", "bin" }
-room.objects_needed = { scanner = 1, console = 1, screen = 1 }
-room.build_preview_animation = 920
-room.categories = {
-  diagnosis = 4,
+---@type StaffRequirements
+local needed_staff = { Doctor = 1, }
+
+---@type RoomProperties
+local room_properties = {
+  id = "scanner",
+  vip_must_visit = false,
+  level_config_id = 13,
+  class = "ScannerRoom",
+  name = _S.rooms_short.scanner,
+  long_name = _S.rooms_long.scanner,
+  tooltip = _S.tooltip.rooms.scanner,
+  objects_additional = { "extinguisher", "radiator", "plant", "bin" },
+  objects_needed = { scanner = 1, console = 1, screen = 1 },
+  build_preview_animation = 920,
+  categories = {
+    diagnosis = 4,
+  },
+  minimum_size = 5,
+  wall_type = "yellow",
+  floor_tile = 19,
+  required_staff = needed_staff,
+  maximum_staff = needed_staff,
+  call_sound = "reqd002.wav",
+  -- Handyman is called to "diagnosis machine", all other diagnosis rooms have
+  --  their own, more specific handyman call though
+  -- handyman_call_sound = "maint011.wav"
 }
-room.minimum_size = 5
-room.wall_type = "yellow"
-room.floor_tile = 19
-room.required_staff = {
-  Doctor = 1,
-}
-room.maximum_staff = room.required_staff
-room.call_sound = "reqd002.wav"
--- Handyman is called to "diagnosis machine", all other diagnosis rooms have
--- their own, more specific handyman call though
---room.handyman_call_sound = "maint011.wav"
 
 class "ScannerRoom" (Room)
 
 ---@class ScannerRoom: Room
----@operator call: ScannerRoom
+---@overload fun(x: integer, y: integer, w: integer, h: integer, id: any, room_info: any, world: World, door: Object, door2: Object?): ScannerRoom
 local ScannerRoom = _G["ScannerRoom"] ---@type ScannerRoom
 
-function ScannerRoom:ScannerRoom(...)
-  self:Room(...)
+---@param x integer X position of the base corner of the room.
+---@param y integer Y Position of the base corner of the room.
+---@param w integer Width of the room.
+---@param h integer Height of the room.
+---@param id any ID of the room.
+---@param room_info any
+---@param world World World object
+---@param hospital Hospital Hospital owning the room.
+---@param door Object  Primary door for room
+---@param door2 Object? Optional secondary door (e.g. swing doors)
+function ScannerRoom:ScannerRoom(x, y, w, h, id, room_info, world, hospital, door, door2)
+  self:Room(x, y, w, h, id, room_info, world, hospital, door, door2)
 end
 
 function ScannerRoom:commandEnteringPatient(patient)
@@ -154,4 +167,4 @@ function ScannerRoom:shouldHavePatientReenter(patient)
   return not patient:isLeaving()
 end
 
-return room
+return room_properties

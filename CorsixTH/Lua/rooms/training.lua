@@ -19,35 +19,47 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE. --]]
 
-local Room = _G['Room'] ---@type Room
+local Room = cth_require("room")
 
-local room = {}
-room.id = "training"
-room.vip_must_visit = false
-room.level_config_id = 22
-room.class = "TrainingRoom"
-room.long_name = _S.rooms_long.training_room
-room.name = _S.rooms_short.training_room
-room.tooltip = _S.tooltip.rooms.training_room
-room.objects_additional = { "extinguisher", "radiator", "plant", "bin", "lecture_chair", "bookcase", "skeleton" }
-room.objects_needed = { lecture_chair = 1, projector = 1 }
-room.build_preview_animation = 5086
-room.categories = {
-  facilities = 4,
+---@type RoomProperties
+local room_properties = {
+  id = "training",
+  vip_must_visit = false,
+  level_config_id = 22,
+  class = "TrainingRoom",
+  long_name = _S.rooms_long.training_room,
+  name = _S.rooms_short.training_room,
+  tooltip = _S.tooltip.rooms.training_room,
+  objects_additional = { "extinguisher", "radiator", "plant", "bin", "lecture_chair", "bookcase", "skeleton" },
+  objects_needed = { lecture_chair = 1, projector = 1 },
+  build_preview_animation = 5086,
+  categories = {
+    facilities = 4,
+  },
+  minimum_size = 4,
+  wall_type = "green",
+  floor_tile = 17,
+  has_no_queue_dialog = true,
 }
-room.minimum_size = 4
-room.wall_type = "green"
-room.floor_tile = 17
-room.has_no_queue_dialog = true
 
 class "TrainingRoom" (Room)
 
 ---@class TrainingRoom: Room
----@operator call: TrainingRoom
+---@overload fun(x: integer, y: integer, w: integer, h: integer, id: any, room_info: any, world: World, door: Object, door2: Object?): TrainingRoom
 local TrainingRoom = _G["TrainingRoom"] ---@type TrainingRoom
 
-function TrainingRoom:TrainingRoom(...)
-  self:Room(...)
+---@param x integer X position of the base corner of the room.
+---@param y integer Y Position of the base corner of the room.
+---@param w integer Width of the room.
+---@param h integer Height of the room.
+---@param id any ID of the room.
+---@param room_info any
+---@param world World World object
+---@param hospital Hospital Hospital owning the room.
+---@param door Object  Primary door for room
+---@param door2 Object? Optional secondary door (e.g. swing doors)
+function TrainingRoom:TrainingRoom(x, y, w, h, id, room_info, world, hospital, door, door2)
+  self:Room(x, y, w, h, id, room_info, world, hospital, door, door2)
 end
 
 function TrainingRoom:roomFinished()
@@ -278,4 +290,4 @@ function TrainingRoom:afterLoad(old, new)
   Room.afterLoad(self, old, new)
 end
 
-return room
+return room_properties

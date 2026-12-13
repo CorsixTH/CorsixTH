@@ -25,6 +25,26 @@ local ldoc_commands = {
   ["return"] = true
 }
 
+-- Grab the type and description elements of the annotation
+local function ParseTypeAndDesc(value)
+  -- Match a parenthesised LuaDoc/LuaLS type ().
+  local annotation_type, desc =
+    value:match("^%s*%(([^)]*)%)%s*(.*)$")
+
+  if not annotation_type then
+    -- Match a balanced LuaLS table type {}.
+    annotation_type, desc =
+      value:match("^%s*(%b{})%s*(.*)$")
+  end
+
+  if not annotation_type then
+    -- Match a standard whitespace-free LuaLS type.
+    annotation_type, desc =
+      value:match("^%s*(%S+)%s*(.*)$")
+  end
+  return annotation_type, desc
+end
+
 local function ParseComments(tokens, i, object)
   -- Collect the comments prior to the given token.
   local comment_parts = {}
@@ -101,21 +121,29 @@ local function ParseComments(tokens, i, object)
         current_param = nil
         object:setIsDummy(true)
       elseif operation == "param" then
-        local pname, pdesc = operand:match"^%s*([a-zA-Z_.]%.?%.?[a-zA-Z0-9_]*)%s*(.*)$"
+        local pname, optional, pdesc =
+          operand:match(
+            "^%s*([a-zA-Z_.]%.?%.?[a-zA-Z0-9_]*)(%??)%s*(.*)$"
+          )
         local param = object:getParameter(pname)
         if not param then
           if pname == nil then pname = "??" end -- Don't crash if first part of RE failed as well.
           error("Unknown parameter: ".. pname .." (".. tokens.__file
             .." near line ".. tokens[decl_i - 1].line ..")")
         end
-        local options, extra = pdesc:match"^%(([^)]*)%)%w*(.*)$"
-        if extra then
-          pdesc = extra
-          local types = {}
-          for opt in options:gmatch"([a-zA-Z0-9_]+)" do
-            types[#types + 1] = opt
+        param:setIsOptional(optional == "?")
+        local param_type
+        param_type, pdesc = ParseTypeAndDesc(pdesc)
+        if param_type then
+          if param_type:sub(1, 1) == "{" then
+            param.type = {param_type}
+          else
+            local types = {}
+            for option in param_type:gmatch("[^,]+") do
+              types[#types + 1] = option:trim()
+            end
+            param.type = types
           end
-          param.type = types
         end
         param:setShortDesc(pdesc)
         current_param = param
@@ -127,9 +155,7 @@ local function ParseComments(tokens, i, object)
             tokens[decl_i - 1].line .. ")")
         end
 
-        local return_type, return_desc =
-          operand:match("^%s*%(([^)]*)%)%s*(.*)$")
-
+        local return_type, return_desc = ParseTypeAndDesc(operand)
         if not return_type then
           --[[error("Return annotation without a type declaration (" ..
             tokens.__file .. " near line " ..

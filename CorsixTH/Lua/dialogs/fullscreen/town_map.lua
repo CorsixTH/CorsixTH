@@ -26,9 +26,10 @@ local UIFullscreen = cth_require("dialogs.fullscreen")
 class "UITownMap" (UIFullscreen)
 
 ---@class UITownMap: UIFullscreen
----@operator call: UITownMap
+---@overload fun(ui: UI): UITownMap
 local UITownMap = _G["UITownMap"] ---@type UITownMap
 
+---@param ui UI
 function UITownMap:UITownMap(ui)
   self:UIFullscreen(ui)
 
@@ -224,8 +225,8 @@ function UITownMap:draw(canvas, x, y)
   -- city name
   self.city_font:draw(canvas, map.level_name, x + 300 * s, y + 43 * s, 260 * s, 15 * s)
 
-  local town_map_offset_x = x + 227 * s
-  local town_map_offset_y = y + 25 * s
+  local town_map_offset_x = math.floor(x + 227 * s)
+  local town_map_offset_y = math.floor(y + 25 * s)
   TH.windowHelpers.townMapDraw(self, map.th, canvas, town_map_offset_x, town_map_offset_y,
     config.radiators_enabled, s)
 

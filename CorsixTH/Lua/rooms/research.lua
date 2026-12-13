@@ -19,47 +19,56 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE. --]]
 
 local ReputationAccount = cth_require("reputation")
+local Room = cth_require("room")
 
-local Room = _G['Room'] ---@type Room
-
-local room = {}
-room.id = "research"
-room.vip_must_visit = true
-room.level_config_id = 28
-room.class = "ResearchRoom"
-room.name = _S.rooms_short.research_room
-room.long_name = _S.rooms_long.research_room
-room.tooltip = _S.tooltip.rooms.research_room
-room.objects_additional = {
-  "extinguisher",
-  "radiator",
-  "plant",
-  "bin",
-  "computer",
-  "desk",
-  "cabinet",
-  "analyser" }
-room.objects_needed = { desk = 1, cabinet = 1, autopsy = 1 }
-room.build_preview_animation = 5102
-room.categories = {
-  facilities = 2,
+---@type RoomProperties
+local room_properties = {
+  id = "research",
+  vip_must_visit = true,
+  level_config_id = 28,
+  class = "ResearchRoom",
+  name = _S.rooms_short.research_room,
+  long_name = _S.rooms_long.research_room,
+  tooltip = _S.tooltip.rooms.research_room,
+  objects_additional = {
+    "extinguisher",
+    "radiator",
+    "plant",
+    "bin",
+    "computer",
+    "desk",
+    "cabinet",
+    "analyser" },
+  objects_needed = { desk = 1, cabinet = 1, autopsy = 1 },
+  build_preview_animation = 5102,
+  categories = {
+    facilities = 2,
+  },
+  minimum_size = 5,
+  wall_type = "green",
+  floor_tile = 21,
+  required_staff = { Researcher = 1 },
+  call_sound = "reqd023.wav",
 }
-room.minimum_size = 5
-room.wall_type = "green"
-room.floor_tile = 21
-room.required_staff = {
-  Researcher = 1,
-}
-room.call_sound = "reqd023.wav"
 
 class "ResearchRoom" (Room)
 
 ---@class ResearchRoom: Room
----@operator call: ResearchRoom
+---@overload fun(x: integer, y: integer, w: integer, h: integer, id: any, room_info: any, world: World, door: Object, door2: Object?): ResearchRoom
 local ResearchRoom = _G["ResearchRoom"] ---@type ResearchRoom
 
-function ResearchRoom:ResearchRoom(...)
-  self:Room(...)
+---@param x integer X position of the base corner of the room.
+---@param y integer Y Position of the base corner of the room.
+---@param w integer Width of the room.
+---@param h integer Height of the room.
+---@param id any ID of the room.
+---@param room_info any
+---@param world World World object
+---@param hospital Hospital Hospital owning the room.
+---@param door Object  Primary door for room
+---@param door2 Object? Optional secondary door (e.g. swing doors)
+function ResearchRoom:ResearchRoom(x, y, w, h, id, room_info, world, hospital, door, door2)
+  self:Room(x, y, w, h, id, room_info, world, hospital, door, door2)
   self.staff_member_set = {}
 end
 
@@ -216,4 +225,4 @@ function ResearchRoom:afterLoad(old, new)
   end
   Room.afterLoad(self, old, new)
 end
-return room
+return room_properties

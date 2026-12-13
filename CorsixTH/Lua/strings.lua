@@ -229,7 +229,7 @@ function Strings:load(language, no_restriction, no_inheritance)
     end,
     -- LoadStrings() should return the original game string table
     LoadStrings = function(filename)
-      return assert(TH.LoadStrings(self.app:readDataFile(filename)),
+      return assert(TH.LoadStrings(self.app:readDataFile("Data", filename)),
                     "Cannot load original string file '" .. filename .. "'")
     end,
     -- SetSpeechFile() should remember the named file to return to our caller

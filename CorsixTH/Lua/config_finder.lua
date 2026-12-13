@@ -132,6 +132,7 @@ local function new_config_defaults()
     override_resolution = false,
     override_resolution_width = 640,
     override_resolution_height = 480,
+    override_resolution_scale_mode = 3,
     ui_scale = 0,
     cursor_scale = 0,
     language = [[English]],
@@ -167,6 +168,7 @@ local function new_config_defaults()
     enable_screen_shake = true,
     enable_announcer_subtitles = false,
     enable_insurance_blue_banknote = true,
+    enable_extra_awards = true,
     autosave_frequency = 1,
     midi_api = nil,
     midi_port = nil,
@@ -385,6 +387,17 @@ param(config_values, 'override_resolution') ..
 param(config_values, 'override_resolution_width') ..
 param(config_values, 'override_resolution_height') .. [=[
 
+-- Override Resolution Scale Mode
+--
+--  0 - None: the game will be drawn at exactly override_resolution
+--  1 - Integer: the game will draw at some multiple of override_resolution
+--      (1x, 2x, 3x...) that fits in the given window.
+--  2 - Nearest: the game will draw to fill the window using nearest neighbour
+--      scaling.
+--  3 - Linear: the game will draw to fill the window using linear scale mode.
+--]=] .. '\n' ..
+param(config_values, 'override_resolution_scale_mode') .. [=[
+
 -- UI Scale
 --  Pixel ratio to draw UI elements; decimals unsupported. 0 for automatic.
 --  Example: ui_scale = 2 makes UI elements twice as large.
@@ -582,6 +595,13 @@ param(config_values, 'enable_announcer_subtitles') .. [=[
 -- display style, where all payments are in green, you can disable this option.
 --]=] .. '\n' ..
 param(config_values, 'enable_insurance_blue_banknote') .. [=[
+
+-------------------------------------------------------------------------------
+-- By default, awards and trophies listed in an original Theme Hospital level
+-- file are available in CorsixTH (in progress). If you would like to only play
+-- with the awards available in Theme Hospital, change this option to false.
+--]=] .. '\n' ..
+param(config_values, 'enable_extra_awards') .. [=[
 
 -------------------------------------------------------------------------------
 -- By default, the game autosaves every in-game month. If you would like to

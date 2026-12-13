@@ -18,39 +18,52 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE. --]]
 
-local Room = _G['Room'] ---@type Room
+local Room = cth_require("room")
 
-local room = {}
-room.id = "general_diag"
-room.vip_must_visit = false
-room.level_config_id = 27
-room.class = "GeneralDiagRoom"
-room.name = _S.rooms_short.general_diag
-room.long_name = _S.rooms_long.general_diag
-room.tooltip = _S.tooltip.rooms.general_diag
-room.objects_additional = { "extinguisher", "radiator", "plant", "bin" }
-room.objects_needed = { screen = 1, crash_trolley = 1 }
-room.build_preview_animation = 916
-room.categories = {
-  diagnosis = 2,
+---@type StaffRequirements
+local needed_staff = {Doctor = 1}
+
+---@type RoomProperties
+local room_properties = {
+  id = "general_diag",
+  vip_must_visit = false,
+  level_config_id = 27,
+  class = "GeneralDiagRoom",
+  name = _S.rooms_short.general_diag,
+  long_name = _S.rooms_long.general_diag,
+  tooltip = _S.tooltip.rooms.general_diag,
+  objects_additional = { "extinguisher", "radiator", "plant", "bin" },
+  objects_needed = { screen = 1, crash_trolley = 1 },
+  build_preview_animation = 916,
+  categories = {
+    diagnosis = 2,
+  },
+  minimum_size = 5,
+  wall_type = "green",
+  floor_tile = 21,
+  required_staff = needed_staff,
+  maximum_staff = needed_staff,
+  call_sound = "reqd021.wav",
 }
-room.minimum_size = 5
-room.wall_type = "green"
-room.floor_tile = 21
-room.required_staff = {
-  Doctor = 1,
-}
-room.maximum_staff = room.required_staff
-room.call_sound = "reqd021.wav"
 
 class "GeneralDiagRoom" (Room)
 
 ---@class GeneralDiagRoom: Room
----@operator call: GeneralDiagRoom
+---@overload fun(x: integer, y: integer, w: integer, h: integer, id: any, room_info: any, world: World, door: Object, door2: Object?): GeneralDiagRoom
 local GeneralDiagRoom = _G["GeneralDiagRoom"] ---@type GeneralDiagRoom
 
-function GeneralDiagRoom:GeneralDiagRoom(...)
-  self:Room(...)
+---@param x integer X position of the base corner of the room.
+---@param y integer Y Position of the base corner of the room.
+---@param w integer Width of the room.
+---@param h integer Height of the room.
+---@param id any ID of the room.
+---@param room_info any
+---@param world World World object
+---@param hospital Hospital Hospital owning the room.
+---@param door Object  Primary door for room
+---@param door2 Object? Optional secondary door (e.g. swing doors)
+function GeneralDiagRoom:GeneralDiagRoom(x, y, w, h, id, room_info, world, hospital, door, door2)
+  self:Room(x, y, w, h, id, room_info, world, hospital, door, door2)
 end
 
 function GeneralDiagRoom:commandEnteringPatient(patient)
@@ -140,4 +153,4 @@ function GeneralDiagRoom:shouldHavePatientReenter(patient)
   return not patient:isLeaving()
 end
 
-return room
+return room_properties

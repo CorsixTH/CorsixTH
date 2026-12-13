@@ -18,41 +18,54 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE. --]]
 
-local Room = _G['Room'] ---@type Room
+local Room = cth_require("room")
 
-local room = {}
-room.id = "dna_fixer"
-room.vip_must_visit = true
-room.level_config_id = 23
-room.class = "DNAFixerRoom"
-room.name = _S.rooms_short.dna_fixer
-room.long_name = _S.rooms_long.dna_fixer
-room.tooltip = _S.tooltip.rooms.dna_fixer
-room.objects_additional = { "extinguisher", "radiator", "plant", "bin" }
-room.objects_needed = { dna_fixer = 1, console = 1 }
-room.build_preview_animation = 5070
-room.categories = {
-  clinics = 6,
+---@type StaffRequirements
+local needed_staff = { Researcher = 1, }
+
+---@type RoomProperties
+local room_properties = {
+  id = "dna_fixer",
+  vip_must_visit = true,
+  level_config_id = 23,
+  class = "DNAFixerRoom",
+  name = _S.rooms_short.dna_fixer,
+  long_name = _S.rooms_long.dna_fixer,
+  tooltip = _S.tooltip.rooms.dna_fixer,
+  objects_additional = { "extinguisher", "radiator", "plant", "bin" },
+  objects_needed = { dna_fixer = 1, console = 1 },
+  build_preview_animation = 5070,
+  categories = {
+    clinics = 6,
+  },
+  minimum_size = 5,
+  wall_type = "blue",
+  floor_tile = 17,
+  swing_doors = true,
+  required_staff = needed_staff,
+  maximum_staff = needed_staff,
+  call_sound = "reqd015.wav",
+  handyman_call_sound = "maint006.wav",
 }
-room.minimum_size = 5
-room.wall_type = "blue"
-room.floor_tile = 17
-room.swing_doors = true
-room.required_staff = {
-  Researcher = 1,
-}
-room.maximum_staff = room.required_staff
-room.call_sound = "reqd015.wav"
-room.handyman_call_sound = "maint006.wav"
 
 class "DNAFixerRoom" (Room)
 
 ---@class DNAFixerRoom: Room
----@operator call: DNAFixerRoom
+---@overload fun(x: integer, y: integer, w: integer, h: integer, id: any, room_info: any, world: World, door: Object, door2: Object?): DNAFixerRoom
 local DNAFixerRoom = _G["DNAFixerRoom"] ---@type DNAFixerRoom
 
-function DNAFixerRoom:DNAFixerRoom(...)
-  self:Room(...)
+---@param x integer X position of the base corner of the room.
+---@param y integer Y Position of the base corner of the room.
+---@param w integer Width of the room.
+---@param h integer Height of the room.
+---@param id any ID of the room.
+---@param room_info any
+---@param world World World object
+---@param hospital Hospital Hospital owning the room.
+---@param door Object  Primary door for room
+---@param door2 Object? Optional secondary door (e.g. swing doors)
+function DNAFixerRoom:DNAFixerRoom(x, y, w, h, id, room_info, world, hospital, door, door2)
+  self:Room(x, y, w, h, id, room_info, world, hospital, door, door2)
 end
 
 function DNAFixerRoom:commandEnteringPatient(patient)
@@ -89,4 +102,4 @@ function DNAFixerRoom:commandEnteringPatient(patient)
   return Room.commandEnteringPatient(self, patient)
 end
 
-return room
+return room_properties

@@ -18,35 +18,47 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE. --]]
 
-local Room = _G['Room'] ---@type Room
+local Room = cth_require("room")
 
-local room = {}
-room.id = "staff_room"
-room.vip_must_visit = false
-room.level_config_id = 25
-room.class = "StaffRoom"
-room.name = _S.rooms_short.staffroom
-room.long_name = _S.rooms_long.staffroom
-room.tooltip = _S.tooltip.rooms.staffroom
-room.objects_additional = { "extinguisher", "radiator", "plant", "sofa", "pool_table", "tv", "video_game" }
-room.objects_needed = { sofa = 1 }
-room.build_preview_animation = 5066
-room.categories = {
-  facilities = 1,
+---@type RoomProperties
+local room_properties = {
+  id = "staff_room",
+  vip_must_visit = false,
+  level_config_id = 25,
+  class = "StaffRoom",
+  name = _S.rooms_short.staffroom,
+  long_name = _S.rooms_long.staffroom,
+  tooltip = _S.tooltip.rooms.staffroom,
+  objects_additional = { "extinguisher", "radiator", "plant", "sofa", "pool_table", "tv", "video_game" },
+  objects_needed = { sofa = 1 },
+  build_preview_animation = 5066,
+  categories = {
+    facilities = 1,
+  },
+  minimum_size = 4,
+  wall_type = "green",
+  floor_tile = 17,
+  has_no_queue_dialog = true,
 }
-room.minimum_size = 4
-room.wall_type = "green"
-room.floor_tile = 17
-room.has_no_queue_dialog = true
 
 class "StaffRoom" (Room)
 
 ---@class StaffRoom: Room
----@operator call: StaffRoom
+---@overload fun(x: integer, y: integer, w: integer, h: integer, id: any, room_info: any, world: World, door: Object, door2: Object?): StaffRoom
 local StaffRoom = _G["StaffRoom"] ---@type StaffRoom
 
-function StaffRoom:StaffRoom(...)
-  self:Room(...)
+---@param x integer X position of the base corner of the room.
+---@param y integer Y Position of the base corner of the room.
+---@param w integer Width of the room.
+---@param h integer Height of the room.
+---@param id any ID of the room.
+---@param room_info any
+---@param world World World object
+---@param hospital Hospital Hospital owning the room.
+---@param door Object  Primary door for room
+---@param door2 Object? Optional secondary door (e.g. swing doors)
+function StaffRoom:StaffRoom(x, y, w, h, id, room_info, world, hospital, door, door2)
+  self:Room(x, y, w, h, id, room_info, world, hospital, door, door2)
 end
 
 function StaffRoom:onHumanoidEnter(humanoid)
@@ -73,4 +85,4 @@ function StaffRoom:testStaffCriteria(criteria, extra_humanoid)
   end
 end
 
-return room
+return room_properties

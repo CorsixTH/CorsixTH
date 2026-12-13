@@ -25,9 +25,10 @@ local UIFullscreen = cth_require("dialogs.fullscreen")
 class "UIProgressReport" (UIFullscreen)
 
 ---@class UIProgressReport: UIFullscreen
----@operator call: UIProgressReport
+---@overload fun(ui: UI): UIProgressReport
 local UIProgressReport = _G["UIProgressReport"] ---@type UIProgressReport
 
+---@param ui UI
 function UIProgressReport:UIProgressReport(ui)
   self:UIFullscreen(ui)
 

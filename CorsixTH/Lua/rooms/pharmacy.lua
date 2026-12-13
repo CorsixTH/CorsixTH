@@ -18,39 +18,52 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE. --]]
 
-local Room = _G['Room'] ---@type Room
+local Room = cth_require("room")
 
-local room = {}
-room.id = "pharmacy"
-room.vip_must_visit = false
-room.level_config_id = 11
-room.class = "PharmacyRoom"
-room.name = _S.rooms_short.pharmacy
-room.long_name = _S.rooms_long.pharmacy
-room.tooltip = _S.tooltip.rooms.pharmacy
-room.objects_additional = { "extinguisher", "radiator", "plant", "bin" }
-room.objects_needed = { pharmacy_cabinet = 1 }
-room.build_preview_animation = 5088
-room.categories = {
-  treatment = 4,
+---@type StaffRequirements
+local needed_staff = { Nurse = 1, }
+
+---@type RoomProperties
+local room_properties = {
+  id = "pharmacy",
+  vip_must_visit = false,
+  level_config_id = 11,
+  class = "PharmacyRoom",
+  name = _S.rooms_short.pharmacy,
+  long_name = _S.rooms_long.pharmacy,
+  tooltip = _S.tooltip.rooms.pharmacy,
+  objects_additional = { "extinguisher", "radiator", "plant", "bin" },
+  objects_needed = { pharmacy_cabinet = 1 },
+  build_preview_animation = 5088,
+  categories = {
+    treatment = 4,
+  },
+  minimum_size = 4,
+  wall_type = "white",
+  floor_tile = 19,
+  required_staff = needed_staff,
+  maximum_staff = needed_staff,
+  call_sound = "reqd012.wav",
 }
-room.minimum_size = 4
-room.wall_type = "white"
-room.floor_tile = 19
-room.required_staff = {
-  Nurse = 1,
-}
-room.maximum_staff = room.required_staff
-room.call_sound = "reqd012.wav"
 
 class "PharmacyRoom" (Room)
 
 ---@class PharmacyRoom: Room
----@operator call: PharmacyRoom
+---@overload fun(x: integer, y: integer, w: integer, h: integer, id: any, room_info: any, world: World, door: Object, door2: Object?): PharmacyRoom
 local PharmacyRoom = _G["PharmacyRoom"] ---@type PharmacyRoom
 
-function PharmacyRoom:PharmacyRoom(...)
-  self:Room(...)
+---@param x integer X position of the base corner of the room.
+---@param y integer Y Position of the base corner of the room.
+---@param w integer Width of the room.
+---@param h integer Height of the room.
+---@param id any ID of the room.
+---@param room_info any
+---@param world World World object
+---@param hospital Hospital Hospital owning the room.
+---@param door Object  Primary door for room
+---@param door2 Object? Optional secondary door (e.g. swing doors)
+function PharmacyRoom:PharmacyRoom(x, y, w, h, id, room_info, world, hospital, door, door2)
+  self:Room(x, y, w, h, id, room_info, world, hospital, door, door2)
 end
 
 function PharmacyRoom:roomFinished()
@@ -102,4 +115,4 @@ function PharmacyRoom:commandEnteringPatient(patient)
   return Room.commandEnteringPatient(self, patient)
 end
 
-return room
+return room_properties

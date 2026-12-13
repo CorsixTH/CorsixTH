@@ -18,47 +18,58 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE. --]]
 
-local Room = _G['Room'] ---@type Room
+local Room = cth_require("room")
 
-local room = {}
-room.id = "ward"
-room.vip_must_visit = true
-room.level_config_id = 9
-room.class = "WardRoom"
-room.name = _S.rooms_short.ward
-room.tooltip = _S.tooltip.rooms.ward
-room.long_name = _S.rooms_long.ward
-room.objects_additional = {
-  "extinguisher",
-  "radiator",
-  "plant",
-  "desk",
-  "bin",
-  "bed" }
-room.objects_needed = { desk = 1, bed = 1 }
-room.build_preview_animation = 910
-room.categories = {
-  treatment = 2,
-  diagnosis = 9,
+---@type RoomProperties
+local room_properties = {
+  id = "ward",
+  vip_must_visit = true,
+  level_config_id = 9,
+  class = "WardRoom",
+  name = _S.rooms_short.ward,
+  tooltip = _S.tooltip.rooms.ward,
+  long_name = _S.rooms_long.ward,
+  objects_additional = {
+    "extinguisher",
+    "radiator",
+    "plant",
+    "desk",
+    "bin",
+    "bed" },
+  objects_needed = { desk = 1, bed = 1 },
+  build_preview_animation = 910,
+  categories = {
+    treatment = 2,
+    diagnosis = 9,
+  },
+  minimum_size = 6,
+  wall_type = "white",
+  floor_tile = 21,
+  swing_doors = true,
+  required_staff = {
+    Nurse = 1,
+  },
+  call_sound = "reqd009.wav",
 }
-room.minimum_size = 6
-room.wall_type = "white"
-room.floor_tile = 21
-room.swing_doors = true
-room.required_staff = {
-  Nurse = 1,
-}
-
-room.call_sound = "reqd009.wav"
 
 class "WardRoom" (Room)
 
 ---@class WardRoom: Room
----@operator call: WardRoom
+---@overload fun(x: integer, y: integer, w: integer, h: integer, id: any, room_info: any, world: World, door: Object, door2: Object?): WardRoom
 local WardRoom = _G["WardRoom"] ---@type WardRoom
 
-function WardRoom:WardRoom(...)
-  self:Room(...)
+---@param x integer X position of the base corner of the room.
+---@param y integer Y Position of the base corner of the room.
+---@param w integer Width of the room.
+---@param h integer Height of the room.
+---@param id any ID of the room.
+---@param room_info any
+---@param world World World object
+---@param hospital Hospital Hospital owning the room.
+---@param door Object  Primary door for room
+---@param door2 Object? Optional secondary door (e.g. swing doors)
+function WardRoom:WardRoom(x, y, w, h, id, room_info, world, hospital, door, door2)
+  self:Room(x, y, w, h, id, room_info, world, hospital, door, door2)
   self.staff_member_set = {}
   self.healing_amount = 0 -- The size of progress towards a diagnostic step
 end
@@ -266,4 +277,4 @@ function WardRoom:afterLoad(old, new)
   Room.afterLoad(self, old, new)
 end
 
-return room
+return room_properties

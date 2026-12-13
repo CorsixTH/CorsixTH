@@ -23,9 +23,10 @@ local Window = cth_require("window")
 class "UIHireStaff" (Window)
 
 ---@class UIHireStaff: Window
----@operator call: UIHireStaff
+---@overload fun(ui: UI): UIHireStaff
 local UIHireStaff = _G["UIHireStaff"] ---@type UIHireStaff
 
+---@param ui UI
 function UIHireStaff:UIHireStaff(ui)
   self:Window()
   self.modal_class = "main"

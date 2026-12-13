@@ -18,40 +18,53 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE. --]]
 
-local Room = _G['Room'] ---@type Room
+local Room = cth_require("room")
 
-local room = {}
-room.id = "decontamination"
-room.vip_must_visit = false
-room.level_config_id = 30
-room.class = "DecontaminationRoom"
-room.name = _S.rooms_short.decontamination
-room.long_name = _S.rooms_long.decontamination
-room.tooltip = _S.tooltip.rooms.decontamination
-room.objects_additional = { "extinguisher", "radiator", "plant", "bin" }
-room.objects_needed = { shower = 1, console = 1 }
-room.build_preview_animation = 5100
-room.categories = {
-  clinics = 8,
+---@type StaffRequirements
+local needed_staff = { Doctor = 1, }
+
+---@type RoomProperties
+local room_properties = {
+  id = "decontamination",
+  vip_must_visit = false,
+  level_config_id = 30,
+  class = "DecontaminationRoom",
+  name = _S.rooms_short.decontamination,
+  long_name = _S.rooms_long.decontamination,
+  tooltip = _S.tooltip.rooms.decontamination,
+  objects_additional = { "extinguisher", "radiator", "plant", "bin" },
+  objects_needed = { shower = 1, console = 1 },
+  build_preview_animation = 5100,
+  categories = {
+    clinics = 8,
+  },
+  minimum_size = 5,
+  wall_type = "blue",
+  floor_tile = 19,
+  required_staff = needed_staff,
+  maximum_staff = needed_staff,
+  call_sound = "reqd024.wav",
+  handyman_call_sound = "maint012.wav",
 }
-room.minimum_size = 5
-room.wall_type = "blue"
-room.floor_tile = 19
-room.required_staff = {
-  Doctor = 1,
-}
-room.maximum_staff = room.required_staff
-room.call_sound = "reqd024.wav"
-room.handyman_call_sound = "maint012.wav"
 
 class "DecontaminationRoom" (Room)
 
 ---@class DecontaminationRoom: Room
----@operator call: DecontaminationRoom
+---@overload fun(x: integer, y: integer, w: integer, h: integer, id: any, room_info: any, world: World, door: Object, door2: Object?): DecontaminationRoom
 local DecontaminationRoom = _G["DecontaminationRoom"] ---@type DecontaminationRoom
 
-function DecontaminationRoom:DecontaminationRoom(...)
-  self:Room(...)
+---@param x integer X position of the base corner of the room.
+---@param y integer Y Position of the base corner of the room.
+---@param w integer Width of the room.
+---@param h integer Height of the room.
+---@param id any ID of the room.
+---@param room_info any
+---@param world World World object
+---@param hospital Hospital Hospital owning the room.
+---@param door Object  Primary door for room
+---@param door2 Object? Optional secondary door (e.g. swing doors)
+function DecontaminationRoom:DecontaminationRoom(x, y, w, h, id, room_info, world, hospital, door, door2)
+  self:Room(x, y, w, h, id, room_info, world, hospital, door, door2)
 end
 
 function DecontaminationRoom:commandEnteringStaff(staff)
@@ -125,4 +138,4 @@ function DecontaminationRoom:onHumanoidLeave(humanoid)
   Room.onHumanoidLeave(self, humanoid)
 end
 
-return room
+return room_properties

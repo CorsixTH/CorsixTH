@@ -27,9 +27,11 @@ local ReputationAccount = cth_require("reputation")
 class "UICasebook" (UIFullscreen)
 
 ---@class UICasebook: UIFullscreen
----@operator call: UICasebook
+---@overload fun(ui: UI, disease_selection: string): UICasebook
 local UICasebook = _G["UICasebook"] ---@type UICasebook
 
+---@param ui UI
+---@param disease_selection string The name of the disease to select.
 function UICasebook:UICasebook(ui, disease_selection)
   self:UIFullscreen(ui)
   local gfx = ui.app.gfx
@@ -139,8 +141,8 @@ function UICasebook:updateDiseaseList()
   end
 end
 
---! Select a disease by name.
---!param disease (string) Name of the disease
+---Select a disease by name.
+---@param disease (string) Name of the disease
 function UICasebook:selectDisease(disease)
   for i = 1, #self.names_sorted do
     if disease == self.names_sorted[i] then

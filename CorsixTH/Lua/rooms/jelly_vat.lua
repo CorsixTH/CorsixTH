@@ -18,40 +18,53 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE. --]]
 
-local Room = _G['Room'] ---@type Room
+local Room = cth_require("room")
 
-local room = {}
-room.id = "jelly_vat"
-room.vip_must_visit = false
-room.level_config_id = 24
-room.class = "JellyVatRoom"
-room.name = _S.rooms_short.jelly_vat
-room.long_name = _S.rooms_long.jelly_vat
-room.tooltip = _S.tooltip.rooms.jelly_vat
-room.objects_additional = { "extinguisher", "radiator", "plant", "bin" }
-room.objects_needed = { jelly_moulder = 1 }
-room.build_preview_animation = 928
-room.categories = {
-  clinics = 7,
+---@type StaffRequirements
+local needed_staff = { Doctor = 1, }
+
+---@type RoomProperties
+local room_properties = {
+  id = "jelly_vat",
+  vip_must_visit = false,
+  level_config_id = 24,
+  class = "JellyVatRoom",
+  name = _S.rooms_short.jelly_vat,
+  long_name = _S.rooms_long.jelly_vat,
+  tooltip = _S.tooltip.rooms.jelly_vat,
+  objects_additional = { "extinguisher", "radiator", "plant", "bin" },
+  objects_needed = { jelly_moulder = 1 },
+  build_preview_animation = 928,
+  categories = {
+    clinics = 7,
+  },
+  minimum_size = 4,
+  wall_type = "blue",
+  floor_tile = 17,
+  required_staff = needed_staff,
+  maximum_staff = needed_staff,
+  call_sound = "reqd020.wav",
+  handyman_call_sound = "maint009.wav",
 }
-room.minimum_size = 4
-room.wall_type = "blue"
-room.floor_tile = 17
-room.required_staff = {
-  Doctor = 1,
-}
-room.maximum_staff = room.required_staff
-room.call_sound = "reqd020.wav"
-room.handyman_call_sound = "maint009.wav"
 
 class "JellyVatRoom" (Room)
 
 ---@class JellyVatRoom: Room
----@operator call: JellyVatRoom
+---@overload fun(x: integer, y: integer, w: integer, h: integer, id: any, room_info: any, world: World, door: Object, door2: Object?): JellyVatRoom
 local JellyVatRoom = _G["JellyVatRoom"] ---@type JellyVatRoom
 
-function JellyVatRoom:JellyVatRoom(...)
-  self:Room(...)
+---@param x integer X position of the base corner of the room.
+---@param y integer Y Position of the base corner of the room.
+---@param w integer Width of the room.
+---@param h integer Height of the room.
+---@param id any ID of the room.
+---@param room_info any
+---@param world World World object
+---@param hospital Hospital Hospital owning the room.
+---@param door Object  Primary door for room
+---@param door2 Object? Optional secondary door (e.g. swing doors)
+function JellyVatRoom:JellyVatRoom(x, y, w, h, id, room_info, world, hospital, door, door2)
+  self:Room(x, y, w, h, id, room_info, world, hospital, door, door2)
 end
 
 function JellyVatRoom:commandEnteringPatient(patient)
@@ -75,4 +88,4 @@ function JellyVatRoom:commandEnteringPatient(patient)
   return Room.commandEnteringPatient(self, patient)
 end
 
-return room
+return room_properties

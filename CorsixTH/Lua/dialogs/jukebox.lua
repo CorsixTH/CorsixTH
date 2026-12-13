@@ -25,9 +25,10 @@ local ipairs
 class "UIJukebox" (Window)
 
 ---@class UIJukebox: Window
----@operator call: UIJukebox
+---@overload fun(app: App): UIJukebox
 local UIJukebox = _G["UIJukebox"] ---@type UIJukebox
 
+---@param app App
 function UIJukebox:UIJukebox(app)
   self:Window()
   self.modal_class = "jukebox"
@@ -39,8 +40,8 @@ function UIJukebox:UIJukebox(app)
   self.height = 74 + 30 * #self.audio.background_playlist + 18
   self:setDefaultPosition(26, 26)
   self.panel_sprites = app.gfx:loadSpriteTable("QData", "Req13V", true)
-  self.white_font = app.gfx:loadFontAndSpriteTable("QData", "Font01V", nil, nil, { apply_ui_scale = true })
-  self.blue_font = app.gfx:loadFontAndSpriteTable("QData", "Font02V", nil, nil, { apply_ui_scale = true })
+  self.white_font = app.gfx:loadFontAndSpriteTable("QData", "Font01V", false, nil, { apply_ui_scale = true })
+  self.blue_font = app.gfx:loadFontAndSpriteTable("QData", "Font02V", false, nil, { apply_ui_scale = true })
 
   -- Dialog head (current track title & exit button)
   self:addPanel(389, 0, 0)
@@ -187,8 +188,8 @@ function UIJukebox:afterLoad(old, new)
   end
   Window.afterLoad(self, old, new)
   if old < 236 then
-    self.white_font = TheApp.gfx:loadFontAndSpriteTable("QData", "Font01V", nil, nil, { apply_ui_scale = true })
-    self.blue_font = TheApp.gfx:loadFontAndSpriteTable("QData", "Font02V", nil, nil, { apply_ui_scale = true })
+    self.white_font = TheApp.gfx:loadFontAndSpriteTable("QData", "Font01V", false, nil, { apply_ui_scale = true })
+    self.blue_font = TheApp.gfx:loadFontAndSpriteTable("QData", "Font02V", false, nil, { apply_ui_scale = true })
   end
 end
 

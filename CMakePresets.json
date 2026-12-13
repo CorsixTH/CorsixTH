@@ -85,7 +85,6 @@
     {
       "name": "win-arm64-rel",
       "binaryDir": "${sourceDir}/build/win-arm64-rel",
-      "generator": "Visual Studio 17 2022",
       "architecture": "ARM64",
       "cacheVariables": {
         "CMAKE_TOOLCHAIN_FILE": "$env{VCPKG_ROOT}/scripts/buildsystems/vcpkg.cmake",

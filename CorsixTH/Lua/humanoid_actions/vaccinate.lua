@@ -23,7 +23,7 @@ local HumanoidAction = cth_require("humanoid_action")
 class "VaccinateAction" (HumanoidAction)
 
 ---@class VaccinateAction: HumanoidAction
----@operator call: VaccinateAction
+---@overload fun(patient: Patient, fee: integer): VaccinateAction
 local VaccinateAction = _G["VaccinateAction"] ---@type VaccinateAction
 
 -- Vaccinate action constructor for a nurse.

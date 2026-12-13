@@ -40,8 +40,8 @@ cth_require("research_department")
 cth_require("entity_map")
 local Date = cth_require("date")
 cth_require("announcer")
-cth_require("endconditions")
-cth_require("earthquake")
+local EndConditions = cth_require("endconditions")
+local Earthquake = cth_require("earthquake")
 
 --- Manages entities, rooms, and the date.
 class "World"
@@ -49,17 +49,18 @@ class "World"
 ---@class World
 ---@field app App The application.
 ---@field free_build_mode boolean Whether the level is played without money.
----@operator call: World
+---@overload fun(app: App, free_build_mode: boolean): World
 local World = _G["World"] ---@type World
 
 local pause_game_token = {}
 
+---@param app App
+---@param free_build_mode boolean
 function World:World(app, free_build_mode)
   local CallsDispatcher = _G["CallsDispatcher"] ---@type CallsDispatcher
   local EntityMap = _G["EntityMap"] ---@type EntityMap
   local PlayerHospital = _G["PlayerHospital"] ---@type PlayerHospital
   local AIHospital = _G["AIHospital"] ---@type AIHospital
-  local Earthquake = _G["Earthquake"] ---@type Earthquake
 
   self.app = app
   self.free_build_mode = free_build_mode
@@ -290,7 +291,6 @@ end
 
 --- In EndConditions, collect and test the win and lose conditions of the level.
 function World:determineWinningConditions()
-  local EndConditions = _G["EndConditions"] ---@type EndConditions
   self.endconditions = EndConditions(self.map.level_config,
       self.map.level_number, self.free_build_mode)
 end
@@ -2385,6 +2385,21 @@ function World:getObject(x, y, id, only_usable)
   return -- nil
 end
 
+--- Retrieve all litter from a hospital
+---@param hospital Hospital # The hospital to query litter for
+---@return table hospital_litter # Found litter entries
+function World:getAllLitter(hospital)
+  assert(hospital, "Function called without a hospital")
+  local entities = self.entities
+  local hospital_litter = {}
+  for _, entity in pairs(entities) do
+    if entity.hospital == hospital and entity.object_type and entity.object_type.id == "litter" then
+      hospital_litter[#hospital_litter + 1] = entity
+    end
+  end
+  return hospital_litter
+end
+
 --- Remove all cleanable litter from a given tile.
 --- @param x (integer) X position of the tile to clean.
 --- @param y (integer) Y position of the tile to clean.
@@ -2928,7 +2943,6 @@ function World:afterLoad(old, new)
   end
   if old < 189 then
     -- Move existing and future earthquakes to the Earthquake class
-    local Earthquake = _G["Earthquake"] ---@type Earthquake
     self.earthquake = Earthquake(self, true)
   end
   if old < 208 then -- Adjust game speed and tick rates

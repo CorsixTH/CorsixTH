@@ -22,13 +22,13 @@ cth_require("ui")
 cth_require("announcer")
 local Window = cth_require("window")
 
-local UI = _G['UI'] ---@type UI
+local UI = cth_require("ui")
 
 --! Variant of UI for running games
 class "GameUI" (UI)
 
 ---@class GameUI: UI
----@operator call: GameUI
+---@overload fun(app: App, local_hospital: Hospital, map_editor: boolean): GameUI
 local GameUI = _G["GameUI"] ---@type GameUI
 
 local TH = require("TH")
@@ -48,9 +48,9 @@ local shake_screen_max_movement = 50 --pixels
 local key_scroll_speed = 10
 
 --! Game UI constructor.
---!param app (Application) Application object.
---!param local_hospital Hospital to display
---!param map_editor (bool) Whether the map is editable.
+---@param app (App) Application object.
+---@param local_hospital Hospital to display
+---@param map_editor (boolean) Whether the map is editable.
 function GameUI:GameUI(app, local_hospital, map_editor)
   self:UI(app, false)
   self.app = app
@@ -188,6 +188,9 @@ function GameUI:setupGlobalKeyHandlers()
   end
 end
 
+---@param scr_w integer
+---@param scr_h integer
+---@return { ["x"]: integer, ["y"]: integer, ["w"]: integer, ["h"]: integer}
 function GameUI:makeVisibleDiamond(scr_w, scr_h)
   local map_w = self.app.map.width
   local map_h = self.app.map.height
@@ -1425,3 +1428,5 @@ end
 function GameUI:getEffectiveZoom()
   return self.zoom_factor * TheApp.gfx:getWindowDisplayScale()
 end
+
+return GameUI

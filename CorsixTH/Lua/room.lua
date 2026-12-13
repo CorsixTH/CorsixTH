@@ -23,11 +23,21 @@ local ReputationAccount = cth_require("reputation")
 class "Room"
 
 ---@class Room
----@operator call: Room
+---@overload fun(integer, integer, integer, integer, any, any, World, Object, Object?): Room
 local Room = _G["Room"] ---@type Room
 
 local COST_RECOVERY = 0.40 --- Percentage cost recovery of destroyed room items
 
+---@param x integer X position of the base corner of the room.
+---@param y integer Y Position of the base corner of the room.
+---@param w integer Width of the room.
+---@param h integer Height of the room.
+---@param id any ID of the room.
+---@param room_info any
+---@param world World World object
+---@param hospital Hospital Hospital owning the room.
+---@param door Object  Primary door for room
+---@param door2 Object? Optional secondary door (e.g. swing doors)
 function Room:Room(x, y, w, h, id, room_info, world, hospital, door, door2)
   self.id = id
   self.world = world
