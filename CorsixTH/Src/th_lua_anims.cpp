@@ -418,7 +418,7 @@ int l_anim_get_tile(lua_State* L) {
     return 0;  // No map supplied.
   }
 
-  const xy_pair& tile = pAnimation->get_tile();
+  const vec2<int>& tile = pAnimation->get_tile();
   if (tile.x >= 0 && tile.y >= 0) {
     lua_pushinteger(L, tile.x + 1);
     lua_pushinteger(L, tile.y + 1);
@@ -521,7 +521,7 @@ int l_anim_set_pixel_offset(lua_State* L) {
 int l_anim_get_pixel_offset(lua_State* L) {
   animation* pAnimation = luaT_testuserdata<animation>(L);
 
-  const xy_pair& offset = pAnimation->get_pixel_offset();
+  const vec2<int>& offset = pAnimation->get_pixel_offset();
   lua_pushinteger(L, offset.x);
   lua_pushinteger(L, offset.y);
 

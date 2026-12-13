@@ -1198,7 +1198,7 @@ uint32_t animation_base::get_highlight_flags_at(uint64_t now_ms) const {
   }
 }
 
-void animation_base::attach_to_tile(const xy_pair& tile_pos, map_tile* node,
+void animation_base::attach_to_tile(const vec2<int>& tile_pos, map_tile* node,
                                     int layer) {
   remove_from_tile();
   link_list* pList;
@@ -1242,14 +1242,13 @@ bool are_flags_set(uint32_t val, uint32_t flags) {
 
 animation::animation() { patient_effect_offset = rand(); }
 
-void animation::draw(render_target* canvas, const xy_pair& draw_pos) {
+void animation::draw(render_target* canvas, const vec2<int>& draw_pos) {
   if (are_flags_set(flags, thdf_alpha_50 | thdf_alpha_75)) return;
 
-  int x = draw_pos.x + pixel_offset.x * scale_factor;
-  int y = draw_pos.y + pixel_offset.y * scale_factor;
+  vec2<int> pos = draw_pos + pixel_offset * scale_factor;
   if (sound_to_play) {
     sound_player* pSounds = sound_player::get_singleton();
-    if (pSounds) pSounds->play_at(sound_to_play, x, y, 0);
+    if (pSounds) pSounds->play_at(sound_to_play, pos.x, pos.y, 0);
     sound_to_play = 0;
   }
   /* The highlight's flags are folded in here rather than stored in flags,
@@ -1263,55 +1262,53 @@ void animation::draw(render_target* canvas, const xy_pair& draw_pos) {
       clip_rect rcNew;
       rcNew.y = 0;
       rcNew.h = canvas->get_scaled_height();
-      rcNew.x = x + (crop_column - 1) * 32 * scale_factor;
+      rcNew.x = pos.x + (crop_column - 1) * 32 * scale_factor;
       rcNew.w = 64 * scale_factor;
       render_target::scoped_clip clip(canvas, &rcNew);
-      manager->draw_frame(canvas, frame_index, layers, x, y, draw_flags,
+      manager->draw_frame(canvas, frame_index, layers, pos.x, pos.y, draw_flags,
                           patient_effect, patient_effect_offset, scale_factor);
     } else
-      manager->draw_frame(canvas, frame_index, layers, x, y, draw_flags,
+      manager->draw_frame(canvas, frame_index, layers, pos.x, pos.y, draw_flags,
                           patient_effect, patient_effect_offset, scale_factor);
   }
 }
 
-void animation::draw_child(render_target* canvas, const xy_pair& draw_pos,
+void animation::draw_child(render_target* canvas, const vec2<int>& draw_pos,
                            bool use_primary) {
   if (are_flags_set(flags, thdf_alpha_50 | thdf_alpha_75)) return;
   if (are_flags_set(parent->flags, thdf_alpha_50 | thdf_alpha_75)) return;
-  int x = 0, y = 0;
+  vec2<int> pos{};
   if (use_primary)
-    parent->get_primary_marker(&x, &y);
+    parent->get_primary_marker(&pos.x, &pos.y);
   else
-    parent->get_secondary_marker(&x, &y);
+    parent->get_secondary_marker(&pos.x, &pos.y);
 
-  x += pixel_offset.x * scale_factor + draw_pos.x;
-  y += pixel_offset.y * scale_factor + draw_pos.y;
+  pos += pixel_offset * scale_factor + draw_pos;
   if (sound_to_play) {
     sound_player* pSounds = sound_player::get_singleton();
-    if (pSounds) pSounds->play_at(sound_to_play, x, y, 0);
+    if (pSounds) pSounds->play_at(sound_to_play, pos.x, pos.y, 0);
     sound_to_play = 0;
   }
   if (manager)
-    manager->draw_frame(canvas, frame_index, layers, x, y, flags,
+    manager->draw_frame(canvas, frame_index, layers, pos.x, pos.y, flags,
                         animation_effect::none, 0, scale_factor);
 }
 
-bool animation::hit_test_child(const xy_pair& draw_pos,
-                               const xy_pair& obj_pos) {
+bool animation::hit_test_child(const vec2<int>& draw_pos,
+                               const vec2<int>& obj_pos) {
   // TODO
   return false;
 }
 
-void animation::draw_morph(render_target* canvas, const xy_pair& draw_pos) {
+void animation::draw_morph(render_target* canvas, const vec2<int>& draw_pos) {
   if (are_flags_set(flags, thdf_alpha_50 | thdf_alpha_75)) return;
 
   if (!manager) return;
 
-  int x = draw_pos.x + pixel_offset.x * scale_factor;
-  int y = draw_pos.y + pixel_offset.y * scale_factor;
+  vec2<int> pos = draw_pos + pixel_offset * scale_factor;
   if (sound_to_play) {
     sound_player* pSounds = sound_player::get_singleton();
-    if (pSounds) pSounds->play_at(sound_to_play, x, y, 0);
+    if (pSounds) pSounds->play_at(sound_to_play, pos.x, pos.y, 0);
     sound_to_play = 0;
   }
 
@@ -1320,26 +1317,26 @@ void animation::draw_morph(render_target* canvas, const xy_pair& draw_pos) {
   // vertical clipping is applied.
   oMorphRect.x = 0;
   oMorphRect.w = canvas->get_scaled_width();
-  oMorphRect.y = y + morph_target->pixel_offset.x * scale_factor;
+  oMorphRect.y = pos.y + morph_target->pixel_offset.x * scale_factor;
   oMorphRect.h = (morph_target->pixel_offset.y - morph_target->pixel_offset.x) *
                  scale_factor;
   {
     render_target::scoped_clip clip(canvas, &oMorphRect);
-    manager->draw_frame(canvas, frame_index, layers, x, y, flags,
+    manager->draw_frame(canvas, frame_index, layers, pos.x, pos.y, flags,
                         animation_effect::none, 0, scale_factor);
   }
-  oMorphRect.y = y + morph_target->pixel_offset.y * scale_factor;
+  oMorphRect.y = pos.y + morph_target->pixel_offset.y * scale_factor;
   oMorphRect.h =
       (morph_target->speed.x - morph_target->pixel_offset.y) * scale_factor;
   {
     render_target::scoped_clip clip(canvas, &oMorphRect);
     manager->draw_frame(canvas, morph_target->frame_index, morph_target->layers,
-                        x, y, morph_target->flags, animation_effect::none, 0,
-                        scale_factor);
+                        pos.x, pos.y, morph_target->flags,
+                        animation_effect::none, 0, scale_factor);
   }
 }
 
-bool animation::hit_test(const xy_pair& draw_pos, const xy_pair& obj_pos) {
+bool animation::hit_test(const vec2<int>& draw_pos, const vec2<int>& obj_pos) {
   if (are_flags_set(flags, thdf_alpha_50 | thdf_alpha_75)) {
     return false;
   }
@@ -1348,13 +1345,13 @@ bool animation::hit_test(const xy_pair& draw_pos, const xy_pair& obj_pos) {
     return false;
   }
 
-  return manager->hit_test(frame_index, layers, pixel_offset.x + draw_pos.x,
-                           pixel_offset.y + draw_pos.y, flags, obj_pos.x,
-                           obj_pos.y);
+  vec2<int> test_pos = pixel_offset + draw_pos;
+  return manager->hit_test(frame_index, layers, test_pos.x, test_pos.y, flags,
+                           obj_pos.x, obj_pos.y);
 }
 
-bool animation::hit_test_morph(const xy_pair& draw_pos,
-                               const xy_pair& obj_pos) {
+bool animation::hit_test_morph(const vec2<int>& draw_pos,
+                               const vec2<int>& obj_pos) {
   if (are_flags_set(flags, thdf_alpha_50 | thdf_alpha_75)) {
     return false;
   }
@@ -1363,9 +1360,9 @@ bool animation::hit_test_morph(const xy_pair& draw_pos,
     return false;
   }
 
-  return manager->hit_test(frame_index, layers, pixel_offset.x + draw_pos.x,
-                           pixel_offset.y + draw_pos.y, flags, obj_pos.x,
-                           obj_pos.y) ||
+  vec2<int> test_pos = pixel_offset + draw_pos;
+  return manager->hit_test(frame_index, layers, test_pos.x, test_pos.y, flags,
+                           obj_pos.x, obj_pos.y) ||
          morph_target->hit_test(draw_pos, obj_pos);
 }
 
@@ -1793,20 +1790,20 @@ void sprite_render_list::tick() {
   }
 }
 
-void sprite_render_list::draw(render_target* canvas, const xy_pair& draw_pos) {
+void sprite_render_list::draw(render_target* canvas,
+                              const vec2<int>& draw_pos) {
   if (!sheet || sprites.empty()) {
     return;
   }
 
-  int x = draw_pos.x + pixel_offset.x * scale_factor;
-  int y = draw_pos.y + pixel_offset.y * scale_factor;
+  vec2<int> pos = draw_pos + pixel_offset * scale_factor;
 
   std::unique_ptr<render_target::scoped_buffer> intermediate_buffer;
   if (use_intermediate_buffer) {
     int minX = INT_MAX, minY = INT_MAX, maxX = INT_MIN, maxY = INT_MIN;
     for (const sprite& pSprite : sprites) {
-      int spriteX = x + pSprite.x * scale_factor;
-      int spriteY = y + pSprite.y * scale_factor;
+      int spriteX = pos.x + pSprite.x * scale_factor;
+      int spriteY = pos.y + pSprite.y * scale_factor;
       int spriteWidth, spriteHeight;
       sheet->get_sprite_size_unchecked(pSprite.index, &spriteWidth,
                                        &spriteHeight);
@@ -1821,14 +1818,14 @@ void sprite_render_list::draw(render_target* canvas, const xy_pair& draw_pos) {
 
   for (const sprite& pSprite : sprites) {
     sheet->draw_sprite(canvas, pSprite.index,
-                       static_cast<float>(x + pSprite.x * scale_factor),
-                       static_cast<float>(y + pSprite.y * scale_factor), flags,
-                       0, animation_effect::none, scale_factor);
+                       static_cast<float>(pos.x + pSprite.x * scale_factor),
+                       static_cast<float>(pos.y + pSprite.y * scale_factor),
+                       flags, 0, animation_effect::none, scale_factor);
   }
 }
 
-bool sprite_render_list::hit_test(const xy_pair& draw_pos,
-                                  const xy_pair& obj_pos) {
+bool sprite_render_list::hit_test(const vec2<int>& draw_pos,
+                                  const vec2<int>& obj_pos) {
   // TODO
   return false;
 }
