@@ -29,9 +29,11 @@ SOFTWARE.
 // IWYU pragma: no_include "freetype/config/ftheader.h"
 
 #include <climits>
+#include <unordered_map>
 
 #include "th_gfx_sdl.h"
 #include FT_FREETYPE_H
+#include FT_GLYPH_H
 #include FT_IMAGE_H
 #include FT_TYPES_H
 
@@ -264,6 +266,21 @@ class freetype_font final : public font {
       text_alignment eAlign = text_alignment::left) const override;
 
  private:
+  class cached_glyph {
+   public:
+    FT_Glyph glyph{nullptr};
+    FT_Glyph_Metrics metrics;
+
+    cached_glyph() = default;
+    cached_glyph(const cached_glyph&) = delete;
+    cached_glyph(cached_glyph&& o) noexcept;
+
+    ~cached_glyph();
+
+    cached_glyph& operator=(const cached_glyph&) = delete;
+    cached_glyph& operator=(cached_glyph&& o) noexcept;
+  };
+
   struct cached_text {
     //! The text being converted to pixels
     char* message;
@@ -317,7 +334,10 @@ class freetype_font final : public font {
   argb_colour font_color{0};
   font_shadow_options shadow_opts{};
   bool is_done_freetype_init{false};
+  mutable std::unordered_map<FT_UInt, cached_glyph> glyph_cache;
   mutable cached_text cache[1 << cache_size_log2]{};
+
+  const cached_glyph& get_glyph(FT_UInt index) const;
 
   // The following five methods are implemented by the rendering engine.
 

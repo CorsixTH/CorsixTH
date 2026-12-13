@@ -36,7 +36,6 @@ SOFTWARE.
 #include <algorithm>
 #include <cmath>
 #include <cstring>
-#include <map>
 #include <utility>
 #include <vector>
 
@@ -238,6 +237,9 @@ freetype_font::freetype_font() {
 }
 
 freetype_font::~freetype_font() {
+  // Must be destroyed before FT_Done_FreeType.
+  glyph_cache.clear();
+
   for (cached_text* pEntry = cache; pEntry != cache + (1 << cache_size_log2);
        ++pEntry) {
     delete[] pEntry->message;
@@ -275,6 +277,7 @@ void freetype_font::clear_cache() {
     pEntry->is_valid = false;
     free_texture(pEntry);
   }
+  glyph_cache.clear();
 }
 
 FT_Error freetype_font::set_face(const uint8_t* pData, size_t iLength) {
@@ -374,6 +377,54 @@ void freetype_font::set_shadow_options(const font_shadow_options& options) {
   shadow_opts = options;
 }
 
+freetype_font::cached_glyph::cached_glyph(cached_glyph&& o) noexcept
+    : glyph(o.glyph), metrics(o.metrics) {
+  o.glyph = nullptr;
+}
+
+freetype_font::cached_glyph::~cached_glyph() {
+  if (glyph != nullptr) {
+    FT_Done_Glyph(glyph);
+  }
+}
+
+freetype_font::cached_glyph& freetype_font::cached_glyph::operator=(
+    cached_glyph&& o) noexcept {
+  glyph = o.glyph;
+  metrics = o.metrics;
+  o.glyph = nullptr;
+  return *this;
+}
+
+const freetype_font::cached_glyph& freetype_font::get_glyph(
+    FT_UInt index) const {
+  auto it = glyph_cache.find(index);
+  if (it != glyph_cache.end()) {
+    return it->second;
+  }
+
+  static const cached_glyph no_glyph{};
+  FT_Error ft_err;
+  ft_err = FT_Load_Glyph(font_face, index, FT_LOAD_DEFAULT);
+  if (ft_err != FT_Err_Ok) {
+    return no_glyph;
+  }
+
+  cached_glyph glyph;
+  ft_err = FT_Get_Glyph(font_face->glyph, &glyph.glyph);
+  if (ft_err != FT_Err_Ok) {
+    return no_glyph;
+  }
+  glyph.metrics = font_face->glyph->metrics;
+
+  // Get a bitmap for each glyph.
+  FT_Render_Mode mode =
+      is_monochrome() ? FT_RENDER_MODE_MONO : FT_RENDER_MODE_NORMAL;
+  FT_Glyph_To_Bitmap(&glyph.glyph, mode, nullptr, 1);
+
+  return glyph_cache.emplace(index, std::move(glyph)).first->second;
+}
+
 text_layout freetype_font::get_text_dimensions(const char* sMessage,
                                                size_t iMessageLength,
                                                int iMaxWidth) const {
@@ -387,12 +438,6 @@ void freetype_font::draw_text(render_target* pCanvas, const char* sMessage,
 }
 
 namespace {
-
-struct codepoint_glyph {
-  FT_Glyph_Metrics metrics;
-  FT_Glyph glyph;
-  FT_UInt index;
-};
 
 enum class CJK_breakable { nonbreakable = 0, break_after, break_before };
 
@@ -480,7 +525,6 @@ text_layout freetype_font::draw_text_wrapped(render_target* pCanvas,
     // line for each character.
     std::vector<std::pair<const char*, const char*> > vLines;
     std::vector<FT_Vector> vCharPositions(iMessageLength);
-    std::map<unsigned int, codepoint_glyph> mapGlyphs;
     vLines.reserve(2);
 
     FT_Vector ftvPen = {0, 0};
@@ -504,25 +548,13 @@ text_layout freetype_font::draw_text_wrapped(render_target* pCanvas,
         iCode = ' ';
       }
 
-      codepoint_glyph& oGlyph = mapGlyphs[iCode];
-      if (oGlyph.glyph == nullptr) {
-        oGlyph.index = FT_Get_Char_Index(font_face, iCode);
-
-        /* FT_Error iError = */
-        FT_Load_Glyph(font_face, oGlyph.index, FT_LOAD_DEFAULT);
-        // TODO: iError != FT_Err_Ok
-
-        /* iError = */
-        FT_Get_Glyph(font_face->glyph, &oGlyph.glyph);
-        // TODO: iError != FT_Err_Ok
-
-        oGlyph.metrics = font_face->glyph->metrics;
-      }
+      FT_UInt index = FT_Get_Char_Index(font_face, iCode);
+      const cached_glyph& oGlyph = get_glyph(index);
 
       // Apply kerning
-      if (bUseKerning && iPreviousGlyphIndex && oGlyph.index) {
+      if (bUseKerning && iPreviousGlyphIndex && index) {
         FT_Vector ftvKerning;
-        FT_Get_Kerning(font_face, iPreviousGlyphIndex, oGlyph.index,
+        FT_Get_Kerning(font_face, iPreviousGlyphIndex, index,
                        FT_KERNING_DEFAULT, &ftvKerning);
         ftvPen.x += ftvKerning.x;
         ftvPen.y += ftvKerning.y;
@@ -597,7 +629,7 @@ text_layout freetype_font::draw_text_wrapped(render_target* pCanvas,
         vCharPositions[sOldMessage - sMessageStart] = ftvPen;
       }
 
-      iPreviousGlyphIndex = oGlyph.index;
+      iPreviousGlyphIndex = index;
       ftvPen.x += oGlyph.metrics.horiAdvance;
     }
     if (sLineStart != sMessageEnd)
@@ -610,7 +642,7 @@ text_layout freetype_font::draw_text_wrapped(render_target* pCanvas,
     FT_Pos iPriorLinesHeight = 0;
     FT_Pos iLineWidth = 0, iAlignDelta = 0, iWidestLine = 0;
     const FT_Pos iLineSpacing = 2 << 6;
-    codepoint_glyph& oGlyph = mapGlyphs['l'];
+    const cached_glyph& oGlyph = get_glyph(FT_Get_Char_Index(font_face, 'l'));
     FT_Pos iBearingY = oGlyph.metrics.horiBearingY;
     FT_Pos iNormalLineHeight = oGlyph.metrics.height - iBearingY;
 
@@ -624,8 +656,8 @@ text_layout freetype_font::draw_text_wrapped(render_target* pCanvas,
          ++itr) {
       // Calculate the X change resulting from alignment.
       const char* sLastChar = previous_utf8_codepoint(itr->second);
-      codepoint_glyph& oLastGlyph =
-          mapGlyphs[decode_utf8(sLastChar, sMessageEnd)];
+      const cached_glyph& oLastGlyph = get_glyph(
+          FT_Get_Char_Index(font_face, decode_utf8(sLastChar, sMessageEnd)));
       iLineWidth = vCharPositions[sLastChar - sMessage].x +
                    oLastGlyph.metrics.horiBearingX + oLastGlyph.metrics.width;
       if ((iLineWidth >> 6) < iWidth && eAlign != text_alignment::left) {
@@ -638,8 +670,8 @@ text_layout freetype_font::draw_text_wrapped(render_target* pCanvas,
       FT_Pos iLineHeight = 0;
       FT_Pos iBaselinePos = 0;
       for (const char* s = itr->first; s < itr->second;) {
-        codepoint_glyph& oGlyph =
-            mapGlyphs[next_utf8_codepoint(s, sMessageEnd)];
+        const cached_glyph& oGlyph = get_glyph(
+            FT_Get_Char_Index(font_face, next_utf8_codepoint(s, sMessageEnd)));
         FT_Pos iBearingY = oGlyph.metrics.horiBearingY;
         FT_Pos iCoBearingY = oGlyph.metrics.height - iBearingY;
         if (iBearingY > iBaselinePos) iBaselinePos = iBearingY;
@@ -679,15 +711,6 @@ text_layout freetype_font::draw_text_wrapped(render_target* pCanvas,
     pEntry->row_count = iNumRows;
     pEntry->last_x = 1 + (static_cast<int>(iLineWidth + iAlignDelta) >> 6);
 
-    // Get a bitmap for each glyph.
-    bool bIsMonochrome = is_monochrome();
-    FT_Render_Mode eRenderMode =
-        bIsMonochrome ? FT_RENDER_MODE_MONO : FT_RENDER_MODE_NORMAL;
-    for (auto itr = mapGlyphs.begin(), itrEnd = mapGlyphs.end(); itr != itrEnd;
-         ++itr) {
-      FT_Glyph_To_Bitmap(&itr->second.glyph, eRenderMode, nullptr, 1);
-    }
-
     // Prepare a canvas for rendering.
     pEntry->data = new uint8_t[pEntry->width * pEntry->height];
     std::memset(pEntry->data, 0, pEntry->width * pEntry->height);
@@ -703,12 +726,14 @@ text_layout freetype_font::draw_text_wrapped(render_target* pCanvas,
         if (iCode == '\n') {
           iCode = ' ';
         }
+        const cached_glyph& oGlyphData =
+            get_glyph(FT_Get_Char_Index(font_face, iCode));
         FT_BitmapGlyph pGlyph =
-            reinterpret_cast<FT_BitmapGlyph>(mapGlyphs[iCode].glyph);
+            reinterpret_cast<FT_BitmapGlyph>(oGlyphData.glyph);
         FT_Pos x = pGlyph->left + (ftvPos.x >> 6);
         FT_Pos y = (ftvPos.y >> 6) - pGlyph->top;
         // We may have asked for grayscale but been given monochrome,
-        // hence use the bitmap's pixel_mode rather than bIsMonochrome.
+        // hence use the bitmap's pixel_mode to pick a renderer.
         switch (pGlyph->bitmap.pixel_mode) {
           case FT_PIXEL_MODE_GRAY:
             render_gray(pEntry, &pGlyph->bitmap, x, y);
@@ -718,11 +743,6 @@ text_layout freetype_font::draw_text_wrapped(render_target* pCanvas,
             break;
         }
       }
-    }
-
-    // Free all glyphs.
-    for (auto itr = mapGlyphs.begin(); itr != mapGlyphs.end(); ++itr) {
-      FT_Done_Glyph(itr->second.glyph);
     }
 
     pEntry->is_valid = true;
