@@ -52,6 +52,8 @@ class "World"
 ---@operator call: World
 local World = _G["World"] ---@type World
 
+local pause_game_token = {}
+
 function World:World(app, free_build_mode)
   local CallsDispatcher = _G["CallsDispatcher"] ---@type CallsDispatcher
   local EntityMap = _G["EntityMap"] ---@type EntityMap
@@ -799,7 +801,7 @@ function World:setSpeed(new_speed)
   if new_speed == "Pause" then
     self.ui.hospital:tickEarthquake("pause")
     if self:shouldPauseMusicWithGame() then
-      TheApp.audio:onStartPause()
+      TheApp.audio:pauseMusic(pause_game_token)
     end
   end
 
@@ -815,7 +817,8 @@ function World:setSpeed(new_speed)
   local new_hours_per_tick, new_tick_rate = unpack(tick_rates[new_speed])
 
   if was_paused then
-    self.app.audio:onEndPause()
+    self.app.audio:unpauseMusicIfOwned(pause_game_token)
+    self.app.audio:tellInterestedEntitiesTheyCanNowPlaySounds()
     self.tick_timer = new_tick_rate
   else
     self.tick_timer = math.ceil((self.tick_timer or 0) / old_tick_rate * new_tick_rate)

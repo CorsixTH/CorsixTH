@@ -529,18 +529,6 @@ function Audio:entitySoundsHandler(sounds, entity, silences, silences_pointer)
   end
 end
 
-function Audio:onStartPause()
-  -- Pause the background music, so that it follows the game pause.
-  self:_pauseMusic(true)
-end
-
-function Audio:onEndPause()
-  self:_unpauseMusicIfOwned(true)
-  if TheApp.config.play_sounds then
-    self:tellInterestedEntitiesTheyCanNowPlaySounds()
-  end
-end
-
 function Audio:onSoundPlayed(played_callbacks_id)
   if TheApp.world ~= nil then
     if self.played_sound_callbacks[tostring(played_callbacks_id)] then
@@ -626,20 +614,20 @@ end
 --- Pause the background music, claiming it for the given owner.
 --- Only music that is actually playing is touched, so a track the player
 --- already paused from the jukebox is left as they left it.
----@param owner boolean Whether the game pause owns this pause.
-function Audio:_pauseMusic(owner)
+---@param owner any An owner token.
+function Audio:pauseMusic(owner)
   if not self.background_music or self.background_paused then return end
   if self:togglePauseMusic() then
-    self.background_paused_by_game_pause = owner
+    self.pause_music_owner = owner
   end
 end
 
 --- Resume the background music if it was paused by the given owner.
 --- Music the player paused or restarted themselves is left alone.
----@param owner boolean Only resumes if this owner owns the pause.
-function Audio:_unpauseMusicIfOwned(owner)
-  if self.background_paused_by_game_pause ~= owner then return end
-  self.background_paused_by_game_pause = nil
+---@param owner any Only resumes if this owner owns the pause.
+function Audio:unpauseMusicIfOwned(owner)
+  if self.pause_music_owner ~= owner then return end
+  self.pause_music_owner = nil
   if self.background_music then
     self:togglePauseMusic()
   end
@@ -652,7 +640,7 @@ function Audio:togglePauseMusic()
   assert(self.background_music, "Trying to pause music while music is stopped")
 
   -- Whoever changes the pause state last owns it.
-  self.background_paused_by_game_pause = nil
+  self.pause_music_owner = nil
 
   local use_midi_player = self:isPlayingWithMidiPlayer()
   local status
@@ -731,7 +719,7 @@ end
 
 --- Clears the game pause claim on the background music.
 function Audio:clearGamePauseClaim()
-  self.background_paused_by_game_pause = nil
+  self.pause_music_owner = nil
   self.background_paused = nil
 end
 
@@ -873,12 +861,12 @@ function Audio:playSoundEffects(play_effects)
     self.sound_fx:setSoundEffectsOn(play_effects)
   end
 
-  if canSoundsBePlayed() then
-    self:tellInterestedEntitiesTheyCanNowPlaySounds()
-  end
+  self:tellInterestedEntitiesTheyCanNowPlaySounds()
 end
 
 function Audio:tellInterestedEntitiesTheyCanNowPlaySounds()
+  if not canSoundsBePlayed() then return end
+
   if not isTableEmpty(self.entities_waiting_for_sound_to_be_enabled) then
     for entity, callback in pairs(self.entities_waiting_for_sound_to_be_enabled) do
       callback()
