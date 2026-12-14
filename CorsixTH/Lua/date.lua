@@ -92,7 +92,7 @@ end
 ---
 ---This method finds the correct last day for current month of self. This number
 ---is also the number of days within a month. Ignores leap years.
----@return (number)
+---@return (integer)
 function Date:lastDayOfMonth()
   return month_length[self._month]
 end
@@ -109,7 +109,7 @@ end
 ---Adds months
 ---
 ---Creates a copy of self with adjusted months.
----@param increment (number) number to adjust, can be negative
+---@param increment (integer) number to adjust, can be negative
 ---@return (Date)
 function Date:plusMonths(increment)
   local new_month = self._month + increment
@@ -119,7 +119,7 @@ end
 ---Adds days
 ---
 ---Creates a copy of self with adjusted days.
----@param increment (number) number to adjust, can be negative
+---@param increment (integer) number to adjust, can be negative
 ---@return (Date)
 function Date:plusDays(increment)
   local new_day = self._day + increment
@@ -129,7 +129,7 @@ end
 ---Adds years
 ---
 ---Creates a copy of self with adjusted years.
----@param increment (number) number to adjust, can be negative
+---@param increment (integer) number to adjust, can be negative
 ---@return (Date)
 function Date:plusYears(increment)
   local new_year = self._year + increment
@@ -139,7 +139,7 @@ end
 ---Adds hours
 ---
 ---Creates a copy of self with adjusted hours.
----@param increment (number) number to adjust, can be negative
+---@param increment (integer) number to adjust, can be negative
 ---@return (Date)
 function Date:plusHours(increment)
   local new_hour = self._hour + increment
@@ -149,7 +149,7 @@ end
 ---Returns the month of year
 ---
 ---Finds out what is a month of this year (1-12)
----@return (number)
+---@return (integer)
 function Date:monthOfYear()
   return self._month
 end
@@ -157,7 +157,7 @@ end
 ---Returns the day of month
 ---
 ---Finds out what is a current day in a date (1-31)
----@return (number)
+---@return (integer)
 function Date:dayOfMonth()
   return self._day
 end
@@ -165,7 +165,7 @@ end
 ---Returns the year
 ---
 ---Finds out what is a current year of this date (1-X)
----@return (number)
+---@return (integer)
 function Date:year()
   return self._year
 end
@@ -173,7 +173,7 @@ end
 ---Returns the hour of the day
 ---
 ---Finds out what is an hour of this date starting on 0 up to 49
----@return (number)
+---@return (integer)
 function Date:hourOfDay()
   return self._hour
 end
@@ -209,7 +209,7 @@ end
 ---Returns the number of months started since the start of the game. This
 ---converts all the years to months and add them together with the started
 ---months.
----@return (number)
+---@return (integer)
 function Date:monthOfGame()
   return (self._year - 1) * 12 + self._month
 end
@@ -231,8 +231,8 @@ function Date:isSameDay(other)
   return self._year == other._year and self._month == other._month and self._day == other._day
 end
 
----Calculates the number of months played until a time an hour in the future. This is used in EndConditions
----@return (number) # Integer of months since Jan 2000
+---Calculates the number of months played, one hour in the future. This is used in EndConditions
+---@return (integer) # Integer of months since Jan 2000
 function Date:getProgressInMonths()
   return self:plusHours(1):monthOfGame()
 end
