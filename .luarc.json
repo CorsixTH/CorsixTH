@@ -3,5 +3,8 @@
   "runtime.version": "Lua 5.1",
   "runtime.special": {
     "cth_require": "require"
+  },
+  "diagnostics": {
+    "unusedLocalExclude": ["_*"]
   }
 }
