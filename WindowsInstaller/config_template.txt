@@ -64,6 +64,14 @@ maximised = false
 width = SCREEN_SIZE_WIDTH
 height = SCREEN_SIZE_HEIGHT
 
+-- Window position
+--  The window position the game is placed at when it is not maximised or in
+--  full screen mode. Does not work for windowing system that does not allow
+--  application to place its own window, Wayland for example.
+--
+window_x = nil -- e.g. 120
+window_y = nil -- e.g. 80
+
 -- Original Aspect Ratio
 --  If true then the game is letterboxed so that it is drawn at a 4:3 aspect
 --  ratio like the original game.

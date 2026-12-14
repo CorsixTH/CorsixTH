@@ -269,6 +269,18 @@ void load_extra(lua_State* L, const char* name, lua_CFunction fn) {
   lua_setfield(L, -2, name);
 }
 
+int window_state(SDL_Window* window) {
+  SDL_WindowFlags flags = SDL_GetWindowFlags(window);
+  if (flags & SDL_WINDOW_FULLSCREEN) {
+    return 1;
+  } else if (flags & SDL_WINDOW_MAXIMIZED) {
+    return 2;
+  } else if (flags & SDL_WINDOW_MINIMIZED) {
+    return 3;
+  }
+  return 0;
+}
+
 }  // namespace
 
 constexpr std::string_view dispatch_keydown("keydown");
@@ -288,6 +300,7 @@ constexpr std::string_view dispatch_movie_over("movie_over");
 constexpr std::string_view dispatch_sound_over("sound_over");
 constexpr std::string_view dispatch_timer("timer");
 constexpr std::string_view dispatch_callback("callback");
+constexpr std::string_view dispatch_window_moved("window_moved");
 constexpr std::string_view dispatch_window_resized("window_resized");
 constexpr std::string_view dispatch_window_pixel_size_changed(
     "window_pixel_size_changed");
@@ -421,23 +434,20 @@ void mainloop(lua_State* L) {
           lua_pushinteger(L, 0);
           nargs = 2;
           break;
+        case SDL_EVENT_WINDOW_MOVED:
+          last_dispatch = dispatch_window_moved;
+          push_app_dispatch(L, last_dispatch);
+          lua_pushinteger(L, e.window.data1);
+          lua_pushinteger(L, e.window.data2);
+          lua_pushinteger(L, window_state(target->get_window()));
+          nargs = 4;
+          break;
         case SDL_EVENT_WINDOW_RESIZED:
           last_dispatch = dispatch_window_resized;
           push_app_dispatch(L, last_dispatch);
           lua_pushinteger(L, e.window.data1);
           lua_pushinteger(L, e.window.data2);
-          {
-            SDL_WindowFlags flags = SDL_GetWindowFlags(target->get_window());
-            uint32_t window_state = 0;
-            if (flags & SDL_WINDOW_FULLSCREEN) {
-              window_state = 1;
-            } else if (flags & SDL_WINDOW_MAXIMIZED) {
-              window_state = 2;
-            } else if (flags & SDL_WINDOW_MINIMIZED) {
-              window_state = 3;
-            }
-            lua_pushinteger(L, window_state);
-          }
+          lua_pushinteger(L, window_state(target->get_window()));
           nargs = 4;
           break;
         case SDL_EVENT_WINDOW_PIXEL_SIZE_CHANGED:

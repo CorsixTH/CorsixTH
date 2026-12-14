@@ -245,6 +245,8 @@ local THResolutionScaleMode = { none = 0, integer = 1, nearest = 2, linear = 3 }
 ---@class THRenderTargetCreationParams
 ---@field width? integer Window width (window pixels)
 ---@field height? integer Window height (window pixels)
+---@field x? integer Window left edge (global display pixels)
+---@field y? integer Window top edge (global display pixels)
 ---@field min_width? integer Minimum window width (window pixels)
 ---@field min_height? integer Minimum window height (window pixels)
 ---@field resolution_width? integer Render width (resolution pixels)

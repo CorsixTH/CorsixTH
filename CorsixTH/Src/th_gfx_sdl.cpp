@@ -598,6 +598,12 @@ render_target::render_target(const render_target_creation_params& params)
                         params.size.width);
   SDL_SetNumberProperty(winProps, SDL_PROP_WINDOW_CREATE_HEIGHT_NUMBER,
                         params.size.height);
+  if (!params.fullscreen && !params.maximised) {
+    SDL_SetNumberProperty(winProps, SDL_PROP_WINDOW_CREATE_X_NUMBER,
+                          params.position.x);
+    SDL_SetNumberProperty(winProps, SDL_PROP_WINDOW_CREATE_Y_NUMBER,
+                          params.position.y);
+  }
   SDL_SetNumberProperty(winProps, SDL_PROP_WINDOW_CREATE_FLAGS_NUMBER,
                         SDL_WINDOW_RESIZABLE);
   SDL_SetBooleanProperty(winProps, SDL_PROP_WINDOW_CREATE_HIDDEN_BOOLEAN, true);

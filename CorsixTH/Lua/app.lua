@@ -64,6 +64,7 @@ function App:App()
     mousewheel = self.onMouseWheel,
     motion = self.onMouseMove,
     active = self.onWindowActive,
+    window_moved = self.onWindowMoved,
     window_resized = self.onWindowResized,
     window_pixel_size_changed = self.onWindowPixelSizeChanged,
     window_display_scale_changed = self.onWindowDisplayScaleChanged,
@@ -1477,6 +1478,16 @@ function App:onWindowActive(active)
   return self.ui:onWindowActive(active)
 end
 
+--- Window has been moved by the user.
+--- Call the UI to report the new window position
+---@param x integer X coordinate in global display pixels
+---@param y integer Y coordinate in global display pixels
+---@param state SDLWindowState The state of the window
+---@return boolean? do_frame If true request a draw call
+function App:onWindowMoved(x, y, state)
+  return self.ui:onWindowMoved(x, y, state)
+end
+
 --- Window has been resized by the user.
 --- Call the UI to report the new window size
 ---@param w integer Width in window pixels
@@ -2323,6 +2334,8 @@ function App:getVideoOptions(overrides)
   return {
       width = overrides.width or self.config.width,
       height = overrides.height or self.config.height,
+      x = overrides.x or self.config.window_x,
+      y = overrides.y or self.config.window_y,
       min_width = overrides.min_width or App.MIN_WINDOW_WIDTH,
       min_height = overrides.min_height or App.MIN_WINDOW_HEIGHT,
       modes = overrides.modes or self.modes,

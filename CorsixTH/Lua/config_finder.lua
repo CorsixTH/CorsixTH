@@ -370,6 +370,14 @@ param(config_values, 'maximised') .. [=[
 param(config_values, 'width') ..
 param(config_values, 'height') .. [=[
 
+-- Window position
+--  The window position the game is placed at when it is not maximised or in
+--  full screen mode. Does not work for windowing system that does not allow
+--  application to place its own window, Wayland for example.
+--]=] .. '\n' ..
+param(config_values, 'window_x', 'e.g. 120') ..
+param(config_values, 'window_y', 'e.g. 80') .. [=[
+
 -- Original Aspect Ratio
 --  If true then the game is letterboxed so that it is drawn at a 4:3 aspect
 --  ratio like the original game.

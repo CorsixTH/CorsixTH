@@ -1030,6 +1030,23 @@ end
 local config_save_delay = 300
 local config_save_counter = 0
 
+--- Window has been moved by the user
+---@param x (integer) New window x coordinate
+---@param y (integer) New window y coordinate
+---@param state (SDLWindowState) Window state: 0 - window, 1 - fullscreen, 2 - maximised, 3 - minimised
+function UI:onWindowMoved(x, y, state)
+  if state == 0 then
+    -- Debounce windowing system that sends fake location (Wayland)
+    local changed = (self.app.config.window_x ~= x) or (self.app.config.window_y ~= y)
+    self.app.config.window_x = x
+    self.app.config.window_y = y
+
+    if changed then
+      config_save_counter = config_save_delay
+    end
+  end
+end
+
 --- Window has been resized by the user
 ---@param width (integer) New window width
 ---@param height (integer) New window height

@@ -802,6 +802,13 @@ render_target_creation_params l_surface_creation_params(lua_State* L,
   lua_pop(L, 2);
   params.size = size;
 
+  lua_getfield(L, iArgStart, "x");
+  lua_getfield(L, iArgStart, "y");
+  window_position position = {static_cast<int>(luaL_optinteger(L, -2, 0)),
+                              static_cast<int>(luaL_optinteger(L, -1, 0))};
+  lua_pop(L, 2);
+  params.position = position;
+
   lua_getfield(L, iArgStart, "min_width");
   lua_getfield(L, iArgStart, "min_height");
   window_size min_size = {static_cast<int>(luaL_optinteger(L, -2, 640)),

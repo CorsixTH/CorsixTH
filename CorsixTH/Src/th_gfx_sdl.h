@@ -63,12 +63,23 @@ struct render_size {
   int height;
 };
 
+/**
+ * A position of a window, in global display coordinates
+ */
+struct window_position {
+  int x;
+  int y;
+};
+
 enum class scale_mode { none, integer, nearest, linear };
 
 /** Helper structure with parameters to create a #render_target. */
 struct render_target_creation_params {
   /// Target size of the window.
   window_size size{};
+
+  /// Initial position of the window.
+  window_position position{};
 
   /// Run fullscreen.
   bool fullscreen{};
