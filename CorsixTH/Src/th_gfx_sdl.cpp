@@ -626,6 +626,8 @@ render_target::render_target(const render_target_creation_params& params)
     throw std::runtime_error(SDL_GetError());
   }
 
+  SDL_SetDefaultTextureScaleMode(renderer, SDL_SCALEMODE_NEAREST);
+
   const Sint64 max_tex_prop =
       SDL_GetNumberProperty(SDL_GetRendererProperties(renderer),
                             SDL_PROP_RENDERER_MAX_TEXTURE_SIZE_NUMBER, 0);
@@ -1050,10 +1052,6 @@ SDL_Texture* render_target::create_texture(int iWidth, int iHeight,
     throw std::runtime_error(SDL_GetError());
   }
 
-  if (sprite_flags & thdf_nearest) {
-    SDL_SetTextureScaleMode(pTexture, SDL_SCALEMODE_NEAREST);
-  }
-
   if (!SDL_UpdateTexture(pTexture, nullptr, pPixels,
                          static_cast<int>(sizeof(*pPixels) * iWidth))) {
     throw std::runtime_error(SDL_GetError());
@@ -1079,10 +1077,6 @@ SDL_Texture* render_target::create_texture(SDL_Surface* surface,
   SDL_Texture* texture = SDL_CreateTextureFromSurface(renderer, surface);
   if (!texture) {
     throw std::runtime_error(SDL_GetError());
-  }
-
-  if (sprite_flags & thdf_nearest) {
-    SDL_SetTextureScaleMode(texture, SDL_SCALEMODE_NEAREST);
   }
 
   if (!SDL_SetTextureBlendMode(texture, SDL_BLENDMODE_BLEND)) {
@@ -1674,8 +1668,8 @@ void sprite_sheet::draw_sprite(render_target* pCanvas, size_t iSprite, float iX,
   if (!pTexture) {
     if (sprite.data == nullptr) return;
 
-    uint32_t iSprFlags = (sprite.sprite_flags & ~thdf_alt32_mask) |
-                         thdf_alt32_plain | (iFlags & thdf_nearest);
+    uint32_t iSprFlags =
+        (sprite.sprite_flags & ~thdf_alt32_mask) | thdf_alt32_plain;
     pTexture = target->create_palettized_texture(
         sprite.width, sprite.height, sprite.data, palette, iSprFlags);
     sprite.texture = pTexture;
@@ -2053,7 +2047,7 @@ void freetype_font::make_texture(const render_target* pEventualCanvas,
   }
 
   pCacheEntry->texture = pEventualCanvas->create_texture(
-      pCacheEntry->width, pCacheEntry->height, pPixels.data(), thdf_nearest);
+      pCacheEntry->width, pCacheEntry->height, pPixels.data(), 0);
 }
 
 void freetype_font::copy_pixel_data(

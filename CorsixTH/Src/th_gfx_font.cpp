@@ -101,8 +101,8 @@ void bitmap_font::draw_text(render_target* pCanvas, const char* sMessage,
         iChar -= iFirstASCII;
         int iWidth;
         int iHeight;
-        sheet->draw_sprite(pCanvas, iChar, iX, iY, thdf_nearest, 0,
-                           animation_effect::none, scale_factor);
+        sheet->draw_sprite(pCanvas, iChar, iX, iY, 0, 0, animation_effect::none,
+                           scale_factor);
         sheet->get_sprite_size_unchecked(iChar, &iWidth, &iHeight);
         iWidth *= scale_factor;
         iHeight *= scale_factor;

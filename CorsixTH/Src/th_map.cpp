@@ -974,16 +974,14 @@ void level_map::draw_floor(render_target* pCanvas, int iScreenX, int iScreenY,
     uint16_t layer = itrNode1->tile_layers[tile_layer::ground];
     wall_blocks->get_sprite_size(layer & 0xFF, nullptr, &height);
     wall_blocks->draw_sprite(pCanvas, layer & 0xFF, tile_x,
-                             tile_y - height + 32, (layer >> 8) | thdf_nearest);
+                             tile_y - height + 32, (layer >> 8));
 
     // Draw floor shadows immediately after floor tiles ensuring that all
     // shadow pixels are drawn onto freshly drawn opaque floor tile pixels.
     if (itrNode1->flags.shadow_full) {
-      wall_blocks->draw_sprite(pCanvas, 74, tile_x, tile_y,
-                               thdf_alpha_75 | thdf_nearest);
+      wall_blocks->draw_sprite(pCanvas, 74, tile_x, tile_y, thdf_alpha_75);
     } else if (itrNode1->flags.shadow_half) {
-      wall_blocks->draw_sprite(pCanvas, 75, tile_x, tile_y,
-                               thdf_alpha_75 | thdf_nearest);
+      wall_blocks->draw_sprite(pCanvas, 75, tile_x, tile_y, thdf_alpha_75);
     }
   }
 }
@@ -1002,7 +1000,7 @@ void level_map::draw_north_wall(const map_tile* tile, int tile_x, int tile_y,
     rcNewClip.h = static_cast<clip_rect::w_h_type>(86 - 4);
     render_target::scoped_clip clip(pCanvas, &rcNewClip);
     wall_blocks->draw_sprite(pCanvas, 156, tile_x - 32, tile_y - 56,
-                             thdf_alpha_75 | thdf_nearest);
+                             thdf_alpha_75);
   }
 }
 
@@ -1021,8 +1019,7 @@ int level_map::draw_layer(const map_tile* tile, int tile_x, int tile_y,
   uint16_t layer_data = tile->tile_layers[layer];
   if (layer_exists(layer_data, height)) {
     wall_blocks->draw_sprite(pCanvas, layer_data & 0xFF, tile_x - 32,
-                             tile_y - height + 32,
-                             (layer_data >> 8) | thdf_nearest);
+                             tile_y - height + 32, (layer_data >> 8));
   }
   return height;
 }
