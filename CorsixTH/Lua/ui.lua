@@ -1024,6 +1024,12 @@ function UI:getWindowActiveStatus()
   return self.app.window_active_status
 end
 
+--- Ticks to wait before saving config for window resizing
+-- Any non-zero delay works, but we want the user to have actually stopped
+-- dragging rather than just pausing mid-drag. 5 seconds seems reasonable.
+local config_save_delay = 300
+local config_save_counter = 0
+
 --- Window has been resized by the user
 ---@param width (integer) New window width
 ---@param height (integer) New window height
@@ -1034,8 +1040,8 @@ function UI:onWindowResized(width, height, state)
     self.app.config.height = height
     self.app.config.maximised = false
 
-    -- Save new setting in config
-    self.app:saveConfig()
+    -- Delay new config saving so it's not saved for every tick while resizing
+    config_save_counter = config_save_delay
   end
 end
 
@@ -1141,6 +1147,12 @@ function UI:onTick()
   -- If a tooltip is currently shown, update each tick (may be dynamic)
   if self.tooltip then
     self:updateTooltip()
+  end
+  if config_save_counter > 0 then
+    config_save_counter = config_save_counter - 1
+    if config_save_counter == 0 then
+      self.app:saveConfig()
+    end
   end
   return repaint
 end
