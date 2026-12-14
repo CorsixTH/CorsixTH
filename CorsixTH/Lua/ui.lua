@@ -83,6 +83,11 @@ local LOADED_DIALOGS = false
 function UI:UI(app, minimal)
   self:Window()
   self:initKeyAndButtonCodes()
+
+  -- UI draws the cursor sprite based on cursor_x/cursor_y. Read the real
+  -- position so the sprite is not drawn at (0, 0).
+  self.cursor_x, self.cursor_y = app.video:getMousePosition()
+
   self.app = app
   self.screen_offset_x = 0
   self.screen_offset_y = 0

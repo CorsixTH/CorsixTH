@@ -361,6 +361,11 @@ function THRenderTarget:getRendererDetails() end
 ---@param activate boolean? default true
 function THRenderTarget:setCaptureMouse(activate) end
 
+--- Get the position of the mouse in render coordinates
+---@return number x horizontal position in render pixels
+---@return number y vertical position in render pixels
+function THRenderTarget:getMousePosition() end
+
 ---@class THLineSequence
 ---@overload fun(): THLineSequence
 local THLineSequence = {}
