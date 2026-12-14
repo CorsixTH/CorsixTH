@@ -1104,6 +1104,18 @@ int l_surface_set_capture_mouse(lua_State* L) {
   return 0;
 }
 
+int l_surface_get_mouse_position(lua_State* L) {
+  ZoneScoped;
+
+  render_target* pCanvas = luaT_testuserdata<render_target>(L);
+  float x, y;
+  SDL_GetMouseState(&x, &y);
+  SDL_RenderCoordinatesFromWindow(pCanvas->get_renderer(), x, y, &x, &y);
+  lua_pushnumber(L, x);
+  lua_pushnumber(L, y);
+  return 2;
+}
+
 int l_line_new(lua_State* L) {
   luaT_stdnew<line_sequence>(L);
   return 1;
@@ -1291,6 +1303,7 @@ void lua_register_gfx(const lua_register_state* pState) {
     lcb.add_function(l_surface_set_caption, "setCaption");
     lcb.add_function(l_surface_get_renderer_details, "getRendererDetails");
     lcb.add_function(l_surface_set_capture_mouse, "setCaptureMouse");
+    lcb.add_function(l_surface_get_mouse_position, "getMousePosition");
   }
 
   // Line
