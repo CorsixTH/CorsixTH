@@ -70,6 +70,36 @@ function Subtitles:Subtitles()
   self.queue = SubtitleQueue()
 end
 
+local wilcard_cache = {}
+
+--- Resolves subtitle name containing wildcard character from its associated variants
+---@param name (string) Filename containing wildcard character to resolve
+function Subtitles:resolveFilenameWildcard(name)
+  if not name:find("*", 1, true) then
+    return name
+  end
+  local subtitles = _S.subtitles
+  if subtitles == nil then
+    return
+  end
+
+  local list = wilcard_cache[name]
+  if not list then
+    list = {}
+    wilcard_cache[name] = list
+
+    local pattern = ("^" .. name:gsub("%*", ".*") .. "$"):upper()
+    for filename in pairs(subtitles) do
+      filename = filename .. ".wav"
+      if filename:upper():find(pattern) then
+        list[#list + 1] = filename
+      end
+    end
+  end
+
+  return list[1] and list[math.cosmetic_random(1, #list)]
+end
+
 --- Pushes an announcer audio file's associated subtitle text to the queue for display
 ---@param name (string) Filename of the announcer sound to display
 ---@return (integer?) Display time of the subtitle in ticks, or nil if it is not displayed

@@ -246,7 +246,8 @@ end
 --!param entry (AnnouncementEntry) The announcement to play.
 function Announcer:_play(entry)
   self.playing = true
-  local name = self.app.audio:resolveFilenameWildcard(entry.name)
+  local name = self.app.audio:resolveFilenameWildcard(entry.name) or
+      self.app.ui.subtitles:resolveFilenameWildcard(entry.name)
   local sound = self.app.audio:playSound(name, nil, true, function () self:_onPlayed(entry) end, entry.played_callback_delay)
   local duration = self.app.ui.subtitles:queueSubtitle(name)
   self.silent_ticks = not sound and (duration or 1) or nil
