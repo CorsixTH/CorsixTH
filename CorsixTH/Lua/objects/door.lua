@@ -37,11 +37,17 @@ cth_require("queue")
 class "Door" (Object)
 
 ---@class Door: Object
----@operator call: Door
+---@overload fun(hospital: Hospital, object_type: any, x:integer, y:integer, direction: CompassDirection | integer, etc: string?): Door
 local Door = _G["Door"] ---@type Door
 
-function Door:Door(...)
-  self:Object(...)
+---@param hospital Hospital The hospital owning the object.
+---@param object_type any
+---@param x integer X position of the object.
+---@param y integer Y position of the object.
+---@param direction (CompassDirection | integer) Direction of the object.
+---@param etc (string?)
+function Door:Door(hospital, object_type, x, y, direction, etc)
+  self:Object(hospital, object_type, x, y, direction, etc)
   self.queue = Queue()
   -- Priority should be given to humanoids already inside the door's room, as
   -- otherwise we could end up in a situation where a patient trying to leave

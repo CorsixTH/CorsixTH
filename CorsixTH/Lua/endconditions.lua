@@ -48,7 +48,7 @@ local get_custom_criteria = {
 class "EndConditions"
 
 ---@class EndConditions
----@operator call: EndConditions
+---@overload fun(level_config: table, level_number: integer, free_build: boolean): EndConditions
 local EndConditions = _G["EndConditions"] ---@type EndConditions
 
 --- Collect the end conditions for this level, if they exist
@@ -262,11 +262,11 @@ end
 
 -- Judge the hospital's measure of the criterion from start (or 0) to target
 -- Good progress (towards win or away from lose) is positive.
----@param measure number # Current measured value
----@param target integer # Target value to reach
----@param start integer # Starting baseline value
----@param is_lose_goal boolean # Whether this is a lose goal
----@param max_min 0 | 1 # 0 for minimum, 1 for maximum
+---@param measure number Current measured value
+---@param target integer Target value to reach
+---@param start integer Starting baseline value
+---@param is_lose_goal boolean Whether this is a lose goal
+---@param max_min 0 | 1 0 for minimum, 1 for maximum
 ---@return -3 | -2 | -1 | 0 | 1 | 2 | 3 | 4 # The judgement on a scale of -3 to 4
 local function get_progress(measure, target, start, is_lose_goal, max_min)
   if measure == target and not is_lose_goal then return 4 end
@@ -343,7 +343,7 @@ local format_map = {
 }
 
 -- Generate advice for this hospital on achieving the world goals
----@param hospital Hospital # The player's hospital
+---@param hospital Hospital The player's hospital
 ---@return table # All relevant advice
 ---@return table # All high priority and relevant advice
 function EndConditions:generateAdvice(hospital)

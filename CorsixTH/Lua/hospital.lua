@@ -765,11 +765,11 @@ end
 
 --- Check if a rathole is in our current viewport
 ---@param map Map
----@param hole Rathole # Rathole to look for
----@param left number # Viewport left by tiles
----@param top number # Viewport top by tiles
----@param right number # Viewport right by tiles
----@param bottom number # sViewport bottom by tiles
+---@param hole Rathole Rathole to look for
+---@param left number Viewport left by tiles
+---@param top number Viewport top by tiles
+---@param right number Viewport right by tiles
+---@param bottom number Viewport bottom by tiles
 local function isRatholeInView(map, hole, left, top, right, bottom)
   if hole.wall ~= "north" and hole.wall ~= "west" then return false end
   local x, y = map:WorldToScreen(hole.x, hole.y)
@@ -778,10 +778,10 @@ end
 
 --- Retrieve all wall tiles from a given starting point using Manhattan distance
 --- or all wall tiles if no distance is specified
----@param visible_wall boolean # If true, get visible walls faces only
----@param start_x number # Starting x co-ordinate
----@param start_y number # Starting y co-ordinate
----@param look_distance? number # How many tiles to look from starting point
+---@param visible_wall boolean If true, get visible walls faces only
+---@param start_x number Starting x co-ordinate
+---@param start_y number Starting y co-ordinate
+---@param look_distance? number How many tiles to look from starting point
 ---@return table wall_tiles # Found wall tiles from search
 function Hospital:getWallTiles(visible_wall, start_x, start_y, look_distance)
   local function findPreferredWall(walls)
@@ -853,10 +853,10 @@ end
 
 --- Retrieve all wall tiles not containing a rathole from a given starting
 --- point using Manhattan distance or all wall tiles if no distance is specified
----@param visible_only boolean # If true, get visible walls faces only
----@param start_x number # Starting x co-ordinate
----@param start_y number # Starting y co-ordinate
----@param look_distance? number # How many tiles to look from starting point
+---@param visible_only boolean If true, get visible walls faces only
+---@param start_x number Starting x co-ordinate
+---@param start_y number Starting y co-ordinate
+---@param look_distance? number How many tiles to look from starting point
 ---@return table available_tiles # Found wall tiles from search
 function Hospital:_getWallTilesWithoutRathole(visible_only, start_x, start_y, look_distance)
   local function hasRathole(ratholes, hole)
@@ -886,11 +886,11 @@ end
 
 --- Find visible corridor wall tiles inside the hospital that are suitable for
 --- ratholes, nearest to the centre of the current view first.
----@param count integer # Maximum number of tiles to return.
----@param left number # Left edge of the current view in map screen coordinates.
----@param top number # Top edge of the current view in map screen coordinates.
----@param right number # Right edge of the current view in map screen coordinates.
----@param bottom number # Bottom edge of the current view in map screen coordinates.
+---@param count integer Maximum number of tiles to return.
+---@param left number Left edge of the current view in map screen coordinates.
+---@param top number Top edge of the current view in map screen coordinates.
+---@param right number Right edge of the current view in map screen coordinates.
+---@param bottom number Bottom edge of the current view in map screen coordinates.
 ---@return table result # (list of {x, y, wall, parcel}) Up to 'count' suitable tiles.
 function Hospital:_findTilesForRatholesNearestViewport(count, left, top, right, bottom)
   local map = self.world.map
@@ -926,10 +926,10 @@ function Hospital:_findTilesForRatholesNearestViewport(count, left, top, right, 
 end
 
 --- Debug helper: ensure two visible ratholes exist, then spawn a rat from one.
----@param left number # Left edge of the current view in map screen coordinates.
----@param top number # Top edge of the current view in map screen coordinates.
----@param right number # Right edge of the current view in map screen coordinates.
----@param bottom number # Bottom edge of the current view in map screen coordinates.
+---@param left number Left edge of the current view in map screen coordinates.
+---@param top number Top edge of the current view in map screen coordinates.
+---@param right number Right edge of the current view in map screen coordinates.
+---@param bottom number Bottom edge of the current view in map screen coordinates.
 function Hospital:makeDebugRat(left, top, right, bottom)
   local visible_holes = {}
   for _, hole in ipairs(self.ratholes) do
@@ -1014,7 +1014,7 @@ end
 
 --- Daily update of the ratholes.
 --- Each day, the maximum of one rathole will be spawned.
----@param minimum_holes number # Number of holes requested to exist
+---@param minimum_holes number Number of holes requested to exist
 function Hospital:_dailyUpdateRatholes(minimum_holes)
   local map = self.world.map
   local th = map.th

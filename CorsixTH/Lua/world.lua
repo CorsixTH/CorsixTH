@@ -222,7 +222,7 @@ end
 
 --- Initialize the game level (available diseases, winning conditions).
 --- @param app App Game application.
---- @param avail_rooms # Available rooms in the level.
+--- @param avail_rooms any Available rooms in the level.
 function World:initLevel(app, avail_rooms)
   local existing_rooms = {}
   for _, avail_room in ipairs(avail_rooms) do
@@ -2373,8 +2373,8 @@ function World:getObject(x, y, id, only_usable)
 end
 
 --- Retrieve all litter from a hospital
----@param hospital Hospital # The hospital to query litter for
----@return table hospital_litter # Found litter entries
+---@param hospital Hospital The hospital to query litter for
+---@return table hospital_litter Found litter entries
 function World:getAllLitter(hospital)
   assert(hospital, "Function called without a hospital")
   local entities = self.entities

@@ -22,10 +22,7 @@ SOFTWARE. --]]
 class "Earthquake"
 
 ---@class Earthquake
----@overload fun(): Earthquake
-local Earthquake = _G["Earthquake"] ---@type Earthquake
----@field active boolean If there is a current earthquake, after start_day of start_month
---- has passed, during the warning_length, warning_period or damage timers
+---@field active boolean If there is a current earthquake, after start_day of start_month has passed, during the warning_length, warning_period or damage timers
 ---@field next_planned boolean If the next earthquake has been planned/generated
 ---@field start_month integer The month the earthquake warning is triggered (1-12)
 ---@field start_day integer The day of the month the earthquake warning is triggered (1-31)
@@ -36,6 +33,8 @@ local Earthquake = _G["Earthquake"] ---@type Earthquake
 ---@field current_map_earthquake integer The number of earthquakes that have happened on this map so far
 ---@field disabled boolean If earthquakes have been disabled by the cheat menu
 ---@field world World Owned by this world
+---@overload fun(): Earthquake
+local Earthquake = _G["Earthquake"] ---@type Earthquake
 
 local damage_time = 16 -- Hours between each damage caused by an earthquake
 local warning_period = 600 -- Hours between warning and main quakes

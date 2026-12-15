@@ -23,9 +23,12 @@ local Hospital = _G['Hospital'] ---@type Hospital
 class "AIHospital" (Hospital)
 
 ---@class AIHospital: Hospital
----@operator call: AIHospital
+---@overload fun(world: World, avail_rooms: table, name: string): AIHospital
 local AIHospital = _G["AIHospital"] ---@type AIHospital
 
+---@param world World
+---@param avail_rooms table
+---@param name string
 function AIHospital:AIHospital(competitor, world, avail_rooms, name)
   self:Hospital(world, avail_rooms, name)
   if name then

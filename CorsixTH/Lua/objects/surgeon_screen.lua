@@ -105,11 +105,17 @@ anim_mgr:setPatientMarker(anims["Standard Female Patient"].gown_off, 0, kf1, 3, 
 class "SurgeonScreen" (Object)
 
 ---@class SurgeonScreen: Object
----@operator call: SurgeonScreen
+---@overload fun(hospital: Hospital, object_type: any, x:integer, y:integer, direction: CompassDirection | integer, etc: string?): SurgeonScreen
 local SurgeonScreen = _G["SurgeonScreen"] ---@type SurgeonScreen
 
-function SurgeonScreen:SurgeonScreen(...)
-  self:Object(...)
+---@param hospital Hospital The hospital owning the object.
+---@param object_type any
+---@param x integer X position of the object.
+---@param y integer Y position of the object.
+---@param direction (CompassDirection | integer) Direction of the object.
+---@param etc (string?)
+function SurgeonScreen:SurgeonScreen(hospital, object_type, x, y, direction, etc)
+  self:Object(hospital, object_type, x, y, direction, etc)
   self.num_green_outfits = 2
   self.num_white_outfits = 0
 end

@@ -24,12 +24,13 @@ class "EntityMap"
 ---@operator call: EntityMap
 local EntityMap = _G["EntityMap"] ---@type EntityMap
 
---[[ An entity map is a structure is a 2 dimensional structure created from a
-game map, it has the same dimensions as the game map which intitalises it.
-The purpose of the map is store the location of entities in the map in
-real-time. Each cell given by an (x, y) coordinate is a
-table {humanoids ={}, objects = {}} where the tables of humanoids/objects
-may be empty or contain the entity/entities that currently exist in that tile.]]
+---An entity map is a structure is a 2 dimensional structure created from a
+---game map, it has the same dimensions as the game map which intitalises it.
+---The purpose of the map is store the location of entities in the map in
+---real-time. Each cell given by an (x, y) coordinate is a
+---table {humanoids ={}, objects = {}} where the tables of humanoids/objects
+---may be empty or contain the entity/entities that currently exist in that tile.
+---@param map  Map
 function EntityMap:EntityMap(map)
   self.width, self.height = map.th:size()
   self.entity_map = {}
@@ -45,10 +46,10 @@ local function add_entity_to_table(entity, entity_table)
   entity_table[#entity_table+1] = entity
 end
 
---[[Adds an entity to the entity map in a specified location
-@param x (integer) the x coordinate of the entity
-@param y (integer) the y coordinate of the entity
-@param entity (Entity) the entity to be added to the map in the (x, y) position]]
+---Adds an entity to the entity map in a specified location
+---@param x (integer) the x coordinate of the entity
+---@param y (integer) the y coordinate of the entity
+---@param entity (Entity) the entity to be added to the map in the (x, y) position
 function EntityMap:addEntity(x, y, entity)
   -- Distinguish between entity types and add them
   -- to the respective tables
@@ -63,7 +64,7 @@ function EntityMap:addEntity(x, y, entity)
   end
 end
 
--- Iterates through a table and removes the given entity
+---Iterates through a table and removes the given entity
 local function remove_entity_from_table(entity, entity_table)
   local index = -1
   for i, h in ipairs(entity_table) do
@@ -78,12 +79,12 @@ local function remove_entity_from_table(entity, entity_table)
   table.remove(entity_table, index)
 end
 
---[[Removes an entity from the entity map given specified location
-Assumes the entity already has been added in the (x, y) position or will cause
-the assertion that the entity is contained in the map to fail.
-@param x (integer) the x coordinate of the entity
-@param y (integer) the y coordinate of the entity
-@param entity (Entity) the entity to be removed from the map in the (x, y) position ]]
+---Removes an entity from the entity map given specified location
+---Assumes the entity already has been added in the (x, y) position or will cause
+---the assertion that the entity is contained in the map to fail.
+---@param x (integer) the x coordinate of the entity
+---@param y (integer) the y coordinate of the entity
+---@param entity (Entity) the entity to be removed from the map in the (x, y) position
 function EntityMap:removeEntity(x, y, entity)
   -- Distinguish between entity types to find table to remove from
   -- then remove the entity from that table
@@ -186,10 +187,10 @@ function EntityMap:getAdjacentSquares(x, y)
   return adjacent_squares
 end
 
---[[ Returns all humanoids in the squares directly adjacent
-to the given (x, y) coordinate - diagonals are not considered
-@param x (integer) the x coordinate to obtain adjacent patients from
-@param y (integer) the y coordinate to obtain adjacent patients from ]]
+---Returns all humanoids in the squares directly adjacent
+---to the given (x, y) coordinate - diagonals are not considered
+---@param x (integer) the x coordinate to obtain adjacent patients from
+---@param y (integer) the y coordinate to obtain adjacent patients from
 function EntityMap:getHumanoidsInSquareAndInAdjacentSquares(x, y)
   local adjacent_patients = {}
   local tiles = table_merge({{x = x , y = y}}, self:getAdjacentSquares(x, y))
@@ -201,10 +202,10 @@ function EntityMap:getHumanoidsInSquareAndInAdjacentSquares(x, y)
   return adjacent_patients
 end
 
---[[ Returns all the entities which are patients in the squares directly adjacent
-to the given (x, y) coordinate - diagonals are not considered
-@param x (integer) the x coordinate to obtain adjacent patients from
-@param y (integer) the y coordinate to obtain adjacent patients from ]]
+---Returns all the entities which are patients in the squares directly adjacent
+---to the given (x, y) coordinate - diagonals are not considered
+---@param x (integer) the x coordinate to obtain adjacent patients from
+---@param y (integer) the y coordinate to obtain adjacent patients from
 function EntityMap:getPatientsInAdjacentSquares(x, y)
   local adjacent_patients = {}
   for _, coord in ipairs(self:getAdjacentSquares(x, y)) do
@@ -217,12 +218,12 @@ function EntityMap:getPatientsInAdjacentSquares(x, y)
   return adjacent_patients
 end
 
---[[ Returns a map of coordinates {{x1, y1}, ... {xn, yn}} of
-the adjacent tiles (no diagonals) which do not contain any humanoids or objects
-does NOT determine if the tile is reachable from (x, y)  may even be in a
-different room
-@param x (integer) the x coordinate to obtain free tiles from
-@param y (integer) the y coordinate to obtain free tiles from ]]
+---Returns a map of coordinates {{x1, y1}, ... {xn, yn}} of
+---the adjacent tiles (no diagonals) which do not contain any humanoids or objects
+---does NOT determine if the tile is reachable from (x, y)  may even be in a
+---different room
+---@param x (integer) the x coordinate to obtain free tiles from
+---@param y (integer) the y coordinate to obtain free tiles from
 function EntityMap:getAdjacentFreeTiles(x, y)
   local adjacent_free_tiles = {}
   for _, coord in ipairs(self:getAdjacentSquares(x, y)) do

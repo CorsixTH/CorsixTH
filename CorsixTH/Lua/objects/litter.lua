@@ -79,9 +79,13 @@ litter_rank["soot_window"] = 99
 class "Litter" (Entity)
 
 ---@class Litter: Entity
----@operator call: Litter
+---@overload fun(hospital: Hospital, object_type: any, x:integer, y:integer): Litter
 local Litter = _G["Litter"] ---@type Litter
 
+---@param hospital Hospital The hospital owning the object.
+---@param object_type any
+---@param x integer X position of the object.
+---@param y integer Y position of the object.
 function Litter:Litter(hospital, object_type, x, y)
   local th = TH.animation()
   self:Entity(th)

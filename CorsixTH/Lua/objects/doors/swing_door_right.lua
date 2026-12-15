@@ -35,9 +35,15 @@ object.idle_animations = {
 class "SwingDoor" (Door)
 
 ---@class SwingDoor: Door
----@operator call: SwingDoor
+---@overload fun(hospital: Hospital, object_type: any, x:integer, y:integer, direction: CompassDirection | integer, etc: string?): SwingDoor
 local SwingDoor = _G["SwingDoor"] ---@type SwingDoor
 
+---@param hospital Hospital The hospital owning the object.
+---@param object_type any
+---@param x integer X position of the object.
+---@param y integer Y position of the object.
+---@param direction (CompassDirection | integer) Direction of the object.
+---@param etc (string?)
 function SwingDoor:SwingDoor(hospital, object_type, x, y, direction, etc)
   self.is_master = object_type == object
   self:Door(hospital, object_type, x, y, direction, etc)

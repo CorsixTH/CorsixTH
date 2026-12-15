@@ -26,9 +26,15 @@ local Object = _G['Object'] ---@type Object
 class "Machine" (Object)
 
 ---@class Machine: Object
----@operator call: Machine
+---@overload fun(hospital: Hospital, object_type: any, x:integer, y:integer, direction: CompassDirection | integer, etc: string?): Machine
 local Machine = _G["Machine"] ---@type Machine
 
+---@param hospital Hospital The hospital owning the object.
+---@param object_type any
+---@param x integer X position of the object.
+---@param y integer Y position of the object.
+---@param direction (CompassDirection | integer) Direction of the object.
+---@param etc (string?)
 function Machine:Machine(hospital, object_type, x, y, direction, etc)
   self:Object(hospital, object_type, x, y, direction, etc)
   self.mood_marker = 1 -- Machine reuses the patient marker.

@@ -148,11 +148,17 @@ object.orientations = {
 class "Bench" (Object)
 
 ---@class Bench: Object
----@operator call: Bench
+---@overload fun(hospital: Hospital, object_type: any, x:integer, y:integer, direction: CompassDirection | integer, etc: string?): Bench
 local Bench = _G["Bench"] ---@type Bench
 
-function Bench:Bench(...)
-  self:Object(...)
+---@param hospital Hospital The hospital owning the object.
+---@param object_type any
+---@param x integer X position of the object.
+---@param y integer Y position of the object.
+---@param direction (CompassDirection | integer) Direction of the object.
+---@param etc (string?)
+function Bench:Bench(hospital, object_type, x, y, direction, etc)
+  self:Object(hospital, object_type, x, y, direction, etc)
 end
 
 --Called when the patient sits up from a bench for whatever reason
