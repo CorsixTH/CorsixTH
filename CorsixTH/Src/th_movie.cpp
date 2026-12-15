@@ -646,6 +646,7 @@ void movie_player::read_streams() {
   }
 
   SDL_Event endEvent;
+  SDL_zero(endEvent);
   endEvent.type = SDL_USEREVENT_MOVIE_OVER;
   SDL_PushEvent(&endEvent);
   aborting = true;
@@ -837,6 +838,7 @@ bool movie_player::load(const char*) { return true; }
 void movie_player::unload() {}
 void movie_player::play() {
   SDL_Event endEvent;
+  SDL_zero(endEvent);
   endEvent.type = SDL_USEREVENT_MOVIE_OVER;
   SDL_PushEvent(&endEvent);
 }

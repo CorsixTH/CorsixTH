@@ -296,6 +296,7 @@ void send_control_change_volume(RtMidiOut& midi_out, double volume) {
  */
 void midi_music_over_callback() {
   SDL_Event e;
+  SDL_zero(e);
   e.type = SDL_USEREVENT_MUSIC_OVER;
   SDL_PushEvent(&e);
 }

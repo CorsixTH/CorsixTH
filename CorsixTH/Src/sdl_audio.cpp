@@ -56,6 +56,7 @@ const char* sound_font = nullptr;
 
 void audio_music_over_callback(void*, MIX_Track*) {
   SDL_Event e;
+  SDL_zero(e);
   e.type = SDL_USEREVENT_MUSIC_OVER;
   SDL_PushEvent(&e);
 }
@@ -124,6 +125,7 @@ int load_music_async_thread(void* arg) {
     std::memcpy(async->err, SDL_GetError(), iLen);
   }
   SDL_Event e;
+  SDL_zero(e);
   e.type = SDL_USEREVENT_MUSIC_LOADED;
   e.user.data1 = arg;
   SDL_PushEvent(&e);

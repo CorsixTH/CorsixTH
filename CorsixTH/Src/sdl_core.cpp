@@ -72,6 +72,7 @@ int l_init(lua_State* L) {
 // SDL TimerCallback
 Uint32 timer_frame_callback(void*, SDL_TimerID, Uint32 interval) {
   SDL_Event e;
+  SDL_zero(e);
   e.type = SDL_USEREVENT_TICK;
   SDL_PushEvent(&e);
   return interval;
@@ -155,6 +156,7 @@ int l_get_key_modifiers(lua_State* L) {
 
 int l_quit(lua_State*) {
   SDL_Event e;
+  SDL_zero(e);
   e.type = SDL_EVENT_QUIT;
   SDL_PushEvent(&e);
   return 0;
