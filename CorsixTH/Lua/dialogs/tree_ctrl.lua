@@ -490,7 +490,7 @@ class "TreeControl" (Window) ---@type TreeControl
 ---@class TreeControl: Window
 ---@field DummyRootNode DummyRootNode
 ---@field FileTreeNode FileTreeNode
----@overload fun(root: TreeNode, x: integer, y: integer, width: integer, height: integer, col_bg: THRgba, col_fg: THRgba, y_offset: integer, has_font: boolean): TreeControl
+---@overload fun(root: TreeNode, x: integer, y: integer, width: integer, height: integer, col_bg: THRgba, col_fg: THRgba, y_offset: integer, has_font: boolean, path: string?): TreeControl
 local TreeControl = _G["TreeControl"] ---@type TreeControl
 
 ---@param root (TreeNode) The single root node of the tree (use a `DummyRootNode` here if multiple root nodes are desired).
@@ -502,7 +502,8 @@ local TreeControl = _G["TreeControl"] ---@type TreeControl
 ---@param col_fg (THRgba) The colour used for the scrollbar and highlighted items.
 ---@param y_offset (integer)
 ---@param has_font (boolean)
-function TreeControl:TreeControl(root, x, y, width, height, col_bg, col_fg, y_offset, has_font)
+---@param path (string?) Try to locate this path.
+function TreeControl:TreeControl(root, x, y, width, height, col_bg, col_fg, y_offset, has_font, path)
   -- Setup the base window
   self:Window()
   self.x = x
@@ -548,6 +549,9 @@ function TreeControl:TreeControl(root, x, y, width, height, col_bg, col_fg, y_of
   root.control = self
   self.first_visible_ordinal = 1
   root:expand()
+  if path then
+    self:expandToPath(path)
+  end
 end
 
 
@@ -675,6 +679,77 @@ function TreeControl:onScroll()
     end
   end
   self.first_visible_ordinal = self.scrollbar.value
+end
+
+--! Scroll the tree so that the given node becomes visible.
+--!param node (TreeNode) A node of this tree.
+function TreeControl:scrollToNode(node)
+  local first_node = self.tree_root.hidden and self.tree_root:getChildByIndex(1) or self.tree_root
+  local ordinal = 1
+  local cur_node = first_node
+  while cur_node and cur_node ~= node do
+    cur_node = cur_node:getNextVisible()
+    ordinal = ordinal + 1
+  end
+  if not cur_node then
+    return
+  end
+
+  local num_rows = math.floor(self.num_rows)
+  if ordinal >= self.first_visible_ordinal and ordinal < self.first_visible_ordinal + num_rows then
+    return
+  end
+
+  local new_ordinal = math.max(1, ordinal - num_rows / 2 + 1)
+  local new_first = first_node
+  for _ = 2, new_ordinal do
+    new_first = new_first:getNextVisible()
+  end
+
+  self.first_visible_node = new_first
+  self.first_visible_ordinal = new_ordinal
+  self.scrollbar:setRange(1, self.tree_root:numVisibleDescendants(), self.num_rows, new_ordinal)
+end
+
+local function path_is_relative_to(target, base)
+  if base == pathsep or target == base then
+    return true
+  end
+  return target:sub(1, #base) == base and target:sub(#base + 1, #base + 1) == pathsep
+end
+
+--! Expand the tree along the given file path.
+--!param path (string) Path of a file or directory within this tree.
+function TreeControl:expandToPath(path)
+  while path:sub(-1, -1) == pathsep do
+    path = path:sub(1, -2)
+  end
+  if path == '' then
+    return
+  end
+
+  local node = self.tree_root
+  while path ~= node.path and node:hasChildren() do
+    node:expand()
+
+    local next_node = nil
+    for i = 1, node:getChildCount() do
+      local child = node:getChildByIndex(i)
+      if child.path and path_is_relative_to(path, child.path) then
+        next_node = child
+        break
+      end
+    end
+    if not next_node then
+      break
+    end
+    node = next_node
+  end
+
+  if node ~= self.tree_root then
+    self.selected_node = node
+    self:scrollToNode(node)
+  end
 end
 
 --! Override this function if a certain row should have certain text
