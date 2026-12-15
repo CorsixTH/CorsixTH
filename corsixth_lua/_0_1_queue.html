@@ -158,7 +158,7 @@ a queue via its methods rather than directly.
  </tr>
  <tr>
  <td class="n">amount</td>
- <td class="t">int</td>
+ <td class="t">integer</td>
  <td class="d">Decrement length value of the queue.</td>
  </tr>
  </table>
@@ -179,13 +179,13 @@ a queue via its methods rather than directly.
  </tr>
  <tr>
  <td class="n">humanoid</td>
- <td class="t">-</td>
- <td class="d">any humanoid expected for the room</td>
+ <td class="t">Humanoid</td>
+ <td class="d">Any humanoid expected for the room</td>
  </tr>
  <tr>
  <td class="n">callback</td>
- <td class="t">-</td>
- <td class="d">register a callback for when queue is 'destroyed'</td>
+ <td class="t">function</td>
+ <td class="d">Register a callback for when queue is 'destroyed'</td>
  </tr>
  </table>
  </p><p>
@@ -227,7 +227,7 @@ a queue via its methods rather than directly.
  </tr>
  <tr>
  <td class="n">amount</td>
- <td class="t">int</td>
+ <td class="t">integer</td>
  <td class="d">Increment length value of the queue.</td>
  </tr>
  </table>
@@ -502,7 +502,7 @@ return (int) Number of patients.<br/><br/>
  </tr>
  <tr>
  <td class="n">queue_count</td>
- <td class="t">int</td>
+ <td class="t">integer</td>
  <td class="d">New max queue length to set.</td>
  </tr>
  </table>
@@ -533,8 +533,8 @@ return (int) Number of patients.<br/><br/>
  <div class="method">
  <h5><a name="_0_1_queue_1size">function Queue:size()</a></h5>
  <p>
- Total size of the queue, which are various people wanting in or out of the room.<br/><br/>
- For a true patient queue count, use Queue:reportedSize.<br/><br/>
+ Total size of the queue, which are various people wanting in or out of the room.
+For a true patient queue count, use Queue:reportedSize.<br/><br/>
  <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/queue.lua#L99">line 99 of Lua/queue.lua</a>.
  </p>
  </div>
@@ -551,7 +551,7 @@ return (int) Number of patients.<br/><br/>
  </tr>
  <tr>
  <td class="n">humanoid</td>
- <td class="t">-</td>
+ <td class="t">Humanoid</td>
  <td class="d">Humanoid that is not coming to this queue.</td>
  </tr>
  </table>

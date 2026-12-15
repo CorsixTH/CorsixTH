@@ -398,7 +398,7 @@
 </div>
 <div class="methods">
  <div class="method">
- <h5><a name="_0_1_reception_desk_1_reception_desk">function ReceptionDesk:ReceptionDesk(<span class="p">...</span>)</a></h5>
+ <h5><a name="_0_1_reception_desk_1_reception_desk">function ReceptionDesk:ReceptionDesk(<span class="p">hospital</span>, <span class="p">object_type</span>, <span class="p">x</span>, <span class="p">y</span>, <span class="p">direction</span>, <span class="p">etc</span>)</a></h5>
  <p>
  <strong>Parameters:</strong>
  <table class="params">
@@ -408,9 +408,34 @@
  <th>Description</th>
  </tr>
  <tr>
- <td class="n">...</td>
- <td class="t">?</td>
- <td class="d">?</td>
+ <td class="n">hospital</td>
+ <td class="t">Hospital</td>
+ <td class="d">The hospital owning the object.</td>
+ </tr>
+ <tr>
+ <td class="n">object_type</td>
+ <td class="t">any</td>
+ <td class="d"></td>
+ </tr>
+ <tr>
+ <td class="n">x</td>
+ <td class="t">integer</td>
+ <td class="d">X position of the object.</td>
+ </tr>
+ <tr>
+ <td class="n">y</td>
+ <td class="t">integer</td>
+ <td class="d">Y position of the object.</td>
+ </tr>
+ <tr>
+ <td class="n">direction</td>
+ <td class="t">CompassDirection | integer</td>
+ <td class="d">Direction of the object.</td>
+ </tr>
+ <tr>
+ <td class="n">etc</td>
+ <td class="t">string?</td>
+ <td class="d"></td>
  </tr>
  </table>
  </p><p>
@@ -421,13 +446,13 @@
  <h5><a name="_0_1_reception_desk_1check_for_nearby_staff">function ReceptionDesk:checkForNearbyStaff()</a></h5>
  <p>
  Reception desk looks for a receptionist.<br/><br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/objects/reception_desk.lua#L172">line 172 of Lua/objects/reception_desk.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/objects/reception_desk.lua#L178">line 178 of Lua/objects/reception_desk.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_reception_desk_1get_usage_score">function ReceptionDesk:getUsageScore()</a></h5>
  <p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/objects/reception_desk.lua#L201">line 201 of Lua/objects/reception_desk.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/objects/reception_desk.lua#L207">line 207 of Lua/objects/reception_desk.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -462,7 +487,7 @@ if not already staffed or someone is on the way<br/><br/>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/objects/reception_desk.lua#L249">line 249 of Lua/objects/reception_desk.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/objects/reception_desk.lua#L255">line 255 of Lua/objects/reception_desk.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -488,21 +513,21 @@ if not already staffed or someone is on the way<br/><br/>
  </table>
  </p><p>
  <strong>Overrides:</strong> <a href="_0_1_object.html#_0_1_object_1on_click">Object:onClick</a>.<br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/objects/reception_desk.lua#L88">line 88 of Lua/objects/reception_desk.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/objects/reception_desk.lua#L94">line 94 of Lua/objects/reception_desk.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_reception_desk_1on_pick_up">function ReceptionDesk:onPickUp()</a></h5>
  <p>
  <strong>Overrides:</strong> <a href="_0_1_object.html#_0_1_object_1on_pick_up">Object:onPickUp</a>.<br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/objects/reception_desk.lua#L219">line 219 of Lua/objects/reception_desk.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/objects/reception_desk.lua#L225">line 225 of Lua/objects/reception_desk.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_reception_desk_1reset_usage_and_reservaton">function ReceptionDesk:resetUsageAndReservaton()</a></h5>
  <p>
  <strong>Overrides:</strong> <a href="_0_1_object.html#_0_1_object_1reset_usage_and_reservaton">Object:resetUsageAndReservaton</a>.<br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/objects/reception_desk.lua#L224">line 224 of Lua/objects/reception_desk.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/objects/reception_desk.lua#L230">line 230 of Lua/objects/reception_desk.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -528,14 +553,14 @@ if not already staffed or someone is on the way<br/><br/>
  </table>
  </p><p>
  <strong>Overrides:</strong> <a href="_0_1_object.html#_0_1_object_1set_tile">Object:setTile</a>.<br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/objects/reception_desk.lua#L210">line 210 of Lua/objects/reception_desk.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/objects/reception_desk.lua#L216">line 216 of Lua/objects/reception_desk.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_reception_desk_1tick">function ReceptionDesk:tick()</a></h5>
  <p>
  <strong>Overrides:</strong> <a href="_0_1_object.html#_0_1_object_1tick">Object:tick</a>.<br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/objects/reception_desk.lua#L97">line 97 of Lua/objects/reception_desk.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/objects/reception_desk.lua#L103">line 103 of Lua/objects/reception_desk.lua</a>.
  </p>
  </div>
 </div>

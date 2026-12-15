@@ -427,33 +427,33 @@
  </tr>
  <tr>
  <td class="n">hospital</td>
- <td class="t">?</td>
- <td class="d">?</td>
+ <td class="t">Hospital</td>
+ <td class="d">The hospital owning the object.</td>
  </tr>
  <tr>
  <td class="n">object_type</td>
- <td class="t">?</td>
- <td class="d">?</td>
+ <td class="t">any</td>
+ <td class="d"></td>
  </tr>
  <tr>
  <td class="n">x</td>
- <td class="t">?</td>
- <td class="d">?</td>
+ <td class="t">integer</td>
+ <td class="d">X position of the object.</td>
  </tr>
  <tr>
  <td class="n">y</td>
- <td class="t">?</td>
- <td class="d">?</td>
+ <td class="t">integer</td>
+ <td class="d">Y position of the object.</td>
  </tr>
  <tr>
  <td class="n">direction</td>
- <td class="t">?</td>
- <td class="d">?</td>
+ <td class="t">CompassDirection | integer</td>
+ <td class="d">Direction of the object.</td>
  </tr>
  <tr>
  <td class="n">etc</td>
- <td class="t">?</td>
- <td class="d">?</td>
+ <td class="t">string?</td>
+ <td class="d"></td>
  </tr>
  </table>
  </p><p>
@@ -483,14 +483,14 @@
  </table>
  </p><p>
  <strong>Overrides:</strong> <a href="_0_1_object.html#_0_1_object_1after_load">Object:afterLoad</a>.<br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/objects/plant.lua#L320">line 320 of Lua/objects/plant.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/objects/plant.lua#L326">line 326 of Lua/objects/plant.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_plant_1call_for_watering">function Plant:callForWatering()</a></h5>
  <p>
  When the plant needs water it periodically calls for a nearby handyman.<br/><br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/objects/plant.lua#L171">line 171 of Lua/objects/plant.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/objects/plant.lua#L177">line 177 of Lua/objects/plant.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -514,7 +514,7 @@ those too before leaving.<br/><br/>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/objects/plant.lua#L194">line 194 of Lua/objects/plant.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/objects/plant.lua#L200">line 200 of Lua/objects/plant.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -541,14 +541,14 @@ closest reachable tile within hospital buildings.<br/><br/>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/objects/plant.lua#L234">line 234 of Lua/objects/plant.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/objects/plant.lua#L240">line 240 of Lua/objects/plant.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_plant_1is_dying">function Plant:isDying()</a></h5>
  <p>
  Check if a plant is dying or about to start dying<br/><br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/objects/plant.lua#L304">line 304 of Lua/objects/plant.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/objects/plant.lua#L310">line 310 of Lua/objects/plant.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -556,14 +556,14 @@ closest reachable tile within hospital buildings.<br/><br/>
  <p>
  Plant health/state should be used on evaluations of pleasantness<br/><br/>
  returns (integer) score of this plants health, 1 to 5 (best)<br/><br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/objects/plant.lua#L298">line 298 of Lua/objects/plant.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/objects/plant.lua#L304">line 304 of Lua/objects/plant.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_plant_1needs_watering">function Plant:needsWatering()</a></h5>
  <p>
  Returns whether the plant is in need of watering right now.<br/><br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/objects/plant.lua#L166">line 166 of Lua/objects/plant.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/objects/plant.lua#L172">line 172 of Lua/objects/plant.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -590,21 +590,21 @@ closest reachable tile within hospital buildings.<br/><br/>
  </table>
  </p><p>
  <strong>Overrides:</strong> <a href="_0_1_object.html#_0_1_object_1on_click">Object:onClick</a>.<br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/objects/plant.lua#L288">line 288 of Lua/objects/plant.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/objects/plant.lua#L294">line 294 of Lua/objects/plant.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_plant_1reset_usage_and_reservaton">function Plant:resetUsageAndReservaton()</a></h5>
  <p>
  <strong>Overrides:</strong> <a href="_0_1_object.html#_0_1_object_1reset_usage_and_reservaton">Object:resetUsageAndReservaton</a>.<br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/objects/plant.lua#L312">line 312 of Lua/objects/plant.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/objects/plant.lua#L318">line 318 of Lua/objects/plant.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_plant_1restore_to_full_health">function Plant:restoreToFullHealth()</a></h5>
  <p>
  Restores the plant to its initial state. (i.e. healthy)<br/><br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/objects/plant.lua#L136">line 136 of Lua/objects/plant.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/objects/plant.lua#L142">line 142 of Lua/objects/plant.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -625,7 +625,7 @@ closest reachable tile within hospital buildings.<br/><br/>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/objects/plant.lua#L111">line 111 of Lua/objects/plant.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/objects/plant.lua#L117">line 117 of Lua/objects/plant.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -633,7 +633,7 @@ closest reachable tile within hospital buildings.<br/><br/>
  <p>
  Overridden since the plant animates slowly over time<br/><br/>
  <strong>Overrides:</strong> <a href="_0_1_object.html#_0_1_object_1tick">Object:tick</a>.<br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/objects/plant.lua#L150">line 150 of Lua/objects/plant.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/objects/plant.lua#L156">line 156 of Lua/objects/plant.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -641,7 +641,7 @@ closest reachable tile within hospital buildings.<br/><br/>
  <p>
  Counts down to eventually let the plant droop.<br/><br/>
  <strong>Overrides:</strong> <a href="_0_1_entity.html#_0_1_entity_1tick_day">Entity:tickDay</a>.<br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/objects/plant.lua#L267">line 267 of Lua/objects/plant.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/objects/plant.lua#L273">line 273 of Lua/objects/plant.lua</a>.
  </p>
  </div>
 </div>

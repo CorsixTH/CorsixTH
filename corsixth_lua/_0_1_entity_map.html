@@ -93,8 +93,8 @@ may be empty or contain the entity/entities that currently exist in that tile.<b
  </tr>
  <tr>
  <td class="n">map</td>
- <td class="t">?</td>
- <td class="d">?</td>
+ <td class="t">Map</td>
+ <td class="d"></td>
  </tr>
  </table>
  </p><p>
@@ -104,10 +104,7 @@ may be empty or contain the entity/entities that currently exist in that tile.<b
  <div class="method">
  <h5><a name="_0_1_entity_map_1add_entity">function EntityMap:addEntity(<span class="p">x</span>, <span class="p">y</span>, <span class="p">entity</span>)</a></h5>
  <p>
- Adds an entity to the entity map in a specified location
-@param x (integer) the x coordinate of the entity
-@param y (integer) the y coordinate of the entity
-@param entity (Entity) the entity to be added to the map in the (x, y) position<br/><br/>
+ Adds an entity to the entity map in a specified location<br/><br/>
  <strong>Parameters:</strong>
  <table class="params">
  <tr>
@@ -117,22 +114,22 @@ may be empty or contain the entity/entities that currently exist in that tile.<b
  </tr>
  <tr>
  <td class="n">x</td>
- <td class="t">?</td>
- <td class="d">?</td>
+ <td class="t">integer</td>
+ <td class="d">the x coordinate of the entity</td>
  </tr>
  <tr>
  <td class="n">y</td>
- <td class="t">?</td>
- <td class="d">?</td>
+ <td class="t">integer</td>
+ <td class="d">the y coordinate of the entity</td>
  </tr>
  <tr>
  <td class="n">entity</td>
- <td class="t">?</td>
- <td class="d">?</td>
+ <td class="t">Entity</td>
+ <td class="d">the entity to be added to the map in the (x, y) position</td>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/entity_map.lua#L48">line 48 of Lua/entity_map.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/entity_map.lua#L49">line 49 of Lua/entity_map.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -157,7 +154,7 @@ may be empty or contain the entity/entities that currently exist in that tile.<b
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/entity_map.lua#L240">line 240 of Lua/entity_map.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/entity_map.lua#L241">line 241 of Lua/entity_map.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -166,9 +163,7 @@ may be empty or contain the entity/entities that currently exist in that tile.<b
  Returns a map of coordinates {{x1, y1}, ... {xn, yn}} of
 the adjacent tiles (no diagonals) which do not contain any humanoids or objects
 does NOT determine if the tile is reachable from (x, y) may even be in a
-different room
-@param x (integer) the x coordinate to obtain free tiles from
-@param y (integer) the y coordinate to obtain free tiles from<br/><br/>
+different room<br/><br/>
  <strong>Parameters:</strong>
  <table class="params">
  <tr>
@@ -178,17 +173,17 @@ different room
  </tr>
  <tr>
  <td class="n">x</td>
- <td class="t">?</td>
- <td class="d">?</td>
+ <td class="t">integer</td>
+ <td class="d">the x coordinate to obtain free tiles from</td>
  </tr>
  <tr>
  <td class="n">y</td>
- <td class="t">?</td>
- <td class="d">?</td>
+ <td class="t">integer</td>
+ <td class="d">the y coordinate to obtain free tiles from</td>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/entity_map.lua#L220">line 220 of Lua/entity_map.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/entity_map.lua#L221">line 221 of Lua/entity_map.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -228,7 +223,7 @@ adjacent to a given (x, y) coordinate - no diagonals<br/><br/>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/entity_map.lua#L165">line 165 of Lua/entity_map.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/entity_map.lua#L166">line 166 of Lua/entity_map.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -267,7 +262,7 @@ adjacent to a given (x, y) coordinate - no diagonals<br/><br/>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/entity_map.lua#L102">line 102 of Lua/entity_map.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/entity_map.lua#L103">line 103 of Lua/entity_map.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -313,16 +308,14 @@ which they is no longer visually located.<br/><br/>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/entity_map.lua#L126">line 126 of Lua/entity_map.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/entity_map.lua#L127">line 127 of Lua/entity_map.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_entity_map_1get_humanoids_in_square_and_in_adjacent_squares">function EntityMap:getHumanoidsInSquareAndInAdjacentSquares(<span class="p">x</span>, <span class="p">y</span>)</a></h5>
  <p>
  Returns all humanoids in the squares directly adjacent
-to the given (x, y) coordinate - diagonals are not considered
-@param x (integer) the x coordinate to obtain adjacent patients from
-@param y (integer) the y coordinate to obtain adjacent patients from<br/><br/>
+to the given (x, y) coordinate - diagonals are not considered<br/><br/>
  <strong>Parameters:</strong>
  <table class="params">
  <tr>
@@ -332,17 +325,17 @@ to the given (x, y) coordinate - diagonals are not considered
  </tr>
  <tr>
  <td class="n">x</td>
- <td class="t">?</td>
- <td class="d">?</td>
+ <td class="t">integer</td>
+ <td class="d">the x coordinate to obtain adjacent patients from</td>
  </tr>
  <tr>
  <td class="n">y</td>
- <td class="t">?</td>
- <td class="d">?</td>
+ <td class="t">integer</td>
+ <td class="d">the y coordinate to obtain adjacent patients from</td>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/entity_map.lua#L189">line 189 of Lua/entity_map.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/entity_map.lua#L190">line 190 of Lua/entity_map.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -381,16 +374,14 @@ to the given (x, y) coordinate - diagonals are not considered
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/entity_map.lua#L154">line 154 of Lua/entity_map.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/entity_map.lua#L155">line 155 of Lua/entity_map.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_entity_map_1get_patients_in_adjacent_squares">function EntityMap:getPatientsInAdjacentSquares(<span class="p">x</span>, <span class="p">y</span>)</a></h5>
  <p>
  Returns all the entities which are patients in the squares directly adjacent
-to the given (x, y) coordinate - diagonals are not considered
-@param x (integer) the x coordinate to obtain adjacent patients from
-@param y (integer) the y coordinate to obtain adjacent patients from<br/><br/>
+to the given (x, y) coordinate - diagonals are not considered<br/><br/>
  <strong>Parameters:</strong>
  <table class="params">
  <tr>
@@ -400,17 +391,17 @@ to the given (x, y) coordinate - diagonals are not considered
  </tr>
  <tr>
  <td class="n">x</td>
- <td class="t">?</td>
- <td class="d">?</td>
+ <td class="t">integer</td>
+ <td class="d">the x coordinate to obtain adjacent patients from</td>
  </tr>
  <tr>
  <td class="n">y</td>
- <td class="t">?</td>
- <td class="d">?</td>
+ <td class="t">integer</td>
+ <td class="d">the y coordinate to obtain adjacent patients from</td>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/entity_map.lua#L204">line 204 of Lua/entity_map.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/entity_map.lua#L205">line 205 of Lua/entity_map.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -449,7 +440,7 @@ to the given (x, y) coordinate - diagonals are not considered
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/entity_map.lua#L144">line 144 of Lua/entity_map.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/entity_map.lua#L145">line 145 of Lua/entity_map.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -457,10 +448,7 @@ to the given (x, y) coordinate - diagonals are not considered
  <p>
  Removes an entity from the entity map given specified location
 Assumes the entity already has been added in the (x, y) position or will cause
-the assertion that the entity is contained in the map to fail.
-@param x (integer) the x coordinate of the entity
-@param y (integer) the y coordinate of the entity
-@param entity (Entity) the entity to be removed from the map in the (x, y) position<br/><br/>
+the assertion that the entity is contained in the map to fail.<br/><br/>
  <strong>Parameters:</strong>
  <table class="params">
  <tr>
@@ -470,22 +458,22 @@ the assertion that the entity is contained in the map to fail.
  </tr>
  <tr>
  <td class="n">x</td>
- <td class="t">?</td>
- <td class="d">?</td>
+ <td class="t">integer</td>
+ <td class="d">the x coordinate of the entity</td>
  </tr>
  <tr>
  <td class="n">y</td>
- <td class="t">?</td>
- <td class="d">?</td>
+ <td class="t">integer</td>
+ <td class="d">the y coordinate of the entity</td>
  </tr>
  <tr>
  <td class="n">entity</td>
- <td class="t">?</td>
- <td class="d">?</td>
+ <td class="t">Entity</td>
+ <td class="d">the entity to be removed from the map in the (x, y) position</td>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/entity_map.lua#L81">line 81 of Lua/entity_map.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/entity_map.lua#L82">line 82 of Lua/entity_map.lua</a>.
  </p>
  </div>
 </div>
