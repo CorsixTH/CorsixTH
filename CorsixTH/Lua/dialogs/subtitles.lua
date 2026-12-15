@@ -72,6 +72,7 @@ end
 
 --- Pushes an announcer audio file's associated subtitle text to the queue for display
 ---@param name (string) Filename of the announcer sound to display
+---@return (integer?) Display time of the subtitle in ticks, or nil if it is not displayed
 function Subtitles:queueSubtitle(name)
   if _S.subtitles ~= nil then
     local subtitleString = _S.subtitles[string.gsub(string.lower(name), ".wav", "")]
@@ -79,6 +80,10 @@ function Subtitles:queueSubtitle(name)
       --Second field of subtitle object is the subtitle's display lifetime, measured in ticks
       local duration = 280 -- ~5 seconds in ticks
       self.queue:push({subtitleString, duration})
+      -- Subtitles are only drawn when enabled in the settings
+      if TheApp.config.enable_announcer_subtitles then
+        return duration
+      end
     end
   end
 end
