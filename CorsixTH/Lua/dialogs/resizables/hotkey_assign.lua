@@ -385,7 +385,11 @@ function UIHotkeyAssign:UIHotkeyAssign(ui, mode)
             "ingame_scroll_down",
             "ingame_scroll_left",
             "ingame_scroll_right",
-            "ingame_scroll_shift"
+            "ingame_scroll_shift",
+            "ingame_scroll_page_up",
+            "ingame_scroll_page_down",
+            "ingame_scroll_home",
+            "ingame_scroll_end"
           }}}},
     {
       id = "zoom",

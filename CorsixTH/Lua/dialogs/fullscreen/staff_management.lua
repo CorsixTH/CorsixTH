@@ -153,6 +153,10 @@ function UIStaffManagement:registerKeyHandlers()
   self:addKeyHandler("ingame_scroll_right", self.nextCategory)
   self:addKeyHandler("ingame_scroll_up", self.previousStaff)
   self:addKeyHandler("ingame_scroll_down", self.nextStaff)
+  self:addKeyHandler("ingame_scroll_page_up", self.pageUp)
+  self:addKeyHandler("ingame_scroll_page_down", self.pageDown)
+  self:addKeyHandler("ingame_scroll_home", self.firstStaff)
+  self:addKeyHandler("ingame_scroll_end", self.lastStaff)
 end
 
 function UIStaffManagement:updateTooltips()
@@ -612,6 +616,28 @@ function UIStaffManagement:nextStaff()
   else
     self:selectIndex(self.selected_staff + 1)
   end
+end
+
+function UIStaffManagement:pageUp()
+  -- If nothing currently selected, select the bottom row of the previous page,
+  -- otherwise keep the row and move a page up.
+  local index = self.selected_staff and self.selected_staff - 10 or self.page * 10 - 10
+  self:selectIndex(math.max(index, 1))
+end
+
+function UIStaffManagement:pageDown()
+  -- If nothing currently selected, select the top row of the next page,
+  -- otherwise keep the row and move a page down.
+  local index = self.selected_staff and self.selected_staff + 10 or self.page * 10 + 1
+  self:selectIndex(math.min(index, #self.staff_members[self.category]))
+end
+
+function UIStaffManagement:firstStaff()
+  self:selectIndex(1)
+end
+
+function UIStaffManagement:lastStaff()
+  self:selectIndex(#self.staff_members[self.category])
 end
 
 function UIStaffManagement:scrollUp()

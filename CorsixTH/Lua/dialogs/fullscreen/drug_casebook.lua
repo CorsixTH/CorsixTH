@@ -109,6 +109,10 @@ function UICasebook:registerKeyHandlers()
   self:addKeyHandler("ingame_scroll_down", self.scrollDown)
   self:addKeyHandler("ingame_scroll_left", self.decreasePay)
   self:addKeyHandler("ingame_scroll_right", self.increasePay)
+  self:addKeyHandler("ingame_scroll_page_up", self.scrollPageUp)
+  self:addKeyHandler("ingame_scroll_page_down", self.scrollPageDown)
+  self:addKeyHandler("ingame_scroll_home", self.scrollHome)
+  self:addKeyHandler("ingame_scroll_end", self.scrollEnd)
 end
 
 function UICasebook:close()
@@ -279,15 +283,11 @@ function UICasebook:draw(canvas, x, y)
   end
 end
 
-function UICasebook:scrollUp()
-  if self.selected_index > 1 then
-    if self.ui.app.key_modifiers.ctrl then
-      self.selected_index = 1
-    else
-      self.selected_index = self.selected_index - 1
-    end
-
-    self.selected_disease = self.names_sorted[self.selected_index]
+function UICasebook:selectIndex(idx)
+  idx = math.max(1, math.min(idx, #self.names_sorted))
+  if idx ~= self.selected_index then
+    self.selected_index = idx
+    self.selected_disease = self.names_sorted[idx]
     self.ui:playSound("pagetur2.wav")
   else
     self.ui:playSound("Wrong2.wav")
@@ -295,20 +295,36 @@ function UICasebook:scrollUp()
   self:updateIcons()
 end
 
-function UICasebook:scrollDown()
-  if self.selected_index < #self.names_sorted then
-    if self.ui.app.key_modifiers.ctrl then
-      self.selected_index = #self.names_sorted
-    else
-      self.selected_index = self.selected_index + 1
-    end
-
-    self.selected_disease = self.names_sorted[self.selected_index]
-    self.ui:playSound("pagetur2.wav")
+function UICasebook:scrollUp()
+  if self.ui.app.key_modifiers.ctrl then
+    self:selectIndex(1)
   else
-    self.ui:playSound("Wrong2.wav")
+    self:selectIndex(self.selected_index - 1)
   end
-  self:updateIcons()
+end
+
+function UICasebook:scrollDown()
+  if self.ui.app.key_modifiers.ctrl then
+    self:selectIndex(#self.names_sorted)
+  else
+    self:selectIndex(self.selected_index + 1)
+  end
+end
+
+function UICasebook:scrollPageUp()
+  self:selectIndex(self.selected_index - 7)
+end
+
+function UICasebook:scrollPageDown()
+  self:selectIndex(self.selected_index + 7)
+end
+
+function UICasebook:scrollHome()
+  self:selectIndex(1)
+end
+
+function UICasebook:scrollEnd()
+  self:selectIndex(#self.names_sorted)
 end
 
 function UICasebook:increasePay()
