@@ -238,6 +238,57 @@ function UIFileBrowser:UIFileBrowser(ui, mode, title, vertical_size, root, show_
         if self:checkChoice(sel_node) then self:choiceMade(sel_node.path) end
       end
     end)):setTooltip(_S.tooltip.menu_list_window.ok)
+
+  self:registerKeyHandlers()
+end
+
+--! Add the key handlers for navigating the tree with the arrow keys.
+function UIFileBrowser:registerKeyHandlers()
+  self:addKeyHandler("ingame_scroll_up", self.selectPrevNode)
+  self:addKeyHandler("ingame_scroll_down", self.selectNextNode)
+  self:addKeyHandler("ingame_scroll_left", self.collapseSelectedNode)
+  self:addKeyHandler("ingame_scroll_right", self.expandSelectedNode)
+  self:addKeyHandler("ingame_scroll_page_up", self.selectPrevPageNode)
+  self:addKeyHandler("ingame_scroll_page_down", self.selectNextPageNode)
+  self:addKeyHandler("ingame_scroll_home", self.selectFirstNode)
+  self:addKeyHandler("ingame_scroll_end", self.selectLastNode)
+  self:addKeyHandler("global_confirm", self.confirmSelection)
+end
+
+function UIFileBrowser:selectPrevNode()
+  return self.control:selectPrevNode()
+end
+
+function UIFileBrowser:selectNextNode()
+  return self.control:selectNextNode()
+end
+
+function UIFileBrowser:collapseSelectedNode()
+  return self.control:collapseSelectedNode()
+end
+
+function UIFileBrowser:expandSelectedNode()
+  return self.control:expandSelectedNode()
+end
+
+function UIFileBrowser:selectPrevPageNode()
+  return self.control:selectPrevPageNode()
+end
+
+function UIFileBrowser:selectNextPageNode()
+  return self.control:selectNextPageNode()
+end
+
+function UIFileBrowser:selectFirstNode()
+  return self.control:selectFirstNode()
+end
+
+function UIFileBrowser:selectLastNode()
+  return self.control:selectLastNode()
+end
+
+function UIFileBrowser:confirmSelection()
+  return self.control:confirmSelection()
 end
 
 --! Function stub for dialogs to override. This function is called each time a file is chosen.

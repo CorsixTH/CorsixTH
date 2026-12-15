@@ -199,6 +199,7 @@ function UIDirectoryBrowser:UIDirectoryBrowser(ui, mode, instruction, treenode_c
 
   local control = TreeControl(root, 5, 55, 490, 340, self.col_bg, self.col_scrollbar, 0, false, path)
     :setSelectCallback(select_function)
+  self.control = control
 
   local ok_function = function()
     if control.selected_node then
@@ -209,6 +210,56 @@ function UIDirectoryBrowser:UIDirectoryBrowser(ui, mode, instruction, treenode_c
     :setLabel(_S.install.ok, self.font):makeButton(0, 0, 100, 18, nil, ok_function)
 
   self:addWindow(control)
+  self:registerKeyHandlers()
+end
+
+--! Add the key handlers for navigating the tree with the arrow keys.
+function UIDirectoryBrowser:registerKeyHandlers()
+  self:addKeyHandler("ingame_scroll_up", self.selectPrevNode)
+  self:addKeyHandler("ingame_scroll_down", self.selectNextNode)
+  self:addKeyHandler("ingame_scroll_left", self.collapseSelectedNode)
+  self:addKeyHandler("ingame_scroll_right", self.expandSelectedNode)
+  self:addKeyHandler("ingame_scroll_page_up", self.selectPrevPageNode)
+  self:addKeyHandler("ingame_scroll_page_down", self.selectNextPageNode)
+  self:addKeyHandler("ingame_scroll_home", self.selectFirstNode)
+  self:addKeyHandler("ingame_scroll_end", self.selectLastNode)
+  self:addKeyHandler("global_confirm", self.confirmSelection)
+end
+
+function UIDirectoryBrowser:selectPrevNode()
+  return self.control:selectPrevNode()
+end
+
+function UIDirectoryBrowser:selectNextNode()
+  return self.control:selectNextNode()
+end
+
+function UIDirectoryBrowser:collapseSelectedNode()
+  return self.control:collapseSelectedNode()
+end
+
+function UIDirectoryBrowser:expandSelectedNode()
+  return self.control:expandSelectedNode()
+end
+
+function UIDirectoryBrowser:selectPrevPageNode()
+  return self.control:selectPrevPageNode()
+end
+
+function UIDirectoryBrowser:selectNextPageNode()
+  return self.control:selectNextPageNode()
+end
+
+function UIDirectoryBrowser:selectFirstNode()
+  return self.control:selectFirstNode()
+end
+
+function UIDirectoryBrowser:selectLastNode()
+  return self.control:selectLastNode()
+end
+
+function UIDirectoryBrowser:confirmSelection()
+  return self.control:confirmSelection()
 end
 
 function UIDirectoryBrowser:exit()
