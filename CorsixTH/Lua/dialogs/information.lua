@@ -44,7 +44,8 @@ function UIInformation:UIInformation(ui, text, use_built_in_font)
   self.panel_sprites = app.gfx:loadSpriteTable("Data", "PulldV", true)
   self.active_hover = false
   if not use_built_in_font then
-    self.black_font = app.gfx:loadFontAndSpriteTable("QData", "Font00V", nil, nil, { apply_ui_scale = true })
+    local palette = app.gfx:getPalette("Pref01V.pal")
+    self.black_font = app.gfx:loadFontAndSpriteTable("QData", "Font00V", nil, palette, { apply_ui_scale = true })
   else
     self.black_font = app.gfx:loadBuiltinFont()
     self.black_background = true
