@@ -2769,3 +2769,7 @@ end
 --! Give advice that a patient is waiting for the player to build a GP's office
 function Hospital:adviseNoGPOffice()
 end
+
+--! Give advice on an incoming helicopter
+function Hospital:adviseHelicopter()
+end

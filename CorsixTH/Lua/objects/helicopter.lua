@@ -72,7 +72,7 @@ function Helicopter:tick()
   elseif phase == 60 then
     self:setSpeed(0, 0)
     self.spawned_patients = 0
-    ui.adviser:say(_A.information.emergency)
+    self.hospital:adviseHelicopter()
   elseif phase == 85 then
     if self.spawned_patients < self.hospital.emergency.victims then
       self:spawnPatient()
