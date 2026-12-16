@@ -1697,7 +1697,8 @@ function Window:onCursorWorldPositionChange(xw, yw)
   local repaint = false
   if self.windows then
     for _, window in ipairs(self.windows) do
-      if window:onCursorWorldPositionChange(xw - window.x, yw - window.y) then
+      local ws = window.apply_ui_scale and TheApp.gfx:getUIScale() or 1
+      if window:onCursorWorldPositionChange(xw - window.x * ws, yw - window.y * ws) then
         repaint = true
       end
     end
@@ -2025,7 +2026,7 @@ function Window:onMouseMove(x, y, dx, dy)
       self.active_button.active = false
       btn.panel_for_sprite.lowered = btn.panel_lowered_normal
       for _, button in ipairs(self.buttons) do
-        bs = btn.panel_for_sprite.apply_ui_scale and TheApp.gfx:getUIScale() or 1
+        bs = button.panel_for_sprite.apply_ui_scale and TheApp.gfx:getUIScale() or 1
         if button.enabled and button.x * bs <= x and x < button.r * bs and button.y * bs <= y and y < button.b * bs then
           button.panel_for_sprite.sprite_index = button.sprite_index_active
           button.active = true

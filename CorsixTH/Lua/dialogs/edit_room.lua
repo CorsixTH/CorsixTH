@@ -1539,7 +1539,8 @@ function UIEditRoom:onCursorWorldPositionChange(x, y)
     ui:setCursor(ui.default_cursor)
     return
   end
-  local wx, wy = ui:ScreenToWorld(self.x + x, self.y + y)
+  local xw, yw = self:getRealXY()
+  local wx, wy = ui:ScreenToWorld(xw + x, yw + y)
   wx = math.floor(wx)
   wy = math.floor(wy)
 

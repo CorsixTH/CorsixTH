@@ -122,8 +122,9 @@ function UIHireStaff:updateTooltips()
 end
 
 function UIHireStaff:onMouseUp(button, x, y)
-  self.mouse_up_x = self.x + x
-  self.mouse_up_y = self.y + y
+  local xw, yw = self:getRealXY()
+  self.mouse_up_x = xw + x
+  self.mouse_up_y = yw + y
   return Window.onMouseUp(self, button, x, y)
 end
 

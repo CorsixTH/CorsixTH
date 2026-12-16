@@ -126,7 +126,7 @@ function UIInformation:draw(canvas, xw, yw)
   canvas:drawRect(background, dxw + 4 * s, dyw + 4 * s, self.width * s - 8 * s, self.height * s - 8 * s)
   local last_yw = dyw + self.spacing.t * s
   for _, text in ipairs(self.text) do
-    last_yw = self.black_font:drawWrapped(canvas, text, dxw + self.spacing.l, last_yw, self.text_width * s)
+    last_yw = self.black_font:drawWrapped(canvas, text, dxw + self.spacing.l * s, last_yw, self.text_width * s)
   end
 
   Window.draw(self, canvas, xw, yw)

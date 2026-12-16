@@ -1233,8 +1233,9 @@ function UI:getCursorPosition(window)
   -- Otherwise, returns the cursor position in the space of the given window
   local xw, yw = self.cursor_x, self.cursor_y
   while window ~= nil and window ~= self do
-    xw = xw - window.x
-    yw = yw - window.y
+    local ws = window.apply_ui_scale and TheApp.gfx:getUIScale() or 1
+    xw = xw - window.x * ws
+    yw = yw - window.y * ws
     window = window.parent
   end
   return xw, yw
