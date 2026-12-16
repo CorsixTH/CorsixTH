@@ -133,10 +133,10 @@ function UIFullscreen:hitTest(x, y)
     return true
   end
 
-  return sprites.hitTest(sprites, 10, x + 9 * s,   y + 9 * s) or
-         sprites.hitTest(sprites, 12, x - 600 * s, y + 9 * s) or
-         sprites.hitTest(sprites, 15, x + 9 * s,   y - 440 * s) or
-         sprites.hitTest(sprites, 17, x - 600 * s, y - 440 * s)
+  return sprites.hitTest(sprites, 10, x / s + 9,   y / s + 9) or
+         sprites.hitTest(sprites, 12, x / s - 600, y / s + 9) or
+         sprites.hitTest(sprites, 15, x / s + 9,   y / s - 440) or
+         sprites.hitTest(sprites, 17, x / s - 600, y / s - 440)
 end
 
 function UIFullscreen:afterLoad(old, new)

@@ -209,7 +209,7 @@ function UIResizable:hitTestCorners(x, y)
       local zone = yzone .. xzone
       local dv = (yzone == "u" and self.border_pos.upper or self.border_pos.corner_lower)
       local du = (xzone == "l" and self.border_pos.left  or self.border_pos.corner_right)
-      return self.border_sprites:hitTest(sprite_ids[zone], x - du, y - dv) and zone
+      return self.border_sprites:hitTest(sprite_ids[zone], x / s - du, y / s - dv) and zone
     end
   end
   return false
@@ -221,26 +221,27 @@ end
 !param mode Either one of "ul", "ur", "ll" or "lr" to denote in which direction to resize. (upper/lower + left/right)
 ]]
 function UIResizable:beginResize(x, y, mode)
+  local s = TheApp.gfx:getUIScale()
   local orig_u = self.x
   local orig_v = self.y
-  local ref_xw = self.x + x
-  local ref_yw = self.y + y
+  local ref_xw = self.x * s + x
+  local ref_yw = self.y * s + y
   local orig_width = self.width
   local orig_height = self.height
 
   self.dragging = true
   self.ui.drag_mouse_move = --[[persistable:window_resize_mouse_move]] function (xw, yw)
-    -- xw and yw are cursor screen co-ords. Convert to relative change.
-    xw = xw - ref_xw
-    yw = yw - ref_yw
+    -- xw and yw are scaled cursor game window co-ords. Convert to relative change in logical units.
+    local du = (xw - ref_xw) / s
+    local dv = (yw - ref_yw) / s
 
     local invert_x = mode == "ul" or mode == "ll"
     local invert_y = mode == "ul" or mode == "ur"
 
-    xw = invert_x and -xw or xw
-    yw = invert_y and -yw or yw
+    du = invert_x and -du or du
+    dv = invert_y and -dv or dv
 
-    self:setSize(orig_width + xw, orig_height + yw)
+    self:setSize(orig_width + du, orig_height + dv)
     local new_u, new_v
 
     if invert_x then

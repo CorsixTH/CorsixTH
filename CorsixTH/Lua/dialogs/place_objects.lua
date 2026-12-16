@@ -1062,7 +1062,8 @@ end
 function UIPlaceObjects:calculateBestPlacementPosition(x, y)
   local object = self.objects[self.active_index].object
   local room = self.room
-  local wx, wy = self.ui:ScreenToWorld(self.x + x, self.y + y)
+  local xw, yw = self:getRealXY()
+  local wx, wy = self.ui:ScreenToWorld(xw + x, yw + y)
   local bestd = nil
   local bestx, besty = wx, wy
   local besto = self.object_orientation
