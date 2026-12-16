@@ -11,8 +11,9 @@ label to the title -->
 ### Translations
 <!-- If this is a pure translation pull request (updating language), tick the
 single box below and ignore the rest of the template. -->
-- [ ] This PR contains translation updates only; and I am present on, or have added myself to the LICENSE.txt file.
+- [ ] This PR contains translation updates only; and I am present on, or have added myself to the [LICENSE.txt](https://github.com/CorsixTH/CorsixTH/blob/master/LICENSE.txt) file.
 <hr></hr>
+
 <!-- If there is an open issue being fixed, put its number below after the #.
 Copy and paste the line below for each issue if there are multiple related
 issues -->
