@@ -82,13 +82,13 @@ function UIFullscreen:onChangeResolution()
   end
 end
 
-function UIFullscreen:draw(canvas, x, y)
+function UIFullscreen:draw(canvas, xw, yw)
   local sprites = self.border_sprites
   if sprites then
     local s = TheApp.gfx:getUIScale()
     local draw = sprites.draw
-    local scr_x = self.x * s + x
-    local scr_y = self.y * s + y
+    local scr_x = self.x * s + xw
+    local scr_y = self.y * s + yw
     canvas:nonOverlapping(true)
     draw(sprites, canvas, 10, scr_x - 9 * s, scr_y - 9 * s, { scaleFactor = s })
     draw(sprites, canvas, 12, scr_x + 600 * s, scr_y - 9 * s, { scaleFactor = s })
@@ -104,7 +104,7 @@ function UIFullscreen:draw(canvas, x, y)
     end
     canvas:nonOverlapping(false)
   end
-  return Window.draw(self, canvas, x, y)
+  return Window.draw(self, canvas, xw, yw)
 end
 
 function UIFullscreen:onMouseDown(button, x, y)
