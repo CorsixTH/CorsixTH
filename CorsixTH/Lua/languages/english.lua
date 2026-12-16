@@ -584,6 +584,7 @@ tooltip.graphics_window = {
   window_size_does_not_fit = "The window size does not fit the current display",
   ui_scale = "Scale the user interface.",
   select_ui_scale = "Select a new user interface scale",
+  select_ui_scale_capped = "Select a new user interface scale. Capped to %d%% with the current window size.",
   cursor_scale = "Scale the cursor.",
   select_cursor_scale = "Select a new cursor scale",
   override_resolution = "Specify a resolution to use instead of the native window resolution. When off the native monitor resolution is used instead. The resolutions that would look best on your current display at fullscreen are marked with a *.",

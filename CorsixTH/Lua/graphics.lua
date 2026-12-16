@@ -1155,12 +1155,16 @@ function Graphics:loadPalette(_, name)
   return self:getPalette(name)
 end
 
+function Graphics:getMaxUIScale()
+  local scr_w, scr_h = self.target:getRenderSize()
+  return math.floor(math.min(scr_w / App.MIN_WINDOW_WIDTH, scr_h / App.MIN_WINDOW_HEIGHT))
+end
+
 function Graphics:getUIScale()
   if self.actual_ui_scale ~= nil then
     return self.actual_ui_scale
   end
-  local scr_w, scr_h = self.target:getRenderSize()
-  local max_scale = math.floor(math.min(scr_w / App.MIN_WINDOW_WIDTH, scr_h / App.MIN_WINDOW_HEIGHT));
+  local max_scale = self:getMaxUIScale()
   local cs = TheApp.config.ui_scale * self.display_scale
   if cs == 0 or cs > max_scale then
     self.actual_ui_scale = max_scale
