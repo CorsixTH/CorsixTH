@@ -268,12 +268,12 @@ function UIBottomPanel:quit()
   self.ui:quit()
 end
 
-function UIBottomPanel:draw(canvas, x, y)
-  Window.draw(self, canvas, x, y)
+function UIBottomPanel:draw(canvas, xw, yw)
+  Window.draw(self, canvas, xw, yw)
 
   -- Draw balance with temporary offset in unicode languages
   local s = TheApp.gfx:getUIScale()
-  x, y = x + self.x * s, y + self.y * s
+  xw, yw = xw + self.x * s, yw + self.y * s
   local offset_x, offset_y = 0, 0
   if self.ui.app.gfx:drawNumbersFromUnicode() then
     offset_x = 4
@@ -282,32 +282,32 @@ function UIBottomPanel:draw(canvas, x, y)
   local balance = math.floor(self.ui.hospital.balance)
   local i = 7 - tostring(balance):len() -- Indent balances under 100k
   for digit in ("%7i"):format(balance):gmatch("[-0-9]") do
-    self.money_font:draw(canvas, digit, x + offset_x * s + 44 * s + i * 13 * s, y + offset_y * s + 9 * s)
+    self.money_font:draw(canvas, digit, xw + offset_x * s + 44 * s + i * 13 * s, yw + offset_y * s + 9 * s)
     i = i + 1
   end
   local game_date = self.world:date()
   local month, day = game_date:monthOfYear(), game_date:dayOfMonth()
-  self.date_font:draw(canvas, _S.date_format.daymonth:format(day, month), x + 140 * s, y + 20 * s, 60 * s, 0)
+  self.date_font:draw(canvas, _S.date_format.daymonth:format(day, month), xw + 140 * s, yw + 20 * s, 60 * s, 0)
 
   -- Draw possible information in the dynamic info bar
   if not self.additional_panels[1].visible then
-    self:drawDynamicInfo(canvas, x + 364 * s, y)
+    self:drawDynamicInfo(canvas, xw + 364 * s, yw)
   end
 
   -- Draw the fax door if it is not fully open
   if self.message_door.closed_amount ~= MESSAGE_DOOR_FULLY_OPEN then
-    self.panel_sprites:draw(canvas, 40, x + 177 * s, y + 1, { scaleFactor = s })
+    self.panel_sprites:draw(canvas, 40, xw + 177 * s, yw + 1, { scaleFactor = s })
 
     for dx = 0, self.message_door.closed_amount do
-      self.panel_sprites:draw(canvas, 41, x + 179 * s + dx * s, y + 1 * s, { scaleFactor = s })
+      self.panel_sprites:draw(canvas, 41, xw + 179 * s + dx * s, yw + 1 * s, { scaleFactor = s })
     end
 
     if self.message_door.closed_amount == MESSAGE_DOOR_FULLY_SHUT then
-      self.panel_sprites:draw(canvas, 42, x + 201 * s, y + 1 * s, { scaleFactor = s })
+      self.panel_sprites:draw(canvas, 42, xw + 201 * s, yw + 1 * s, { scaleFactor = s })
     end
   end
 
-  self:drawReputationMeter(canvas, x + 55 * s, y + 35 * s)
+  self:drawReputationMeter(canvas, xw + 55 * s, yw + 35 * s)
 end
 
 function UIBottomPanel:setPosition(x, y)

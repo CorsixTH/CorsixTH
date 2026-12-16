@@ -453,9 +453,9 @@ function GameUI:makeDebugRat()
       self.screen_offset_y + scr_h / zoom)
 end
 
-function GameUI:ScreenToWorld(x, y)
+function GameUI:ScreenToWorld(xw, yw)
   local zoom = self:getEffectiveZoom()
-  return self.app.map:ScreenToWorld(self.screen_offset_x + x / zoom, self.screen_offset_y + y / zoom)
+  return self.app.map:ScreenToWorld(self.screen_offset_x + xw / zoom, self.screen_offset_y + yw / zoom)
 end
 
 function GameUI:WorldToScreen(x, y)
@@ -607,17 +607,17 @@ function GameUI:onCursorWorldPositionChange()
   return Window.onCursorWorldPositionChange(self, self.cursor_x, self.cursor_y)
 end
 
-function GameUI:overWindow(x, y)
-  if self:hitTest(x, y) then
+function GameUI:overWindow(xw, yw)
+  if self:hitTest(xw, yw) then
     -- Over open window
     return true
   end
-  if self.menu_bar:hitTestBar(x, y) then
+  if self.menu_bar:hitTestBar(xw, yw) then
     -- Over top menu bar
     return true
   end
   for i = #self.menu_bar.open_menus, 1, -1 do
-    if self.menu_bar.open_menus[i]:hitTest(x, y, 0) then
+    if self.menu_bar.open_menus[i]:hitTest(xw, yw, 0) then
       -- Over open top menu
       return true
     end
@@ -638,24 +638,24 @@ function GameUI:onWindowActive(gain)
   UI.onWindowActive(self, gain)
 end
 
----@param x number X coordinate
----@param y number Y coordinate
+---@param xw number scaled X coordinate in the game window
+---@param yw number scaled Y coordinate in the game window
 ---@param dx number X coordinate relative to last position
 ---@param dy number Y coordinate relative to last position
 ---@return boolean? do_frame If true request a draw call
-function GameUI:onMouseMove(x, y, dx, dy)
+function GameUI:onMouseMove(xw, yw, dx, dy)
   if self.mouse_released then
     return false
   end
 
-  local repaint = UpdateCursorPosition(self.app.video, x, y)
+  local repaint = UpdateCursorPosition(self.app.video, xw, yw)
   if self.app.moviePlayer.playing then
-    self.app.moviePlayer:onMouseMove(x, y)
+    self.app.moviePlayer:onMouseMove(xw, yw)
     return false
   end
 
-  self.cursor_x = x
-  self.cursor_y = y
+  self.cursor_x = xw
+  self.cursor_y = yw
   if self:onCursorWorldPositionChange() or self.simulated_cursor then
     repaint = true
   end
@@ -679,7 +679,7 @@ function GameUI:onMouseMove(x, y, dx, dy)
   end
 
   if self.drag_mouse_move then
-    self.drag_mouse_move(x, y)
+    self.drag_mouse_move(xw, yw)
     return true
   end
 
@@ -694,20 +694,20 @@ function GameUI:onMouseMove(x, y, dx, dy)
   end
   local scr_w, scr_h = TheApp.video:getRenderSize()
   if not self.app.config.prevent_edge_scrolling and
-      (x < scroll_region_size or y < scroll_region_size or
-       x >= scr_w - scroll_region_size or
-       y >= scr_h - scroll_region_size) then
+      (xw < scroll_region_size or yw < scroll_region_size or
+       xw >= scr_w - scroll_region_size or
+       yw >= scr_h - scroll_region_size) then
     local scroll_dx = 0
     local scroll_dy = 0
     local scroll_power = 7
-    if x < scroll_region_size then
+    if xw < scroll_region_size then
       scroll_dx = -scroll_power
-    elseif x >= scr_w - scroll_region_size then
+    elseif xw >= scr_w - scroll_region_size then
       scroll_dx = scroll_power
     end
-    if y < scroll_region_size then
+    if yw < scroll_region_size then
       scroll_dy = -scroll_power
-    elseif y >= scr_h - scroll_region_size then
+    elseif yw >= scr_h - scroll_region_size then
       scroll_dy = scroll_power
     end
 
@@ -721,14 +721,14 @@ function GameUI:onMouseMove(x, y, dx, dy)
     self.tick_scroll_amount_mouse = false
   end
 
-  if Window.onMouseMove(self, x, y, dx, dy) then
+  if Window.onMouseMove(self, xw, yw, dx, dy) then
     repaint = true
   end
 
   self:updateTooltip()
 
   local map = self.app.map
-  local wx, wy = self:ScreenToWorld(x, y)
+  local wx, wy = self:ScreenToWorld(xw, yw)
   wx = math.floor(wx)
   wy = math.floor(wy)
   if highlight_x then
@@ -748,12 +748,12 @@ function GameUI:onMouseMove(x, y, dx, dy)
 end
 
 ---@param code integer Mouse button index
----@param x number X coordinate
----@param y number Y coordinate
+---@param xw number scaled X coordinate in the game window
+---@param yw number scaled Y coordinate in the game window
 ---@return boolean? do_frame If true request a draw call
-function GameUI:onMouseUp(code, x, y)
+function GameUI:onMouseUp(code, xw, yw)
   if self.app.moviePlayer.playing or self.movie_click then
-    return UI.onMouseUp(self, code, x, y)
+    return UI.onMouseUp(self, code, xw, yw)
   end
 
   -- Controlling debug patients movement with a cursor
@@ -775,7 +775,7 @@ function GameUI:onMouseUp(code, x, y)
       end
     else -- No room chosen yet, but about to edit one.
       if button == "left" then -- Take the clicked one.
-        local room = self.app.world:getRoom(self:ScreenToWorld(x, y))
+        local room = self.app.world:getRoom(self:ScreenToWorld(xw, yw))
         if room then
           if not room.crashed then
             self:setCursor(self.waiting_cursor)
@@ -827,7 +827,7 @@ function GameUI:onMouseUp(code, x, y)
     self:playSound("shotgun.wav")
   end
 
-  return UI.onMouseUp(self, code, x, y)
+  return UI.onMouseUp(self, code, xw, yw)
 end
 
 ---@return boolean? do_frame If true request a draw call

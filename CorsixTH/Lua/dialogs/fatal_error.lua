@@ -194,19 +194,19 @@ function UIFatalError:hitTest(x, y)
   return true
 end
 
-function UIFatalError:draw(canvas, x, y)
+function UIFatalError:draw(canvas, xw, yw)
   local s = TheApp.gfx:getUIScale()
-  local dx, dy = x + self.x * s, y + self.y * s
+  local dxw, dyw = xw + self.x * s, yw + self.y * s
 
-  Window.draw(self, canvas, x, y)
+  Window.draw(self, canvas, xw, yw)
 
-  local last_y = dy + self.spacing.t * s
-  last_y = self.white_font:drawWrapped(
-      canvas, self.text[1], dx + self.spacing.l * s, last_y, self.text_width * s
+  local last_yw = dyw + self.spacing.t * s
+  last_yw = self.white_font:drawWrapped(
+      canvas, self.text[1], dxw + self.spacing.l * s, last_yw, self.text_width * s
   )
 
   self.file_path_font:drawWrapped(
-      canvas, self.text[2], dx + self.spacing.l * s, last_y, self.text_width * s
+      canvas, self.text[2], dxw + self.spacing.l * s, last_yw, self.text_width * s
   )
 end
 

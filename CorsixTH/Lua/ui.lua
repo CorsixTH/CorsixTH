@@ -235,14 +235,14 @@ function UI:drawTooltip(canvas)
     return
   end
 
-  local x, y = self.tooltip.x, self.tooltip.y
+  local xw, yw = self.tooltip.x, self.tooltip.y
   if not self.tooltip.x then
     -- default to cursor position for (lower left corner of) tooltip
-    x, y = self:getCursorPosition()
+    xw, yw = self:getCursorPosition()
   end
 
   if self.tooltip_font then
-    self.tooltip_font:drawTooltip(canvas, self.tooltip.text, x, y, 200 * TheApp.gfx:getUIScale())
+    self.tooltip_font:drawTooltip(canvas, self.tooltip.text, xw, yw, 200 * TheApp.gfx:getUIScale())
   end
 end
 
@@ -891,15 +891,15 @@ function UI:onTextInput(text)
 end
 
 ---@param code integer Mouse button index
----@param x number X coordinate
----@param y number Y coordinate
+---@param xw number scaled X coordinate in the game window
+---@param yw number scaled Y coordinate in the game window
 ---@return boolean? do_frame If true request a draw call
-function UI:onMouseDown(code, x, y)
+function UI:onMouseDown(code, xw, yw)
   self:setMouseReleased(false)
   local repaint = false
   local button = self.button_codes[code] or tostring(code)
   if self.app.moviePlayer.playing then
-    self.app.moviePlayer:onMouseDown(button, x, y)
+    self.app.moviePlayer:onMouseDown(button, xw, yw)
     self.movie_click = true
     return true
   end
@@ -910,19 +910,19 @@ function UI:onMouseDown(code, x, y)
   end
   local scr_w, scr_h = self.app.video:getRenderSize()
   self.down_count = self.down_count + 1
-  if x >= 3 and y >= 3 and x < scr_w - 3 and y < scr_h - 3 then
+  if xw >= 3 and yw >= 3 and xw < scr_w - 3 and yw < scr_h - 3 then
     self.buttons_down["mouse_"..button] = true
   end
 
   self:updateTooltip()
-  return Window.onMouseDown(self, button, x, y) or repaint
+  return Window.onMouseDown(self, button, xw, yw) or repaint
 end
 
 ---@param code integer Mouse button index
----@param x number X coordinate
----@param y number Y coordinate
+---@param xw number scaled X coordinate in the game window
+---@param yw number scaled Y coordinate in the game window
 ---@return boolean? do_frame If true request a draw call
-function UI:onMouseUp(code, x, y)
+function UI:onMouseUp(code, xw, yw)
   local repaint = false
   local button = self.button_codes[code] or tostring(code)
   self.down_count = self.down_count - 1
@@ -940,12 +940,12 @@ function UI:onMouseUp(code, x, y)
   if self.movie_click then
     self.movie_click = nil
     if self.app.moviePlayer.playing then
-      self.app.moviePlayer:onMouseUp(button, x, y)
+      self.app.moviePlayer:onMouseUp(button, xw, yw)
     end
     return repaint
   end
 
-  if Window.onMouseUp(self, button, x, y) then
+  if Window.onMouseUp(self, button, xw, yw) then
     repaint = true
   else
     if self:ableToClickEntity(self.cursor_entity) then
@@ -1089,12 +1089,12 @@ function UI:onWindowRestored()
   self.app:saveConfig()
 end
 
----@param x number X coordinate
----@param y number Y coordinate
+---@param xw number scaled X coordinate in the game window
+---@param yw number scaled Y coordinate in the game window
 ---@param dx number X coordinate relative to last position
 ---@param dy number Y coordinate relative to last position
 ---@return boolean? do_frame If true request a draw call
-function UI:onMouseMove(x, y, dx, dy)
+function UI:onMouseMove(xw, yw, dx, dy)
   if self.mouse_released then
     return false
   end
@@ -1102,20 +1102,20 @@ function UI:onMouseMove(x, y, dx, dy)
   -- When using a soft cursor: show the hardware cursor when out of bounds
   if self.cursor and not self.cursor.use then
     local scrw, scrh = self.app.video:getRenderSize()
-    WM.showCursor(x < 0 or y < 0 or x > scrw or y > scrh)
+    WM.showCursor(xw < 0 or yw < 0 or xw > scrw or yw > scrh)
   end
 
-  local repaint = UpdateCursorPosition(self.app.video, x, y)
+  local repaint = UpdateCursorPosition(self.app.video, xw, yw)
 
-  self.cursor_x = x
-  self.cursor_y = y
+  self.cursor_x = xw
+  self.cursor_y = yw
 
   if self.drag_mouse_move then
-    self.drag_mouse_move(x, y)
+    self.drag_mouse_move(xw, yw)
     return true
   end
 
-  if Window.onMouseMove(self, x, y, dx, dy) then
+  if Window.onMouseMove(self, xw, yw, dx, dy) then
     repaint = true
   end
 
@@ -1231,13 +1231,13 @@ end
 function UI:getCursorPosition(window)
   -- Given no argument, returns the cursor position in screen space
   -- Otherwise, returns the cursor position in the space of the given window
-  local x, y = self.cursor_x, self.cursor_y
+  local xw, yw = self.cursor_x, self.cursor_y
   while window ~= nil and window ~= self do
-    x = x - window.x
-    y = y - window.y
+    xw = xw - window.x
+    yw = yw - window.y
     window = window.parent
   end
-  return x, y
+  return xw, yw
 end
 
 function UI:addOrRemoveDebugModeKeyHandlers()
