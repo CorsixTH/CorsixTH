@@ -274,6 +274,10 @@ local function hotkey_input(hotkey, hotkey_buttons_table, app)
     noted_keys = remove_modifiers(noted_keys)
   end
 
+  if #noted_keys == 0 then
+    return
+  end
+
   local hotkey_used, hotkey_used_key = is_hotkey_used(noted_keys, app)
 
   -- If this hotkey was used for a different action, swap with current assignment

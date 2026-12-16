@@ -1029,6 +1029,15 @@ local function apply_config_defaults(res)
   end
 end
 
+local function remove_invalid_hotkeys(res)
+  for key, value in pairs(res) do
+    if (type(value) ~= "string" and type(value) ~= "table") or
+        (type(value) == "table" and #value == 0) then
+      res[key] = nil
+    end
+  end
+end
+
 local function apply_hotkeys_defaults(res)
   local hotkeys_defaults = new_hotkeys_defaults()
   for key, value in pairs(hotkeys_defaults) do
@@ -1092,6 +1101,7 @@ local function load_hotkeys(path, res)
   if chunk then
     chunk(res)
   end
+  remove_invalid_hotkeys(res)
   apply_hotkeys_defaults(res)
 
   return res, err
