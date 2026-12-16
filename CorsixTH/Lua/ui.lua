@@ -1099,8 +1099,11 @@ function UI:onMouseMove(x, y, dx, dy)
     return false
   end
 
-  local scrw, scrh = self.app.video:getRenderSize()
-  WM.showCursor(x < 0 or y < 0 or x > scrw or y > scrh or self.cursor and self.cursor.use)
+  -- When using a soft cursor: show the hardware cursor when out of bounds
+  if self.cursor and not self.cursor.use then
+    local scrw, scrh = self.app.video:getRenderSize()
+    WM.showCursor(x < 0 or y < 0 or x > scrw or y > scrh)
+  end
 
   local repaint = UpdateCursorPosition(self.app.video, x, y)
 
