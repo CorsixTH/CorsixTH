@@ -225,6 +225,7 @@ function Epidemic:revealEpidemic()
   self.revealed = true
   self:sendInitialFax()
   self:announceStartOfEpidemic()
+  self.hospital:adviseStartOfEpidemic()
 end
 
 --- Plays the announcement for the start of the epidemic
@@ -387,7 +388,8 @@ end
 --- When the player chooses to begin the cover up over declaring from the
 --- initial fax
 --- @see sendInitialFax
-function Epidemic:startCoverUp()
+---@param passive (boolean) True for when the cover up starts because of no fax response
+function Epidemic:startCoverUp(passive)
   self.timer = UIWatch(self.world.ui, "epidemic")
   self.countdown_intervals = self.timer.open_timer
   self.world.ui:addWindow(self.timer)
@@ -398,6 +400,9 @@ function Epidemic:startCoverUp()
   for _, infected_patient in ipairs(self.infected_patients) do
     infected_patient:updateDynamicInfo()
     infected_patient:setInfectedStatus()
+  end
+  if passive then -- Give advice if the player didn't respond to the fax
+    self.hospital:adviceEpidemicCoverUp()
   end
 end
 

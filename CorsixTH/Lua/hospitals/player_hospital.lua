@@ -51,6 +51,7 @@ function PlayerHospital:PlayerHospital(world, avail_rooms, name)
     last_patient_not_paying_month = nil, -- Whether advice was given about a patient leaving the hospital without paying
     end_conditions = nil, -- The last piece of advice relating to win/lose goal given, not to be repeated this month
     first_helicopter = false, -- Whether the first time advice about helicopters has been given
+    first_epidemic = false, -- Whether the first time advice about epidemics has been given
   }
 
   self.win_declined = false -- Has not yet declined the level win fax
@@ -898,6 +899,21 @@ function PlayerHospital:adviseHelicopter()
   else
     self:giveAdvice({_A.information.emergency})
   end
+end
+
+--! Give advice at the start of an epidemic
+function PlayerHospital:adviseStartOfEpidemic()
+  if not self.adviser_data.first_epidemic then
+    self:giveAdvice({_A.information.initial_general_advice.first_epidemic})
+    self.adviser_data.first_epidemic = true
+  end
+end
+
+--! Give advice if the player ignores the initial epidemic fax and the coverup
+-- automatically starts when the fax times out.
+function PlayerHospital:adviceEpidemicCoverUp()
+  self:giveAdvice({_A.information.epidemic,
+      _A.information.initial_general_advice.epidemic_spreading})
 end
 
 function PlayerHospital:afterLoad(old, new)
