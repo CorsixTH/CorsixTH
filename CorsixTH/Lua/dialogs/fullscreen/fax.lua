@@ -136,7 +136,8 @@ end
 
 --A choice was made for the fax.
 --!param choice_number (integer) Number of the choice
-function UIFax:choice(choice_number)
+--!param passive (boolean) True if the fax timed out and this is the default choice
+function UIFax:choice(choice_number, passive)
   local choices = self.message.choices
   local choice, additionalInfo
   if choices and choice_number >= 1 and choice_number <= #choices then
@@ -211,7 +212,7 @@ function UIFax:choice(choice_number)
   elseif choice == "cover_up_epidemic" then
     local epidemic = self.ui.hospital.epidemic
     if epidemic then
-      epidemic:startCoverUp()
+      epidemic:startCoverUp(passive)
     end
   elseif choice == "accept_new_level" then
     -- Set the new salary.
