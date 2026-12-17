@@ -1731,8 +1731,8 @@ function World:findObjectNear(humanoid, object_type_name, distance, only_usable,
     end
     thob = obj_type.thob
   end
-  self.pathfinder:findObject(humanoid.tile_x, humanoid.tile_y, thob, distance,
-    callback)
+  local x, y = humanoid:getPathStart()
+  self.pathfinder:findObject(x, y, thob, distance, callback)
   -- These return values are only relevant for the default callback - are nil
   -- for custom callbacks
   return obj, ox, oy
@@ -1807,10 +1807,11 @@ function World:findRoomNear(humanoid, room_type_id, max_distance, mode)
     max_distance = 2^30
   end
 
+  local start_x, start_y = humanoid:getPathStart()
   for _, r in pairs(self.rooms) do
     if r.built and r.room_info.id == room_type_id and r.is_active then
       local x, y = r:getEntranceXY(false)
-      local d = self:getPathDistance(humanoid.tile_x, humanoid.tile_y, x, y)
+      local d = self:getPathDistance(start_x, start_y, x, y)
 
       if d and d <= max_distance then
         local this_score = d
