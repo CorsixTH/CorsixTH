@@ -116,7 +116,7 @@ void abstract_pathfinder::record_neighbour_if_passable(
     pNeighbour->guess = guess_distance(pNeighbour);
     parent->dirty_node_list[parent->dirty_node_count++] = pNeighbour;
     parent->push_to_open_heap(pNeighbour);
-  } else if (pNode->cost + 1 < pNeighbour->cost) {
+  } else if (pNode->cost + neighbour_cost < pNeighbour->cost) {
     pNeighbour->prev = pNode;
     pNeighbour->cost = pNode->cost + neighbour_cost;
     pNeighbour->distance = pNode->distance + 1;
