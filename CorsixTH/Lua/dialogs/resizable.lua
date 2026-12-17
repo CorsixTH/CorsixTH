@@ -292,6 +292,7 @@ This function uses the contents of the self.entry_list table, which is a list of
 ]]
 function UIResizable:buildDialog()
   self.on_top = self.mode == "menu"
+  self.modern_ui = true
   self.esc_closes = true
   self:setDefaultPosition(0.5, 0.25)
   self.default_button_sound = "selectx.wav"
