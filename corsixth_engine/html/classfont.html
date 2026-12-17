@@ -108,6 +108,10 @@ Inheritance diagram for font:</div>
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a6d3697a8101681ed7963dd23baac19a3" id="r_a6d3697a8101681ed7963dd23baac19a3"><td class="memItemLeft" align="right" valign="top">virtual&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6d3697a8101681ed7963dd23baac19a3">~font</a> ()=default</td></tr>
+<tr class="memitem:a3237505ae6ce8bdf666410544ba1e4b2" id="r_a3237505ae6ce8bdf666410544ba1e4b2"><td class="memItemLeft" align="right" valign="top">virtual <a class="el" href="structglyph__metrics.html">glyph_metrics</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3237505ae6ce8bdf666410544ba1e4b2">get_glyph_metrics</a> (unsigned int cp) const =0</td></tr>
+<tr class="memdesc:a3237505ae6ce8bdf666410544ba1e4b2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the data of the glyph of a codepoint.  <br /></td></tr>
+<tr class="memitem:ad46d0c68dbe62e13f236e8594f40f7fe" id="r_ad46d0c68dbe62e13f236e8594f40f7fe"><td class="memItemLeft" align="right" valign="top">virtual std::pair&lt; int, int &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad46d0c68dbe62e13f236e8594f40f7fe">get_glyph_kerning</a> (uint32_t left, uint32_t right) const</td></tr>
+<tr class="memdesc:ad46d0c68dbe62e13f236e8594f40f7fe"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the kerning between two glyphs. See FT_Get_Kerning.  <br /></td></tr>
 <tr class="memitem:a7bc586e9883321b0b17e453212d8afa4" id="r_a7bc586e9883321b0b17e453212d8afa4"><td class="memItemLeft" align="right" valign="top">virtual <a class="el" href="structtext__layout.html">text_layout</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7bc586e9883321b0b17e453212d8afa4">get_text_dimensions</a> (const char *sMessage, size_t iMessageLength, int iMaxWidth=INT_MAX) const =0</td></tr>
 <tr class="memdesc:a7bc586e9883321b0b17e453212d8afa4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the size of drawn text.  <br /></td></tr>
 <tr class="memitem:a0ac88d4ffa2c7a0e303726ae74009725" id="r_a0ac88d4ffa2c7a0e303726ae74009725"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0ac88d4ffa2c7a0e303726ae74009725">draw_text</a> (<a class="el" href="classrender__target.html">render_target</a> *pCanvas, const char *sMessage, size_t iMessageLength, float iX, float iY) const =0</td></tr>
@@ -279,6 +283,83 @@ Public Member Functions</h2></td></tr>
 </dl>
 
 <p>Implemented in <a class="el" href="classbitmap__font.html#a0ad1f62a9372d124de20b12fa1d2b49f">bitmap_font</a>, and <a class="el" href="classfreetype__font.html#ae89325064928763fe42748ee876f00da">freetype_font</a>.</p>
+
+</div>
+</div>
+<a id="ad46d0c68dbe62e13f236e8594f40f7fe" name="ad46d0c68dbe62e13f236e8594f40f7fe"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad46d0c68dbe62e13f236e8594f40f7fe">&#9670;&#160;</a></span>get_glyph_kerning()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual std::pair&lt; int, int &gt; font::get_glyph_kerning </td>
+          <td>(</td>
+          <td class="paramtype">uint32_t</td>          <td class="paramname"><span class="paramname"><em>left</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint32_t</td>          <td class="paramname"><span class="paramname"><em>right</em></span>&#160;) const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Get the kerning between two glyphs. See FT_Get_Kerning. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">left</td><td>The index of the left glyph. </td></tr>
+    <tr><td class="paramname">right</td><td>The index of the right glyph. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The kerning as (horizontal, vertical) offsets, in 1/64 pixel. </dd></dl>
+
+<p>Reimplemented in <a class="el" href="classbitmap__font.html#a8eed20b198335a56ff47948796107232">bitmap_font</a>, and <a class="el" href="classfreetype__font.html#a2eed9f9ea7942f9d37e3cbf648bb442b">freetype_font</a>.</p>
+
+</div>
+</div>
+<a id="a3237505ae6ce8bdf666410544ba1e4b2" name="a3237505ae6ce8bdf666410544ba1e4b2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3237505ae6ce8bdf666410544ba1e4b2">&#9670;&#160;</a></span>get_glyph_metrics()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual <a class="el" href="structglyph__metrics.html">glyph_metrics</a> font::get_glyph_metrics </td>
+          <td>(</td>
+          <td class="paramtype">unsigned int</td>          <td class="paramname"><span class="paramname"><em>cp</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel pure-virtual">pure virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Get the data of the glyph of a codepoint. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">cp</td><td>The Unicode codepoint to look up. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The data of the glyph of the codepoint. </dd></dl>
+
+<p>Implemented in <a class="el" href="classbitmap__font.html#a653527c668fce0b4200cd824f3690ea0">bitmap_font</a>, and <a class="el" href="classfreetype__font.html#a7d0682a9094e737b28f066ab12f4fc6a">freetype_font</a>.</p>
 
 </div>
 </div>

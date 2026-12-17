@@ -5,5 +5,7 @@ var searchData=
   ['highlight_2',['highlight',['../classanimation__base.html#af1d37a69088ba3b9dae32f25393ea4e6',1,'animation_base']]],
   ['highlight_5fcycle_5fms_3',['highlight_cycle_ms',['../th__gfx__common_8h.html#ac31daefe1bfd14f128f47d249ffaaac1',1,'th_gfx_common.h']]],
   ['highlight_5flevel_5fcount_4',['highlight_level_count',['../th__gfx__common_8h.html#af92b1926933086ab6e7b3d464bf6429b',1,'th_gfx_common.h']]],
-  ['hospital_5',['hospital',['../structmap__tile__flags.html#a3460e27086c51c9e1592eb8573c8f72f',1,'map_tile_flags']]]
+  ['horiadvance_5',['horiAdvance',['../structglyph__metrics.html#af1012e610c8cd275f4c949fc75485c2e',1,'glyph_metrics']]],
+  ['horibearingx_6',['horiBearingX',['../structglyph__metrics.html#a968b31bbd9733099b031195ca0f21b12',1,'glyph_metrics']]],
+  ['hospital_7',['hospital',['../structmap__tile__flags.html#a3460e27086c51c9e1592eb8573c8f72f',1,'map_tile_flags']]]
 ];

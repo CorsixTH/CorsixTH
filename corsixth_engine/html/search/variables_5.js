@@ -4,5 +4,6 @@ var searchData=
   ['font_1',['font',['../classmap__typical__overlay.html#a62f827b52706faad0e304c6c451251f5',1,'map_typical_overlay']]],
   ['frame_5fsize_2',['frame_size',['../namespaceth_1_1fluid.html#aef2802f78973c9c816c9f9240732cfe4',1,'th::fluid']]],
   ['frect_5foverdraw_3',['frect_overdraw',['../th__gfx__sdl_8cpp.html#a88d429757843e651ae3815d6403cef24',1,'th_gfx_sdl.cpp']]],
-  ['fullscreen_4',['fullscreen',['../structrender__target__creation__params.html#a8f423f66296e62f779cf5b54af588b6c',1,'render_target_creation_params']]]
+  ['ft_5fmax_5fwidth_4',['ft_max_width',['../th__gfx__font_8h.html#a624fd268985f22668cf2f55951758e0e',1,'th_gfx_font.h']]],
+  ['fullscreen_5',['fullscreen',['../structrender__target__creation__params.html#a8f423f66296e62f779cf5b54af588b6c',1,'render_target_creation_params']]]
 ];

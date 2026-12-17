@@ -16,7 +16,9 @@ var searchData=
   ['hit_5ftest_5ffn_13',['hit_test_fn',['../structdrawable.html#a3565874136db14b169bb90b3c6485bf8',1,'drawable::hit_test_fn()'],['../classanimation.html#af686a5f74bbbc7cca64159db66859e9d',1,'animation::hit_test_fn()'],['../classsprite__render__list.html#a0daa7c46cff0ae7ec0ecc1ef97192b08',1,'sprite_render_list::hit_test_fn()']]],
   ['hit_5ftest_5fmorph_14',['hit_test_morph',['../classanimation.html#a306397dd38cdc0d07b83dd8cecb6736e',1,'animation']]],
   ['hit_5ftest_5fsprite_15',['hit_test_sprite',['../classsprite__sheet.html#a02cd46638981135e21f0c97e60002399',1,'sprite_sheet']]],
-  ['hospital_16',['hospital',['../structmap__tile__flags.html#a3460e27086c51c9e1592eb8573c8f72f',1,'map_tile_flags']]],
-  ['hospital_5ffinder_17',['hospital_finder',['../classhospital__finder.html',1,'hospital_finder'],['../classhospital__finder.html#a8aaebcf18fb7b76daa1da40c7760f18f',1,'hospital_finder::hospital_finder()']]],
-  ['hospital_5fmask_18',['hospital_mask',['../structmap__tile__flags.html#a37d390c893d636fe62bc1e22bb13782fa1e848c8cd790c478b6bf92ac946494bf',1,'map_tile_flags']]]
+  ['horiadvance_16',['horiAdvance',['../structglyph__metrics.html#af1012e610c8cd275f4c949fc75485c2e',1,'glyph_metrics']]],
+  ['horibearingx_17',['horiBearingX',['../structglyph__metrics.html#a968b31bbd9733099b031195ca0f21b12',1,'glyph_metrics']]],
+  ['hospital_18',['hospital',['../structmap__tile__flags.html#a3460e27086c51c9e1592eb8573c8f72f',1,'map_tile_flags']]],
+  ['hospital_5ffinder_19',['hospital_finder',['../classhospital__finder.html',1,'hospital_finder'],['../classhospital__finder.html#a8aaebcf18fb7b76daa1da40c7760f18f',1,'hospital_finder::hospital_finder()']]],
+  ['hospital_5fmask_20',['hospital_mask',['../structmap__tile__flags.html#a37d390c893d636fe62bc1e22bb13782fa1e848c8cd790c478b6bf92ac946494bf',1,'map_tile_flags']]]
 ];

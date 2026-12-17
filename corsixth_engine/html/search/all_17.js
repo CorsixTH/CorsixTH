@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['x_0',['x',['../structpath__node.html#ac4134de21b533d5d884f34dd9dfb8a45',1,'path_node::x'],['../structvec2.html#acbedc70458fbe177e24770b64267f07d',1,'vec2::x'],['../classmap__scanline__iterator.html#a0d943d1d0910e9c3e426625897f7153f',1,'map_scanline_iterator::x()']]],
+  ['x_0',['x',['../structglyph__pos.html#a60fe62d9b4bfbf0209d94686b052cb39',1,'glyph_pos::x'],['../structpath__node.html#ac4134de21b533d5d884f34dd9dfb8a45',1,'path_node::x'],['../structvec2.html#acbedc70458fbe177e24770b64267f07d',1,'vec2::x'],['../classmap__scanline__iterator.html#a0d943d1d0910e9c3e426625897f7153f',1,'map_scanline_iterator::x()']]],
   ['x_5fy_5ftype_1',['x_y_type',['../structclip__rect.html#ab5271ee54b08ec3a8158a32c7257b5bd',1,'clip_rect']]],
   ['xmi2mid_2ecpp_2',['xmi2mid.cpp',['../xmi2mid_8cpp.html',1,'']]],
   ['xmi2mid_2eh_3',['xmi2mid.h',['../xmi2mid_8h.html',1,'']]],

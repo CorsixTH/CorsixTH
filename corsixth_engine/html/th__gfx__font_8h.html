@@ -96,6 +96,9 @@ $(function(){initNavTree('th__gfx__font_8h.html','',''); });
 <code>#include &lt;SDL3/SDL.h&gt;</code><br />
 <code>#include &lt;ft2build.h&gt;</code><br />
 <code>#include &lt;climits&gt;</code><br />
+<code>#include &lt;cstdint&gt;</code><br />
+<code>#include &lt;unordered_map&gt;</code><br />
+<code>#include &lt;utility&gt;</code><br />
 <code>#include &quot;<a class="el" href="th__gfx__sdl_8h_source.html">th_gfx_sdl.h</a>&quot;</code><br />
 </div>
 <p><a href="th__gfx__font_8h_source.html">Go to the source code of this file.</a></p>
@@ -104,6 +107,8 @@ $(function(){initNavTree('th__gfx__font_8h.html','',''); });
 Classes</h2></td></tr>
 <tr class="memitem:text_5Flayout" id="r_text_5Flayout"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structtext__layout.html">text_layout</a></td></tr>
 <tr class="memitem:font_5Fshadow_5Foptions" id="r_font_5Fshadow_5Foptions"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structfont__shadow__options.html">font_shadow_options</a></td></tr>
+<tr class="memitem:glyph_5Fmetrics" id="r_glyph_5Fmetrics"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structglyph__metrics.html">glyph_metrics</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">See FT_Glyph_Metrics.  <a href="structglyph__metrics.html#details">More...</a><br /></td></tr>
 <tr class="memitem:font" id="r_font"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classfont.html">font</a></td></tr>
 <tr class="memitem:bitmap_5Ffont" id="r_bitmap_5Ffont"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classbitmap__font.html">bitmap_font</a></td></tr>
 <tr class="memitem:freetype_5Ffont" id="r_freetype_5Ffont"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classfreetype__font.html">freetype_font</a></td></tr>
@@ -118,6 +123,10 @@ Enumerations</h2></td></tr>
 <tr class="memitem:ac7a8cd37a3c6d1f14de6ca721a363bc2" id="r_ac7a8cd37a3c6d1f14de6ca721a363bc2"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac7a8cd37a3c6d1f14de6ca721a363bc2">bitmap_font_character_set</a> { <a class="el" href="#ac7a8cd37a3c6d1f14de6ca721a363bc2ae4c7846ff553ef91e8d03804493c86db">cp437</a>
 , <a class="el" href="#ac7a8cd37a3c6d1f14de6ca721a363bc2a0a845f99b6a57591e9314a5950d31882">mik</a>
  }</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
+Variables</h2></td></tr>
+<tr class="memitem:a624fd268985f22668cf2f55951758e0e" id="r_a624fd268985f22668cf2f55951758e0e"><td class="memItemLeft" align="right" valign="top">constexpr int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a624fd268985f22668cf2f55951758e0e">ft_max_width</a> = INT_MAX &gt;&gt; 6</td></tr>
 </table>
 <a name="doc-enum-members" id="doc-enum-members"></a><h2 id="header-doc-enum-members" class="groupheader">Enumeration Type Documentation</h2>
 <a id="ac7a8cd37a3c6d1f14de6ca721a363bc2" name="ac7a8cd37a3c6d1f14de6ca721a363bc2"></a>
@@ -170,6 +179,29 @@ Enumerations</h2></td></tr>
 <tr><td class="fieldname"><a id="a414e32cd1b4e18d9fdad6ef657794871aadb115059e28d960fa8badfac5516667" name="a414e32cd1b4e18d9fdad6ef657794871aadb115059e28d960fa8badfac5516667"></a>center&#160;</td><td class="fielddoc"></td></tr>
 <tr><td class="fieldname"><a id="a414e32cd1b4e18d9fdad6ef657794871a7c4f29407893c334a6cb7a87bf045c0d" name="a414e32cd1b4e18d9fdad6ef657794871a7c4f29407893c334a6cb7a87bf045c0d"></a>right&#160;</td><td class="fielddoc"></td></tr>
 </table>
+
+</div>
+</div>
+<a name="doc-var-members" id="doc-var-members"></a><h2 id="header-doc-var-members" class="groupheader">Variable Documentation</h2>
+<a id="a624fd268985f22668cf2f55951758e0e" name="a624fd268985f22668cf2f55951758e0e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a624fd268985f22668cf2f55951758e0e">&#9670;&#160;</a></span>ft_max_width</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int ft_max_width = INT_MAX &gt;&gt; 6</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
 
 </div>
 </div>

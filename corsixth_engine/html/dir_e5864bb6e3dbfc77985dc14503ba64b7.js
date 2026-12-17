@@ -35,6 +35,8 @@ var dir_e5864bb6e3dbfc77985dc14503ba64b7 =
     [ "th_gfx_font.h", "th__gfx__font_8h.html", "th__gfx__font_8h" ],
     [ "th_gfx_sdl.cpp", "th__gfx__sdl_8cpp.html", "th__gfx__sdl_8cpp" ],
     [ "th_gfx_sdl.h", "th__gfx__sdl_8h.html", "th__gfx__sdl_8h" ],
+    [ "th_gfx_textlayout.cpp", "th__gfx__textlayout_8cpp.html", "th__gfx__textlayout_8cpp" ],
+    [ "th_gfx_textlayout.h", "th__gfx__textlayout_8h.html", "th__gfx__textlayout_8h" ],
     [ "th_lua.cpp", "th__lua_8cpp.html", "th__lua_8cpp" ],
     [ "th_lua.h", "th__lua_8h.html", "th__lua_8h" ],
     [ "th_lua_anims.cpp", "th__lua__anims_8cpp.html", "th__lua__anims_8cpp" ],

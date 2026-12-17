@@ -1,4 +1,5 @@
 var searchData=
 [
-  ['lua_5fstate_5funique_5fptr_0',['lua_state_unique_ptr',['../th__lua_8h.html#aa61367328ac04c8aac9a0041374b9ba1',1,'th_lua.h']]]
+  ['glyph_5fline_0',['glyph_line',['../th__gfx__textlayout_8h.html#a15da276f973f857033fe5dbc8ee83761',1,'th_gfx_textlayout.h']]],
+  ['glyph_5ftext_1',['glyph_text',['../th__gfx__textlayout_8h.html#aeec111a1926b2013642f438f1045f60c',1,'th_gfx_textlayout.h']]]
 ];

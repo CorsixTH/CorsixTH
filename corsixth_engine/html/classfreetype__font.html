@@ -123,6 +123,10 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:a269b7febd0144ecc9c295742be23b4c5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the ideal character size using pixel values.  <br /></td></tr>
 <tr class="memitem:a7f17bd99d90e1da94a819ad0045db69f" id="r_a7f17bd99d90e1da94a819ad0045db69f"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7f17bd99d90e1da94a819ad0045db69f">set_font_color</a> (<a class="el" href="th__gfx__sdl_8h.html#a1d012a1f446c53db9b54034691b0cfe8">argb_colour</a> color)</td></tr>
 <tr class="memitem:a1bd5e3a9c14ffe0cbe15483ddefe25d9" id="r_a1bd5e3a9c14ffe0cbe15483ddefe25d9"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1bd5e3a9c14ffe0cbe15483ddefe25d9">set_shadow_options</a> (const <a class="el" href="structfont__shadow__options.html">font_shadow_options</a> &amp;options)</td></tr>
+<tr class="memitem:a7d0682a9094e737b28f066ab12f4fc6a" id="r_a7d0682a9094e737b28f066ab12f4fc6a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structglyph__metrics.html">glyph_metrics</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7d0682a9094e737b28f066ab12f4fc6a">get_glyph_metrics</a> (unsigned int cp) const override</td></tr>
+<tr class="memdesc:a7d0682a9094e737b28f066ab12f4fc6a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the data of the glyph of a codepoint.  <br /></td></tr>
+<tr class="memitem:a2eed9f9ea7942f9d37e3cbf648bb442b" id="r_a2eed9f9ea7942f9d37e3cbf648bb442b"><td class="memItemLeft" align="right" valign="top">std::pair&lt; int, int &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2eed9f9ea7942f9d37e3cbf648bb442b">get_glyph_kerning</a> (uint32_t left, uint32_t right) const override</td></tr>
+<tr class="memdesc:a2eed9f9ea7942f9d37e3cbf648bb442b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the kerning between two glyphs. See FT_Get_Kerning.  <br /></td></tr>
 <tr class="memitem:ae8b12a2c1aceb8c450af3a63e1c2caab" id="r_ae8b12a2c1aceb8c450af3a63e1c2caab"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structtext__layout.html">text_layout</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae8b12a2c1aceb8c450af3a63e1c2caab">get_text_dimensions</a> (const char *sMessage, size_t iMessageLength, int iMaxWidth=INT_MAX) const override</td></tr>
 <tr class="memdesc:ae8b12a2c1aceb8c450af3a63e1c2caab"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the size of drawn text.  <br /></td></tr>
 <tr class="memitem:aff91df8fbb00dfd918a9ea2ca340d66c" id="r_aff91df8fbb00dfd918a9ea2ca340d66c"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aff91df8fbb00dfd918a9ea2ca340d66c">draw_text</a> (<a class="el" href="classrender__target.html">render_target</a> *pCanvas, const char *sMessage, size_t iMessageLength, float iX, float iY) const override</td></tr>
@@ -369,6 +373,83 @@ Static Public Member Functions</h2></td></tr>
 
 <p>Get the copyright notice which should be displayed for FreeType2. </p>
 <p>To comply with the FreeType2 license, the string returned by this function needs to be displayed at some point. </p><dl class="section return"><dt>Returns</dt><dd>A null-terminated UTF-8 encoded string. </dd></dl>
+
+</div>
+</div>
+<a id="a2eed9f9ea7942f9d37e3cbf648bb442b" name="a2eed9f9ea7942f9d37e3cbf648bb442b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2eed9f9ea7942f9d37e3cbf648bb442b">&#9670;&#160;</a></span>get_glyph_kerning()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::pair&lt; int, int &gt; freetype_font::get_glyph_kerning </td>
+          <td>(</td>
+          <td class="paramtype">uint32_t</td>          <td class="paramname"><span class="paramname"><em>left</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint32_t</td>          <td class="paramname"><span class="paramname"><em>right</em></span>&#160;) const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Get the kerning between two glyphs. See FT_Get_Kerning. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">left</td><td>The index of the left glyph. </td></tr>
+    <tr><td class="paramname">right</td><td>The index of the right glyph. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The kerning as (horizontal, vertical) offsets, in 1/64 pixel. </dd></dl>
+
+<p>Reimplemented from <a class="el" href="classfont.html#ad46d0c68dbe62e13f236e8594f40f7fe">font</a>.</p>
+
+</div>
+</div>
+<a id="a7d0682a9094e737b28f066ab12f4fc6a" name="a7d0682a9094e737b28f066ab12f4fc6a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7d0682a9094e737b28f066ab12f4fc6a">&#9670;&#160;</a></span>get_glyph_metrics()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structglyph__metrics.html">glyph_metrics</a> freetype_font::get_glyph_metrics </td>
+          <td>(</td>
+          <td class="paramtype">unsigned int</td>          <td class="paramname"><span class="paramname"><em>cp</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Get the data of the glyph of a codepoint. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">cp</td><td>The Unicode codepoint to look up. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The data of the glyph of the codepoint. </dd></dl>
+
+<p>Implements <a class="el" href="classfont.html#a3237505ae6ce8bdf666410544ba1e4b2">font</a>.</p>
 
 </div>
 </div>

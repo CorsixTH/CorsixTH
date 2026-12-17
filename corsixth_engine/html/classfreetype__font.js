@@ -5,6 +5,8 @@ var classfreetype__font =
     [ "clear_cache", "classfreetype__font.html#a6ab98285edae8848fe7181df64d2274e", null ],
     [ "draw_text", "classfreetype__font.html#aff91df8fbb00dfd918a9ea2ca340d66c", null ],
     [ "draw_text_wrapped", "classfreetype__font.html#ae89325064928763fe42748ee876f00da", null ],
+    [ "get_glyph_kerning", "classfreetype__font.html#a2eed9f9ea7942f9d37e3cbf648bb442b", null ],
+    [ "get_glyph_metrics", "classfreetype__font.html#a7d0682a9094e737b28f066ab12f4fc6a", null ],
     [ "get_text_dimensions", "classfreetype__font.html#ae8b12a2c1aceb8c450af3a63e1c2caab", null ],
     [ "initialise", "classfreetype__font.html#a995a57c17a9f95c78f50a39ceee07759", null ],
     [ "match_bitmap_font", "classfreetype__font.html#a86c7e0be3823ee75af2bf6796b9b0073", null ],

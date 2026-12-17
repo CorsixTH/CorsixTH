@@ -1,4 +1,5 @@
 var searchData=
 [
-  ['hospital_5ffinder_0',['hospital_finder',['../classhospital__finder.html',1,'']]]
+  ['glyph_5fmetrics_0',['glyph_metrics',['../structglyph__metrics.html',1,'']]],
+  ['glyph_5fpos_1',['glyph_pos',['../structglyph__pos.html',1,'']]]
 ];
