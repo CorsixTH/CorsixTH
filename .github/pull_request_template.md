@@ -20,8 +20,8 @@ issues -->
 *Fixes #*
 
 <!-- ::REQUIRED::
-Provide a short bullet-pointed breakdown of what the code you are proposing
-will do or fix. If no issue exists, also briefly explain why the change is
+Provide a short bullet-pointed breakdown of what your proposed changes will do
+or fix. If no issue exists, also briefly explain why the change is
 needed. -->
 ### Describe what the proposed change does
 - 
@@ -38,17 +38,34 @@ automatically when your PR is submitted. -->
 - 
 
 <!-- ::REQUIRED::
-These checks help make sure your submission aligns with CorsixTH's policies,
-and the code has been sufficiently tested -->
-### Code Quality & Assurance
+These checks help make sure your submission aligns with CorsixTH's policies -->
+### Compliance checks
 - [ ] I confirm I have read and followed CorsixTH's Contributing Policy ([CONTRIBUTING.md](https://github.com/CorsixTH/CorsixTH/blob/master/CONTRIBUTING.md))
 - [ ] I am present on, or have added myself to the [LICENSE.txt](https://github.com/CorsixTH/CorsixTH/blob/master/LICENSE.txt) file
-- [ ] I have reviewed my code changes before submission.
 - [ ] I confirm this PR contains no AI-generated artwork or visuals.
-- [ ] I have hand tested my code changes by launching CorsixTH ***<ins>OR</ins>*** I do not believe my changes require game testing.
-- [ ] I have checked save game compatibility with an existing CorsixTH save file (some available at [Test Saves](https://github.com/lewri/CorsixTH-Tests/tree/main/Test%20Saves)) ***<ins>OR</ins>*** I do not believe my changes require compatibility testing.
-- [ ] I have applied any necessary SAVEGAME_VERSION or api_version compatibility bumps ***<ins>OR</ins>*** no compatibility bump is necessary.
-- [ ] I have added or updated unit tests where appropriate ***<ins>OR</ins>*** no changes to unit tests are necessary. I will resolve any failing unit tests.
+
+
+<!-- Fill as appropriate -->
+### Code checks
+- [ ] I have reviewed my code changes before submission.
+- [ ] I have confirmed the game compiles (for C++ or build-related changes) <!-- If you can't compile yourself, check the CI tests after submission -->
+- [ ] I have added or updated unit tests where appropriate
+
+<!-- Fill as appropriate
+In almost all cases, you should be gameplay testing. -->
+### Gameplay checks
+- [ ] I have hand tested my code changes by launching and testing CorsixTH
+- [ ] Manual game testing is not necessary for these changes
+
+<!-- Fill as appropriate.
+Remember that CorsixTH should support loading save games from the previous
+two major releases, e.g. 0.70.0 should load saves from 0.68.0 onwards.
+This also applies to master, which represents the next release.
+-->
+### Compatibility checks
+- [ ] I have applied any necessary SAVEGAME_VERSION or api_version compatibility bumps
+- [ ] I have checked save game compatibility with an existing CorsixTH save file (some available at [Test Saves](https://github.com/lewri/CorsixTH-Tests/tree/main/Test%20Saves))
+- [ ] Save game compatibility testing is not necessary for these changes
 
 
 <!-- If you have anything additional of note to add, you can do so below.
