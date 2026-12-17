@@ -590,6 +590,19 @@ function Humanoid:findObjectsInSquare(size, object_spec)
   end
 end
 
+--- Get the tile to start a path on behalf of the given humanoid from. If the
+--- humanoid is using an object, search from the tile the humanoid will return
+--- to.
+--- @return (integer) # The 1-based X coordinate of the tile to search from.
+--- @return (integer) # The 1-based Y coordinate of the tile to search from.
+function Humanoid:getPathStart()
+  local action = self.action_queue and self.action_queue[1]
+  if action and action.name == "use_object" then
+    return action.old_tile_x, action.old_tile_y
+  end
+  return self.tile_x, self.tile_y
+end
+
 --! Start the next (always first) action in the queue.
 function Humanoid:startAction()
   local action = self.action_queue[1]
