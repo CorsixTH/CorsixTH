@@ -67,6 +67,7 @@ target_sources(
     ${CMAKE_CURRENT_SOURCE_DIR}/th_pathfind.h
     ${CMAKE_CURRENT_SOURCE_DIR}/th_sound.h
     ${CMAKE_CURRENT_SOURCE_DIR}/th_strings.h
+    ${CMAKE_CURRENT_SOURCE_DIR}/vec2.h
     ${CMAKE_CURRENT_SOURCE_DIR}/xmi2mid.h
     ${CMAKE_BINARY_DIR}/CorsixTH/Src/config.h
 )

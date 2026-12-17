@@ -36,6 +36,7 @@ SOFTWARE.
 #include "th_gfx_common.h"
 #include "th_gfx_sdl.h"
 #include "th_lua.h"
+#include "vec2.h"
 
 class lua_persist_reader;
 class lua_persist_writer;
@@ -91,12 +92,6 @@ enum draw_flags : uint32_t {
   thdf_nearest = 1 << 14,
 };
 
-// Integer 2D pair.
-struct xy_pair {
-  int x{};  ///< Value of the X coordinate.
-  int y{};  ///< Value of the Y coordinate.
-};
-
 /*!
     Base class for a linked list of drawable objects.
     Note that "object" is used as a generic term, not in specific reference to
@@ -110,14 +105,15 @@ struct drawable : public link_list {
   /*!
       Can also "draw" the object to the speakers, i.e. play sounds.
   */
-  virtual void draw_fn(render_target* canvas, const xy_pair& draw_pos) = 0;
+  virtual void draw_fn(render_target* canvas, const vec2<int>& draw_pos) = 0;
 
   //! Perform a hit test against the object
   /*!
       Should return true if when the object is drawn at \p draw_pos on a
      canvas, the point \p obj_pos is within / on the object.
   */
-  virtual bool hit_test_fn(const xy_pair& draw_pos, const xy_pair& obj_pos) = 0;
+  virtual bool hit_test_fn(const vec2<int>& draw_pos,
+                           const vec2<int>& obj_pos) = 0;
 
   /** Returns true if instance is a multiple frame animation.
       Should be overloaded in derived class.
@@ -467,11 +463,11 @@ class animation_base : public drawable {
   animation_base();
 
   void remove_from_tile();
-  void attach_to_tile(const xy_pair& tile_pos, map_tile* node, int layer);
+  void attach_to_tile(const vec2<int>& tile_pos, map_tile* node, int layer);
 
   uint32_t get_flags() const { return flags; }
-  const xy_pair& get_pixel_offset() const { return pixel_offset; }
-  const xy_pair& get_tile() const { return tile; }
+  const vec2<int>& get_pixel_offset() const { return pixel_offset; }
+  const vec2<int>& get_tile() const { return tile; }
 
   /*! Highlight this drawable.
       @param mode How to highlight it. highlight_mode::none removes any
@@ -504,7 +500,7 @@ class animation_base : public drawable {
   uint64_t highlight_level_at(uint64_t now_ms) const;
 
   void set_flags(uint32_t iFlags) { flags = iFlags; }
-  void set_tile(const xy_pair& tile_pos) { tile = tile_pos; }
+  void set_tile(const vec2<int>& tile_pos) { tile = tile_pos; }
   void set_pixel_offset(int x, int y) {
     pixel_offset.x = x;
     pixel_offset.y = y;
@@ -515,10 +511,10 @@ class animation_base : public drawable {
 
  protected:
   //! Tile containing the animation. A negative x or y means it is not active.
-  xy_pair tile{-1, -1};
+  vec2<int> tile{-1, -1};
 
   //! Offset in pixels relative to the center of the animation tile.
-  xy_pair pixel_offset{0, 0};
+  vec2<int> pixel_offset{};
 
   ::layers layers{};
 
@@ -547,12 +543,12 @@ class animation : public animation_base {
   void set_parent(animation* parent_anim, bool use_primary);
 
   void tick();
-  void draw(render_target* canvas, const xy_pair& draw_pos);
-  void draw_morph(render_target* canvas, const xy_pair& draw_pos);
-  void draw_child(render_target* canvas, const xy_pair& draw_pos,
+  void draw(render_target* canvas, const vec2<int>& draw_pos);
+  void draw_morph(render_target* canvas, const vec2<int>& draw_pos);
+  void draw_child(render_target* canvas, const vec2<int>& draw_pos,
                   bool use_primary);
 
-  void draw_fn(render_target* canvas, const xy_pair& draw_pos) override {
+  void draw_fn(render_target* canvas, const vec2<int>& draw_pos) override {
     switch (anim_kind) {
       case animation_kind::normal:
         draw(canvas, draw_pos);
@@ -569,11 +565,12 @@ class animation : public animation_base {
     }
   }
 
-  bool hit_test(const xy_pair& draw_pos, const xy_pair& obj_pos);
-  bool hit_test_morph(const xy_pair& draw_pos, const xy_pair& obj_pos);
-  bool hit_test_child(const xy_pair& draw_pos, const xy_pair& obj_pos);
+  bool hit_test(const vec2<int>& draw_pos, const vec2<int>& obj_pos);
+  bool hit_test_morph(const vec2<int>& draw_pos, const vec2<int>& obj_pos);
+  bool hit_test_child(const vec2<int>& draw_pos, const vec2<int>& obj_pos);
 
-  bool hit_test_fn(const xy_pair& draw_pos, const xy_pair& obj_pos) override {
+  bool hit_test_fn(const vec2<int>& draw_pos,
+                   const vec2<int>& obj_pos) override {
     switch (anim_kind) {
       case animation_kind::normal:
         return hit_test(draw_pos, obj_pos);
@@ -625,7 +622,7 @@ class animation : public animation_base {
   size_t animation_index{};  ///< Animation number.
   size_t frame_index{};      ///< Frame number.
   union {
-    xy_pair speed{};  ///< Speed in pixels per tick.
+    vec2<int> speed{};  ///< Speed in pixels per tick.
 
     //! Some animations are tied to the primary or secondary marker of another
     //! animation and hence have a parent rather than a speed.
@@ -658,15 +655,16 @@ class sprite_render_list : public animation_base {
   void persist(lua_persist_writer* writer) const;
   void depersist(lua_persist_reader* reader);
 
-  void draw(render_target* canvas, const xy_pair& draw_pos);
+  void draw(render_target* canvas, const vec2<int>& draw_pos);
 
-  void draw_fn(render_target* canvas, const xy_pair& draw_pos) override {
+  void draw_fn(render_target* canvas, const vec2<int>& draw_pos) override {
     draw(canvas, draw_pos);
   }
 
-  bool hit_test(const xy_pair& draw_pos, const xy_pair& obj_pos);
+  bool hit_test(const vec2<int>& draw_pos, const vec2<int>& obj_pos);
 
-  bool hit_test_fn(const xy_pair& draw_pos, const xy_pair& obj_pos) override {
+  bool hit_test_fn(const vec2<int>& draw_pos,
+                   const vec2<int>& obj_pos) override {
     return hit_test(draw_pos, obj_pos);
   }
 
