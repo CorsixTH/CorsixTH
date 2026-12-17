@@ -29,11 +29,17 @@ SOFTWARE.
 // IWYU pragma: no_include "freetype/config/ftheader.h"
 
 #include <climits>
+#include <cstdint>
+#include <unordered_map>
+#include <utility>
 
 #include "th_gfx_sdl.h"
 #include FT_FREETYPE_H
+#include FT_GLYPH_H
 #include FT_IMAGE_H
 #include FT_TYPES_H
+
+constexpr int ft_max_width = INT_MAX >> 6;
 
 enum class text_alignment {
   left = 0,
@@ -78,9 +84,45 @@ struct font_shadow_options {
   argb_colour color{0xFF000000u};
 };
 
+//! See FT_Glyph_Metrics.
+/*!
+    All metrics are in FreeType metrics (1 unit = 1/64 pixel).
+*/
+struct glyph_metrics {
+  //! The glyph's index
+  uint32_t index;
+
+  //! The glyph's width
+  int width;
+
+  //! Left side bearing for horizontal layout
+  int horiBearingX;
+
+  //! Advance width for horizontal layout
+  int horiAdvance;
+};
+
 class font {
  public:
   virtual ~font() = default;
+
+  //! Get the data of the glyph of a codepoint.
+  /*!
+      @param cp The Unicode codepoint to look up.
+      @return The data of the glyph of the codepoint.
+  */
+  virtual glyph_metrics get_glyph_metrics(unsigned int cp) const = 0;
+
+  //! Get the kerning between two glyphs. See FT_Get_Kerning.
+  /*!
+      @param left The index of the left glyph.
+      @param right The index of the right glyph.
+      @return The kerning as (horizontal, vertical) offsets, in 1/64 pixel.
+  */
+  virtual std::pair<int, int> get_glyph_kerning(uint32_t left,
+                                                uint32_t right) const {
+    return {};
+  }
 
   //! Get the size of drawn text.
   /*!
@@ -162,6 +204,11 @@ class bitmap_font final : public font {
       thus no extra separation is required (set iCharSep and iLineSep to 0).
   */
   void set_separation(int iCharSep, int iLineSep);
+
+  glyph_metrics get_glyph_metrics(unsigned int cp) const override;
+
+  std::pair<int, int> get_glyph_kerning(uint32_t left,
+                                        uint32_t right) const override;
 
   text_layout get_text_dimensions(const char* sMessage, size_t iMessageLength,
                                   int iMaxWidth = INT_MAX) const override;
@@ -252,6 +299,11 @@ class freetype_font final : public font {
 
   void set_shadow_options(const font_shadow_options& options);
 
+  glyph_metrics get_glyph_metrics(unsigned int cp) const override;
+
+  std::pair<int, int> get_glyph_kerning(uint32_t left,
+                                        uint32_t right) const override;
+
   text_layout get_text_dimensions(const char* sMessage, size_t iMessageLength,
                                   int iMaxWidth = INT_MAX) const override;
 
@@ -264,6 +316,21 @@ class freetype_font final : public font {
       text_alignment eAlign = text_alignment::left) const override;
 
  private:
+  class cached_glyph {
+   public:
+    FT_Glyph glyph{nullptr};
+    FT_Glyph_Metrics metrics;
+
+    cached_glyph() = default;
+    cached_glyph(const cached_glyph&) = delete;
+    cached_glyph(cached_glyph&& o) noexcept;
+
+    ~cached_glyph();
+
+    cached_glyph& operator=(const cached_glyph&) = delete;
+    cached_glyph& operator=(cached_glyph&& o) noexcept;
+  };
+
   struct cached_text {
     //! The text being converted to pixels
     char* message;
@@ -317,7 +384,10 @@ class freetype_font final : public font {
   argb_colour font_color{0};
   font_shadow_options shadow_opts{};
   bool is_done_freetype_init{false};
+  mutable std::unordered_map<FT_UInt, cached_glyph> glyph_cache;
   mutable cached_text cache[1 << cache_size_log2]{};
+
+  const cached_glyph& get_glyph(FT_UInt index) const;
 
   // The following five methods are implemented by the rendering engine.
 
