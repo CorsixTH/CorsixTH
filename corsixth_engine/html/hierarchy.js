@@ -119,6 +119,6 @@ var hierarchy =
     [ "th_lua_midi_player", "classth__lua__midi__player.html", null ],
     [ "th_sprite_properties", "structth__sprite__properties.html", null ],
     [ "th_string_list", "classth__string__list.html", null ],
-    [ "window_size", "structwindow__size.html", null ],
-    [ "xy_pair", "structxy__pair.html", null ]
+    [ "vec2&lt; T &gt;", "structvec2.html", null ],
+    [ "window_size", "structwindow__size.html", null ]
 ];

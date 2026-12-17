@@ -18,7 +18,7 @@ var searchData=
   ['pharmacy_15',['pharmacy',['../th__map_8h.html#a7551c65dbbbe1253742f3ee62a0e82ababf4e28785ab0560951dd0766f8059c4a',1,'th_map.h']]],
   ['piece_16',['piece',['../classload__multi__buffer.html#af223b4bb067fd212d7b2c243a227ca21',1,'load_multi_buffer']]],
   ['piece_5fsize_17',['piece_size',['../classload__multi__buffer.html#a4723640f04203af60dfa62a65584ba53',1,'load_multi_buffer']]],
-  ['pixel_5foffset_18',['pixel_offset',['../classanimation__base.html#a7c1a8b579cdb1dc5eec2c44bac61315b',1,'animation_base']]],
+  ['pixel_5foffset_18',['pixel_offset',['../classanimation__base.html#ada7d287219948a991dc60d97b75c7caa',1,'animation_base']]],
   ['plant_19',['plant',['../th__map_8h.html#a7551c65dbbbe1253742f3ee62a0e82aba9ea0a36b3a20901fafe834eb519a595c',1,'th_map.h']]],
   ['play_20',['play',['../classmovie__player.html#a029e317ff7d9f833fff63ef14cb59cfd',1,'movie_player::play()'],['../classsound__player.html#a3edca0b644f230f6ac4789265c308fd2',1,'sound_player::play(size_t iIndex, double dVolume, int loops, double pitch=1.0)']]],
   ['play_5fat_21',['play_at',['../classsound__player.html#a890f368d707dd8f9245aa335b2dbf86f',1,'sound_player::play_at(size_t iIndex, int iX, int iY, int loops)'],['../classsound__player.html#aa5986d3510e0964e0deec84ef3b3a080',1,'sound_player::play_at(size_t iIndex, double dVolume, int iX, int iY, int loops, double pitch=1.0)']]],

@@ -6,7 +6,7 @@ var searchData=
   ['period_5fsize_3',['period_size',['../namespaceth_1_1fluid.html#a4fa8c0afd709d9ecdb01bc5e39493573',1,'th::fluid']]],
   ['piece_4',['piece',['../classload__multi__buffer.html#af223b4bb067fd212d7b2c243a227ca21',1,'load_multi_buffer']]],
   ['piece_5fsize_5',['piece_size',['../classload__multi__buffer.html#a4723640f04203af60dfa62a65584ba53',1,'load_multi_buffer']]],
-  ['pixel_5foffset_6',['pixel_offset',['../classanimation__base.html#a7c1a8b579cdb1dc5eec2c44bac61315b',1,'animation_base']]],
+  ['pixel_5foffset_6',['pixel_offset',['../classanimation__base.html#ada7d287219948a991dc60d97b75c7caa',1,'animation_base']]],
   ['pmusic_7',['pMusic',['../classmusic.html#a9cbd221b3fd78357c1de9931c919abf9',1,'music']]],
   ['position_8',['position',['../structth__sprite__properties.html#aacd4b74fbff612d67a52960e2bbdf78e',1,'th_sprite_properties']]],
   ['present_5fimmediate_9',['present_immediate',['../structrender__target__creation__params.html#aab53a7369291f16c8501f714ba2c8703',1,'render_target_creation_params']]],

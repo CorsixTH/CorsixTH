@@ -105,7 +105,7 @@ var annotated_dup =
     [ "th_lua_midi_player", "classth__lua__midi__player.html", "classth__lua__midi__player" ],
     [ "th_sprite_properties", "structth__sprite__properties.html", "structth__sprite__properties" ],
     [ "th_string_list", "classth__string__list.html", "classth__string__list" ],
+    [ "vec2", "structvec2.html", "structvec2" ],
     [ "window_size", "structwindow__size.html", "structwindow__size" ],
-    [ "wx_storing", "classwx__storing.html", "classwx__storing" ],
-    [ "xy_pair", "structxy__pair.html", "structxy__pair" ]
+    [ "wx_storing", "classwx__storing.html", "classwx__storing" ]
 ];

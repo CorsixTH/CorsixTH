@@ -73,7 +73,7 @@ var searchData=
   ['thdf_5fflip_5fvertical_70',['thdf_flip_vertical',['../th__gfx_8h.html#a43e9cb66d61948afed4b803a77a88baca7e44b3366cf4eac95eee8a0d4b2f3b9c',1,'th_gfx.h']]],
   ['thdf_5fnearest_71',['thdf_nearest',['../th__gfx_8h.html#a43e9cb66d61948afed4b803a77a88bacae900ecb1269e41b6f0ec96b1ade8b91b',1,'th_gfx.h']]],
   ['tick_72',['tick',['../classanimation__manager.html#a8abe0e00f7fa5d61b757d4dd77e57123',1,'animation_manager::tick()'],['../classanimation.html#a19e1060d2fdc871b60e2b0f703752415',1,'animation::tick()'],['../classsprite__render__list.html#ad09736d16bf8d01859c51bf776343e67',1,'sprite_render_list::tick()']]],
-  ['tile_73',['tile',['../classanimation__base.html#a90665a28eba2176a44c4ecfa05cdbac7',1,'animation_base']]],
+  ['tile_73',['tile',['../classanimation__base.html#a70259623414659262dca773c80891164',1,'animation_base']]],
   ['tile_5flayer_74',['tile_layer',['../th__map_8h.html#a073fc89e2a5359593c2b5f94a0229d79',1,'th_map.h']]],
   ['tile_5flayers_75',['tile_layers',['../structmap__tile.html#aaee346a3759afaa9051353511fbd8788',1,'map_tile']]],
   ['tile_5fsize_76',['tile_size',['../structanimation__key.html#a95892a39a824e9eede63851031ea2e1f',1,'animation_key']]],

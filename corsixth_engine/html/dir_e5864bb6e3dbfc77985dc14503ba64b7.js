@@ -61,6 +61,7 @@ var dir_e5864bb6e3dbfc77985dc14503ba64b7 =
     [ "th_sound.h", "th__sound_8h.html", "th__sound_8h" ],
     [ "th_strings.cpp", "th__strings_8cpp.html", "th__strings_8cpp" ],
     [ "th_strings.h", "th__strings_8h.html", "th__strings_8h" ],
+    [ "vec2.h", "vec2_8h.html", "vec2_8h" ],
     [ "xmi2mid.cpp", "xmi2mid_8cpp.html", "xmi2mid_8cpp" ],
     [ "xmi2mid.h", "xmi2mid_8h.html", "xmi2mid_8h" ]
 ];

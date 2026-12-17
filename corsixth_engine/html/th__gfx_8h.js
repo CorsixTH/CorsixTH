@@ -1,6 +1,5 @@
 var th__gfx_8h =
 [
-    [ "xy_pair", "structxy__pair.html", "structxy__pair" ],
     [ "drawable", "structdrawable.html", "structdrawable" ],
     [ "chunk_renderer", "classchunk__renderer.html", "classchunk__renderer" ],
     [ "layers", "structlayers.html", "structlayers" ],

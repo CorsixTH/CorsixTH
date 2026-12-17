@@ -72,7 +72,7 @@ var searchData=
   ['set_5fsprites_69',['set_sprites',['../classmap__typical__overlay.html#a41b5be53d17358a7c8d8fdeaf3588e1d',1,'map_typical_overlay']]],
   ['set_5fsuperclass_70',['set_superclass',['../classlua__class__binding.html#a0c7d333b6bb75689af1385617f14a473',1,'lua_class_binding']]],
   ['set_5ftemperature_5fdisplay_71',['set_temperature_display',['../classlevel__map.html#a36c5b5a7c6f5c06dd935e38b08048a6d',1,'level_map']]],
-  ['set_5ftile_72',['set_tile',['../classanimation__base.html#a6dba0f2ef4556fc9f8524e9b316c3b95',1,'animation_base']]],
+  ['set_5ftile_72',['set_tile',['../classanimation__base.html#a754c41b891cc519ea62d6f2c5227468b',1,'animation_base']]],
   ['set_5fuse_5fintermediate_5fbuffer_73',['set_use_intermediate_buffer',['../classsprite__render__list.html#a7b57354824f6b72166844b0628224e51',1,'sprite_render_list']]],
   ['set_5fvolume_74',['set_volume',['../classfluid__player.html#a1a8515a65c75c9ca9ae43606c7605074',1,'fluid_player::set_volume()'],['../classth__lua__midi__player.html#ab5e213ebe0b6ef6de8f0d3bd9e3f5488',1,'th_lua_midi_player::set_volume()']]],
   ['set_5fwidth_75',['set_width',['../classline__sequence.html#ad4d7b852f2b35d4d746e77ed1c5b13dc',1,'line_sequence']]],

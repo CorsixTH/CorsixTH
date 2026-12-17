@@ -1,4 +1,5 @@
 var searchData=
 [
-  ['xy_5fpair_0',['xy_pair',['../structxy__pair.html',1,'']]]
+  ['window_5fsize_0',['window_size',['../structwindow__size.html',1,'']]],
+  ['wx_5fstoring_1',['wx_storing',['../classwx__storing.html',1,'']]]
 ];

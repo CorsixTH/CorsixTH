@@ -110,10 +110,10 @@ Inheritance diagram for drawable:</div>
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a3df5e9381083a44f65b07beeade31820" id="r_a3df5e9381083a44f65b07beeade31820"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3df5e9381083a44f65b07beeade31820">drawable</a> ()=default</td></tr>
-<tr class="memitem:a01d7aaa48b73ddceb5c644d638a8d792" id="r_a01d7aaa48b73ddceb5c644d638a8d792"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a01d7aaa48b73ddceb5c644d638a8d792">draw_fn</a> (<a class="el" href="classrender__target.html">render_target</a> *canvas, const <a class="el" href="structxy__pair.html">xy_pair</a> &amp;draw_pos)=0</td></tr>
-<tr class="memdesc:a01d7aaa48b73ddceb5c644d638a8d792"><td class="mdescLeft">&#160;</td><td class="mdescRight">Draw the object at a specific point on a render target.  <br /></td></tr>
-<tr class="memitem:aa1c3b82e353c440c1f16f6055abcf165" id="r_aa1c3b82e353c440c1f16f6055abcf165"><td class="memItemLeft" align="right" valign="top">virtual bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa1c3b82e353c440c1f16f6055abcf165">hit_test_fn</a> (const <a class="el" href="structxy__pair.html">xy_pair</a> &amp;draw_pos, const <a class="el" href="structxy__pair.html">xy_pair</a> &amp;obj_pos)=0</td></tr>
-<tr class="memdesc:aa1c3b82e353c440c1f16f6055abcf165"><td class="mdescLeft">&#160;</td><td class="mdescRight">Perform a hit test against the object.  <br /></td></tr>
+<tr class="memitem:a537d054de59da37fd705b9ee7eb658e1" id="r_a537d054de59da37fd705b9ee7eb658e1"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a537d054de59da37fd705b9ee7eb658e1">draw_fn</a> (<a class="el" href="classrender__target.html">render_target</a> *canvas, const <a class="el" href="structvec2.html">vec2</a>&lt; int &gt; &amp;draw_pos)=0</td></tr>
+<tr class="memdesc:a537d054de59da37fd705b9ee7eb658e1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Draw the object at a specific point on a render target.  <br /></td></tr>
+<tr class="memitem:a3565874136db14b169bb90b3c6485bf8" id="r_a3565874136db14b169bb90b3c6485bf8"><td class="memItemLeft" align="right" valign="top">virtual bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3565874136db14b169bb90b3c6485bf8">hit_test_fn</a> (const <a class="el" href="structvec2.html">vec2</a>&lt; int &gt; &amp;draw_pos, const <a class="el" href="structvec2.html">vec2</a>&lt; int &gt; &amp;obj_pos)=0</td></tr>
+<tr class="memdesc:a3565874136db14b169bb90b3c6485bf8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Perform a hit test against the object.  <br /></td></tr>
 <tr class="memitem:a4ea66312e2dd33f55e2d371861ee6681" id="r_a4ea66312e2dd33f55e2d371861ee6681"><td class="memItemLeft" align="right" valign="top">virtual bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4ea66312e2dd33f55e2d371861ee6681">is_multiple_frame_animation_fn</a> ()=0</td></tr>
 <tr class="memitem:a6ef492d06cdf03a0a36b88946db83b8e" id="r_a6ef492d06cdf03a0a36b88946db83b8e"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6ef492d06cdf03a0a36b88946db83b8e">get_drawing_layer</a> ()</td></tr>
 <tr class="memitem:a9591b41b260950f5ac777ca687d753d2" id="r_a9591b41b260950f5ac777ca687d753d2"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9591b41b260950f5ac777ca687d753d2">set_drawing_layer</a> (int layer)</td></tr>
@@ -159,8 +159,8 @@ Public Attributes</h2></td></tr>
 </div>
 </div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
-<a id="a01d7aaa48b73ddceb5c644d638a8d792" name="a01d7aaa48b73ddceb5c644d638a8d792"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a01d7aaa48b73ddceb5c644d638a8d792">&#9670;&#160;</a></span>draw_fn()</h2>
+<a id="a537d054de59da37fd705b9ee7eb658e1" name="a537d054de59da37fd705b9ee7eb658e1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a537d054de59da37fd705b9ee7eb658e1">&#9670;&#160;</a></span>draw_fn()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -176,7 +176,7 @@ Public Attributes</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">const <a class="el" href="structxy__pair.html">xy_pair</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>draw_pos</em></span>&#160;)</td>
+          <td class="paramtype">const <a class="el" href="structvec2.html">vec2</a>&lt; int &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>draw_pos</em></span>&#160;)</td>
         </tr>
       </table>
   </td>
@@ -189,7 +189,7 @@ Public Attributes</h2></td></tr>
 <p>Draw the object at a specific point on a render target. </p>
 <p>Can also "draw" the object to the speakers, i.e. play sounds. </p>
 
-<p>Implemented in <a class="el" href="classanimation.html#a0bad0cfa81c2c9289031ceca9363cae4">animation</a>, and <a class="el" href="classsprite__render__list.html#a7c7e7b1ae6f1e2719426d4479f69dd66">sprite_render_list</a>.</p>
+<p>Implemented in <a class="el" href="classanimation.html#ad61b038d854c401fdc7c750c9bfa02f9">animation</a>, and <a class="el" href="classsprite__render__list.html#a5852c901ba4f1507d0e8cb7061c02cdc">sprite_render_list</a>.</p>
 
 </div>
 </div>
@@ -218,8 +218,8 @@ Public Attributes</h2></td></tr>
 
 </div>
 </div>
-<a id="aa1c3b82e353c440c1f16f6055abcf165" name="aa1c3b82e353c440c1f16f6055abcf165"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aa1c3b82e353c440c1f16f6055abcf165">&#9670;&#160;</a></span>hit_test_fn()</h2>
+<a id="a3565874136db14b169bb90b3c6485bf8" name="a3565874136db14b169bb90b3c6485bf8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3565874136db14b169bb90b3c6485bf8">&#9670;&#160;</a></span>hit_test_fn()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -230,12 +230,12 @@ Public Attributes</h2></td></tr>
         <tr>
           <td class="memname">virtual bool drawable::hit_test_fn </td>
           <td>(</td>
-          <td class="paramtype">const <a class="el" href="structxy__pair.html">xy_pair</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>draw_pos</em></span>, </td>
+          <td class="paramtype">const <a class="el" href="structvec2.html">vec2</a>&lt; int &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>draw_pos</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">const <a class="el" href="structxy__pair.html">xy_pair</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>obj_pos</em></span>&#160;)</td>
+          <td class="paramtype">const <a class="el" href="structvec2.html">vec2</a>&lt; int &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>obj_pos</em></span>&#160;)</td>
         </tr>
       </table>
   </td>
@@ -248,7 +248,7 @@ Public Attributes</h2></td></tr>
 <p>Perform a hit test against the object. </p>
 <p>Should return true if when the object is drawn at <code class="param">draw_pos</code> on a canvas, the point <code class="param">obj_pos</code> is within / on the object. </p>
 
-<p>Implemented in <a class="el" href="classanimation.html#a1695b6e8f1043d78ab18d9ca05cf9f8d">animation</a>, and <a class="el" href="classsprite__render__list.html#a960a4dac5b48e7a30b4c2d777fa29b75">sprite_render_list</a>.</p>
+<p>Implemented in <a class="el" href="classanimation.html#af686a5f74bbbc7cca64159db66859e9d">animation</a>, and <a class="el" href="classsprite__render__list.html#a0daa7c46cff0ae7ec0ecc1ef97192b08">sprite_render_list</a>.</p>
 
 </div>
 </div>
