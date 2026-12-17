@@ -70,6 +70,7 @@ local key_scroll_speed = 10
 ---@param map_editor (boolean) Whether the map is editable.
 function GameUI:GameUI(app, local_hospital, map_editor)
   self:UI(app, false)
+  self.modern_ui = false
   self.app = app
 
   self.hospital = local_hospital

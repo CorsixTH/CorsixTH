@@ -196,6 +196,7 @@ function UIWindowSize:UIWindowSize(ui, callback)
 
   local app = ui.app
   self.modal_class = "window_size"
+  self.modern_ui = true
   self.on_top = true
   self.esc_closes = true
   self.resizable = false

@@ -312,6 +312,7 @@ function UIHotkeyAssign:UIHotkeyAssign(ui, mode)
   self.ui = ui
   self.mode = mode
   self.modal_class = mode == "menu" and "main menu" or "options" or "folders"
+  self.modern_ui = true
   self.on_top = mode == "menu"
   self.esc_closes = true
   self.resizable = false
