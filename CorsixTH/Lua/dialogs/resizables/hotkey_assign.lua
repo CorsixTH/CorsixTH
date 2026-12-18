@@ -140,14 +140,22 @@ end
 local function sort_noted_keys(noted_keys)
   -- Go through the new noted_keys and order it according to the key hairarchy.
   local result = {}
-  local idx = 1
+  local keys_set = list_to_set(noted_keys)
 
-  for _, v1 in ipairs(key_hierarchy) do
-    for _, v2 in ipairs(noted_keys) do
-      if v1 == v2 then
-        result[idx] = v2
-        idx = idx + 1
+  for _, v in ipairs(key_hierarchy) do
+    if keys_set[v] then
+      result[#result + 1] = v
+      if #result >= #noted_keys then
+        break
       end
+    end
+  end
+
+  -- Explicitly allow non-ASCII Unicode keys. They cannot be control or modifier keys.
+  for _, v in ipairs(noted_keys) do
+    if v:find("[\128-\255]") then
+      result[#result + 1] = v
+      break
     end
   end
 
@@ -264,6 +272,10 @@ local function hotkey_input(hotkey, hotkey_buttons_table, app)
       hotkey == "ingame_scroll_right" then
     -- Get rid of any modifiers, as they won't work correctly, anyway.
     noted_keys = remove_modifiers(noted_keys)
+  end
+
+  if #noted_keys == 0 then
+    return
   end
 
   local hotkey_used, hotkey_used_key = is_hotkey_used(noted_keys, app)
