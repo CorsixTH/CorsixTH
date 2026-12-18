@@ -37,10 +37,12 @@ function Hospital:Hospital(world, avail_rooms, name)
   local balance, interest_rate_numerator, overdraft_differential_numerator
 
   if level_config.towns and level_config.towns[level] then
+    -- Original TH97 campaign
     balance = level_config.towns[level].StartCash
     interest_rate_numerator = level_config.towns[level].InterestRate
     overdraft_differential_numerator = level_config.towns[level].OverdraftDiff
   elseif level_config.town then
+    -- Custom level/campaign
     balance = level_config.town.StartCash
     interest_rate_numerator = level_config.town.InterestRate
     overdraft_differential_numerator = level_config.town.OverdraftDiff
