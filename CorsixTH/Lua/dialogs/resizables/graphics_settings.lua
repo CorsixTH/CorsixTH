@@ -431,13 +431,12 @@ function UIGraphicSettings:dropdownCursorScale(activate)
   end
 end
 
--- Check if UI scale scale button should be enabled, and update the tooltip.
+-- Check the maximum available UI scale, and update the tooltip.
 function UIGraphicSettings:updateUIScaleAvailabilityState()
-  local ui_scales_available = #available_ui_scales() > 1
-  self.buttons.ui_scale:enable(ui_scales_available)
-  self.buttons.ui_scale:setTooltip(ui_scales_available and
+  local max_scale = TheApp.gfx:getMaxUIScale() / TheApp.gfx:getWindowDisplayScale()
+  self.buttons.ui_scale:setTooltip(max_scale >= 4 and
       _S.tooltip.graphics_window.select_ui_scale or
-      _S.tooltip.graphics_window.ui_scale_unavailable)
+      _S.tooltip.graphics_window.select_ui_scale_capped:format(math.floor(max_scale * 100)))
 end
 
 function UIGraphicSettings:selectUIScale(number)
