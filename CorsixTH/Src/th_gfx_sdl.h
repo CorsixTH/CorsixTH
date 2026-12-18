@@ -36,6 +36,7 @@ SOFTWARE.
 #include <vector>
 
 #include "th_gfx_common.h"
+#include "vec2.h"
 
 class cursor;
 class line_sequence;
@@ -50,18 +51,46 @@ struct clip_rect : public SDL_Rect {
 /**
  * A size (width x height) in Window coordinates
  */
-struct window_size {
-  int width;
-  int height;
+struct window_size : vec2<int> {};
+
+namespace std {
+
+template <>
+struct tuple_size<window_size> : std::integral_constant<std::size_t, 2> {};
+
+template <>
+struct tuple_element<0, window_size> {
+  using type = int;
 };
+
+template <>
+struct tuple_element<1, window_size> {
+  using type = int;
+};
+
+}  // namespace std
 
 /**
  * A size (width x height) in Render coordinates (pixels)
  */
-struct render_size {
-  int width;
-  int height;
+struct render_size : vec2<int> {};
+
+namespace std {
+
+template <>
+struct tuple_size<render_size> : std::integral_constant<std::size_t, 2> {};
+
+template <>
+struct tuple_element<0, render_size> {
+  using type = int;
 };
+
+template <>
+struct tuple_element<1, render_size> {
+  using type = int;
+};
+
+}  // namespace std
 
 enum class scale_mode { none, integer, nearest, linear };
 
@@ -265,7 +294,7 @@ class full_colour_renderer {
 
 class full_colour_storing : public full_colour_renderer {
  public:
-  full_colour_storing(uint32_t* pDest, int iWidth, int iHeight);
+  full_colour_storing(uint32_t* pDest, vec2<int> size);
 
  private:
   void store_argb(uint32_t pixel) override;
@@ -276,7 +305,7 @@ class full_colour_storing : public full_colour_renderer {
 
 class wx_storing : public full_colour_renderer {
  public:
-  wx_storing(uint8_t* pRGBData, uint8_t* pAData, int iWidth, int iHeight);
+  wx_storing(uint8_t* pRGBData, uint8_t* pAData, vec2<int> size);
 
  private:
   void store_argb(uint32_t pixel) override;
@@ -326,7 +355,7 @@ class render_target {
   void set_blue_filter_active(bool bActivate);
 
   //! Fill a rectangle of the render target with a solid colour
-  bool fill_rect(uint32_t iColour, float iX, float iY, float iW, float iH);
+  bool fill_rect(uint32_t iColour, rect<float> rc);
 
   class scoped_clip {
    public:
@@ -375,7 +404,7 @@ class render_target {
   void set_cursor(cursor* pCursor);
 
   //! Update the cursor position (if the cursor is being simulated)
-  void set_cursor_position(int iX, int iY);
+  void set_cursor_position(vec2<int> pos);
 
   //! Take a screenshot and save it as a PNG file.
   bool take_screenshot(const char* file_path) const;
@@ -409,8 +438,8 @@ class render_target {
 
   class scoped_target_texture final : public scoped_buffer {
    public:
-    scoped_target_texture(render_target* pTarget, float iX, float iY,
-                          int iWidth, int iHeight, bool bScale);
+    scoped_target_texture(render_target* pTarget, ::rect<float> rc,
+                          bool bScale);
     scoped_target_texture(scoped_target_texture&) = delete;
     scoped_target_texture& operator=(scoped_target_texture&) = delete;
     ~scoped_target_texture() override;
@@ -438,45 +467,38 @@ class render_target {
    */
   bool should_scale_bitmaps(double* pFactor);
 
-  SDL_Texture* create_palettized_texture(int iWidth, int iHeight,
-                                         const uint8_t* pPixels,
+  SDL_Texture* create_palettized_texture(vec2<int> size, const uint8_t* pPixels,
                                          const ::palette* pPalette,
                                          uint32_t iSpriteFlags) const;
-  SDL_Texture* create_texture(int iWidth, int iHeight, const uint32_t* pPixels,
+  SDL_Texture* create_texture(vec2<int> size, const uint32_t* pPixels,
                               uint32_t sprite_flags) const;
   SDL_Texture* create_texture(SDL_Surface* surface,
                               uint32_t sprite_flags) const;
   void draw(SDL_Texture* pTexture, const SDL_Rect* prcSrcRect,
             const SDL_FRect* prcDstRect, int iFlags);
-  void draw_line(line_sequence* pLine, float iX, float iY);
+  void draw_line(line_sequence* pLine, vec2<float> pos);
 
   //! Begin drawing to an intermediate unscaled texture targeting the given
   //! location and size. The intermediate drawing will be committed once
   //! the returned scoped_buffer is destroyed.
   /*!
-      @param iX X-coordinate of left side of drawing rectangle.
-      @param iY Y-coordinate of top side of drawing rectangle.
-      @param iWidth Width of drawing rectangle.
-      @param iHeight Height of drawing rectangle.
+      @param r The drawing rectangle.
    */
-  std::unique_ptr<scoped_buffer> begin_intermediate_drawing(int iX, int iY,
-                                                            int iWidth,
-                                                            int iHeight);
+  std::unique_ptr<scoped_buffer> begin_intermediate_drawing(rect<int> rc);
 
  private:
   friend class scoped_target_texture;
 
   struct target_texture_entry {
     SDL_Texture* texture{nullptr};
-    int width{0};
-    int height{0};
+    vec2<int> size{};
     uint64_t last_used_frame{0};
     bool in_use{false};
   };
 
   double draw_scale() const;
 
-  SDL_Texture* acquire_target_texture(int width, int height);
+  SDL_Texture* acquire_target_texture(vec2<int> size);
   void release_target_texture(SDL_Texture* texture);
   void prune_target_texture_pool();
   void destroy_target_texture_pool();
@@ -490,8 +512,7 @@ class render_target {
   cursor* game_cursor{nullptr};
   double bitmap_scale_factor{1.0};  ///< Bitmap scale factor.
   double global_scale_factor{1.0};  ///< Global scale factor.
-  int cursor_x{};
-  int cursor_y{};
+  vec2<int> cursor_pos{};
 
   std::stack<SDL_Rect> clip_rects;  ///< Stack of requested clip rects.
 
@@ -550,23 +571,17 @@ class raw_bitmap {
   //! Draw the image at a given position at the given canvas.
   /*!
       @param pCanvas Canvas to draw at.
-      @param iX Destination x position.
-      @param iY Destination y position.
+      @param pos Destination position.
   */
-  void draw(render_target* pCanvas, float iX, float iY);
+  void draw(render_target* pCanvas, vec2<float> pos);
 
   //! Draw part of the image at a given position at the given canvas.
   /*!
       @param pCanvas Canvas to draw at.
-      @param iX Destination x position.
-      @param iY Destination y position.
-      @param iSrcX X position of the part to display.
-      @param iSrcY Y position of the part to display.
-      @param iWidth Width of the part to display.
-      @param iHeight Height of the part to display.
+      @param pos Destination position.
+      @param r Rectangle of the part to display.
   */
-  void draw(render_target* pCanvas, float iX, float iY, int iSrcX, int iSrcY,
-            int iWidth, int iHeight);
+  void draw(render_target* pCanvas, vec2<float> pos, rect<int> rc);
 
  private:
   //! Image stored in SDL format for quick rendering.
@@ -578,11 +593,8 @@ class raw_bitmap {
   //! Target canvas.
   render_target* target{nullptr};
 
-  //! Width of the stored image.
-  int width{};
-
-  //! Height of the stored image.
-  int height{};
+  //! Size of the stored image.
+  vec2<int> size{};
 };
 
 //! Sheet of sprites.
@@ -620,12 +632,11 @@ class sprite_sheet {
       @param bTakeData Whether the data block may be taken (must be new[]
      then).
       @param iDataLength Length of the data.
-      @param iWidth Width of the sprite.
-      @param iHeight Height of the sprite.
+      @param size Size of the sprite.
       @return Setting the sprite succeeded.
   */
   bool set_sprite_data(size_t iSprite, const uint8_t* pData, bool bTakeData,
-                       size_t iDataLength, int iWidth, int iHeight);
+                       size_t iDataLength, vec2<int> size);
 
   //! Supply a new mapped palette to a sprite.
   /*!
@@ -653,22 +664,16 @@ class sprite_sheet {
   //! Get size of a sprite.
   /*!
       @param iSprite Sprite to get info from.
-      @param pWidth [out] If not nullptr, the sprite width is stored in the
-     destination.
-      @param pHeight [out] If not nullptr, the sprite height is stored in the
-     destination.
-      @return Size could be provided for the sprite.
+      @return The sprite size.
   */
-  bool get_sprite_size(size_t iSprite, int* pWidth, int* pHeight) const;
+  vec2<int> get_sprite_size(size_t iSprite) const;
 
   //! Get size of a sprite, assuming all input is correctly supplied.
   /*!
       @param iSprite Sprite to get info from.
-      @param pWidth [out] The sprite width is stored in the destination.
-      @param pHeight [out] The sprite height is stored in the destination.
+      @return The sprite size.
   */
-  void get_sprite_size_unchecked(size_t iSprite, int* pWidth,
-                                 int* pHeight) const;
+  vec2<int> get_sprite_size_unchecked(size_t iSprite) const;
 
   //! Get the best colour to represent the sprite.
   /*!
@@ -689,14 +694,13 @@ class sprite_sheet {
   /*!
       @param pCanvas Canvas to draw on.
       @param iSprite Sprite to draw.
-      @param iX X position to draw the sprite.
-      @param iY Y position to draw the sprite.
+      @param pos Position to draw the sprite.
       @param iFlags Flags to apply for drawing.
       @param effect_ticks The number of ticks into the effect animation.
       @param effect The animation effect to apply to the sprite.
       @param scale_factor How much to scale the sprite when drawing.
   */
-  void draw_sprite(render_target* pCanvas, size_t iSprite, float iX, float iY,
+  void draw_sprite(render_target* pCanvas, size_t iSprite, vec2<float> pos,
                    uint32_t iFlags, size_t effect_ticks = 0u,
                    animation_effect effect = animation_effect::none,
                    int scale_factor = 1);
@@ -704,14 +708,12 @@ class sprite_sheet {
   //! Test whether a sprite was hit.
   /*!
       @param iSprite Sprite being tested.
-      @param iX X position of the point to test relative to the origin of the
-     sprite.
-      @param iY Y position of the point to test relative to the origin of the
-     sprite.
+      @param pos Coordinates of the point to test relative to the origin of
+          the sprite.
       @param iFlags Draw flags to apply to the sprite before testing.
       @return Whether the sprite covers the give point.
   */
-  bool hit_test_sprite(size_t iSprite, int iX, int iY, uint32_t iFlags) const;
+  bool hit_test_sprite(size_t iSprite, vec2<int> pos, uint32_t iFlags) const;
 
  public:  // Internal (this rendering engine only) API
   //! Draw a sprite into wxImage data arrays (for the Map Editor)
@@ -742,11 +744,8 @@ class sprite_sheet {
     //! Flags how to render the sprite, contains #THDF_Alt32_Mask bits.
     uint32_t sprite_flags;
 
-    //! Width of the sprite.
-    int width;
-
-    //! Height of the sprite.
-    int height;
+    //! Size of the sprite.
+    vec2<int> size;
   }* sprites{nullptr};
 
   //! Original palette.
@@ -782,32 +781,31 @@ class cursor {
   ~cursor();
 
   bool create_from_sprite(sprite_sheet* pSheet, size_t iSprite,
-                          int iHotspotX = 0, int iHotspotY = 0);
+                          vec2<int> oHotspot = {});
 
   void use(render_target* pTarget);
 
-  static bool set_position(render_target* pTarget, float iX, float iY);
+  static bool set_position(render_target* pTarget, vec2<float> pos);
 
-  void draw(render_target* pCanvas, int iX, int iY);
+  void draw(render_target* pCanvas, vec2<int> pos);
 
  private:
   SDL_Surface* bitmap{nullptr};
   SDL_Cursor* hidden_cursor{nullptr};
-  int hotspot_x{};
-  int hotspot_y{};
+  vec2<int> hotspot{};
 };
 
 class line_sequence {
  public:
   line_sequence();
 
-  void move_to(double fX, double fY);
+  void move_to(vec2<double> pos);
 
-  void line_to(double fX, double fY);
+  void line_to(vec2<double> pos);
 
   void set_width(double lineWidth);
 
-  void draw(render_target* pCanvas, float iX, float iY);
+  void draw(render_target* pCanvas, vec2<float> pos);
 
   void set_colour(uint8_t iR, uint8_t iG, uint8_t iB, uint8_t iA = 255);
 
@@ -822,9 +820,9 @@ class line_sequence {
   class line_element {
    public:
     line_command type;
-    double x, y;
-    line_element(line_command type, double x, double y)
-        : type(type), x(x), y(y) {}
+    vec2<double> pos;
+    line_element(line_command type, vec2<double> pos_)
+        : type(type), pos(pos_) {}
   };
 
   std::vector<line_element> line_elements;

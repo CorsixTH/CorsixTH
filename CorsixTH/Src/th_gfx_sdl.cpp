@@ -78,31 +78,22 @@ constexpr uint64_t target_pool_idle_ttl_frames = 600;
 // begin_intermediate_drawing() targets do not pin full-screen zoom buffers.
 constexpr size_t max_target_pool_oversize_factor = 2;
 
-std::pair<int, int> bucket_target_size(int width, int height,
-                                       int max_texture_size) {
+vec2<int> bucket_target_size(vec2<int> size, int max_texture_size) {
   auto align_up = [](int val, int align) {
     return ((val + align - 1) / align) * align;
   };
-  int cap_w = 0;
-  int cap_h = 0;
-  if (width <= 256 && height <= 256) {
-    cap_w = align_up(width, 64);
-    cap_h = align_up(height, 32);
+  vec2<int> cap;
+  if (size.x() <= 256 && size.y() <= 256) {
+    cap = {align_up(size.x(), 64), align_up(size.y(), 32)};
   } else {
-    cap_w = align_up(width, 512);
-    cap_h = align_up(height, 256);
+    cap = {align_up(size.x(), 512), align_up(size.y(), 256)};
   }
-  if (max_texture_size > 0) {
-    cap_w = std::min(cap_w, max_texture_size);
-    cap_h = std::min(cap_h, max_texture_size);
-  }
-  return {cap_w, cap_h};
+  return max_texture_size > 0 ? tensor_min(cap, max_texture_size) : cap;
 }
 
-size_t texture_byte_size(int width, int height,
-                         const SDL_PixelFormatDetails* format) {
+size_t texture_byte_size(vec2<int> size, const SDL_PixelFormatDetails* format) {
   const size_t bpp = format ? static_cast<size_t>(format->bytes_per_pixel) : 4u;
-  return static_cast<size_t>(width) * static_cast<size_t>(height) * bpp;
+  return static_cast<size_t>(size.x()) * static_cast<size_t>(size.y()) * bpp;
 }
 
 //! Convert a colour to an equivalent grey scale level.
@@ -306,8 +297,8 @@ void apply_letterbox_for_target_size(SDL_Renderer* renderer, render_size size) {
   // Get the true render size (without any letterbox/logical voodoo)
   SDL_GetRenderOutputSize(renderer, &w, &h);
 
-  SDL_Rect viewport = {(w - size.width) / 2, (h - size.height) / 2, size.width,
-                       size.height};
+  SDL_Rect viewport = {(w - size.x()) / 2, (h - size.y()) / 2, size.x(),
+                       size.y()};
   SDL_SetRenderViewport(renderer, &viewport);
 }
 
@@ -315,17 +306,17 @@ void apply_resolution_override(SDL_Renderer* renderer, render_size size,
                                scale_mode scale_mode) {
   switch (scale_mode) {
     case scale_mode::none:
-      SDL_SetRenderLogicalPresentation(renderer, size.width, size.height,
+      SDL_SetRenderLogicalPresentation(renderer, size.x(), size.y(),
                                        SDL_LOGICAL_PRESENTATION_DISABLED);
       apply_letterbox_for_target_size(renderer, size);
       break;
     case scale_mode::integer:
-      SDL_SetRenderLogicalPresentation(renderer, size.width, size.height,
+      SDL_SetRenderLogicalPresentation(renderer, size.x(), size.y(),
                                        SDL_LOGICAL_PRESENTATION_INTEGER_SCALE);
       break;
     case scale_mode::nearest:
     case scale_mode::linear:
-      SDL_SetRenderLogicalPresentation(renderer, size.width, size.height,
+      SDL_SetRenderLogicalPresentation(renderer, size.x(), size.y(),
                                        SDL_LOGICAL_PRESENTATION_LETTERBOX);
       break;
   }
@@ -490,17 +481,15 @@ void full_colour_renderer::decode_image(const uint8_t* pImg,
   }
 }
 
-full_colour_storing::full_colour_storing(uint32_t* pDest, int iWidth,
-                                         int iHeight)
-    : full_colour_renderer(iWidth, iHeight) {
+full_colour_storing::full_colour_storing(uint32_t* pDest, vec2<int> size)
+    : full_colour_renderer(size.x(), size.y()) {
   destination = pDest;
 }
 
 void full_colour_storing::store_argb(uint32_t pixel) { *destination++ = pixel; }
 
-wx_storing::wx_storing(uint8_t* pRGBData, uint8_t* pAData, int iWidth,
-                       int iHeight)
-    : full_colour_renderer(iWidth, iHeight) {
+wx_storing::wx_storing(uint8_t* pRGBData, uint8_t* pAData, vec2<int> size)
+    : full_colour_renderer(size.x(), size.y()) {
   rgb_data = pRGBData;
   alpha_data = pAData;
 }
@@ -515,15 +504,14 @@ void wx_storing::store_argb(uint32_t pixel) {
 }
 
 render_target::scoped_target_texture::scoped_target_texture(
-    render_target* pTarget, float iX, float iY, int iWidth, int iHeight,
-    bool bScale)
+    render_target* pTarget, ::rect<float> rc, bool bScale)
     : target(pTarget),
       previous_target(target->current_target),
-      rect({iX, iY, static_cast<float>(iWidth), static_cast<float>(iHeight)}),
+      rect({rc.base().x(), rc.base().y(), rc.span().x(), rc.span().y()}),
       scale(bScale) {
   if (!target->supports_target_textures) return;
 
-  texture = target->acquire_target_texture(iWidth, iHeight);
+  texture = target->acquire_target_texture(rc.span());
   if (!texture) return;
 
   if (!SDL_SetRenderTarget(target->renderer, texture)) {
@@ -539,7 +527,8 @@ render_target::scoped_target_texture::scoped_target_texture(
   SDL_SetRenderViewport(target->renderer, nullptr);
   SDL_SetRenderDrawColor(target->renderer, 0, 0, 0, SDL_ALPHA_TRANSPARENT);
   SDL_RenderClear(target->renderer);
-  SDL_Rect viewport = {0, 0, iWidth, iHeight};
+  SDL_Rect viewport = {0, 0, static_cast<int>(rc.span().x()),
+                       static_cast<int>(rc.span().y())};
   SDL_SetRenderViewport(target->renderer, &viewport);
   target->current_target = this;
 }
@@ -595,9 +584,9 @@ render_target::render_target(const render_target_creation_params& params)
   SDL_SetStringProperty(winProps, SDL_PROP_WINDOW_CREATE_TITLE_STRING,
                         "CorsixTH");
   SDL_SetNumberProperty(winProps, SDL_PROP_WINDOW_CREATE_WIDTH_NUMBER,
-                        params.size.width);
+                        params.size.x());
   SDL_SetNumberProperty(winProps, SDL_PROP_WINDOW_CREATE_HEIGHT_NUMBER,
-                        params.size.height);
+                        params.size.y());
   SDL_SetNumberProperty(winProps, SDL_PROP_WINDOW_CREATE_FLAGS_NUMBER,
                         SDL_WINDOW_RESIZABLE);
   SDL_SetBooleanProperty(winProps, SDL_PROP_WINDOW_CREATE_HIDDEN_BOOLEAN, true);
@@ -644,8 +633,7 @@ render_target::render_target(const render_target_creation_params& params)
   supports_target_textures = !!testTexture;
   SDL_DestroyTexture(testTexture);
 
-  SDL_SetWindowMinimumSize(window, params.min_size.width,
-                           params.min_size.height);
+  SDL_SetWindowMinimumSize(window, params.min_size.x(), params.min_size.y());
 
   SDL_ShowWindow(window);
   SDL_SyncWindow(window);
@@ -698,15 +686,14 @@ bool render_target::update(const render_target_creation_params& params) {
     SDL_MaximizeWindow(window);
   }
 
-  SDL_SetWindowSize(window, params.size.width, params.size.height);
+  SDL_SetWindowSize(window, params.size.x(), params.size.y());
 
   int old_min_width;
   int old_min_height;
   SDL_GetWindowMinimumSize(window, &old_min_width, &old_min_height);
-  if (old_min_width != params.min_size.width ||
-      old_min_height != params.min_size.height) {
-    SDL_SetWindowMinimumSize(window, params.min_size.width,
-                             params.min_size.height);
+  if (old_min_width != params.min_size.x() ||
+      old_min_height != params.min_size.y()) {
+    SDL_SetWindowMinimumSize(window, params.min_size.x(), params.min_size.y());
   }
 
   SDL_SyncWindow(window);
@@ -716,8 +703,8 @@ bool render_target::update(const render_target_creation_params& params) {
     apply_resolution_override(renderer, params.resolution,
                               override_resolution_scale_mode);
   } else {
-    SDL_SetRenderLogicalPresentation(renderer, params.resolution.width,
-                                     params.resolution.height,
+    SDL_SetRenderLogicalPresentation(renderer, params.resolution.x(),
+                                     params.resolution.y(),
                                      SDL_LOGICAL_PRESENTATION_DISABLED);
   }
   trigger_mouse_motion();
@@ -754,10 +741,8 @@ bool render_target::set_scale_factor(double fScale, scaled_items eWhatToScale) {
         override_resolution_scale_mode == scale_mode::linear) {
       // Even when not using zoom textures, we need to draw to a full screen
       // texture to support linear scaling.
-      auto [width, height] = get_size();
-      zoom_buffer =
-          std::make_unique<scoped_target_texture>(this, 0, 0, width, height,
-                                                  /* bScale = */ true);
+      zoom_buffer = std::make_unique<scoped_target_texture>(
+          this, ::rect<float>{vec2<float>{}, get_size()}, /* bScale = */ true);
     }
     global_scale_factor = fScale;
     return true;
@@ -771,12 +756,9 @@ bool render_target::set_scale_factor(double fScale, scaled_items eWhatToScale) {
   // Draw everything from now until the next scale to zoom_texture
   // with the appropriate virtual size, which will be copied scaled to
   // fit the window.
-  auto [width, height] = get_size();
-  int virtWidth = static_cast<int>(width / fScale);
-  int virtHeight = static_cast<int>(height / fScale);
-
   zoom_buffer = std::make_unique<scoped_target_texture>(
-      this, 0, 0, virtWidth, virtHeight, /* bScale = */ false);
+      this, ::rect<float>{vec2<float>{}, get_size() / fScale},
+      /* bScale = */ false);
   if (!zoom_buffer->is_target()) {
     std::cout << "Warning: Could not render to zoom texture - "
               << SDL_GetError() << "\n";
@@ -811,7 +793,7 @@ bool render_target::end_frame() {
 
   // End the frame by adding the cursor and possibly a filter.
   if (game_cursor) {
-    game_cursor->draw(this, cursor_x, cursor_y);
+    game_cursor->draw(this, cursor_pos);
   }
   if (blue_filter_active) {
     SDL_SetRenderDrawBlendMode(renderer, SDL_BLENDMODE_BLEND);
@@ -850,9 +832,9 @@ void render_target::set_window_grab(bool bActivate) {
   SDL_SetWindowMouseGrab(window, bActivate);
 }
 
-bool render_target::fill_rect(uint32_t iColour, float iX, float iY, float iW,
-                              float iH) {
-  SDL_FRect rcDest = {iX, iY, iW, iH};
+bool render_target::fill_rect(uint32_t iColour, rect<float> rc) {
+  SDL_FRect rcDest = {rc.base().x(), rc.base().y(), rc.span().x(),
+                      rc.span().y()};
   get_scale_rect(&rcDest, draw_scale(), &rcDest);
 
   Uint8 r, g, b, a;
@@ -906,12 +888,12 @@ render_size render_target::get_size() const {
 }
 
 int render_target::get_scaled_width() const {
-  int w = get_size().width;
+  int w = get_size().x();
   return static_cast<int>(w / draw_scale());
 }
 
 int render_target::get_scaled_height() const {
-  int h = get_size().height;
+  int h = get_size().y();
   return static_cast<int>(h / draw_scale());
 }
 
@@ -964,10 +946,7 @@ void render_target::finish_nonoverlapping_draws() {
 
 void render_target::set_cursor(cursor* pCursor) { game_cursor = pCursor; }
 
-void render_target::set_cursor_position(int iX, int iY) {
-  cursor_x = iX;
-  cursor_y = iY;
-}
+void render_target::set_cursor_position(vec2<int> pos) { cursor_pos = pos; }
 
 bool render_target::take_screenshot(const char* file_path) const {
   SDL_Surface* surface = SDL_RenderReadPixels(renderer, nullptr);
@@ -1026,25 +1005,24 @@ uint8_t* convertLegacySprite(const uint8_t* pPixelData,
 }  // namespace
 
 SDL_Texture* render_target::create_palettized_texture(
-    int iWidth, int iHeight, const uint8_t* pPixels, const palette* pPalette,
+    vec2<int> size, const uint8_t* pPixels, const palette* pPalette,
     uint32_t iSpriteFlags) const {
-  uint32_t* pARGBPixels = new uint32_t[iWidth * iHeight];
+  uint32_t* pARGBPixels = new uint32_t[size.area()];
 
-  full_colour_storing oRenderer(pARGBPixels, iWidth, iHeight);
+  full_colour_storing oRenderer(pARGBPixels, size);
   oRenderer.decode_image(pPixels, pPalette, iSpriteFlags);
 
-  SDL_Texture* pTexture =
-      create_texture(iWidth, iHeight, pARGBPixels, iSpriteFlags);
+  SDL_Texture* pTexture = create_texture(size, pARGBPixels, iSpriteFlags);
   delete[] pARGBPixels;
   return pTexture;
 }
 
-SDL_Texture* render_target::create_texture(int iWidth, int iHeight,
+SDL_Texture* render_target::create_texture(vec2<int> size,
                                            const uint32_t* pPixels,
                                            uint32_t sprite_flags) const {
   SDL_Texture* pTexture =
       SDL_CreateTexture(renderer, pixel_format->format,
-                        SDL_TEXTUREACCESS_STATIC, iWidth, iHeight);
+                        SDL_TEXTUREACCESS_STATIC, size.x(), size.y());
 
   if (pTexture == nullptr) {
     throw std::runtime_error(SDL_GetError());
@@ -1055,7 +1033,7 @@ SDL_Texture* render_target::create_texture(int iWidth, int iHeight,
   }
 
   if (!SDL_UpdateTexture(pTexture, nullptr, pPixels,
-                         static_cast<int>(sizeof(*pPixels) * iWidth))) {
+                         static_cast<int>(sizeof(*pPixels) * size.x()))) {
     throw std::runtime_error(SDL_GetError());
   }
 
@@ -1139,37 +1117,36 @@ void render_target::draw(SDL_Texture* pTexture, const SDL_Rect* prcSrcRect,
   }
 }
 
-void render_target::draw_line(line_sequence* pLine, float iX, float iY) {
+void render_target::draw_line(line_sequence* pLine, vec2<float> pos) {
   SDL_SetRenderDrawColor(renderer, pLine->red, pLine->green, pLine->blue,
                          pLine->alpha);
 
   double scale = draw_scale();
-  double lastX = pLine->line_elements[0].x;
-  double lastY = pLine->line_elements[0].y;
+  vec2<double> last = pLine->line_elements[0].pos;
   for (const line_sequence::line_element& op : pLine->line_elements) {
     if (op.type == line_sequence::line_command::line) {
+      vec2<double> start = (last + pos) * scale;
+      vec2<double> end = (op.pos + pos) * scale;
       // Not the true width, but good enough for graphs
       for (int i = 0; i < pLine->width; ++i) {
-        int adjI = static_cast<int>(i - pLine->width / 2);
-        SDL_RenderLine(renderer, static_cast<float>((lastX + iX) * scale),
-                       static_cast<float>((lastY + iY + adjI) * scale),
-                       static_cast<float>((op.x + iX) * scale),
-                       static_cast<float>((op.y + iY + adjI) * scale));
+        int adjI = static_cast<int>(i - pLine->width / 2) * scale;
+        SDL_RenderLine(renderer, static_cast<float>(start.x()),
+                       static_cast<float>(start.y() + adjI),
+                       static_cast<float>(end.x()),
+                       static_cast<float>(end.y() + adjI));
       }
     }
 
-    lastX = op.x;
-    lastY = op.y;
+    last = op.pos;
   }
 }
 
 std::unique_ptr<render_target::scoped_buffer>
-render_target::begin_intermediate_drawing(int iX, int iY, int iWidth,
-                                          int iHeight) {
+render_target::begin_intermediate_drawing(rect<int> rc) {
   // We only need an intermediate drawing if there is active scaling.
   if (draw_scale() == 1.0) return nullptr;
 
-  return std::make_unique<scoped_target_texture>(this, iX, iY, iWidth, iHeight,
+  return std::make_unique<scoped_target_texture>(this, rc,
                                                  /* bScale = */ false);
 }
 
@@ -1178,12 +1155,12 @@ double render_target::draw_scale() const {
   return global_scale_factor;
 }
 
-SDL_Texture* render_target::acquire_target_texture(int width, int height) {
-  if (!pixel_format || width <= 0 || height <= 0) return nullptr;
+SDL_Texture* render_target::acquire_target_texture(vec2<int> size) {
+  if (!pixel_format || size.x() <= 0 || size.y() <= 0) return nullptr;
 
-  auto [cap_w, cap_h] = bucket_target_size(width, height, max_texture_size);
+  vec2<int> cap = bucket_target_size(size, max_texture_size);
   const size_t bucket_area =
-      static_cast<size_t>(cap_w) * static_cast<size_t>(cap_h);
+      static_cast<size_t>(cap.x()) * static_cast<size_t>(cap.y());
   const size_t max_reuse_area =
       bucket_area <= std::numeric_limits<size_t>::max() /
                          max_target_pool_oversize_factor
@@ -1198,11 +1175,11 @@ SDL_Texture* render_target::acquire_target_texture(int width, int height) {
   size_t best_area = std::numeric_limits<size_t>::max();
   for (target_texture_entry& entry : target_texture_pool) {
     if (entry.in_use || entry.last_used_frame >= frame_seq ||
-        entry.width < width || entry.height < height) {
+        entry.size.x() < size.x() || entry.size.y() < size.y()) {
       continue;
     }
-    const size_t entry_area =
-        static_cast<size_t>(entry.width) * static_cast<size_t>(entry.height);
+    const size_t entry_area = static_cast<size_t>(entry.size.x()) *
+                              static_cast<size_t>(entry.size.y());
     if (entry_area <= max_reuse_area && entry_area < best_area) {
       best_entry = &entry;
       best_area = entry_area;
@@ -1215,23 +1192,23 @@ SDL_Texture* render_target::acquire_target_texture(int width, int height) {
   }
 
   // Pool miss: allocate a bucketed texture first.
-  int tex_w = std::max(cap_w, width);
-  int tex_h = std::max(cap_h, height);
-  SDL_Texture* texture = SDL_CreateTexture(
-      renderer, pixel_format->format, SDL_TEXTUREACCESS_TARGET, tex_w, tex_h);
-  if (!texture && (tex_w != width || tex_h != height)) {
+  vec2<int> tex_size = tensor_max(cap, size);
+  SDL_Texture* texture =
+      SDL_CreateTexture(renderer, pixel_format->format,
+                        SDL_TEXTUREACCESS_TARGET, tex_size.x(), tex_size.y());
+  if (!texture && tex_size != size) {
     // Fallback to exact dimensions if the bucketed allocation fails despite
     // max-size clamping.
-    tex_w = width;
-    tex_h = height;
-    texture = SDL_CreateTexture(renderer, pixel_format->format,
-                                SDL_TEXTUREACCESS_TARGET, tex_w, tex_h);
+    tex_size = size;
+    texture =
+        SDL_CreateTexture(renderer, pixel_format->format,
+                          SDL_TEXTUREACCESS_TARGET, tex_size.x(), tex_size.y());
   }
   if (!texture) return nullptr;
 
-  size_t total_bytes = texture_byte_size(tex_w, tex_h, pixel_format);
+  size_t total_bytes = texture_byte_size(tex_size, pixel_format);
   for (const target_texture_entry& entry : target_texture_pool) {
-    total_bytes += texture_byte_size(entry.width, entry.height, pixel_format);
+    total_bytes += texture_byte_size(entry.size, pixel_format);
   }
 
   while (target_texture_pool.size() >= max_target_pool_entries ||
@@ -1249,14 +1226,14 @@ SDL_Texture* render_target::acquire_target_texture(int width, int height) {
     if (lru_idx == target_texture_pool.size()) break;
 
     total_bytes -=
-        texture_byte_size(target_texture_pool[lru_idx].width,
-                          target_texture_pool[lru_idx].height, pixel_format);
+        texture_byte_size(target_texture_pool[lru_idx].size, pixel_format);
     SDL_DestroyTexture(target_texture_pool[lru_idx].texture);
     target_texture_pool[lru_idx] = target_texture_pool.back();
     target_texture_pool.pop_back();
   }
 
-  target_texture_pool.push_back({texture, tex_w, tex_h, frame_seq, true});
+  target_texture_pool.push_back(
+      {texture, tex_size.x(), tex_size.y(), frame_seq, true});
   return texture;
 }
 
@@ -1314,14 +1291,11 @@ void raw_bitmap::load_from_th_file(const uint8_t* pPixelData,
 
   uint8_t* converted_sprite = convertLegacySprite(pPixelData, iPixelDataLength);
 
-  int iHeight = static_cast<int>(iPixelDataLength) / iWidth;
+  size = {iWidth, static_cast<int>(iPixelDataLength) / iWidth};
   texture = pEventualCanvas->create_palettized_texture(
-      iWidth, iHeight, converted_sprite, bitmap_palette,
-      thdf_alt32_plain | spriteFlags);
+      size, converted_sprite, bitmap_palette, thdf_alt32_plain | spriteFlags);
   delete[] converted_sprite;
 
-  width = iWidth;
-  height = iHeight;
   target = pEventualCanvas;
 }
 
@@ -1337,8 +1311,7 @@ void raw_bitmap::load_from_png(const uint8_t* pixelData,
   SDL_Surface* s = SDL_LoadPNG_IO(pngStream, true);
   texture = eventualCanvas->create_texture(s, spriteFlags);
 
-  width = s->w;
-  height = s->h;
+  size = {s->w, s->h};
   target = eventualCanvas;
 
   SDL_DestroySurface(s);
@@ -1350,16 +1323,14 @@ namespace {
  * Test whether the loaded full colour sprite loads correctly.
  * @param pData Data of the sprite.
  * @param iDataLength Length of the sprite data.
- * @param iWidth Width of the sprite.
- * @param iHeight Height of the sprite.
+ * @param size Size of the sprite.
  * @return Whether the sprite loads correctly (at the end of the sprite, all
  * data is used).
  */
-bool testSprite(const uint8_t* pData, size_t iDataLength, int iWidth,
-                int iHeight) {
-  if (iWidth <= 0 || iHeight <= 0) return true;
+bool testSprite(const uint8_t* pData, size_t iDataLength, vec2<int> size) {
+  if (size.x() <= 0 || size.y() <= 0) return true;
 
-  size_t iCount = iWidth * iHeight;
+  size_t iCount = size.area();
   while (iCount > 0) {
     if (iDataLength < 1) return false;
     iDataLength--;
@@ -1407,12 +1378,11 @@ bool testSprite(const uint8_t* pData, size_t iDataLength, int iWidth,
 
 }  // namespace
 
-void raw_bitmap::draw(render_target* pCanvas, float iX, float iY) {
-  draw(pCanvas, iX, iY, 0, 0, width, height);
+void raw_bitmap::draw(render_target* pCanvas, vec2<float> pos) {
+  draw(pCanvas, pos, {vec2<int>{}, size});
 }
 
-void raw_bitmap::draw(render_target* pCanvas, float iX, float iY, int iSrcX,
-                      int iSrcY, int iWidth, int iHeight) {
+void raw_bitmap::draw(render_target* pCanvas, vec2<float> pos, rect<int> rc) {
   double fScaleFactor;
   if (texture == nullptr) return;
 
@@ -1420,9 +1390,11 @@ void raw_bitmap::draw(render_target* pCanvas, float iX, float iY, int iSrcX,
     fScaleFactor = 1;
   }
 
-  const SDL_Rect rcSrc = {iSrcX, iSrcY, iWidth, iHeight};
-  const SDL_FRect rcDest = {iX, iY, static_cast<float>(iWidth * fScaleFactor),
-                            static_cast<float>(iHeight * fScaleFactor)};
+  const SDL_Rect rcSrc = {rc.base().x(), rc.base().y(), rc.span().x(),
+                          rc.span().y()};
+  const SDL_FRect rcDest = {pos.x(), pos.y(),
+                            static_cast<float>(rc.span().x() * fScaleFactor),
+                            static_cast<float>(rc.span().y() * fScaleFactor)};
 
   pCanvas->draw(texture, &rcSrc, &rcDest, 0);
 }
@@ -1478,8 +1450,7 @@ bool sprite_sheet::set_sprite_count(size_t iCount, render_target* pCanvas) {
     spr.data = nullptr;
     spr.alt_palette_map = nullptr;
     spr.sprite_flags = thdf_alt32_plain;
-    spr.width = 0;
-    spr.height = 0;
+    spr.size = {};
   }
 
   return true;
@@ -1528,21 +1499,19 @@ bool sprite_sheet::load_from_th_file(const uint8_t* pTableData,
     pSprite->alt_texture = nullptr;
     pSprite->data = nullptr;
     pSprite->alt_palette_map = nullptr;
-    pSprite->width = thSprite.width;
-    pSprite->height = thSprite.height;
+    pSprite->size = {thSprite.width, thSprite.height};
 
-    if (pSprite->width == 0 || pSprite->height == 0) continue;
+    if (pSprite->size.x() == 0 || pSprite->size.y() == 0) continue;
 
     {
-      std::vector<uint8_t> pData(pSprite->width * pSprite->height);
-      chunk_renderer oRenderer(pSprite->width, pSprite->height, pData.begin());
+      std::vector<uint8_t> pData(pSprite->size.area());
+      chunk_renderer oRenderer(pSprite->size, pData.begin());
       int iDataLen = static_cast<int>(iChunkDataLength) -
                      static_cast<int>(thSprite.position);
       if (iDataLen < 0) iDataLen = 0;
       oRenderer.decode_chunks(pChunkData + thSprite.position, iDataLen,
                               bComplexChunks);
-      pSprite->data =
-          convertLegacySprite(pData.data(), pSprite->width * pSprite->height);
+      pSprite->data = convertLegacySprite(pData.data(), pSprite->size.area());
     }
   }
   return true;
@@ -1550,10 +1519,10 @@ bool sprite_sheet::load_from_th_file(const uint8_t* pTableData,
 
 bool sprite_sheet::set_sprite_data(size_t iSprite, const uint8_t* pData,
                                    bool bTakeData, size_t iDataLength,
-                                   int iWidth, int iHeight) {
+                                   vec2<int> size) {
   if (iSprite >= sprite_count) return false;
 
-  if (!testSprite(pData, iDataLength, iWidth, iHeight)) {
+  if (!testSprite(pData, iDataLength, size)) {
     std::printf("Sprite number %zu has a bad encoding, skipping", iSprite);
     return false;
   }
@@ -1570,8 +1539,7 @@ bool sprite_sheet::set_sprite_data(size_t iSprite, const uint8_t* pData,
     pSprite->data = pNewData;
   }
 
-  pSprite->width = iWidth;
-  pSprite->height = iHeight;
+  pSprite->size = size;
   return true;
 }
 
@@ -1593,18 +1561,13 @@ void sprite_sheet::set_sprite_alt_palette_map(size_t iSprite,
 
 size_t sprite_sheet::get_sprite_count() const { return sprite_count; }
 
-bool sprite_sheet::get_sprite_size(size_t iSprite, int* pWidth,
-                                   int* pHeight) const {
-  if (iSprite >= sprite_count) return false;
-  if (pWidth != nullptr) *pWidth = sprites[iSprite].width;
-  if (pHeight != nullptr) *pHeight = sprites[iSprite].height;
-  return true;
+vec2<int> sprite_sheet::get_sprite_size(size_t iSprite) const {
+  return iSprite >= sprite_count ? vec2<int>{}
+                                 : get_sprite_size_unchecked(iSprite);
 }
 
-void sprite_sheet::get_sprite_size_unchecked(size_t iSprite, int* pWidth,
-                                             int* pHeight) const {
-  *pWidth = sprites[iSprite].width;
-  *pHeight = sprites[iSprite].height;
+vec2<int> sprite_sheet::get_sprite_size_unchecked(size_t iSprite) const {
+  return sprites[iSprite].size;
 }
 
 bool sprite_sheet::get_sprite_average_colour(size_t iSprite,
@@ -1613,7 +1576,7 @@ bool sprite_sheet::get_sprite_average_colour(size_t iSprite,
   const sprite* pSprite = sprites + iSprite;
   int iCountTotal = 0;
   int iUsageCounts[256] = {0};
-  for (long i = 0; i < pSprite->width * pSprite->height; ++i) {
+  for (long i = 0; i < pSprite->size.area(); ++i) {
     uint8_t cPalIndex = pSprite->data[i];
     uint32_t iColour = palette->get_argb_data()[cPalIndex];
     if ((iColour >> 24) == 0) continue;
@@ -1654,7 +1617,7 @@ bool sprite_sheet::is_sprite_visible(size_t iSprite) const {
   if (iSprite >= sprite_count) return false;
 
   const sprite* pSprite = sprites + iSprite;
-  for (long i = 0; i < pSprite->width * pSprite->height; ++i) {
+  for (long i = 0; i < pSprite->size.area(); ++i) {
     uint8_t cPalIndex = pSprite->data[i];
     uint32_t iColour = palette->get_argb_data()[cPalIndex];
     if ((iColour >> 24) != 0) return true;
@@ -1662,9 +1625,10 @@ bool sprite_sheet::is_sprite_visible(size_t iSprite) const {
   return false;
 }
 
-void sprite_sheet::draw_sprite(render_target* pCanvas, size_t iSprite, float iX,
-                               float iY, uint32_t iFlags, size_t effect_ticks,
-                               animation_effect effect, int scale_factor) {
+void sprite_sheet::draw_sprite(render_target* pCanvas, size_t iSprite,
+                               vec2<float> pos, uint32_t iFlags,
+                               size_t effect_ticks, animation_effect effect,
+                               int scale_factor) {
   if (iSprite >= sprite_count || pCanvas == nullptr || pCanvas != target)
     return;
   sprite& sprite = sprites[iSprite];
@@ -1676,8 +1640,8 @@ void sprite_sheet::draw_sprite(render_target* pCanvas, size_t iSprite, float iX,
 
     uint32_t iSprFlags = (sprite.sprite_flags & ~thdf_alt32_mask) |
                          thdf_alt32_plain | (iFlags & thdf_nearest);
-    pTexture = target->create_palettized_texture(
-        sprite.width, sprite.height, sprite.data, palette, iSprFlags);
+    pTexture = target->create_palettized_texture(sprite.size, sprite.data,
+                                                 palette, iSprFlags);
     sprite.texture = pTexture;
   }
   if (iFlags & thdf_alt_palette) {
@@ -1713,7 +1677,7 @@ void sprite_sheet::draw_sprite(render_target* pCanvas, size_t iSprite, float iX,
     // Scale the effect up as it ramps in and down as it finishes.
     int scale =
         std::min(jelly_tick, std::min(jelly_effect_duration - jelly_tick, 2));
-    for (int y2 = 0; y2 <= sprite.height; y2++) {
+    for (int y2 = 0; y2 <= sprite.size.y(); y2++) {
       // TODO: Ideally this should use the offset of the current line from
       // the map location so that multiple layers have the same jelly offset
       // at the same vertical line. We can't just use iY because it varies as
@@ -1722,14 +1686,15 @@ void sprite_sheet::draw_sprite(render_target* pCanvas, size_t iSprite, float iX,
           sin((y2 / 16.0 + static_cast<double>(effect_ticks % 50) / 50) * 2 *
               pi) *
           scale);
-      if (x_offset != offset || y2 == sprite.height) {
+      if (x_offset != offset || y2 == sprite.size.y()) {
         if (y2 > y1) {
           // If the current offset rounds to a different value, render the
           // previous offset and start a new offset.
-          SDL_Rect rcSrc = {0, y1, sprite.width, y2 - y1};
-          SDL_FRect rcDest = {iX + x_offset, iY + static_cast<float>(y1),
-                              static_cast<float>(sprite.width * scale_factor),
-                              static_cast<float>((y2 - y1) * scale_factor)};
+          SDL_Rect rcSrc = {0, y1, sprite.size.x(), y2 - y1};
+          SDL_FRect rcDest = {
+              pos.x() + x_offset, pos.y() + static_cast<float>(y1),
+              static_cast<float>(sprite.size.x() * scale_factor),
+              static_cast<float>((y2 - y1) * scale_factor)};
           pCanvas->draw(pTexture, &rcSrc, &rcDest, iFlags);
         }
         y1 = y2;
@@ -1737,9 +1702,10 @@ void sprite_sheet::draw_sprite(render_target* pCanvas, size_t iSprite, float iX,
       }
     }
   } else {
-    SDL_Rect rcSrc = {0, 0, sprite.width, sprite.height};
-    SDL_FRect rcDest = {iX, iY, static_cast<float>(sprite.width * scale_factor),
-                        static_cast<float>(sprite.height * scale_factor)};
+    SDL_Rect rcSrc = {0, 0, sprite.size.x(), sprite.size.y()};
+    vec2<int> scaled_size = sprite.size * scale_factor;
+    SDL_FRect rcDest = {pos.x(), pos.y(), static_cast<float>(scaled_size.x()),
+                        static_cast<float>(scaled_size.y())};
 
     pCanvas->draw(pTexture, &rcSrc, &rcDest, iFlags);
   }
@@ -1751,7 +1717,7 @@ void sprite_sheet::wx_draw_sprite(size_t iSprite, uint8_t* pRGBData,
     return;
   sprite* pSprite = sprites + iSprite;
 
-  wx_storing oRenderer(pRGBData, pAData, pSprite->width, pSprite->height);
+  wx_storing oRenderer(pRGBData, pAData, pSprite->size);
   oRenderer.decode_image(pSprite->data, palette, pSprite->sprite_flags);
 }
 
@@ -1763,12 +1729,11 @@ SDL_Texture* sprite_sheet::_makeAltBitmap(sprite* pSprite) {
     uint32_t iSprFlags =
         (pSprite->sprite_flags & ~thdf_alt32_mask) | thdf_alt32_plain;
     pSprite->alt_texture = target->create_palettized_texture(
-        pSprite->width, pSprite->height, pSprite->data, palette, iSprFlags);
+        pSprite->size, pSprite->data, palette, iSprFlags);
   } else if (!palette) {
     // Draw 32bpp image without palette
     pSprite->alt_texture = target->create_palettized_texture(
-        pSprite->width, pSprite->height, pSprite->data, palette,
-        pSprite->sprite_flags);
+        pSprite->size, pSprite->data, palette, pSprite->sprite_flags);
   } else {
     // Create a palette remapping
     ::palette oPalette;
@@ -1779,8 +1744,7 @@ SDL_Texture* sprite_sheet::_makeAltBitmap(sprite* pSprite) {
     oPalette.set_argb(255, argb_data[255]);
 
     pSprite->alt_texture = target->create_palettized_texture(
-        pSprite->width, pSprite->height, pSprite->data, &oPalette,
-        pSprite->sprite_flags);
+        pSprite->size, pSprite->data, &oPalette, pSprite->sprite_flags);
   }
 
   return pSprite->alt_texture;
@@ -1789,17 +1753,16 @@ SDL_Texture* sprite_sheet::_makeAltBitmap(sprite* pSprite) {
 namespace {
 
 /**
- * Get the colour data of pixel \a iPixelNumber (\a iWidth * y + x)
+ * Get the colour data of pixel \a iPixelNumber (\a width * y + x)
  * @param pImg 32bpp image data.
- * @param iWidth Width of the image.
- * @param iHeight Height of the image.
+ * @param size Size of the image.
  * @param pPalette Palette of the image, or \c nullptr.
  * @param iPixelNumber Number of the pixel to retrieve.
  */
-uint32_t get32BppPixel(const uint8_t* pImg, int iWidth, int iHeight,
+uint32_t get32BppPixel(const uint8_t* pImg, vec2<int> size,
                        const ::palette* pPalette, size_t iPixelNumber) {
-  if (iWidth <= 0 || iHeight <= 0 ||
-      iPixelNumber >= static_cast<size_t>(iWidth) * iHeight) {
+  if (size.x() <= 0 || size.y() <= 0 ||
+      iPixelNumber >= static_cast<size_t>(size.x()) * size.y()) {
     return palette::pack_argb(0, 0, 0, 0);
   }
 
@@ -1883,19 +1846,18 @@ uint32_t get32BppPixel(const uint8_t* pImg, int iWidth, int iHeight,
 
 }  // namespace
 
-bool sprite_sheet::hit_test_sprite(size_t iSprite, int iX, int iY,
+bool sprite_sheet::hit_test_sprite(size_t iSprite, vec2<int> pos,
                                    uint32_t iFlags) const {
-  if (iX < 0 || iY < 0 || iSprite >= sprite_count) return false;
+  if (pos.x() < 0 || pos.y() < 0 || iSprite >= sprite_count) return false;
 
   sprite& sprite = sprites[iSprite];
-  int iWidth = sprite.width;
-  int iHeight = sprite.height;
-  if (iX >= iWidth || iY >= iHeight) return false;
-  if (iFlags & thdf_flip_horizontal) iX = iWidth - iX - 1;
-  if (iFlags & thdf_flip_vertical) iY = iHeight - iY - 1;
+  vec2<int> size = sprite.size;
+  if (pos.x() >= size.x() || pos.y() >= size.y()) return false;
+  if (iFlags & thdf_flip_horizontal) pos.x() = size.x() - pos.x() - 1;
+  if (iFlags & thdf_flip_vertical) pos.y() = size.y() - pos.y() - 1;
 
   uint32_t iCol =
-      get32BppPixel(sprite.data, iWidth, iHeight, palette, iY * iWidth + iX);
+      get32BppPixel(sprite.data, size, palette, pos.y() * size.x() + pos.x());
   return palette::get_alpha(iCol) != 0;
 }
 
@@ -1905,7 +1867,7 @@ cursor::~cursor() {
 }
 
 bool cursor::create_from_sprite(sprite_sheet* pSheet, size_t iSprite,
-                                int iHotspotX, int iHotspotY) {
+                                vec2<int> oHotspot) {
 #if 0
     SDL_DestroySurface(m_pBitmap);
     m_pBitmap = nullptr;
@@ -1934,32 +1896,32 @@ void cursor::use(render_target* pTarget) {
 #endif
 }
 
-bool cursor::set_position(render_target* pTarget, float iX, float iY) {
+bool cursor::set_position(render_target* pTarget, vec2<float> pos) {
 #if 0
-    pTarget->setCursorPosition(iX, iY);
+    pTarget->setCursorPosition(pos);
     return true;
 #else
   return false;
 #endif
 }
 
-void cursor::draw(render_target* pCanvas, int iX, int iY) {
+void cursor::draw(render_target* pCanvas, vec2<int> pos) {
 #if 0
     SDL_Rect rcDest;
-    rcDest.x = (Sint16)(iX - m_iHotspotX);
-    rcDest.y = (Sint16)(iY - m_iHotspotY);
+    rcDest.x() = (Sint16)(iX - m_iHotspotX);
+    rcDest.y() = (Sint16)(iY - m_iHotspotY);
     SDL_BlitSurface(m_pBitmap, nullptr, pCanvas->getRawSurface(), &rcDest);
 #endif
 }
 
-line_sequence::line_sequence() { move_to(0.0, 0.0); }
+line_sequence::line_sequence() { move_to({}); }
 
-void line_sequence::move_to(double fX, double fY) {
-  line_elements.emplace_back(line_command::move, fX, fY);
+void line_sequence::move_to(vec2<double> pos) {
+  line_elements.emplace_back(line_command::move, pos);
 }
 
-void line_sequence::line_to(double fX, double fY) {
-  line_elements.emplace_back(line_command::line, fX, fY);
+void line_sequence::line_to(vec2<double> pos) {
+  line_elements.emplace_back(line_command::line, pos);
 }
 
 void line_sequence::set_width(double pLineWidth) { width = pLineWidth; }
@@ -1971,8 +1933,8 @@ void line_sequence::set_colour(uint8_t iR, uint8_t iG, uint8_t iB, uint8_t iA) {
   alpha = iA;
 }
 
-void line_sequence::draw(render_target* pCanvas, float iX, float iY) {
-  pCanvas->draw_line(this, iX, iY);
+void line_sequence::draw(render_target* pCanvas, vec2<float> pos) {
+  pCanvas->draw_line(this, pos);
 }
 
 void line_sequence::persist(lua_persist_writer* pWriter) const {
@@ -1987,8 +1949,8 @@ void line_sequence::persist(lua_persist_writer* pWriter) const {
 
   for (const line_element& op : line_elements) {
     pWriter->write_uint(static_cast<uint32_t>(op.type));
-    pWriter->write_float<double>(op.x);
-    pWriter->write_float<double>(op.y);
+    pWriter->write_float<double>(op.pos.x());
+    pWriter->write_float<double>(op.pos.y());
   }
 }
 
@@ -2005,20 +1967,19 @@ void line_sequence::depersist(lua_persist_reader* pReader) {
   for (uint32_t i = 0; i < numOps; i++) {
     // Initialize to invalid in case the read fails.
     uint32_t type_val = std::numeric_limits<uint32_t>::max();
-    double fX = std::nan("");
-    double fY = std::nan("");
+    vec2<double> pos{std::nan(""), std::nan("")};
     pReader->read_uint(type_val);
-    pReader->read_float(fX);
-    pReader->read_float(fY);
+    pReader->read_float(pos.x());
+    pReader->read_float(pos.y());
 
-    if (std::isnan(fX) || std::isnan(fY)) {
+    if (std::isnan(pos.x()) || std::isnan(pos.y())) {
       return;
     }
 
     if (type_val == static_cast<uint32_t>(line_command::move)) {
-      move_to(fX, fY);
+      move_to(pos);
     } else if (type_val == static_cast<uint32_t>(line_command::line)) {
-      line_to(fX, fY);
+      line_to(pos);
     }
   }
 }
@@ -2034,7 +1995,7 @@ void freetype_font::free_texture(cached_text* pCacheEntry) const {
 
 void freetype_font::make_texture(const render_target* pEventualCanvas,
                                  cached_text* pCacheEntry) const {
-  std::vector<argb_colour> pPixels(pCacheEntry->width * pCacheEntry->height, 0);
+  std::vector<argb_colour> pPixels(pCacheEntry->size.area(), 0);
   auto outIter = pPixels.begin();
 
   if (shadow_opts.enabled) {
@@ -2043,32 +2004,31 @@ void freetype_font::make_texture(const render_target* pEventualCanvas,
     // when the shadow is above or to the left of the text we need to offset the
     // text itself down or right, otherwise we offset the shadow text.
     copy_pixel_data(pCacheEntry, shadow_opts.color,
-                    std::max(shadow_opts.offset_x, 0),
-                    std::max(shadow_opts.offset_y, 0), outIter);
+                    tensor_max(shadow_opts.offset, 0), outIter);
     outIter = pPixels.begin();
-    copy_pixel_data(pCacheEntry, font_color, std::max(-shadow_opts.offset_x, 0),
-                    std::max(-shadow_opts.offset_y, 0), outIter);
+    copy_pixel_data(pCacheEntry, font_color, tensor_max(-shadow_opts.offset, 0),
+                    outIter);
   } else {
-    copy_pixel_data(pCacheEntry, font_color, 0, 0, outIter);
+    copy_pixel_data(pCacheEntry, font_color, {}, outIter);
   }
 
   pCacheEntry->texture = pEventualCanvas->create_texture(
-      pCacheEntry->width, pCacheEntry->height, pPixels.data(), thdf_nearest);
+      pCacheEntry->size, pPixels.data(), thdf_nearest);
 }
 
 void freetype_font::copy_pixel_data(
-    const cached_text* cacheEntry, const argb_colour color, const int offsetX,
-    const int offsetY, std::vector<argb_colour>::iterator outIter) {
+    const cached_text* cacheEntry, const argb_colour color,
+    const vec2<int> offset, std::vector<argb_colour>::iterator outIter) {
   const uint32_t colorBase = color & 0xFFFFFF;
   const uint32_t alphaBase = (color >> 24) & 0xFF;
 
   const uint8_t* inData = cacheEntry->data;
 
-  for (int iY = 0; iY < cacheEntry->height; ++iY) {
-    for (int iX = 0; iX < cacheEntry->width; ++iX) {
+  for (int iY = 0; iY < cacheEntry->size.y(); ++iY) {
+    for (int iX = 0; iX < cacheEntry->size.x(); ++iX) {
       if (const int inIndex =
-              (iY - offsetY) * cacheEntry->width + (iX - offsetX);
-          inIndex >= 0 && inIndex < cacheEntry->width * cacheEntry->height &&
+              (iY - offset.y()) * cacheEntry->size.x() + (iX - offset.x());
+          inIndex >= 0 && inIndex < cacheEntry->size.area() &&
           inData[inIndex]) {
         *outIter = (inData[inIndex] * alphaBase / 255) << 24 | colorBase;
       }
@@ -2078,11 +2038,12 @@ void freetype_font::copy_pixel_data(
 }
 
 void freetype_font::draw_texture(render_target* pCanvas,
-                                 cached_text* pCacheEntry, float iX,
-                                 float iY) const {
+                                 cached_text* pCacheEntry,
+                                 vec2<float> pos) const {
   if (pCacheEntry->texture == nullptr) return;
 
-  SDL_FRect rcDest = {iX, iY, static_cast<float>(pCacheEntry->width),
-                      static_cast<float>(pCacheEntry->height)};
+  SDL_FRect rcDest = {pos.x(), pos.y(),
+                      static_cast<float>(pCacheEntry->size.x()),
+                      static_cast<float>(pCacheEntry->size.y())};
   pCanvas->draw(pCacheEntry->texture, nullptr, &rcDest, 0);
 }

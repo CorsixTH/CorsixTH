@@ -72,14 +72,15 @@ int l_town_map_draw(lua_State* L) {
   uint32_t iColourDoor = render_target::map_colour(200, 200, 200);
   uint32_t iColourPurchasable = render_target::map_colour(255, 0, 0);
 
-  const map_tile* pNode = pMap->get_tile_unchecked(0, 0);
-  const map_tile* pOriginalNode = pMap->get_original_tile_unchecked(0, 0);
+  const map_tile* pNode = pMap->get_tile_unchecked({});
+  const map_tile* pOriginalNode = pMap->get_original_tile_unchecked({});
   int iCanvasY = iCanvasYBase + 3 * scale;
   int iMapWidth = pMap->get_width();
   for (int iY = 0; iY < pMap->get_height(); ++iY, iCanvasY += 3 * scale) {
     int iCanvasX = iCanvasXBase;
     for (int iX = 0; iX < iMapWidth;
          ++iX, ++pNode, ++pOriginalNode, iCanvasX += 3 * scale) {
+      vec2<int> canvas_pos{iCanvasX, iCanvasY};
       if (pOriginalNode->flags.hospital) {
         uint32_t iColour = iColourMyHosp;
         if (!(pNode->flags.hospital)) {
@@ -133,37 +134,39 @@ int l_town_map_draw(lua_State* L) {
 
           iColour = render_target::map_colour(iR, iG, iB);
         }
-        pCanvas->fill_rect(iColour, iCanvasX, iCanvasY, 3 * scale, 3 * scale);
+        pCanvas->fill_rect(iColour, {canvas_pos, vec2<int>{3, 3} * scale});
       }
     dont_paint_tile:
       if (is_wall_drawn(*pMap, *pNode, *pOriginalNode,
                         tile_layer::north_wall)) {
-        pCanvas->fill_rect(iColourWall, iCanvasX, iCanvasY, 3 * scale, scale);
+        pCanvas->fill_rect(iColourWall, {canvas_pos, vec2<int>{1, 3} * scale});
 
         // Draw entrance door
         auto l = (pNode - 1)->objects;
         if (!l.empty() && l.front() == object_type::entrance_right_door) {
           if (pNode->flags.hospital) {
-            pCanvas->fill_rect(iColourDoor, iCanvasX - 6 * scale,
-                               iCanvasY - 2 * scale, 9 * scale, 3 * scale);
+            pCanvas->fill_rect(iColourDoor,
+                               {canvas_pos - vec2<int>{6, 2} * scale,
+                                vec2<int>{9, 3} * scale});
           } else {
-            pCanvas->fill_rect(iColourDoor, iCanvasX - 6 * scale, iCanvasY,
-                               9 * scale, 3 * scale);
+            pCanvas->fill_rect(iColourDoor, {canvas_pos.shift<0>(-6 * scale),
+                                             vec2<int>{9, 3} * scale});
           }
         }
       }
       if (is_wall_drawn(*pMap, *pNode, *pOriginalNode, tile_layer::west_wall)) {
-        pCanvas->fill_rect(iColourWall, iCanvasX, iCanvasY, scale, 3 * scale);
+        pCanvas->fill_rect(iColourWall, {canvas_pos, vec2<int>{1, 3} * scale});
 
         // Draw entrance door
         auto l = (pNode - iMapWidth)->objects;
         if (!l.empty() && l.front() == object_type::entrance_right_door) {
           if (pNode->flags.hospital) {
-            pCanvas->fill_rect(iColourDoor, iCanvasX - 2 * scale,
-                               iCanvasY - 6 * scale, 3 * scale, 9 * scale);
+            pCanvas->fill_rect(iColourDoor,
+                               {canvas_pos - vec2<int>{2, 6} * scale,
+                                vec2<int>{3, 9} * scale});
           } else {
-            pCanvas->fill_rect(iColourDoor, iCanvasX, iCanvasY - 6 * scale,
-                               3 * scale, 9 * scale);
+            pCanvas->fill_rect(iColourDoor, {canvas_pos.shift<0>(-6 * scale),
+                                             vec2<int>{3, 9} * scale});
           }
         }
       }

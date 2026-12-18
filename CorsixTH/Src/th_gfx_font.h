@@ -34,6 +34,7 @@ SOFTWARE.
 #include <utility>
 
 #include "th_gfx_sdl.h"
+#include "vec2.h"
 #include FT_FREETYPE_H
 #include FT_GLYPH_H
 #include FT_IMAGE_H
@@ -54,17 +55,8 @@ struct text_layout {
   //! Number of rows the rendered text spans
   int row_count;
 
-  //! Left X-coordinate for the start of the text
-  int start_x;
-
-  //! Right X-coordinate for the right part of the last letter rendered
-  int end_x;
-
-  //! Top Y-coordinate for the start of the text
-  int start_y;
-
-  //! Bottom Y-coordinate for the end of the text
-  int end_y;
+  //! Bounding box of the rendered text
+  rect<int> bounding;
 
   //! Width of the widest line in the text
   int width;
@@ -74,11 +66,8 @@ struct font_shadow_options {
   //! Whether to draw a shadow
   bool enabled{false};
 
-  //! Horizontal offset of the shadow, in pixels
-  int offset_x{1};
-
-  //! Vertical offset of the shadow, in pixels
-  int offset_y{1};
+  //! Offset of the shadow, in pixels
+  vec2<int> offset{1, 1};
 
   //! Colour of the shadow
   argb_colour color{0xFF000000u};
@@ -119,8 +108,7 @@ class font {
       @param right The index of the right glyph.
       @return The kerning as (horizontal, vertical) offsets, in 1/64 pixel.
   */
-  virtual std::pair<int, int> get_glyph_kerning(uint32_t left,
-                                                uint32_t right) const {
+  virtual vec2<int> get_glyph_kerning(uint32_t left, uint32_t right) const {
     return {};
   }
 
@@ -146,13 +134,11 @@ class font {
           to draw.
       @param iMessageLength The length, in bytes (not characters), of the
           string at sMessage.
-      @param iX The X coordinate of the top-left corner of the bounding
-          rectangle for the drawn text.
-      @param iY The Y coordinate of the top-left corner of the bounding
+      @param pos The coordinates of the top-left corner of the bounding
           rectangle for the drawn text.
   */
   virtual void draw_text(render_target* pCanvas, const char* sMessage,
-                         size_t iMessageLength, float iX, float iY) const = 0;
+                         size_t iMessageLength, vec2<float> pos) const = 0;
 
   //! Draw a single line of text, splitting it at word boundaries
   /*!
@@ -164,8 +150,7 @@ class font {
      case nothing is drawn, but other calculations are still made.
       @param sMessage The line of text to draw, encoded in CP437.
       @param iMessageLength The length (in bytes) of sMessage.
-      @param iX The X position to start drawing on the canvas.
-      @param iY The Y position to start drawing on the canvas.
+      @param pos The position to start drawing on the canvas.
       @param iWidth The maximum width of each line of text.
       @param iMaxRows The maximum number of rows to draw. Default is INT_MAX.
       @param iSkipRows Start rendering text after skipping this many rows.
@@ -174,7 +159,7 @@ class font {
   */
   virtual text_layout draw_text_wrapped(
       render_target* pCanvas, const char* sMessage, size_t iMessageLength,
-      float iX, float iY, int iWidth, int iMaxRows = INT_MAX, int iSkipRows = 0,
+      vec2<float> pos, int iWidth, int iMaxRows = INT_MAX, int iSkipRows = 0,
       text_alignment eAlign = text_alignment::left) const = 0;
 };
 
@@ -207,18 +192,17 @@ class bitmap_font final : public font {
 
   glyph_metrics get_glyph_metrics(unsigned int cp) const override;
 
-  std::pair<int, int> get_glyph_kerning(uint32_t left,
-                                        uint32_t right) const override;
+  vec2<int> get_glyph_kerning(uint32_t left, uint32_t right) const override;
 
   text_layout get_text_dimensions(const char* sMessage, size_t iMessageLength,
                                   int iMaxWidth = INT_MAX) const override;
 
   void draw_text(render_target* pCanvas, const char* sMessage,
-                 size_t iMessageLength, float iX, float iY) const override;
+                 size_t iMessageLength, vec2<float> pos) const override;
 
   text_layout draw_text_wrapped(
       render_target* pCanvas, const char* sMessage, size_t iMessageLength,
-      float iX, float iY, int iWidth, int iMaxRows = INT_MAX, int iSkipRows = 0,
+      vec2<float> pos, int iWidth, int iMaxRows = INT_MAX, int iSkipRows = 0,
       text_alignment eAlign = text_alignment::left) const override;
 
  private:
@@ -281,11 +265,10 @@ class freetype_font final : public font {
       @param font_spritesheet The sprite sheet of the bitmap font.
       @param color [out] Colour to use for the font. Colour 0 falls back to
           deriving the colour from the sprite sheet.
-      @param width [out] Width of each character in pixels.
-      @param height [out] Height of each character in pixels.
+      @param size [out] Size of each character in pixels.
   */
   FT_Error match_bitmap_font(sprite_sheet* font_spritesheet, argb_colour* color,
-                             int* width, int* height);
+                             vec2<int>* size);
 
   //! Set the ideal character size using pixel values.
   /*!
@@ -293,7 +276,7 @@ class freetype_font final : public font {
       would result in a much nicer rendered font. This must be called after
       setFace().
   */
-  FT_Error set_ideal_character_size(int iWidth, int iHeight);
+  FT_Error set_ideal_character_size(vec2<int> size);
 
   void set_font_color(argb_colour color);
 
@@ -301,18 +284,17 @@ class freetype_font final : public font {
 
   glyph_metrics get_glyph_metrics(unsigned int cp) const override;
 
-  std::pair<int, int> get_glyph_kerning(uint32_t left,
-                                        uint32_t right) const override;
+  vec2<int> get_glyph_kerning(uint32_t left, uint32_t right) const override;
 
   text_layout get_text_dimensions(const char* sMessage, size_t iMessageLength,
                                   int iMaxWidth = INT_MAX) const override;
 
   void draw_text(render_target* pCanvas, const char* sMessage,
-                 size_t iMessageLength, float iX, float iY) const override;
+                 size_t iMessageLength, vec2<float> pos) const override;
 
   text_layout draw_text_wrapped(
       render_target* pCanvas, const char* sMessage, size_t iMessageLength,
-      float iX, float iY, int iWidth, int iMaxRows = INT_MAX, int iSkipRows = 0,
+      vec2<float> pos, int iWidth, int iMaxRows = INT_MAX, int iSkipRows = 0,
       text_alignment eAlign = text_alignment::left) const override;
 
  private:
@@ -347,11 +329,8 @@ class freetype_font final : public font {
     //! The size of the buffer allocated to store sMessage
     size_t message_buffer_length;
 
-    //! Width of the image to draw
-    int width;
-
-    //! Height of the image to draw
-    int height;
+    //! Size of the image to draw
+    vec2<int> size;
 
     //! The width of the longest line of text in in the textbox in pixels
     int widest_line_width;
@@ -370,12 +349,12 @@ class freetype_font final : public font {
   };
 
   //! Render a FreeType2 monochrome bitmap to a cache canvas.
-  void render_mono(cached_text* pCacheEntry, FT_Bitmap* pBitmap, FT_Pos x,
-                   FT_Pos y) const;
+  void render_mono(cached_text* pCacheEntry, FT_Bitmap* pBitmap,
+                   vec2<FT_Pos> pos) const;
 
   //! Render a FreeType2 grayscale bitmap to a cache canvas.
-  void render_gray(cached_text* pCacheEntry, FT_Bitmap* pBitmap, FT_Pos x,
-                   FT_Pos y) const;
+  void render_gray(cached_text* pCacheEntry, FT_Bitmap* pBitmap,
+                   vec2<FT_Pos> pos) const;
 
   static FT_Library freetype_library;
   static int freetype_init_count;
@@ -412,7 +391,7 @@ class freetype_font final : public font {
                     cached_text* pCacheEntry) const;
 
   static void copy_pixel_data(const cached_text* cacheEntry, argb_colour color,
-                              int offsetX, int offsetY,
+                              vec2<int> offset,
                               std::vector<argb_colour>::iterator outIter);
 
   //! Free a previously-made texture of a cache entry.
@@ -430,11 +409,10 @@ class freetype_font final : public font {
       @param pCacheEntry A cache entry containing the texture to draw, which
           will have been stored in the pTexture or iTexture field by a prior
           call to _makeTexture().
-      @param iX The X position at which to draw the texture on the canvas.
-      @param iY The Y position at which to draw the texture on the canvas.
+      @param pos The position at which to draw the texture on the canvas.
   */
-  void draw_texture(render_target* pCanvas, cached_text* pCacheEntry, float iX,
-                    float iY) const;
+  void draw_texture(render_target* pCanvas, cached_text* pCacheEntry,
+                    vec2<float> pos) const;
 };
 
 #endif  // CORSIX_TH_TH_GFX_FONT_H_

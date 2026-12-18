@@ -27,6 +27,8 @@ SOFTWARE.
 #include <string>
 #include <string_view>
 
+#include "vec2.h"
+
 class font;
 class level_map;
 class render_target;
@@ -36,8 +38,8 @@ class map_overlay {
  public:
   virtual ~map_overlay() = default;
 
-  virtual void draw_cell(render_target* pCanvas, float iCanvasX, float iCanvasY,
-                         const level_map* pMap, int iNodeX, int iNodeY) = 0;
+  virtual void draw_cell(render_target* pCanvas, vec2<float> oCanvasPos,
+                         const level_map* pMap, vec2<int> oNode) = 0;
 };
 
 class map_overlay_pair : public map_overlay {
@@ -48,8 +50,8 @@ class map_overlay_pair : public map_overlay {
   void set_first(map_overlay* pOverlay, bool bTakeOwnership);
   void set_second(map_overlay* pOverlay, bool bTakeOwnership);
 
-  void draw_cell(render_target* pCanvas, float iCanvasX, float iCanvasY,
-                 const level_map* pMap, int iNodeX, int iNodeY) override;
+  void draw_cell(render_target* pCanvas, vec2<float> oCanvasPos,
+                 const level_map* pMap, vec2<int> oNode) override;
 
  private:
   map_overlay *first{nullptr}, *second{nullptr};
@@ -65,8 +67,7 @@ class map_typical_overlay : public map_overlay {
   void set_font(::font* font, bool take_ownership);
 
  protected:
-  void draw_text(render_target* pCanvas, float iX, float iY,
-                 std::string_view str);
+  void draw_text(render_target* pCanvas, vec2<float> pos, std::string_view str);
 
   sprite_sheet* sprites{nullptr};
   ::font* font{nullptr};
@@ -81,12 +82,12 @@ class map_text_overlay : public map_typical_overlay {
   map_text_overlay() = default;
   ~map_text_overlay() override = default;
 
-  void draw_cell(render_target* pCanvas, float iCanvasX, float iCanvasY,
-                 const level_map* pMap, int iNodeX, int iNodeY) override;
+  void draw_cell(render_target* pCanvas, vec2<float> oCanvasPos,
+                 const level_map* pMap, vec2<int> oNode) override;
 
   void set_background_sprite(size_t iSprite);
-  virtual const std::string get_text(const level_map* pMap, int iNodeX,
-                                     int iNodeY) = 0;
+  virtual const std::string get_text(const level_map* pMap,
+                                     vec2<int> oNode) = 0;
 
  private:
   size_t background_sprite{};
@@ -94,20 +95,19 @@ class map_text_overlay : public map_typical_overlay {
 
 class map_positions_overlay final : public map_text_overlay {
  public:
-  const std::string get_text(const level_map* pMap, int iNodeX,
-                             int iNodeY) override;
+  const std::string get_text(const level_map* pMap, vec2<int> oNode) override;
 };
 
 class map_flags_overlay final : public map_typical_overlay {
  public:
-  void draw_cell(render_target* pCanvas, float iCanvasX, float iCanvasY,
-                 const level_map* pMap, int iNodeX, int iNodeY) override;
+  void draw_cell(render_target* pCanvas, vec2<float> oCanvasPos,
+                 const level_map* pMap, vec2<int> oNode) override;
 };
 
 class map_parcels_overlay final : public map_typical_overlay {
  public:
-  void draw_cell(render_target* pCanvas, float iCanvasX, float iCanvasY,
-                 const level_map* pMap, int iNodeX, int iNodeY) override;
+  void draw_cell(render_target* pCanvas, vec2<float> oCanvasPos,
+                 const level_map* pMap, vec2<int> oNode) override;
 };
 
 #endif

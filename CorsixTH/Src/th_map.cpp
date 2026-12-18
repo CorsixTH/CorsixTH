@@ -339,15 +339,15 @@ constexpr uint8_t gs_iTHMapBlockLUT[256] = {
 
 }  // namespace
 
-void level_map::read_tile_index(const uint8_t* pData, int& iX, int& iY) const {
+void level_map::read_tile_index(const uint8_t* pData, vec2<int>& rPos) const {
   int iIndex = static_cast<int>(pData[1]);
   iIndex = iIndex * 0x100 + static_cast<int>(pData[0]);
-  iX = iIndex % width;
-  iY = iIndex / width;
+  rPos.x() = iIndex % width;
+  rPos.y() = iIndex / width;
 }
 
-void level_map::write_tile_index(uint8_t* pData, int iX, int iY) const {
-  uint16_t iIndex = static_cast<uint16_t>(iY * width + iX);
+void level_map::write_tile_index(uint8_t* pData, vec2<int> pos) const {
+  uint16_t iIndex = static_cast<uint16_t>(pos.y() * width + pos.x());
   pData[0] = static_cast<uint8_t>(iIndex & 0xFF);
   pData[1] = static_cast<uint8_t>(iIndex >> 8);
 }
@@ -358,8 +358,8 @@ bool level_map::load_blank() {
   }
 
   player_count = 1;
-  initial_camera_x[0] = initial_camera_y[0] = 63;
-  heliport_x[0] = heliport_y[0] = 0;
+  initial_camera[0] = {63, 63};
+  heliport[0] = {};
   parcel_count = 1;
   delete[] plot_owner;
   delete[] parcel_tile_counts;
@@ -403,10 +403,8 @@ bool level_map::load_from_th_file(const uint8_t* pData, size_t iDataLength,
   if (player_count > max_player_count) player_count = max_player_count;
 
   for (int i = 0; i < player_count; ++i) {
-    read_tile_index(pData + camera_offset + (i * 2), initial_camera_x[i],
-                    initial_camera_y[i]);
-    read_tile_index(pData + heliport_offset + (i * 2), heliport_x[i],
-                    heliport_y[i]);
+    read_tile_index(pData + camera_offset + (i * 2), initial_camera[i]);
+    read_tile_index(pData + heliport_offset + (i * 2), heliport[i]);
   }
   parcel_count = 0;
   delete[] plot_owner;
@@ -508,7 +506,7 @@ bool level_map::load_from_th_file(const uint8_t* pData, size_t iDataLength,
       }
 
       if (pData[1] != 0 && fnObjectCallback != nullptr) {
-        fnObjectCallback(pCallbackToken, iX, iY,
+        fnObjectCallback(pCallbackToken, {iX, iY},
                          static_cast<object_type>(pData[1]), pData[0]);
       }
 
@@ -621,9 +619,8 @@ void level_map::save(const std::string& filename) {
 
   std::memset(aBuffer, 0, 56);
   for (int i = 0; i < player_count; ++i) {
-    write_tile_index(aBuffer + iBufferNext, initial_camera_x[i],
-                     initial_camera_y[i]);
-    write_tile_index(aBuffer + iBufferNext + 8, heliport_x[i], heliport_y[i]);
+    write_tile_index(aBuffer + iBufferNext, initial_camera[i]);
+    write_tile_index(aBuffer + iBufferNext + 8, heliport[i]);
     iBufferNext += 2;
   }
   os.write(reinterpret_cast<char*>(aBuffer), 16);
@@ -665,9 +662,8 @@ bool addRemoveDividerWalls(level_map* pMap, map_tile* pNode,
 
 }  // namespace
 
-std::vector<std::pair<int, int>> level_map::set_parcel_owner(int iParcelId,
-                                                             int iOwner) {
-  std::vector<std::pair<int, int>> vSplitTiles;
+std::vector<vec2<int>> level_map::set_parcel_owner(int iParcelId, int iOwner) {
+  std::vector<vec2<int>> vSplitTiles;
   if (iParcelId <= 0 || parcel_count <= iParcelId || iOwner < 0) {
     return vSplitTiles;
   }
@@ -706,11 +702,11 @@ std::vector<std::pair<int, int>> level_map::set_parcel_owner(int iParcelId,
       }
       if (addRemoveDividerWalls(this, pNode, pOriginalNode, iX, 1,
                                 tile_layer::west_wall, iParcelId)) {
-        vSplitTiles.emplace_back(iX, iY);
+        vSplitTiles.push_back({iX, iY});
       }
       if (addRemoveDividerWalls(this, pNode, pOriginalNode, iY, this->width,
                                 tile_layer::north_wall, iParcelId)) {
-        vSplitTiles.emplace_back(iX, iY);
+        vSplitTiles.push_back({iX, iY});
       }
     }
   }
@@ -757,14 +753,15 @@ void level_map::make_adjacency_matrix() {
   // Update the adjacency matrix using the parcel IDs of each cell.
   for (int iY = 0; iY < this->height; ++iY) {
     for (int iX = 0; iX < this->width; ++iX) {
-      const map_tile* thisCell = get_original_tile(iX, iY);
+      vec2<int> pos{iX, iY};
+      const map_tile* thisCell = get_original_tile(pos);
       // Test the cell immediately to the left, and above it.
       if (iX > 0) {
-        const map_tile* testedCell = get_original_tile(iX - 1, iY);
+        const map_tile* testedCell = get_original_tile(pos.shift<0>(-1));
         test_adj(parcel_adjacency_matrix, parcel_count, thisCell, testedCell);
       }
       if (iY > 0) {
-        const map_tile* testedCell = get_original_tile(iX, iY - 1);
+        const map_tile* testedCell = get_original_tile(pos.shift<1>(-1));
         test_adj(parcel_adjacency_matrix, parcel_count, thisCell, testedCell);
       }
     }
@@ -830,55 +827,41 @@ void level_map::set_player_count(int count) {
   player_count = count;
 }
 
-bool level_map::get_player_camera_tile(int iPlayer, int* pX, int* pY) const {
+bool level_map::get_player_camera_tile(int iPlayer, vec2<int>* pPos) const {
   if (iPlayer < 0 || iPlayer >= get_player_count()) {
-    if (pX) {
-      *pX = 0;
-    }
-    if (pY) {
-      *pY = 0;
+    if (pPos) {
+      *pPos = {};
     }
     return false;
   }
-  if (pX) {
-    *pX = initial_camera_x[iPlayer];
-  }
-  if (pY) {
-    *pY = initial_camera_y[iPlayer];
+  if (pPos) {
+    *pPos = initial_camera[iPlayer];
   }
   return true;
 }
 
-bool level_map::get_player_heliport_tile(int iPlayer, int* pX, int* pY) const {
+bool level_map::get_player_heliport_tile(int iPlayer, vec2<int>* pPos) const {
   if (iPlayer < 0 || iPlayer >= get_player_count()) {
-    if (pX) {
-      *pX = 0;
-    }
-    if (pY) {
-      *pY = 0;
+    if (pPos) {
+      *pPos = {};
     }
     return false;
   }
-  if (pX) {
-    *pX = heliport_x[iPlayer];
-  }
-  if (pY) {
-    *pY = heliport_y[iPlayer];
+  if (pPos) {
+    *pPos = heliport[iPlayer];
   }
   return true;
 }
 
-void level_map::set_player_camera_tile(int iPlayer, int iX, int iY) {
+void level_map::set_player_camera_tile(int iPlayer, vec2<int> pos) {
   if (0 <= iPlayer && iPlayer < get_player_count()) {
-    initial_camera_x[iPlayer] = iX;
-    initial_camera_y[iPlayer] = iY;
+    initial_camera[iPlayer] = pos;
   }
 }
 
-void level_map::set_player_heliport_tile(int iPlayer, int iX, int iY) {
+void level_map::set_player_heliport_tile(int iPlayer, vec2<int> pos) {
   if (0 <= iPlayer && iPlayer < get_player_count()) {
-    heliport_x[iPlayer] = iX;
-    heliport_y[iPlayer] = iY;
+    heliport[iPlayer] = pos;
   }
 }
 
@@ -893,7 +876,7 @@ int level_map::count_parcel_tiles(int iParcelId) const {
   int iTiles = 0;
   for (int iY = 0; iY < height; ++iY) {
     for (int iX = 0; iX < width; ++iX) {
-      const map_tile* pNode = get_tile_unchecked(iX, iY);
+      const map_tile* pNode = get_tile_unchecked({iX, iY});
       if (pNode->iParcelId == iParcelId) {
         iTiles++;
       }
@@ -902,40 +885,40 @@ int level_map::count_parcel_tiles(int iParcelId) const {
   return iTiles;
 }
 
-map_tile* level_map::get_tile(int iX, int iY) {
-  if (0 <= iX && iX < width && 0 <= iY && iY < height) {
-    return get_tile_unchecked(iX, iY);
+map_tile* level_map::get_tile(vec2<int> pos) {
+  if (0 <= pos.x() && pos.x() < width && 0 <= pos.y() && pos.y() < height) {
+    return get_tile_unchecked(pos);
   } else {
     return nullptr;
   }
 }
 
-const map_tile* level_map::get_tile(int iX, int iY) const {
-  if (0 <= iX && iX < width && 0 <= iY && iY < height) {
-    return get_tile_unchecked(iX, iY);
+const map_tile* level_map::get_tile(vec2<int> pos) const {
+  if (0 <= pos.x() && pos.x() < width && 0 <= pos.y() && pos.y() < height) {
+    return get_tile_unchecked(pos);
   } else {
     return nullptr;
   }
 }
 
-const map_tile* level_map::get_original_tile(int iX, int iY) const {
-  if (0 <= iX && iX < width && 0 <= iY && iY < height) {
-    return get_original_tile_unchecked(iX, iY);
+const map_tile* level_map::get_original_tile(vec2<int> pos) const {
+  if (0 <= pos.x() && pos.x() < width && 0 <= pos.y() && pos.y() < height) {
+    return get_original_tile_unchecked(pos);
   } else {
     return nullptr;
   }
 }
 
-map_tile* level_map::get_tile_unchecked(int iX, int iY) {
-  return cells + iY * width + iX;
+map_tile* level_map::get_tile_unchecked(vec2<int> pos) {
+  return cells + pos.y() * width + pos.x();
 }
 
-const map_tile* level_map::get_tile_unchecked(int iX, int iY) const {
-  return cells + iY * width + iX;
+const map_tile* level_map::get_tile_unchecked(vec2<int> pos) const {
+  return cells + pos.y() * width + pos.x();
 }
 
-const map_tile* level_map::get_original_tile_unchecked(int iX, int iY) const {
-  return original_cells + iY * width + iX;
+const map_tile* level_map::get_original_tile_unchecked(vec2<int> pos) const {
+  return original_cells + pos.y() * width + pos.x();
 }
 
 void level_map::set_block_sheet(sprite_sheet* pSheet) { wall_blocks = pSheet; }
@@ -955,53 +938,52 @@ bool level_map::layer_exists(uint16_t layer, int& height) const {
   if (layer == 0) {
     return false;
   }
-  if (wall_blocks->get_sprite_size(layer & 0xFF, nullptr, &height)) {
-    return height > 0;
-  }
-  return false;
+  height = wall_blocks->get_sprite_size(layer & 0xFF).y();
+  return height > 0;
 }
 
-void level_map::draw_floor(render_target* pCanvas, int iScreenX, int iScreenY,
-                           int iWidth, int iHeight, int iCanvasX,
-                           int iCanvasY) const {
-  for (map_tile_iterator itrNode1(this, iScreenX, iScreenY, iWidth, iHeight);
-       itrNode1; ++itrNode1) {
-    int tile_x = itrNode1.tile_x_position_on_screen() + iCanvasX - 32;
-    int tile_y = itrNode1.tile_y_position_on_screen() + iCanvasY;
+void level_map::draw_floor(render_target* pCanvas, vec2<int> oScreen,
+                           int iWidth, int iHeight, vec2<int> oCanvas) const {
+  for (map_tile_iterator itrNode1(this, oScreen, iWidth, iHeight); itrNode1;
+       ++itrNode1) {
+    vec2<int> tile_pos =
+        itrNode1.tile_position_on_screen() + oCanvas - vec2<int>{32, 0};
 
     // First, draw the floor tile as it should be below everything else.
-    int height = 32;
     uint16_t layer = itrNode1->tile_layers[tile_layer::ground];
-    wall_blocks->get_sprite_size(layer & 0xFF, nullptr, &height);
-    wall_blocks->draw_sprite(pCanvas, layer & 0xFF, tile_x,
-                             tile_y - height + 32, (layer >> 8) | thdf_nearest);
+    int height = wall_blocks->get_sprite_size(layer & 0xFF).y();
+    if (height == 0) {
+      height = 32;
+    }
+    wall_blocks->draw_sprite(pCanvas, layer & 0xFF,
+                             tile_pos.shift<1>(32 - height),
+                             (layer >> 8) | thdf_nearest);
 
     // Draw floor shadows immediately after floor tiles ensuring that all
     // shadow pixels are drawn onto freshly drawn opaque floor tile pixels.
     if (itrNode1->flags.shadow_full) {
-      wall_blocks->draw_sprite(pCanvas, 74, tile_x, tile_y,
+      wall_blocks->draw_sprite(pCanvas, 74, tile_pos,
                                thdf_alpha_75 | thdf_nearest);
     } else if (itrNode1->flags.shadow_half) {
-      wall_blocks->draw_sprite(pCanvas, 75, tile_x, tile_y,
+      wall_blocks->draw_sprite(pCanvas, 75, tile_pos,
                                thdf_alpha_75 | thdf_nearest);
     }
   }
 }
 
-void level_map::draw_north_wall(const map_tile* tile, int tile_x, int tile_y,
+void level_map::draw_north_wall(const map_tile* tile, vec2<int> pos,
                                 render_target* pCanvas) const {
-  int height =
-      draw_layer(tile, tile_x, tile_y, tile_layer::north_wall, pCanvas);
+  int height = draw_layer(tile, pos, tile_layer::north_wall, pCanvas);
 
   // Draw shadow if needed.
   if (height > 0 && tile->flags.shadow_wall) {
     clip_rect rcNewClip;
-    rcNewClip.x = static_cast<clip_rect::x_y_type>(tile_x - 32);
-    rcNewClip.y = static_cast<clip_rect::x_y_type>(tile_y - height + 32 + 4);
+    rcNewClip.x = static_cast<clip_rect::x_y_type>(pos.x() - 32);
+    rcNewClip.y = static_cast<clip_rect::x_y_type>(pos.y() - height + 32 + 4);
     rcNewClip.w = static_cast<clip_rect::w_h_type>(64);
     rcNewClip.h = static_cast<clip_rect::w_h_type>(86 - 4);
     render_target::scoped_clip clip(pCanvas, &rcNewClip);
-    wall_blocks->draw_sprite(pCanvas, 156, tile_x - 32, tile_y - 56,
+    wall_blocks->draw_sprite(pCanvas, 156, pos - vec2<int>{32, 56},
                              thdf_alpha_75 | thdf_nearest);
   }
 }
@@ -1015,21 +997,20 @@ void level_map::draw_north_wall(const map_tile* tile, int tile_x, int tile_y,
     @param pCanvas The canvas to paint.
     @return The height of the layer sprite in pixels.
  */
-int level_map::draw_layer(const map_tile* tile, int tile_x, int tile_y,
-                          tile_layer layer, render_target* pCanvas) const {
+int level_map::draw_layer(const map_tile* tile, vec2<int> pos, tile_layer layer,
+                          render_target* pCanvas) const {
   int height = 0;
   uint16_t layer_data = tile->tile_layers[layer];
   if (layer_exists(layer_data, height)) {
-    wall_blocks->draw_sprite(pCanvas, layer_data & 0xFF, tile_x - 32,
-                             tile_y - height + 32,
+    wall_blocks->draw_sprite(pCanvas, layer_data & 0xFF,
+                             pos - vec2<int>{32, height - 32},
                              (layer_data >> 8) | thdf_nearest);
   }
   return height;
 }
 
-void level_map::draw(render_target* pCanvas, int iScreenX, int iScreenY,
-                     int iWidth, int iHeight, int iCanvasX,
-                     int iCanvasY) const {
+void level_map::draw(render_target* pCanvas, vec2<int> oScreen, int iWidth,
+                     int iHeight, vec2<int> oCanvas) const {
   /*
      The map is drawn in two passes, with each pass done one scanline at a
      time (a scanline is a list of tiles with the same screen Y coordinate).
@@ -1055,8 +1036,8 @@ void level_map::draw(render_target* pCanvas, int iScreenX, int iScreenY,
 
   // Clip to the canvas.
   clip_rect rcClip;
-  rcClip.x = static_cast<clip_rect::x_y_type>(iCanvasX);
-  rcClip.y = static_cast<clip_rect::x_y_type>(iCanvasY);
+  rcClip.x = static_cast<clip_rect::x_y_type>(oCanvas.x());
+  rcClip.y = static_cast<clip_rect::x_y_type>(oCanvas.y());
   rcClip.w = static_cast<clip_rect::w_h_type>(iWidth);
   rcClip.h = static_cast<clip_rect::w_h_type>(iHeight);
   render_target::scoped_clip clip(pCanvas, &rcClip);
@@ -1064,32 +1045,31 @@ void level_map::draw(render_target* pCanvas, int iScreenX, int iScreenY,
   // For proper hit-testing, the 'level_map::hit_test' function below should
   // 'paint' in the same way as here, except reversed.
 
-  draw_floor(pCanvas, iScreenX, iScreenY, iWidth, iHeight, iCanvasX, iCanvasY);
+  draw_floor(pCanvas, oScreen, iWidth, iHeight, oCanvas);
 
   bool bFirst = true;
   map_scanline_iterator formerIterator;
-  for (map_tile_iterator itrNode1(this, iScreenX, iScreenY, iWidth, iHeight);
-       itrNode1; ++itrNode1) {
+  for (map_tile_iterator itrNode1(this, oScreen, iWidth, iHeight); itrNode1;
+       ++itrNode1) {
     if (!itrNode1.is_last_on_scanline()) {
       continue;
     }
 
     for (map_scanline_iterator itrNode(
-             itrNode1, map_scanline_iterator_direction::backward, iCanvasX,
-             iCanvasY);
+             itrNode1, map_scanline_iterator_direction::backward, oCanvas);
          itrNode; ++itrNode) {
-      draw_north_wall(itrNode.get_tile(), itrNode.x(), itrNode.y(), pCanvas);
+      draw_north_wall(itrNode.get_tile(), itrNode, pCanvas);
 
       // Draw early entities.
       drawable* pItem = static_cast<drawable*>(itrNode->oEarlyEntities.next);
       while (pItem) {
-        pItem->draw_fn(pCanvas, {itrNode.x(), itrNode.y()});
+        pItem->draw_fn(pCanvas, itrNode);
         pItem = static_cast<drawable*>(pItem->next);
       }
     }
 
     map_scanline_iterator itrNode(
-        itrNode1, map_scanline_iterator_direction::forward, iCanvasX, iCanvasY);
+        itrNode1, map_scanline_iterator_direction::forward, oCanvas);
     if (!bFirst) {
       // since the scanline count from one THMapScanlineIterator to
       // another can differ synchronization between the current iterator
@@ -1106,10 +1086,8 @@ void level_map::draw(render_target* pCanvas, int iScreenX, int iScreenY,
       bool bNeedsRedraw = false;
 
       // Draw the west wall and ui layers.
-      draw_layer(itrNode.get_tile(), itrNode.x(), itrNode.y(),
-                 tile_layer::west_wall, pCanvas);
-      draw_layer(itrNode.get_tile(), itrNode.x(), itrNode.y(), tile_layer::ui,
-                 pCanvas);
+      draw_layer(itrNode.get_tile(), itrNode, tile_layer::west_wall, pCanvas);
+      draw_layer(itrNode.get_tile(), itrNode, tile_layer::ui, pCanvas);
 
       int height;
       uint16_t layer = itrNode->tile_layers[tile_layer::north_wall];
@@ -1162,7 +1140,7 @@ void level_map::draw(render_target* pCanvas, int iScreenX, int iScreenY,
                     : nullptr;
         while (pItem) {
           if (pItem->get_drawing_layer() == 8) {
-            pItem->draw_fn(pCanvas, {formerIterator.x(), formerIterator.y()});
+            pItem->draw_fn(pCanvas, formerIterator);
           }
           pItem = static_cast<drawable*>(pItem->next);
         }
@@ -1172,22 +1150,21 @@ void level_map::draw(render_target* pCanvas, int iScreenX, int iScreenY,
         // north side or a wall to the north, then redraw that tile.
         if (bTileNeedsRedraw) {
           const map_tile* prev_tile = itrNode.get_previous_tile();
-          int prev_tile_x = itrNode.x() - 64;
-          int prev_tile_y = itrNode.y();
+          vec2<int> prev_tile_pos = itrNode.shift<0>(-64);
 
           // Redraw the north wall of the previous tile.
-          draw_north_wall(prev_tile, prev_tile_x, prev_tile_y, pCanvas);
+          draw_north_wall(prev_tile, prev_tile_pos, pCanvas);
 
           // Redraw early entities of previous tile.
           pItem = static_cast<drawable*>(prev_tile->oEarlyEntities.next);
           for (; pItem; pItem = static_cast<drawable*>(pItem->next)) {
-            pItem->draw_fn(pCanvas, {prev_tile_x, prev_tile_y});
+            pItem->draw_fn(pCanvas, prev_tile_pos);
           }
 
           // Redraw entities of previous tile.
           pItem = static_cast<drawable*>(prev_tile->entities.next);
           for (; pItem; pItem = static_cast<drawable*>(pItem->next)) {
-            pItem->draw_fn(pCanvas, {prev_tile_x, prev_tile_y});
+            pItem->draw_fn(pCanvas, prev_tile_pos);
           }
         }
       }
@@ -1203,17 +1180,16 @@ void level_map::draw(render_target* pCanvas, int iScreenX, int iScreenY,
 
   // Draw map overlay if active.
   if (overlay) {
-    for (map_tile_iterator itrNode(this, iScreenX, iScreenY, iWidth, iHeight);
-         itrNode; ++itrNode) {
-      overlay->draw_cell(pCanvas,
-                         itrNode.tile_x_position_on_screen() + iCanvasX - 32,
-                         itrNode.tile_y_position_on_screen() + iCanvasY, this,
-                         itrNode.tile_x(), itrNode.tile_y());
+    for (map_tile_iterator itrNode(this, oScreen, iWidth, iHeight); itrNode;
+         ++itrNode) {
+      overlay->draw_cell(
+          pCanvas, (itrNode.tile_position_on_screen() + oCanvas).shift<0>(-32),
+          this, itrNode.tile_position());
     }
   }
 }
 
-drawable* level_map::hit_test(int iTestX, int iTestY) const {
+drawable* level_map::hit_test(vec2<int> test_pos) const {
   // This function needs to hitTest each drawable object, in the reverse
   // order to that in which they would be drawn.
 
@@ -1221,7 +1197,7 @@ drawable* level_map::hit_test(int iTestX, int iTestY) const {
     return nullptr;
   }
 
-  for (map_tile_iterator itrNode2(this, iTestX, iTestY, 1, 1,
+  for (map_tile_iterator itrNode2(this, test_pos, 1, 1,
                                   map_scanline_iterator_direction::backward);
        itrNode2; ++itrNode2) {
     if (!itrNode2.is_last_on_scanline()) {
@@ -1232,8 +1208,8 @@ drawable* level_map::hit_test(int iTestX, int iTestY) const {
              itrNode2, map_scanline_iterator_direction::backward);
          itrNode; ++itrNode) {
       if (itrNode->entities.next != nullptr) {
-        drawable* pResult = hit_test_drawables(itrNode->entities.next,
-                                               itrNode.x(), itrNode.y(), 0, 0);
+        drawable* pResult =
+            hit_test_drawables(itrNode->entities.next, itrNode, {});
         if (pResult) {
           return pResult;
         }
@@ -1243,8 +1219,8 @@ drawable* level_map::hit_test(int iTestX, int iTestY) const {
              itrNode2, map_scanline_iterator_direction::forward);
          itrNode; ++itrNode) {
       if (itrNode->oEarlyEntities.next != nullptr) {
-        drawable* pResult = hit_test_drawables(itrNode->oEarlyEntities.next,
-                                               itrNode.x(), itrNode.y(), 0, 0);
+        drawable* pResult =
+            hit_test_drawables(itrNode->oEarlyEntities.next, itrNode, {});
         if (pResult) {
           return pResult;
         }
@@ -1255,8 +1231,8 @@ drawable* level_map::hit_test(int iTestX, int iTestY) const {
   return nullptr;
 }
 
-drawable* level_map::hit_test_drawables(link_list* pListStart, int iXs, int iYs,
-                                        int iTestX, int iTestY) const {
+drawable* level_map::hit_test_drawables(link_list* pListStart, vec2<int> pos,
+                                        vec2<int> test_pos) const {
   link_list* pListEnd = pListStart;
   while (pListEnd->next) {
     pListEnd = pListEnd->next;
@@ -1264,7 +1240,7 @@ drawable* level_map::hit_test_drawables(link_list* pListStart, int iXs, int iYs,
   drawable* pList = static_cast<drawable*>(pListEnd);
 
   while (true) {
-    if (pList->hit_test_fn({iXs, iYs}, {iTestX, iTestY})) return pList;
+    if (pList->hit_test_fn(pos, test_pos)) return pList;
 
     if (pList == pListStart) {
       return nullptr;
@@ -1496,10 +1472,10 @@ void level_map::persist(lua_persist_writer* pWriter) const {
   pWriter->write_uint(iVersion);
   pWriter->write_uint(player_count);
   for (int i = 0; i < player_count; ++i) {
-    pWriter->write_uint(initial_camera_x[i]);
-    pWriter->write_uint(initial_camera_y[i]);
-    pWriter->write_uint(heliport_x[i]);
-    pWriter->write_uint(heliport_y[i]);
+    pWriter->write_uint(initial_camera[i].x());
+    pWriter->write_uint(initial_camera[i].y());
+    pWriter->write_uint(heliport[i].x());
+    pWriter->write_uint(heliport[i].y());
   }
   pWriter->write_uint(parcel_count);
   for (int i = 0; i < parcel_count; ++i) {
@@ -1552,10 +1528,9 @@ void level_map::persist(lua_persist_writer* pWriter) const {
 
 namespace {
 //! Assign the tile position in the map to the just loaded animations.
-void restore_map_position(animation_base* anim, int tile_x_pos,
-                          int tile_y_pos) {
+void restore_map_position(animation_base* anim, vec2<int> oTilePos) {
   while (anim != nullptr) {
-    anim->set_tile({tile_x_pos, tile_y_pos});
+    anim->set_tile(oTilePos);
     anim = dynamic_cast<animation_base*>(anim->next);
   }
 }
@@ -1577,10 +1552,10 @@ void level_map::depersist(lua_persist_reader* pReader) {
   }
   if (!pReader->read_uint(player_count)) return;
   for (int i = 0; i < player_count; ++i) {
-    if (!pReader->read_uint(initial_camera_x[i])) return;
-    if (!pReader->read_uint(initial_camera_y[i])) return;
-    if (!pReader->read_uint(heliport_x[i])) return;
-    if (!pReader->read_uint(heliport_y[i])) return;
+    if (!pReader->read_uint(initial_camera[i].x())) return;
+    if (!pReader->read_uint(initial_camera[i].y())) return;
+    if (!pReader->read_uint(heliport[i].x())) return;
+    if (!pReader->read_uint(heliport[i].y())) return;
   }
   if (!pReader->read_uint(parcel_count)) {
     return;
@@ -1617,15 +1592,14 @@ void level_map::depersist(lua_persist_reader* pReader) {
     }
   }
 
-  int tile_x_pos = -1;
-  int tile_y_pos = 0;
+  vec2<int> tile_pos{-1, 0};
   for (map_tile *pNode = cells, *pLimitNode = cells + width * height;
        pNode != pLimitNode; ++pNode) {
     // Update tile 2D position.
-    tile_x_pos++;
-    if (tile_x_pos == width) {
-      tile_x_pos = 0;
-      tile_y_pos++;
+    tile_pos.x()++;
+    if (tile_pos.x() == width) {
+      tile_pos.x() = 0;
+      tile_pos.y()++;
     }
 
     uint32_t f;
@@ -1645,7 +1619,7 @@ void level_map::depersist(lua_persist_reader* pReader) {
     if (!pReader->read_stack_object()) return;
 
     animation_base* anim = luaT_toanimationbase(L, -1);
-    restore_map_position(anim, tile_x_pos, tile_y_pos);
+    restore_map_position(anim, tile_pos);
 
     pNode->entities.next = anim;
     if (pNode->entities.next) {
@@ -1659,7 +1633,7 @@ void level_map::depersist(lua_persist_reader* pReader) {
     if (!pReader->read_stack_object()) return;
 
     animation_base* early_anim = luaT_toanimationbase(L, -1);
-    restore_map_position(early_anim, tile_x_pos, tile_y_pos);
+    restore_map_position(early_anim, tile_pos);
 
     pNode->oEarlyEntities.next = early_anim;
     if (pNode->oEarlyEntities.next) {
@@ -1745,36 +1719,34 @@ void level_map::depersist(lua_persist_reader* pReader) {
 }
 
 map_tile_iterator::map_tile_iterator(
-    const level_map* pMap, int iScreenX, int iScreenY, int iWidth, int iHeight,
+    const level_map* pMap, vec2<int> oScreen, int iWidth, int iHeight,
     map_scanline_iterator_direction eScanlineDirection)
     : container(pMap),
-      screen_offset_x(iScreenX),
-      screen_offset_y(iScreenY),
+      screen_offset(oScreen),
       screen_width(iWidth),
       screen_height(iHeight),
       direction(eScanlineDirection) {
   if (direction == map_scanline_iterator_direction::forward) {
-    base_x = 0;
-    base_y = (iScreenY - 32) / 16;
-    if (base_y < 0) {
-      base_y = 0;
-    } else if (base_y >= container->get_height()) {
-      base_x = base_y - container->get_height() + 1;
-      base_y = container->get_height() - 1;
-      if (base_x >= container->get_width()) base_x = container->get_width() - 1;
+    base = {0, (oScreen.y() - 32) / 16};
+    if (base.y() < 0) {
+      base.y() = 0;
+    } else if (base.y() >= container->get_height()) {
+      base = {base.y() - container->get_height() + 1,
+              container->get_height() - 1};
+      if (base.x() >= container->get_width()) {
+        base.x() = container->get_width() - 1;
+      }
     }
   } else {
-    base_x = container->get_width() - 1;
-    base_y = container->get_height() - 1;
+    base = {container->get_width() - 1, container->get_height() - 1};
   }
-  world_x = base_x;
-  world_y = base_y;
+  world = base;
   advance_until_visible();
 }
 
 map_tile_iterator& map_tile_iterator::operator++() {
-  --world_y;
-  ++world_x;
+  --world.y();
+  ++world.x();
   advance_until_visible();
   return *this;
 }
@@ -1784,90 +1756,85 @@ void map_tile_iterator::advance_until_visible() {
   tile = nullptr;
 
   while (true) {
-    x_relative_to_screen = world_x;
-    y_relative_to_screen = world_y;
-    container->world_to_screen(x_relative_to_screen, y_relative_to_screen);
-    x_relative_to_screen -= screen_offset_x;
-    y_relative_to_screen -= screen_offset_y;
+    pos_on_screen = container->world_to_screen(world) - screen_offset;
     if (direction == map_scanline_iterator_direction::forward
-            ? y_relative_to_screen >= screen_height + margin_bottom
-            : y_relative_to_screen < -margin_top) {
+            ? pos_on_screen.y() >= screen_height + margin_bottom
+            : pos_on_screen.y() < -margin_top) {
       return;
     }
     if (direction == map_scanline_iterator_direction::forward
-            ? (y_relative_to_screen > -margin_top)
-            : (y_relative_to_screen < screen_height + margin_bottom)) {
-      while (world_y >= 0 && world_x < container->get_width()) {
-        if (x_relative_to_screen < -margin_left) {
+            ? (pos_on_screen.y() > -margin_top)
+            : (pos_on_screen.y() < screen_height + margin_bottom)) {
+      while (world.y() >= 0 && world.x() < container->get_width()) {
+        if (pos_on_screen.x() < -margin_left) {
           // Nothing to do
-        } else if (x_relative_to_screen < screen_width + margin_right) {
+        } else if (pos_on_screen.x() < screen_width + margin_right) {
           ++scanline_count;
-          tile = container->get_tile_unchecked(world_x, world_y);
+          tile = container->get_tile_unchecked(world);
           return;
         } else {
           break;
         }
-        --world_y;
-        ++world_x;
-        x_relative_to_screen += 64;
+        --world.y();
+        ++world.x();
+        pos_on_screen.x() += 64;
       }
     }
     scanline_count = 0;
     if (direction == map_scanline_iterator_direction::forward) {
-      if (base_y == container->get_height() - 1) {
-        if (++base_x == container->get_width()) {
+      if (base.y() == container->get_height() - 1) {
+        if (++base.x() == container->get_width()) {
           break;
         }
       } else {
-        ++base_y;
+        ++base.y();
       }
     } else {
-      if (base_x == 0) {
-        if (base_y == 0) {
+      if (base.x() == 0) {
+        if (base.y() == 0) {
           break;
         } else {
-          --base_y;
+          --base.y();
         }
       } else {
-        --base_x;
+        --base.x();
       }
     }
-    world_x = base_x;
-    world_y = base_y;
+    world = base;
   }
 }
 
 bool map_tile_iterator::is_last_on_scanline() const {
-  return world_y <= 0 || world_x + 1 >= container->get_width() ||
-         x_relative_to_screen + 64 >= screen_width + margin_right;
+  return world.y() <= 0 || world.x() + 1 >= container->get_width() ||
+         pos_on_screen.x() + 64 >= screen_width + margin_right;
 }
 
 map_scanline_iterator::map_scanline_iterator()
-    : tile(nullptr),
+    : vec2<int>{},
+      tile(nullptr),
       first_tile(nullptr),
       end_tile(nullptr),
       tile_step(0),
-      x_step(0),
-      x_relative_to_screen(0),
-      y_relative_to_screen(0) {}
+      x_step(0) {}
 
 map_scanline_iterator::map_scanline_iterator(
     const map_tile_iterator& itrNodes,
-    map_scanline_iterator_direction eDirection, int iXOffset, int iYOffset)
-    : tile_step((static_cast<int>(eDirection) - 1) *
+    map_scanline_iterator_direction eDirection, vec2<int> offset)
+    : vec2<int>{},
+      tile_step((static_cast<int>(eDirection) - 1) *
                 (1 - itrNodes.container->get_width())),
       x_step((static_cast<int>(eDirection) - 1) * 64) {
+  vec2<int> tile_pos = itrNodes.tile_position_on_screen();
   if (eDirection == map_scanline_iterator_direction::backward) {
     tile = itrNodes.tile;
-    x_relative_to_screen = itrNodes.tile_x_position_on_screen();
+    x() = tile_pos.x();
   } else {
     tile = itrNodes.tile - tile_step * (itrNodes.scanline_count - 1);
-    x_relative_to_screen = itrNodes.tile_x_position_on_screen() -
-                           x_step * (itrNodes.scanline_count - 1);
+    x() = tile_pos.x() - x_step * (itrNodes.scanline_count - 1);
   }
 
-  x_relative_to_screen += iXOffset;
-  y_relative_to_screen = itrNodes.tile_y_position_on_screen() + iYOffset;
+  x() += offset.x();
+  y() = tile_pos.y() + offset.y();
 
   end_tile = tile + tile_step * itrNodes.scanline_count;
   first_tile = tile;
@@ -1875,7 +1842,7 @@ map_scanline_iterator::map_scanline_iterator(
 
 map_scanline_iterator& map_scanline_iterator::operator++() {
   tile += tile_step;
-  x_relative_to_screen += x_step;
+  x() += x_step;
   steps_taken++;
   return *this;
 }
@@ -1886,9 +1853,8 @@ map_scanline_iterator map_scanline_iterator::operator=(
     const map_scanline_iterator& iterator) {
   tile = iterator.first_tile;
   end_tile = iterator.end_tile;
-  x_relative_to_screen =
-      iterator.x_relative_to_screen - iterator.steps_taken * iterator.x_step;
-  y_relative_to_screen = iterator.y_relative_to_screen;
+  x() = iterator.x() - iterator.steps_taken * iterator.x_step;
+  y() = iterator.y();
   x_step = iterator.x_step;
   tile_step = iterator.tile_step;
   return *this;

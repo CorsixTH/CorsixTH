@@ -145,15 +145,19 @@ int l_rawbitmap_draw(lua_State* L) {
   render_target* pCanvas = luaT_testuserdata<render_target>(L, 2);
 
   if (lua_gettop(L) >= 8) {
-    pBitmap->draw(pCanvas, static_cast<float>(luaL_checknumber(L, 3)),
-                  static_cast<float>(luaL_checknumber(L, 4)),
-                  static_cast<int>(luaL_checkinteger(L, 5)),
-                  static_cast<int>(luaL_checkinteger(L, 6)),
-                  static_cast<int>(luaL_checkinteger(L, 7)),
-                  static_cast<int>(luaL_checkinteger(L, 8)));
-  } else
-    pBitmap->draw(pCanvas, static_cast<float>(luaL_optnumber(L, 3, 0)),
-                  static_cast<float>(luaL_optnumber(L, 4, 0)));
+    float x = static_cast<float>(luaL_checknumber(L, 3));
+    float y = static_cast<float>(luaL_checknumber(L, 4));
+    int srcX = static_cast<int>(luaL_checkinteger(L, 5));
+    int srcY = static_cast<int>(luaL_checkinteger(L, 6));
+    int iWidth = static_cast<int>(luaL_checkinteger(L, 7));
+    int iHeight = static_cast<int>(luaL_checkinteger(L, 8));
+    pBitmap->draw(pCanvas, {x, y},
+                  {vec2<int>{srcX, srcY}, vec2<int>{iWidth, iHeight}});
+  } else {
+    float x = static_cast<float>(luaL_optnumber(L, 3, 0));
+    float y = static_cast<float>(luaL_optnumber(L, 4, 0));
+    pBitmap->draw(pCanvas, {x, y});
+  }
 
   lua_settop(L, 1);
   return 1;
@@ -208,13 +212,11 @@ int l_spritesheet_size(lua_State* L) {
       iSprite >= static_cast<lua_Integer>(pSheet->get_sprite_count()))
     return luaL_argerror(L, 2, "Sprite index out of bounds");
 
-  int iWidth;
-  int iHeight;
-  pSheet->get_sprite_size_unchecked(static_cast<size_t>(iSprite), &iWidth,
-                                    &iHeight);
+  vec2<int> oSize =
+      pSheet->get_sprite_size_unchecked(static_cast<size_t>(iSprite));
 
-  lua_pushinteger(L, iWidth);
-  lua_pushinteger(L, iHeight);
+  lua_pushinteger(L, oSize.x());
+  lua_pushinteger(L, oSize.y());
   return 2;
 }
 
@@ -245,8 +247,8 @@ int l_spritesheet_draw(lua_State* L) {
   }
 
   // TODO: Support float coordinates
-  pSheet->draw_sprite(pCanvas, iSprite, x, y, flags, 0, animation_effect::none,
-                      scale_factor);
+  pSheet->draw_sprite(pCanvas, iSprite, {x, y}, flags, 0,
+                      animation_effect::none, scale_factor);
 
   lua_settop(L, 1);
   return 1;
@@ -264,7 +266,7 @@ int l_spritesheet_hittest(lua_State* L) {
   int x = static_cast<int>(std::roundf(iX));
   int y = static_cast<int>(std::roundf(iY));
 
-  lua_pushboolean(L, pSheet->hit_test_sprite(iSprite, x, y, iFlags));
+  lua_pushboolean(L, pSheet->hit_test_sprite(iSprite, {x, y}, iFlags));
   return 1;
 }
 
@@ -422,14 +424,13 @@ int l_freetype_font_set_font_options(lua_State* L) {
   ZoneScoped;
 
   // Colour 0 falls back to using the average colour of the sprite sheet.
-  int width = 0;
-  int height = 0;
+  vec2<int> size{};
   argb_colour color = 0;
 
   freetype_font* pFont = luaT_testuserdata<freetype_font>(L);
   sprite_sheet* pSheet = luaT_testuserdata<sprite_sheet>(L, 2);
 
-  pFont->match_bitmap_font(pSheet, &color, &width, &height);
+  pFont->match_bitmap_font(pSheet, &color, &size);
 
   // Optional RGB colour parameters
   lua_getfield(L, 3, "ttf_color");
@@ -438,13 +439,13 @@ int l_freetype_font_set_font_options(lua_State* L) {
 
   lua_getfield(L, 3, "ttf_width");
   if (lua_isnumber(L, -1)) {
-    width = static_cast<int>(lua_tointeger(L, -1));
+    size.x() = static_cast<int>(lua_tointeger(L, -1));
   }
   lua_pop(L, 1);
 
   lua_getfield(L, 3, "ttf_height");
   if (lua_isnumber(L, -1)) {
-    height = static_cast<int>(lua_tointeger(L, -1));
+    size.y() = static_cast<int>(lua_tointeger(L, -1));
   }
   lua_pop(L, 1);
 
@@ -454,11 +455,11 @@ int l_freetype_font_set_font_options(lua_State* L) {
     shadowOptions.enabled = true;
 
     lua_getfield(L, -1, "offset_x");
-    shadowOptions.offset_x = static_cast<int>(luaL_optinteger(L, -1, 1));
+    shadowOptions.offset.x() = static_cast<int>(luaL_optinteger(L, -1, 1));
     lua_pop(L, 1);
 
     lua_getfield(L, -1, "offset_y");
-    shadowOptions.offset_y = static_cast<int>(luaL_optinteger(L, -1, 1));
+    shadowOptions.offset.y() = static_cast<int>(luaL_optinteger(L, -1, 1));
     lua_pop(L, 1);
 
     lua_getfield(L, -1, "color");
@@ -471,16 +472,13 @@ int l_freetype_font_set_font_options(lua_State* L) {
 
   lua_getfield(L, -1, "scale_factor");
   int scale_factor = static_cast<int>(luaL_optinteger(L, -1, 1));
-  width *= scale_factor;
-  height *= scale_factor;
-  shadowOptions.offset_x *= scale_factor;
-  shadowOptions.offset_y *= scale_factor;
+  size *= scale_factor;
+  shadowOptions.offset *= scale_factor;
   lua_pop(L, 1);
 
   pFont->set_font_color(color);
   pFont->set_shadow_options(shadowOptions);
-  l_freetype_throw_error_code(L,
-                              pFont->set_ideal_character_size(width, height));
+  l_freetype_throw_error_code(L, pFont->set_ideal_character_size(size));
   lua_settop(L, 1);
   return 1;
 }
@@ -520,8 +518,8 @@ int l_font_get_size(lua_State* L) {
 
   text_layout oDrawArea = pFont->get_text_dimensions(sMsg, iMsgLen, iMaxWidth);
 
-  lua_pushinteger(L, oDrawArea.end_x);
-  lua_pushinteger(L, oDrawArea.end_y);
+  lua_pushinteger(L, oDrawArea.bounding.span().x());
+  lua_pushinteger(L, oDrawArea.bounding.span().y());
   lua_pushinteger(L, oDrawArea.row_count);
 
   return 3;
@@ -557,21 +555,21 @@ int l_font_draw(lua_State* L) {
   }
 
   text_layout oDrawArea = pFont->get_text_dimensions(sMsg, iMsgLen);
-  float area_endx = static_cast<float>(oDrawArea.end_x);
-  float area_endy = static_cast<float>(oDrawArea.end_y);
+  float area_endx = static_cast<float>(oDrawArea.bounding.span().x());
+  float area_endy = static_cast<float>(oDrawArea.bounding.span().y());
   if (!lua_isnoneornil(L, 7)) {
     int iW = static_cast<int>(luaL_checkinteger(L, 6));
     int iH = static_cast<int>(luaL_checkinteger(L, 7));
-    if (iW > oDrawArea.end_x && eAlign != text_alignment::left) {
+    if (iW > oDrawArea.bounding.span().x() && eAlign != text_alignment::left) {
       iX += std::ceil((static_cast<float>(iW) - area_endx) /
                       ((eAlign == text_alignment::center) ? 2.0f : 1.0f));
     }
-    if (iH > oDrawArea.end_y) {
+    if (iH > oDrawArea.bounding.span().y()) {
       iY += std::ceil((static_cast<float>(iH) - area_endy) / 2);
     }
   }
   if (pCanvas != nullptr) {
-    pFont->draw_text(pCanvas, sMsg, iMsgLen, iX, iY);
+    pFont->draw_text(pCanvas, sMsg, iMsgLen, {iX, iY});
   }
   lua_pushnumber(L, iY + area_endy);
   lua_pushnumber(L, iX + area_endx);
@@ -620,9 +618,9 @@ int l_font_draw_wrapped(lua_State* L) {
   }
 
   text_layout oDrawArea = pFont->draw_text_wrapped(
-      pCanvas, sMsg, iMsgLen, iX, iY, iW, iMaxRows, iSkipRows, eAlign);
-  lua_pushinteger(L, oDrawArea.end_y);
-  lua_pushinteger(L, oDrawArea.end_x);
+      pCanvas, sMsg, iMsgLen, {iX, iY}, iW, iMaxRows, iSkipRows, eAlign);
+  lua_pushinteger(L, oDrawArea.bounding.top());
+  lua_pushinteger(L, oDrawArea.bounding.right());
   lua_pushinteger(L, oDrawArea.row_count);
 
   return 3;
@@ -635,37 +633,36 @@ int l_font_draw_tooltip(lua_State* L) {
   render_target* pCanvas = luaT_testuserdata<render_target>(L, 2);
   size_t iMsgLen;
   const char* sMsg = luaT_checkstring(L, 3, &iMsgLen);
-  float iX = static_cast<float>(luaL_checknumber(L, 4));
-  float iY = static_cast<float>(luaL_checknumber(L, 5));
-  int iW = static_cast<int>(luaL_optinteger(L, 6, 200));
-  float screen_width = static_cast<float>(pCanvas->get_size().width);
-
   // Pixel align tooltips to avoid fuzzy text
-  iX = std::roundf(iX);
-  iY = std::roundf(iY);
+  vec2<int> pos =
+      round(vec2<double>{luaL_checknumber(L, 4), luaL_checknumber(L, 5)});
+  int iW = static_cast<int>(luaL_optinteger(L, 6, 200));
+  int screen_width = pCanvas->get_size().x();
 
   uint32_t iBlack = render_target::map_colour(0x00, 0x00, 0x00);
   uint32_t iWhite = render_target::map_colour(0xFF, 0xFF, 0xFF);
-  text_layout oArea = pFont->draw_text_wrapped(nullptr, sMsg, iMsgLen, iX + 2,
-                                               iY + 1, iW - 4, INT_MAX, 0);
+  text_layout oArea = pFont->draw_text_wrapped(
+      nullptr, sMsg, iMsgLen, pos + vec2<int>{2, 1}, iW - 4, INT_MAX, 0);
 
-  float area_width = static_cast<float>(oArea.width);
-  float area_endy = static_cast<float>(oArea.end_y);
-  float iLastX = iX + area_width + 3;
-  float iFirstY = iY - (area_endy - iY) - 1;
+  int area_width = oArea.width;
+  int area_top = oArea.bounding.top();
+  int area_height = area_top - pos.y();
+  int x_last = pos.x() + area_width + 3;
+  int y_first = pos.y() - area_height - 1;
 
-  float iXOffset = iLastX > screen_width ? screen_width - iLastX : 0;
-  float iYOffset = iFirstY < 0 ? -iFirstY : 0;
+  int x_off = x_last > screen_width ? screen_width - x_last : 0;
+  int y_off = y_first < 0 ? -y_first : 0;
 
-  pCanvas->fill_rect(iBlack, iX + iXOffset, iFirstY + iYOffset, area_width + 3,
-                     area_endy - iY + 2);
-  pCanvas->fill_rect(iWhite, iX + iXOffset + 1, iFirstY + 1 + iYOffset,
-                     area_width + 1, area_endy - iY);
+  vec2<int> pen{pos.x() + x_off, y_first + y_off};
 
-  pFont->draw_text_wrapped(pCanvas, sMsg, iMsgLen, iX + 2 + iXOffset,
-                           iFirstY + 1 + iYOffset, iW - 4);
+  pCanvas->fill_rect(iBlack, {pen, vec2<int>{area_width + 3, area_height + 2}});
+  pCanvas->fill_rect(
+      iWhite, {pen + vec2<int>{1, 1}, vec2<int>{area_width + 1, area_height}});
 
-  lua_pushinteger(L, oArea.end_y);
+  pFont->draw_text_wrapped(pCanvas, sMsg, iMsgLen, pen + vec2<int>{2, 1},
+                           iW - 4);
+
+  lua_pushinteger(L, area_top);
 
   return 1;
 }
@@ -749,10 +746,10 @@ int l_cursor_load(lua_State* L) {
 
   cursor* pCursor = luaT_testuserdata<cursor>(L);
   sprite_sheet* pSheet = luaT_testuserdata<sprite_sheet>(L, 2);
-  if (pCursor->create_from_sprite(pSheet,
-                                  static_cast<int>(luaL_checkinteger(L, 3)),
-                                  static_cast<int>(luaL_optinteger(L, 4, 0)),
-                                  static_cast<int>(luaL_optinteger(L, 5, 0)))) {
+  int iSprite = static_cast<int>(luaL_checkinteger(L, 3));
+  int iHotspotX = static_cast<int>(luaL_optinteger(L, 4, 0));
+  int iHotspotY = static_cast<int>(luaL_optinteger(L, 5, 0));
+  if (pCursor->create_from_sprite(pSheet, iSprite, {iHotspotX, iHotspotY})) {
     lua_settop(L, 1);
     return 1;
   } else {
@@ -771,11 +768,9 @@ int l_cursor_use(lua_State* L) {
 int l_cursor_position(lua_State* L) {
   render_target* pCanvas =
       luaT_testuserdata<render_target>(L, 1, luaT_upvalueindex(1));
-  lua_pushboolean(L, cursor::set_position(
-                         pCanvas, static_cast<float>(luaL_checknumber(L, 2)),
-                         static_cast<float>(luaL_checknumber(L, 3)))
-                         ? 1
-                         : 0);
+  float x = static_cast<float>(luaL_checknumber(L, 2));
+  float y = static_cast<float>(luaL_checknumber(L, 3));
+  lua_pushboolean(L, cursor::set_position(pCanvas, {x, y}) ? 1 : 0);
   return 1;
 }
 
@@ -960,11 +955,11 @@ int l_surface_rect(lua_State* L) {
   ZoneScoped;
 
   render_target* pCanvas = luaT_testuserdata<render_target>(L);
-  if (pCanvas->fill_rect(static_cast<uint32_t>(luaL_checkinteger(L, 2)),
-                         static_cast<float>(luaL_checknumber(L, 3)),
-                         static_cast<float>(luaL_checknumber(L, 4)),
-                         static_cast<float>(luaL_checknumber(L, 5)),
-                         static_cast<float>(luaL_checknumber(L, 6)))) {
+  rect<float> rc{vec2<float>{static_cast<float>(luaL_checknumber(L, 3)),
+                             static_cast<float>(luaL_checknumber(L, 4))},
+                 vec2<float>{static_cast<float>(luaL_checknumber(L, 5)),
+                             static_cast<float>(luaL_checknumber(L, 6))}};
+  if (pCanvas->fill_rect(static_cast<uint32_t>(luaL_checkinteger(L, 2)), rc)) {
     lua_settop(L, 1);
     return 1;
   }
@@ -1123,7 +1118,7 @@ int l_line_new(lua_State* L) {
 
 int l_move_to(lua_State* L) {
   line_sequence* pLine = luaT_testuserdata<line_sequence>(L);
-  pLine->move_to(luaL_optnumber(L, 2, 0), luaL_optnumber(L, 3, 0));
+  pLine->move_to({luaL_optnumber(L, 2, 0), luaL_optnumber(L, 3, 0)});
 
   lua_settop(L, 1);
   return 1;
@@ -1131,7 +1126,7 @@ int l_move_to(lua_State* L) {
 
 int l_line_to(lua_State* L) {
   line_sequence* pLine = luaT_testuserdata<line_sequence>(L);
-  pLine->line_to(luaL_optnumber(L, 2, 0), luaL_optnumber(L, 3, 0));
+  pLine->line_to({luaL_optnumber(L, 2, 0), luaL_optnumber(L, 3, 0)});
 
   lua_settop(L, 1);
   return 1;
@@ -1161,8 +1156,8 @@ int l_line_draw(lua_State* L) {
 
   line_sequence* pLine = luaT_testuserdata<line_sequence>(L);
   render_target* pCanvas = luaT_testuserdata<render_target>(L, 2);
-  pLine->draw(pCanvas, static_cast<float>(luaL_optnumber(L, 3, 0)),
-              static_cast<float>(luaL_optnumber(L, 4, 0)));
+  pLine->draw(pCanvas, {static_cast<float>(luaL_optnumber(L, 3, 0)),
+                        static_cast<float>(luaL_optnumber(L, 4, 0))});
 
   lua_settop(L, 1);
   return 1;

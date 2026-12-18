@@ -29,6 +29,8 @@ SOFTWARE.
 #include <utility>
 #include <vector>
 
+#include "vec2.h"
+
 class font;
 
 //! A positioned glyph.
@@ -39,11 +41,8 @@ struct glyph_pos {
   //! The glyph's index
   uint32_t index;
 
-  //! Horizontal pen position within the line
-  int x;
-
-  //! Vertical offset from the baseline
-  int y;
+  //! Offset from the pen origin
+  vec2<int> pos;
 };
 
 using glyph_line = std::vector<glyph_pos>;

@@ -62,8 +62,7 @@ glyph_text layout_text(const font& font, const char* str, size_t len,
 
   glyph_line line;
 
-  int x = 0;
-  int y = 0;
+  vec2<int> pen{};
   uint32_t glyph_index_prev = 0;
 
   const char* end = str + len;
@@ -87,10 +86,7 @@ glyph_text layout_text(const font& font, const char* str, size_t len,
 
     // Apply kerning
     if (glyph_index_prev != 0) {
-      std::pair<int, int> kerning =
-          font.get_glyph_kerning(glyph_index_prev, glyph.index);
-      x += kerning.first;
-      y += kerning.second;
+      pen += font.get_glyph_kerning(glyph_index_prev, glyph.index);
     }
 
     // Determine if a line can be broken at the current position.
@@ -101,13 +97,13 @@ glyph_text layout_text(const font& font, const char* str, size_t len,
     }
 
     // Make an automatic line break if one is needed.
-    int line_width_next = x + glyph.horiBearingX + glyph.width;
+    int line_width_next = pen.x() + glyph.horiBearingX + glyph.width;
     if (is_newline || line_width_next >= width) {
       if (is_newline) {
         break_pos = prev;
         break_glyphs_cnt = line.size();
       }
-      x = y = 0;
+      pen = {};
       glyph_index_prev = 0;
       if (line_start != break_pos) {
         line.resize(break_glyphs_cnt);
@@ -144,8 +140,8 @@ glyph_text layout_text(const font& font, const char* str, size_t len,
     }
 
     glyph_index_prev = glyph.index;
-    line.push_back({glyph.index, x, y});
-    x += glyph.horiAdvance;
+    line.push_back({glyph.index, pen});
+    pen.x() += glyph.horiAdvance;
   }
   if (line_start < end) {
     text.push_back(std::move(line));

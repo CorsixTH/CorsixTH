@@ -30,6 +30,7 @@ SOFTWARE.
 #include <vector>
 
 #include "th.h"
+#include "vec2.h"
 
 class lua_persist_reader;
 class lua_persist_writer;
@@ -241,14 +242,14 @@ struct map_tile {
 
 //! Prototype for object callbacks from THMap::loadFromTHFile
 /*!
-    The callback function will receive 5 arguments:
+    The callback function will receive 4 arguments:
       * The opaque pointer passed to THMap::loadFromTHFile (pCallbackToken).
-      * The tile X/Y position of the object.
+      * The tile position of the object.
       * The object type.
       * The object flags present in the map data. The meaning of this
         value is left unspecified.
 */
-typedef void (*map_load_object_callback_fn)(void*, int, int, object_type,
+typedef void (*map_load_object_callback_fn)(void*, vec2<int>, object_type,
                                             uint8_t);
 
 class level_map {
@@ -300,10 +301,10 @@ class level_map {
 
   void set_player_count(int count);
 
-  bool get_player_camera_tile(int iPlayer, int* pX, int* pY) const;
-  bool get_player_heliport_tile(int iPlayer, int* pX, int* pY) const;
-  void set_player_camera_tile(int iPlayer, int iX, int iY);
-  void set_player_heliport_tile(int iPlayer, int iX, int iY);
+  bool get_player_camera_tile(int iPlayer, vec2<int>* pPos) const;
+  bool get_player_heliport_tile(int iPlayer, vec2<int>* pPos) const;
+  void set_player_camera_tile(int iPlayer, vec2<int> pos);
+  void set_player_heliport_tile(int iPlayer, vec2<int> pos);
 
   //! Get the number of tiles inside a given parcel
   int get_parcel_tile_count(int iParcelId) const;
@@ -318,7 +319,7 @@ class level_map {
       \return vSplitTiles A vector that contains tile coordinates where
           iParcelId is adjacent to another part of the hospital.
   */
-  std::vector<std::pair<int, int>> set_parcel_owner(int iParcelId, int iOwner);
+  std::vector<vec2<int>> set_parcel_owner(int iParcelId, int iOwner);
 
   //! Get the owner of a particular parcel of land
   /*!
@@ -351,51 +352,47 @@ class level_map {
 
   //! Draw the map (and any attached animations)
   /*!
-      Draws the world pixel rectangle (iScreenX, iScreenY, iWidth, iHeight)
-      to the rectangle (iCanvasX, iCanvasY, iWidth, iHeight) on pCanvas. Note
+      Draws the world pixel rectangle (oScreen; iWidth, iHeight)
+      to the rectangle (oCanvas; iWidth, iHeight) on pCanvas. Note
       that world pixel coordinates are also known as absolute screen
       coordinates - they are not world (tile) coordinates, nor (relative)
       screen coordinates.
   */
-  void draw(render_target* pCanvas, int iScreenX, int iScreenY, int iWidth,
-            int iHeight, int iCanvasX, int iCanvasY) const;
+  void draw(render_target* pCanvas, vec2<int> oScreen, int iWidth, int iHeight,
+            vec2<int> oCanvas) const;
 
   //! Perform a hit-test against the animations attached to the map
   /*!
-      If there is an animation at world pixel coordinates (iTestX, iTestY),
+      If there is an animation at world pixel coordinates (test_pos),
       then it is returned. Otherwise nullptr is returned.
       To perform a hit-test using world (tile) coordinates, get the tile
       itself and query the top 8 bits of map_tile::flags, or traverse the
       tile's animation lists.
   */
-  drawable* hit_test(int iTestX, int iTestY) const;
+  drawable* hit_test(vec2<int> test_pos) const;
 
   // When using the unchecked versions, the map coordinates MUST be valid.
   // When using the normal versions, nullptr is returned for invalid co-ords.
-  map_tile* get_tile(int iX, int iY);
-  const map_tile* get_tile(int iX, int iY) const;
-  const map_tile* get_original_tile(int iX, int iY) const;
-  map_tile* get_tile_unchecked(int iX, int iY);
-  const map_tile* get_tile_unchecked(int iX, int iY) const;
-  const map_tile* get_original_tile_unchecked(int iX, int iY) const;
+  map_tile* get_tile(vec2<int> pos);
+  const map_tile* get_tile(vec2<int> pos) const;
+  const map_tile* get_original_tile(vec2<int> pos) const;
+  map_tile* get_tile_unchecked(vec2<int> pos);
+  const map_tile* get_tile_unchecked(vec2<int> pos) const;
+  const map_tile* get_original_tile_unchecked(vec2<int> pos) const;
 
   uint16_t get_tile_temperature(const map_tile* pNode) const;
   int get_tile_owner(const map_tile* pNode) const;
 
   //! Convert world (tile) coordinates to absolute screen coordinates
   template <typename T>
-  static inline void world_to_screen(T& x, T& y) {
-    T x_(x);
-    x = (T)32 * (x_ - y);
-    y = (T)16 * (x_ + y);
+  static inline vec2<T> world_to_screen(const vec2<T>& pos) {
+    return {32 * (pos.x() - pos.y()), 16 * (pos.x() + pos.y())};
   }
 
   //! Convert absolute screen coordinates to world (tile) coordinates
   template <typename T>
-  static inline void screen_to_world(T& x, T& y) {
-    T x_(x);
-    x = y / (T)32 + x_ / (T)64;
-    y = y / (T)32 - x_ / (T)64;
+  static inline vec2<T> screen_to_world(const vec2<T>& pos) {
+    return {pos.y() / 32 + pos.x() / 64, pos.y() / 32 - pos.x() / 64};
   }
 
   void persist(lua_persist_writer* pWriter) const;
@@ -404,12 +401,12 @@ class level_map {
   void set_overlay(map_overlay* pOverlay, bool bTakeOwnership);
 
  private:
-  void draw_floor(render_target* pCanvas, int iScreenX, int iScreenY,
-                  int iWidth, int iHeight, int iCanvasX, int iCanvasY) const;
-  void draw_north_wall(const map_tile* tile, int tile_x, int tile_y,
+  void draw_floor(render_target* pCanvas, vec2<int> oScreen, int iWidth,
+                  int iHeight, vec2<int> oCanvas) const;
+  void draw_north_wall(const map_tile* tile, vec2<int> pos,
                        render_target* pCanvas) const;
 
-  int draw_layer(const map_tile* tile, int tile_x, int tile_y, tile_layer layer,
+  int draw_layer(const map_tile* tile, vec2<int> pos, tile_layer layer,
                  render_target* pCanvas) const;
 
   //! Check that the sprite indicated by the layer can be found and has height.
@@ -420,10 +417,10 @@ class level_map {
    */
   bool layer_exists(uint16_t layer, int& height) const;
 
-  drawable* hit_test_drawables(link_list* pListStart, int iXs, int iYs,
-                               int iTestX, int iTestY) const;
-  void read_tile_index(const uint8_t* pData, int& iX, int& iY) const;
-  void write_tile_index(uint8_t* pData, int iX, int iY) const;
+  drawable* hit_test_drawables(link_list* pListStart, vec2<int> pos,
+                               vec2<int> test_pos) const;
+  void read_tile_index(const uint8_t* pData, vec2<int>& rPos) const;
+  void write_tile_index(uint8_t* pData, vec2<int> pos) const;
 
   //! Calculate a weighted impact of a neighbour tile on the temperature of
   //! the current tile. \param iNeighbourSum Incremented by the temperature of
@@ -459,10 +456,8 @@ class level_map {
   int width{};
   int height{};
   int player_count{};
-  int initial_camera_x[4]{};
-  int initial_camera_y[4]{};
-  int heliport_x[4]{};
-  int heliport_y[4]{};
+  vec2<int> initial_camera[4]{};
+  vec2<int> heliport[4]{};
   int parcel_count{};
   int current_temperature_index{};
   temperature_theme current_temperature_theme{temperature_theme::red};
@@ -498,17 +493,15 @@ class map_tile_iterator {
 
   /*!
       @arg pMap The map whose tiles should be iterated
-      @arg iScreenX The X coordinate of the top-left corner of the
-          screen-space rectangle to iterate.
-      @arg iScreenY The Y coordinate of the top-left corner of the
+      @arg oScreen The coordinates of the top-left corner of the
           screen-space rectangle to iterate.
       @arg iWidth The width of the screen-space rectangle to iterate.
       @arg iHeight The width of the screen-space rectangle to iterate.
       @arg eScanlineDirection The direction in which to iterate scanlines;
           forward for top-to-bottom, backward for bottom-to-top.
   */
-  map_tile_iterator(const level_map* pMap, int iScreenX, int iScreenY,
-                    int iWidth, int iHeight,
+  map_tile_iterator(const level_map* pMap, vec2<int> oScreen, int iWidth,
+                    int iHeight,
                     map_scanline_iterator_direction eScanlineDirection =
                         map_scanline_iterator_direction::forward);
 
@@ -521,16 +514,12 @@ class map_tile_iterator {
   //! Accessor for the current tile
   inline const map_tile* operator->() const { return tile; }
 
-  //! Get the X position of the tile relative to the top-left corner of the
+  //! Get the position of the tile relative to the top-left corner of the
   //! screen-space rectangle
-  inline int tile_x_position_on_screen() const { return x_relative_to_screen; }
+  inline vec2<int> tile_position_on_screen() const { return pos_on_screen; }
 
-  //! Get the Y position of the tile relative to the top-left corner of the
-  //! screen-space rectangle
-  inline int tile_y_position_on_screen() const { return y_relative_to_screen; }
-
-  inline int tile_x() const { return world_x; }
-  inline int tile_y() const { return world_y; }
+  //! Get the world (tile) position of the tile
+  inline vec2<int> tile_position() const { return world; }
 
   inline const level_map* get_map() { return container; }
   inline const map_tile* get_map_tile() { return tile; }
@@ -562,17 +551,13 @@ class map_tile_iterator {
   const level_map* container;
 
   // TODO: Consider removing these, they are trivial to calculate
-  int x_relative_to_screen{};
-  int y_relative_to_screen{};
+  vec2<int> pos_on_screen{};
 
-  const int screen_offset_x;
-  const int screen_offset_y;
+  const vec2<int> screen_offset;
   const int screen_width;
   const int screen_height;
-  int base_x;
-  int base_y;
-  int world_x;
-  int world_y;
+  vec2<int> base;
+  vec2<int> world;
   int scanline_count{};
   map_scanline_iterator_direction direction;
 
@@ -580,7 +565,7 @@ class map_tile_iterator {
 };
 
 //! Utility class for re-iterating a scanline visited by a map_tile_iterator
-class map_scanline_iterator {
+class map_scanline_iterator : public vec2<int> {
  public:
   map_scanline_iterator();
 
@@ -588,19 +573,16 @@ class map_scanline_iterator {
       @arg itrNodes A tile iterator which has reached the end of a scanline
       @arg eDirection The direction in which to iterate the scanline;
           forward for left-to-right, backward for right-to-left.
-      @arg iXOffset If given, values returned by x() will be offset by this.
-      @arg iYOffset If given, values returned by y() will be offset by this.
+      @arg offset If given, the x and y coordinates will be offset by this.
   */
   map_scanline_iterator(const map_tile_iterator& itrNodes,
                         map_scanline_iterator_direction eDirection,
-                        int iXOffset = 0, int iYOffset = 0);
+                        vec2<int> offset = {});
 
   inline operator bool() const { return tile != end_tile; }
   inline map_scanline_iterator& operator++();
 
   inline const map_tile* operator->() const { return tile; }
-  inline int x() const { return x_relative_to_screen; }
-  inline int y() const { return y_relative_to_screen; }
   inline const map_tile* get_next_tile() { return tile + tile_step; }
   inline const map_tile* get_previous_tile() { return tile - tile_step; }
   map_scanline_iterator operator=(const map_scanline_iterator& iterator);
@@ -612,8 +594,6 @@ class map_scanline_iterator {
   const map_tile* end_tile;
   int tile_step;
   int x_step;
-  int x_relative_to_screen;
-  int y_relative_to_screen;
   int steps_taken{0};
 };
 

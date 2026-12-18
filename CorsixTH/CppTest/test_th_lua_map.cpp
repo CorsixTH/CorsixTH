@@ -43,7 +43,7 @@ TEST_CASE("test l_map_setcellflags", "[l_map_setcellflags]") {
 
   lua_call(L.get(), 4, 0);
 
-  const map_tile* tile = map->get_tile(4, 9);
+  const map_tile* tile = map->get_tile({4, 9});
 
   REQUIRE(tile->flags.buildable == true);
   REQUIRE(tile->flags.do_not_idle == false);
