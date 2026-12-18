@@ -149,28 +149,28 @@ function UIQueue:increaseMaxSize()
   self.queue:increaseMaxSize(amount)
 end
 
-function UIQueue:draw(canvas, x, y)
-  Window.draw(self, canvas, x, y)
+function UIQueue:draw(canvas, xw, yw)
+  Window.draw(self, canvas, xw, yw)
   local s = TheApp.gfx:getUIScale()
-  x, y = self.x * s + x, self.y * s + y
+  xw, yw = self.x * s + xw, self.y * s + yw
 
   local font = self.white_font
   local queue = self.queue
   local num_patients = queue:reportedSize()
 
-  font:draw(canvas, _S.queue_window.num_in_queue, x + 22 * s, y + 22 * s)
-  font:draw(canvas, num_patients, x + 140 * s, y + 22 * s)
+  font:draw(canvas, _S.queue_window.num_in_queue, xw + 22 * s, yw + 22 * s)
+  font:draw(canvas, num_patients, xw + 140 * s, yw + 22 * s)
 
-  font:draw(canvas, _S.queue_window.num_expected, x + 22 * s, y + 45 * s)
-  font:draw(canvas, queue:expectedSize(), x + 140 * s, y + 45 * s)
+  font:draw(canvas, _S.queue_window.num_expected, xw + 22 * s, yw + 45 * s)
+  font:draw(canvas, queue:expectedSize(), xw + 140 * s, yw + 45 * s)
 
-  font:draw(canvas, _S.queue_window.num_entered, x + 22 * s, y + 68 * s)
-  font:draw(canvas, queue.visitor_count, x + 140 * s, y + 68 * s)
+  font:draw(canvas, _S.queue_window.num_entered, xw + 22 * s, yw + 68 * s)
+  font:draw(canvas, queue.visitor_count, xw + 140 * s, yw + 68 * s)
 
-  font:draw(canvas, _S.queue_window.max_queue_size, x + 22 * s, y + 93 * s)
-  font:draw(canvas, queue.max_size, x + 119 * s, y + 93 * s)
+  font:draw(canvas, _S.queue_window.max_queue_size, xw + 22 * s, yw + 93 * s)
+  font:draw(canvas, queue.max_size, xw + 119 * s, yw + 93 * s)
 
-  self:drawPatients(canvas, x, y)
+  self:drawPatients(canvas, xw, yw)
 
   -- Draw dragged patient in the cursor location
   if self.dragged then
@@ -361,7 +361,7 @@ function UIQueue:getHoveredPatient(x)
   return {patient = closest.patient, x = closest.x}
 end
 
-function UIQueue:drawPatients(canvas, x, y)
+function UIQueue:drawPatients(canvas, xw, yw)
   local s = TheApp.gfx:getUIScale()
   local queue = self.queue
   local num_patients = queue:reportedSize()
@@ -376,30 +376,30 @@ function UIQueue:drawPatients(canvas, x, y)
 
     for index = 1, num_patients do
       local patient = queue:reportedHumanoid(index)
-      self:drawPatient(canvas, x + 239 * s + dx * (index - 1), y + 75 * s, patient)
+      self:drawPatient(canvas, xw + 239 * s + dx * (index - 1), yw + 75 * s, patient)
     end
   else
     if num_patients ~= 1 then
       dx = math.floor((width - 2 * gap) / (num_patients - 1))
     end
 
-    x = x + 239 * s
-    y = y + 75 * s
+    xw = xw + 239 * s
+    yw = yw + 75 * s
     for index = 1, num_patients do
       local patient = queue:reportedHumanoid(index)
       if patient == self.hovered.patient then
-        x = x + gap
-        self:drawPatient(canvas, x, y - 10 * s, patient)
-        x = x + gap + dx
+        xw = xw + gap
+        self:drawPatient(canvas, xw, yw - 10 * s, patient)
+        xw = xw + gap + dx
       else
-        self:drawPatient(canvas, x, y, patient)
-        x = x + dx
+        self:drawPatient(canvas, xw, yw, patient)
+        xw = xw + dx
       end
     end
   end
 end
 
-function UIQueue:drawPatient(canvas, x, y, patient)
+function UIQueue:drawPatient(canvas, xw, yw, patient)
   local anim = TH.animation()
   local idle_anim = patient.getIdleAnimation(patient.humanoid_class)
   anim:setAnimation(self.ui.app.world.anims, idle_anim, 1) -- flag 1 is for having patients in west position (looking the door in the dialog)
@@ -408,11 +408,11 @@ function UIQueue:drawPatient(canvas, x, y, patient)
   end
   local s = TheApp.gfx:getUIScale()
   canvas:scale(s)
-  anim:draw(canvas, math.floor(x / s), math.floor(y / s))
+  anim:draw(canvas, math.floor(xw / s), math.floor(yw / s))
   -- Also draw the mood of the patient, if any.
   local mood = patient:getCurrentMood()
   if mood then
-    mood:draw(canvas, math.floor(x / s), math.floor(y / s) + 24)
+    mood:draw(canvas, math.floor(xw / s), math.floor(yw / s) + 24)
   end
   canvas:scale(1)
 end

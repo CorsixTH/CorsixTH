@@ -102,41 +102,41 @@ end
 --- Integers < 0 - Absolute pixel positions of right/bottom edge of window
 --- relative to right/bottom edge of screen. Use -0.1 to mean -0.
 --- Reals in [0, 1]
----@param x (number) co-ordinate
----@param y (number) co-ordinate
-function Window:setPosition(x, y)
-  -- Save values to recalculate x and y on screen resolution change
-  self.x_original = x
-  self.y_original = y
-  -- Convert x and y to absolute pixel positions with regard to top/left
+---@param u (number) logical co-ordinate
+---@param v (number) logical co-ordinate
+function Window:setPosition(u, v)
+  -- Save values to recalculate u and v on screen resolution change
+  self.x_original = u
+  self.y_original = v
+  -- Convert u and v to absolute pixel positions with regard to top/left
   local w, h = TheApp.video:getRenderSize()
   if self.apply_ui_scale then
     local s = TheApp.gfx:getUIScale()
     w = w / s
     h = h / s
   end
-  if x < 0 then
-    x = math.ceil(w - self.width + x)
-  elseif x < 1 then
-    x = math.floor((w - self.width) * x + 0.5)
+  if u < 0 then
+    u = math.ceil(w - self.width + u)
+  elseif u < 1 then
+    u = math.floor((w - self.width) * u + 0.5)
   end
-  if y < 0 then
-    y = math.ceil(h - self.height + y)
-  elseif y < 1 then
-    y = math.floor((h - self.height) * y + 0.5)
+  if v < 0 then
+    v = math.ceil(h - self.height + v)
+  elseif v < 1 then
+    v = math.floor((h - self.height) * v + 0.5)
   end
-  self.x = x
-  self.y = y
+  self.x = u
+  self.y = v
 end
 
 --- Sets the window's default onscreen position and onscreen position.
---- The given x and y are interpreted as for setPosition(x, y), and are the
+--- The given u and v are interpreted as for setPosition(u, v), and are the
 --- default position for the window. If the user has previously repositioned a
 --- window of the same type, then setDefaultPosition() will set the window to
 --- that previous position, otherwise it sets it to the default position.
----@param x (number) co-ordinate
----@param y (number) co-ordinate
-function Window:setDefaultPosition(x, y)
+---@param u (number) logical co-ordinate
+---@param v (number) logical co-ordinate
+function Window:setDefaultPosition(u, v)
   if self.ui then
     local config = self.ui.app.runtime_config.window_position
     if config then
@@ -146,7 +146,7 @@ function Window:setDefaultPosition(x, y)
       end
     end
   end
-  return self:setPosition(x, y)
+  return self:setPosition(u, v)
 end
 
 --- Called after the resolution of the game window changes
@@ -306,14 +306,14 @@ end
 --- set position of bottom left of the tooltip; otherwise defaults to the
 --- current mouse position.
 ---@param tooltip (string) text to display
----@param x? (number) co-ordinate position
----@param y? (number) co-ordinate position
+---@param u? (number) logical co-ordinate position
+---@param v? (number) logical co-ordinate position
 ---@return Panel
-function Panel:setTooltip(tooltip, x, y)
+function Panel:setTooltip(tooltip, u, v)
   self.tooltip = {
     text = tooltip,
-    tooltip_x = x,
-    tooltip_y = y,
+    tooltip_x = u,
+    tooltip_y = v,
   }
   return self
 end
@@ -322,14 +322,14 @@ end
 --- set position of bottom left of the tooltip; otherwise defaults to the
 --- current mouse position.
 ---@param callback (function)
----@param x? (number) co-ordinate position
----@param y? (number) co-ordinate position
+---@param u? (number) logical co-ordinate position
+---@param v? (number) logical co-ordinate position
 ---@return Panel
-function Panel:setDynamicTooltip(callback, x, y)
+function Panel:setDynamicTooltip(callback, u, v)
   self.tooltip = {
     callback = callback,
-    tooltip_x = x,
-    tooltip_y = y,
+    tooltip_x = u,
+    tooltip_y = v,
   }
   return self
 end
@@ -376,12 +376,12 @@ end
 
 --- Draw function for the label on a panel
 ---@param canvas (THRenderTarget?) The canvas to draw on (can be nil for test)
----@param x (number) x position to start drawing on
----@param y (number) y position to start drawing on
+---@param xw (number) scaled x position of the window origin on the canvas
+---@param yw (number) scaled y position of the window origin on the canvas
 ---@param limit (number[]) limit after which line and which character on that line to stop drawing in format (integer, integer)
----@return number next_y # End position after drawing
----@return number last_x # End positions after drawing
-function Panel:drawLabel(canvas, x, y, limit)
+---@return number next_y # End position after drawing (scaled)
+---@return number last_x # End positions after drawing (scaled)
+function Panel:drawLabel(canvas, xw, yw, limit)
   local text = self.label
   local center_y = false
   local wrapped = not self.auto_clip
@@ -394,10 +394,10 @@ function Panel:drawLabel(canvas, x, y, limit)
   end
 
   local s = self.apply_ui_scale and TheApp.gfx:getUIScale() or 1
-  local next_y = y + self.y * s + s
-  local last_x = x + self.x * s + 2 * s
+  local next_yw = yw + self.y * s + s
+  local last_xw = xw + self.x * s + 2 * s
   for i, line in ipairs(text) do
-    local old_y = next_y
+    local old_yw = next_yw
     if limit and limit[1] == i then
       line = line:sub(1, limit[2])
     end
@@ -406,27 +406,27 @@ function Panel:drawLabel(canvas, x, y, limit)
     end
 
     if wrapped then
-      next_y, last_x = self.label_font:drawWrapped(canvas, line, x + self.x * s + 2 * s, old_y, self.w * s - 4 * s, self.align)
+      next_yw, last_xw = self.label_font:drawWrapped(canvas, line, xw + self.x * s + 2 * s, old_yw, self.w * s - 4 * s, self.align)
     else
-      next_y, last_x = self.label_font:draw(canvas, line, x + self.x * s + 2 * s, old_y, (self.w * s - 4 * s), (center_y and self.h * s or 0), self.align)
+      next_yw, last_xw = self.label_font:draw(canvas, line, xw + self.x * s + 2 * s, old_yw, (self.w * s - 4 * s), (center_y and self.h * s or 0), self.align)
     end
     if not line:find("%S") then
       -- Special handling for empty lines or lines with only space
-      next_y = self.label_font:draw(nil, "A", (x + self.x * s + 2 * s), old_y, (self.w * s - 4 * s), (center_y and self.h * s or 0), self.align)
+      next_yw = self.label_font:draw(nil, "A", (xw + self.x * s + 2 * s), old_yw, (self.w * s - 4 * s), (center_y and self.h * s or 0), self.align)
     end
     if limit and limit[1] == i then
       break
     end
   end
-  return next_y, last_x
+  return next_yw, last_xw
 end
 
 --- Set the position of a panel.
----@param x (number) New horizontal position of the panel.
----@param y (number) New vertical position of the panel.
-function Panel:setPosition(x, y)
-  self.x = x
-  self.y = y
+---@param u (number) New horizontal position of the panel (logical).
+---@param v (number) New vertical position of the panel (logical).
+function Panel:setPosition(u, v)
+  self.x = u
+  self.y = v
 end
 
 --- Set the size of a panel.
@@ -460,20 +460,20 @@ end
 --- drawing and hit-testing are provided for you by the base class methods, thus
 --- reducing the amount of code required elsewhere.
 ---@param sprite_index (integer) Index into the window's sprite table of the bitmap to be displayed.
----@param x (integer) The X pixel position to display the bitmap at.
----@param y (integer) The Y pixel position to display the bitmap at.
----@param w (integer?) If the panel is totally opaque, and the width of the panel (in pixels) is known, it should be specified here to speed up hit-tests.
----@param h (integer?) If the panel is totally opaque, and the height of the panel (in pixels) is known, it should be specified here to speed up hit-tests.
+---@param u (integer) The logical X position to display the bitmap at.
+---@param v (integer) The logical Y position to display the bitmap at.
+---@param w (integer?) If the panel is totally opaque, and the width of the panel (in logical pixels) is known, it should be specified here to speed up hit-tests.
+---@param h (integer?) If the panel is totally opaque, and the height of the panel (in logical pixels) is known, it should be specified here to speed up hit-tests.
 ---@param apply_ui_scale (boolean?) If true apply the ui_scale to the dimensions when doing the draw and hit test. If nil then apply_ui_scale if enabled for the parent window.
 ---@param draw_flags (integer?) Draw flags to apply to the sprite
 ---@return Panel
-function Window:addPanel(sprite_index, x, y, w, h, apply_ui_scale, draw_flags)
+function Window:addPanel(sprite_index, u, v, w, h, apply_ui_scale, draw_flags)
   local panel = setmetatable({
     window = self,
     apply_ui_scale = apply_ui_scale ~= nil and apply_ui_scale or self.apply_ui_scale,
     draw_flags = draw_flags,
-    x = x,
-    y = y,
+    x = u,
+    y = v,
     w = w,
     h = h,
     sprite_index = sprite_index,
@@ -489,32 +489,32 @@ function Window:removeAllPanels()
   self.buttons = {} -- Buttons cannot live without a panel
 end
 
-local --[[persistable: window_panel_colour_draw]] function panel_colour_draw(panel, canvas, x, y)
+local --[[persistable: window_panel_colour_draw]] function panel_colour_draw(panel, canvas, xw, yw)
   local s = panel.apply_ui_scale and TheApp.gfx:getUIScale() or 1
-  canvas:drawRect(panel.colour, x + panel.x * s, y + panel.y * s, panel.w * s, panel.h * s)
+  canvas:drawRect(panel.colour, xw + panel.x * s, yw + panel.y * s, panel.w * s, panel.h * s)
   if panel.label then
-    panel:drawLabel(canvas, x, y)
+    panel:drawLabel(canvas, xw, yw)
   end
 end
 
 --- Add a solid-colour 'Panel' to the window.
 --- A solid-colour panel is like a normal panel, expect it displays a solid
 --- colour rather than a bitmap.
----@param x (integer) The X pixel position to start the panel at.
----@param y (integer) The Y pixel position to start the panel at.
----@param w (integer) The width of the panel, in pixels.
----@param h (integer) The height of the panel, in pixels.
+---@param u (integer) The logical X position to start the panel at.
+---@param v (integer) The logical Y position to start the panel at.
+---@param w (integer) The width of the panel, in logical pixels.
+---@param h (integer) The height of the panel, in logical pixels.
 ---@param r (integer) Value in [0, 255] giving the red component of the colour.
 ---@param g (integer) Value in [0, 255] giving the green component of the colour.
 ---@param b (integer) Value in [0, 255] giving the blue component of the colour.
 ---@param apply_ui_scale? (boolean) Whether to apply UI scale to position and size. Default is to match window.
 ---@return Panel
-function Window:addColourPanel(x, y, w, h, r, g, b, apply_ui_scale)
+function Window:addColourPanel(u, v, w, h, r, g, b, apply_ui_scale)
   local panel = setmetatable({
     window = self,
     apply_ui_scale = apply_ui_scale ~= nil and apply_ui_scale or self.apply_ui_scale,
-    x = x,
-    y = y,
+    x = u,
+    y = v,
     w = w,
     h = h,
     colour = TheApp.video:mapRGB(r, g, b),
@@ -525,20 +525,20 @@ function Window:addColourPanel(x, y, w, h, r, g, b, apply_ui_scale)
   return panel
 end
 
-local --[[persistable: window_panel_bevel_draw]] function panel_bevel_draw(panel, canvas, x, y)
+local --[[persistable: window_panel_bevel_draw]] function panel_bevel_draw(panel, canvas, xw, yw)
   local s = panel.apply_ui_scale and TheApp.gfx:getUIScale() or 1
 
   if panel.lowered then
-    canvas:drawRect(panel.highlight_colour, x + panel.x * s, y + panel.y * s, panel.w * s, panel.h * s)
-    canvas:drawRect(panel.shadow_colour, x + panel.x * s, y + panel.y * s, panel.w * s - s, panel.h * s - s)
-    canvas:drawRect(panel.lowered_colour, x + panel.x * s + s, y + panel.y * s + s, panel.w * s - 2 * s, panel.h * s - 2 * s)
+    canvas:drawRect(panel.highlight_colour, xw + panel.x * s, yw + panel.y * s, panel.w * s, panel.h * s)
+    canvas:drawRect(panel.shadow_colour, xw + panel.x * s, yw + panel.y * s, panel.w * s - s, panel.h * s - s)
+    canvas:drawRect(panel.lowered_colour, xw + panel.x * s + s, yw + panel.y * s + s, panel.w * s - 2 * s, panel.h * s - 2 * s)
   else
-    canvas:drawRect(panel.shadow_colour, x + panel.x * s + s, y + panel.y * s + s, panel.w * s - s, panel.h * s - s)
-    canvas:drawRect(panel.highlight_colour, x + panel.x * s, y + panel.y * s, panel.w * s - s, panel.h * s - s)
-    canvas:drawRect(panel.colour, x + panel.x * s + s, y + panel.y * s + s, panel.w * s - 2 * s, panel.h * s - 2 * s)
+    canvas:drawRect(panel.shadow_colour, xw + panel.x * s + s, yw + panel.y * s + s, panel.w * s - s, panel.h * s - s)
+    canvas:drawRect(panel.highlight_colour, xw + panel.x * s, yw + panel.y * s, panel.w * s - s, panel.h * s - s)
+    canvas:drawRect(panel.colour, xw + panel.x * s + s, yw + panel.y * s + s, panel.w * s - 2 * s, panel.h * s - 2 * s)
   end
   if panel.label then
-    panel:drawLabel(canvas, x, y)
+    panel:drawLabel(canvas, xw, yw)
   end
 end
 
@@ -547,10 +547,10 @@ end
 --- features a highlight and a shadow that makes it appear either
 --- lowered or raised.
 --- Colours are passed as table of {red = x, green = y, blue = z}
----@param x (integer) The X pixel position to start the panel at.
----@param y (integer) The Y pixel position to start the panel at.
----@param w (integer) The width of the panel, in pixels.
----@param h (integer) The height of the panel, in pixels.
+---@param u (integer) The logical X position to start the panel at.
+---@param v (integer) The logical Y position to start the panel at.
+---@param w (integer) The width of the panel, in logical pixels.
+---@param h (integer) The height of the panel, in logical pixels.
 ---@param colour (THRgba) The colour for the panel in for .red, .green, and .blue.
 ---@param highlight_colour? (THRgba) The colour for the highlight.
 ---@param shadow_colour? (THRgba) The colour for the shadow.
@@ -558,7 +558,7 @@ end
 ---@param lowered_colour? (THRgba) The colour for the lowered (toggled) panel.
 ---@param apply_ui_scale? (boolean) If true, will adjust based on set scaling level
 ---@return Panel
-function Window:addBevelPanel(x, y, w, h, colour, highlight_colour, shadow_colour, disabled_colour, lowered_colour, apply_ui_scale)
+function Window:addBevelPanel(u, v, w, h, colour, highlight_colour, shadow_colour, disabled_colour, lowered_colour, apply_ui_scale)
   highlight_colour = highlight_colour or {
     red = sanitize(colour.red + 60),
     green = sanitize(colour.green + 60),
@@ -579,8 +579,8 @@ function Window:addBevelPanel(x, y, w, h, colour, highlight_colour, shadow_colou
   local panel = setmetatable({
     window = self,
     apply_ui_scale = apply_ui_scale ~= nil and apply_ui_scale or self.apply_ui_scale,
-    x = x,
-    y = y,
+    x = u,
+    y = v,
     w = w,
     h = h,
     colour = TheApp.video:mapRGB(colour.red, colour.green, colour.blue),
@@ -790,14 +790,14 @@ end
 --- Specify a tooltip to be displayed when hovering this button.
 --- Coordinate set position of bottom left of the tooltip; otherwise
 --- defaults to the top centre of the button.
----@param x? (number) co-ordinate position
----@param y? (number) co-ordinate position
+---@param u? (number) logical co-ordinate position
+---@param v? (number) logical co-ordinate position
 ---@return Button
-function Button:setTooltip(tooltip, x, y)
+function Button:setTooltip(tooltip, u, v)
   self.tooltip = {
     text = tooltip,
-    tooltip_x = x or math.round((self.x + self.r) / 2),
-    tooltip_y = y or self.y,
+    tooltip_x = u or math.round((self.x + self.r) / 2),
+    tooltip_y = v or self.y,
   }
   return self
 end
@@ -805,14 +805,14 @@ end
 --- Specify a dynamic tooltip to be displayed when hovering this button.
 --- Coordinate set position of bottom left of the tooltip; otherwise
 --- defaults to the top centre of the button.
----@param x? (number) co-ordinate position
----@param y? (number) co-ordinate position
+---@param u? (number) logical co-ordinate position
+---@param v? (number) logical co-ordinate position
 ---@return Button
-function Button:setDynamicTooltip(callback, x, y)
+function Button:setDynamicTooltip(callback, u, v)
   self.tooltip =  {
     callback = callback,
-    tooltip_x = x or math.round((self.x + self.r) / 2),
-    tooltip_y = y or self.y,
+    tooltip_x = u or math.round((self.x + self.r) / 2),
+    tooltip_y = v or self.y,
   }
   return self
 end
@@ -842,14 +842,14 @@ function Button:handleClick(mouse_button)
 end
 
 --- Set the position of a button.
----@param x (integer) New horizontal position of the button.
----@param y (integer) New vertical position of the button.
-function Button:setPosition(x, y)
-  self.panel_for_sprite:setPosition(x, y)
-  self.r = self.r - self.x + x
-  self.b = self.b - self.y + y
-  self.x = x
-  self.y = y
+---@param u (integer) New horizontal position of the button (logical).
+---@param v (integer) New vertical position of the button (logical).
+function Button:setPosition(u, v)
+  self.panel_for_sprite:setPosition(u, v)
+  self.r = self.r - self.x + u
+  self.b = self.b - self.y + v
+  self.x = u
+  self.y = v
   if self.tooltip then
     self.tooltip.tooltip_x = math.round((self.x + self.r) / 2)
     self.tooltip.tooltip_y = self.y
@@ -886,8 +886,8 @@ end
 
 ---Convert a static panel into a clickable button.
 ---@param panel (Panel) The panel to convert into a button.
----@param x (integer) The X coordinate of the clickable rectangle on the panel.
----@param y (integer) The Y coordinate of the clickable rectangle on the panel.
+---@param u (integer) The logical X coordinate of the clickable rectangle on the panel.
+---@param v (integer) The logical Y coordinate of the clickable rectangle on the panel.
 ---@param w (integer) The width of the clickable rectangle on the panel.
 ---@param h (integer) The height of the clickable rectangle on the panel.
 ---@param sprite (integer) An index into the window's sprite sheet. The panel will display this sprite when the button is being pressed.
@@ -895,17 +895,17 @@ end
 ---@param on_click_self (function?) The first value to pass to 'on_click'. If nil or not given, then the window is passed as the first argument.
 ---@param on_rightclick (function?) The function to be called when the user right-clicks the button.
 ---@return Button
-function Window:makeButtonOnPanel(panel, x, y, w, h, sprite, on_click, on_click_self, on_rightclick)
-  x = x + panel.x
-  y = y + panel.y
+function Window:makeButtonOnPanel(panel, u, v, w, h, sprite, on_click, on_click_self, on_rightclick)
+  u = u + panel.x
+  v = v + panel.y
   local button = setmetatable({
     ui = self.ui,
     is_toggle = false,
     is_repeat = false,
-    x = x,
-    y = y,
-    r = x + w,
-    b = y + h,
+    x = u,
+    y = v,
+    r = u + w,
+    b = v + h,
     panel_for_sprite = panel,
     sprite_index_normal = panel.sprite_index,
     sprite_index_disabled = panel.sprite_index,
@@ -985,8 +985,8 @@ function Scrollbar:getXorY()
 end
 
 --- Set the pixel position of the slider in the axis which the slider can move
----@param xy (number) Position to go to
-function Scrollbar:setXorY(xy)
+---@param uv (number) Logical position to go to
+function Scrollbar:setXorY(uv)
   local dir = self.direction
   local min, max
   if dir == "x" then
@@ -996,15 +996,15 @@ function Scrollbar:setXorY(xy)
     min = self.slider.min_y
     max = self.slider.max_y
   end
-  if xy < min then
-    xy = min
+  if uv < min then
+    uv = min
   end
-  if xy > max then
-    xy = max
+  if uv > max then
+    uv = max
   end
-  self.slider[dir] = xy
+  self.slider[dir] = uv
   local old_value = self.value
-  self.value = math.floor(((xy - min) / (max - min + 1)) * (self.max_value - self.min_value - self.page_size + 2)) + 1
+  self.value = math.floor(((uv - min) / (max - min + 1)) * (self.max_value - self.min_value - self.page_size + 2)) + 1
   if old_value ~= self.value then
     self.callback()
   end
@@ -1082,23 +1082,23 @@ end
 
 --- Draws the text cursor
 ---@param canvas (Textbox)
----@param x (integer) co-ordinate
----@param y (integer) co-ordinate
-function Textbox:drawCursor(canvas, x, y)
+---@param xw (integer) scaled co-ordinate of the window origin on the canvas
+---@param yw (integer) scaled co-ordinate of the window origin on the canvas
+function Textbox:drawCursor(canvas, xw, yw)
   if self.cursor_state then
     local col = TheApp.video:mapRGB(255, 255, 255)
-    local cursor_y, cursor_x = self.panel:drawLabel(nil, x, y, self.cursor_pos)
+    local cursor_yw, cursor_xw = self.panel:drawLabel(nil, xw, yw, self.cursor_pos)
     local w, _ = self.panel.label_font:sizeOf("0")
     if self.panel.align == nil or self.panel.align == "center" then
-      local _, text_x = self.panel:drawLabel(nil, x, y, {self.cursor_pos[1], #self.text})
-      cursor_x = text_x - (text_x - cursor_x) * 2
+      local _, text_xw = self.panel:drawLabel(nil, xw, yw, {self.cursor_pos[1], #self.text})
+      cursor_xw = text_xw - (text_xw - cursor_xw) * 2
     end
-    cursor_y = cursor_y - 3
+    cursor_yw = cursor_yw - 3
     -- Add x separation, but only if there was actually some text in this line.
     if self.text[self.cursor_pos[1]] ~= "" then
-      cursor_x = cursor_x + 1
+      cursor_xw = cursor_xw + 1
     end
-    canvas:drawRect(col, cursor_x, cursor_y, w, 1)
+    canvas:drawRect(col, cursor_xw, cursor_yw, w, 1)
   end
 end
 
@@ -1409,10 +1409,10 @@ function Textbox:setText(text)
 end
 
 --- Set the textbox position
----@param x (integer) co-ordinate
----@param y (integer) co-ordinate
-function Textbox:setPosition(x, y)
-  self.button:setPosition(x, y)
+---@param u (integer) logical co-ordinate
+---@param v (integer) logical co-ordinate
+function Textbox:setPosition(u, v)
+  self.button:setPosition(u, v)
 end
 
 --- Set the textbox size
@@ -1580,10 +1580,10 @@ end
 
 --- Sets position of the hotkey box
 ---@see Button:setPosition
----@param x (integer) co-ordinate
----@param y (integer) co-ordinate
-function HotkeyBox:setPosition(x, y)
-  self.button:setPosition(x, y)
+---@param u (integer) logical co-ordinate
+---@param v (integer) logical co-ordinate
+function HotkeyBox:setPosition(u, v)
+  self.button:setPosition(u, v)
 end
 
 --- Set size of the hotkey box
@@ -1638,23 +1638,23 @@ function Window:getRealXY()
   return self.x * s, self.y * s
 end
 
-function Window:draw(canvas, x, y)
+function Window:draw(canvas, xw, yw)
   local s = self.apply_ui_scale and TheApp.gfx:getUIScale() or 1
-  x, y = x + self.x * s, y + self.y * s
+  xw, yw = xw + self.x * s, yw + self.y * s
   if self.panels[1] then
     local panel_sprites = self.panel_sprites
     local panel_sprites_draw = panel_sprites and panel_sprites.draw
     for _, panel in ipairs(self.panels) do
       if panel.visible then
         if panel.custom_draw then
-          panel:custom_draw(canvas, x, y)
+          panel:custom_draw(canvas, xw, yw)
         else
           panel_sprites_draw(
               panel_sprites,
               canvas,
               panel.sprite_index,
-              x + panel.x * s,
-              y + panel.y * s,
+              xw + panel.x * s,
+              yw + panel.y * s,
               { flags = panel.draw_flags, scaleFactor = s })
         end
       end
@@ -1662,7 +1662,7 @@ function Window:draw(canvas, x, y)
   end
   if not class.is(self, UI) then -- prevent UI (sub)class from handling the textboxes too
     for _, box in ipairs(self.textboxes) do
-      box:drawCursor(canvas, x, y)
+      box:drawCursor(canvas, xw, yw)
     end
   end
   if not class.is(self, UI) then -- prevent UI (sub)class from handling the hotkeyboxes too
@@ -1674,7 +1674,7 @@ function Window:draw(canvas, x, y)
     local windows = self.windows
     for i = #windows, 1, -1 do
       if windows[i].visible then
-        windows[i]:draw(canvas, x, y)
+        windows[i]:draw(canvas, xw, yw)
       end
     end
   end
@@ -1690,14 +1690,15 @@ function Window:onChangeLanguage()
 end
 
 --- Handle change of cursor position (when in game?)
----@param x (integer) co-ordinate
----@param y (integer) co-ordinate
+---@param xw (integer) scaled co-ordinate in the game window
+---@param yw (integer) scaled co-ordinate in the game window
 ---@return boolean repaint # Where true, a repaint occurs
-function Window:onCursorWorldPositionChange(x, y)
+function Window:onCursorWorldPositionChange(xw, yw)
   local repaint = false
   if self.windows then
     for _, window in ipairs(self.windows) do
-      if window:onCursorWorldPositionChange(x - window.x, y - window.y) then
+      local ws = window.apply_ui_scale and TheApp.gfx:getUIScale() or 1
+      if window:onCursorWorldPositionChange(xw - window.x * ws, yw - window.y * ws) then
         repaint = true
       end
     end
@@ -1951,8 +1952,8 @@ local --[[persistable:window_drag_round]] function round(value, amount)
 end
 
 --- Initiate dragging of the window.
----@param x The X position of the cursor in window coordinates.
----@param y The Y position of the cursor in window coordinates.
+---@param x The scaled X position of the cursor in window coordinates.
+---@param y The scaled Y position of the cursor in window coordinates.
 ---@return boolean? # False if drag not possible
 function Window:beginDrag(x, y)
   if not self.width or not self.height or not self.ui or
@@ -1963,30 +1964,30 @@ function Window:beginDrag(x, y)
 
   local s = self.apply_ui_scale and TheApp.gfx:getUIScale() or 1
   self.dragging = true
-  self.ui.drag_mouse_move = --[[persistable:window_drag_mouse_move]] function (sx, sy)
-    -- sx and sy are cursor screen co-ords. Convert to window's new abs co-ords
-    sx = sx - x
-    sy = sy - y
+  self.ui.drag_mouse_move = --[[persistable:window_drag_mouse_move]] function (xw, yw)
+    -- xw and yw are scaled cursor screen co-ords. Convert to window's new abs co-ords
+    xw = xw - x
+    yw = yw - y
     -- Calculate best positioning
     local w, h = TheApp.video:getRenderSize()
     if TheApp.key_modifiers.ctrl then
-      local px = round(sx / (w - self.width * s), 0.1)
-      local py = round(sy / (h - self.height * s), 0.1)
-      if px >= 1 then
-        px = -0.1
-      elseif px < 0 then
-        px = 0
+      local uw = round(xw / (w - self.width * s), 0.1)
+      local vw = round(yw / (h - self.height * s), 0.1)
+      if uw >= 1 then
+        uw = -0.1
+      elseif uw < 0 then
+        uw = 0
       end
-      if py >= 1 then
-        py = -0.1
-      elseif py < 0 then
-        py = 0
+      if vw >= 1 then
+        vw = -0.1
+      elseif vw < 0 then
+        vw = 0
       end
-      self:setPosition(px, py)
+      self:setPosition(uw, vw)
     else
-      local px = getNicestPositionRepresentation(sx, s, self.width, w)
-      local py = getNicestPositionRepresentation(sy, s, self.height, h)
-      self:setPosition(px, py)
+      local uw = getNicestPositionRepresentation(xw, s, self.width, w)
+      local vw = getNicestPositionRepresentation(yw, s, self.height, h)
+      self:setPosition(uw, vw)
     end
   end
   return true
@@ -2025,7 +2026,7 @@ function Window:onMouseMove(x, y, dx, dy)
       self.active_button.active = false
       btn.panel_for_sprite.lowered = btn.panel_lowered_normal
       for _, button in ipairs(self.buttons) do
-        bs = btn.panel_for_sprite.apply_ui_scale and TheApp.gfx:getUIScale() or 1
+        bs = button.panel_for_sprite.apply_ui_scale and TheApp.gfx:getUIScale() or 1
         if button.enabled and button.x * bs <= x and x < button.r * bs and button.y * bs <= y and y < button.b * bs then
           button.panel_for_sprite.sprite_index = button.sprite_index_active
           button.active = true
@@ -2181,18 +2182,18 @@ end
 --- Create a static (non-changeable) tooltip to be displayed in a certain region.
 --- tooltip_x and tooltip_y are optional; if not specified, it will default to top center of region.
 ---@param text (string) The string to display.
----@param x (integer) The X coordinate relative to the top-left corner.
----@param y (integer) The Y coordinate relative to the top-left corner.
----@param r (integer) The right (X + width) coordinate relative to the top-left corner.
----@param b (integer) The bottom (Y + height) coordinate relative to the top-left corner.
----@param tooltip_x (integer?) The X coordinate to display the tooltip at.
----@param tooltip_y (integer?) The Y coordinate to display the tooltip at.
+---@param u (integer) The logical X coordinate relative to the top-left corner.
+---@param v (integer) The logical Y coordinate relative to the top-left corner.
+---@param r (integer) The right (u + width) logical coordinate relative to the top-left corner.
+---@param b (integer) The bottom (v + height) logical coordinate relative to the top-left corner.
+---@param tooltip_u (integer?) The logical X coordinate to display the tooltip at.
+---@param tooltip_v (integer?) The logical Y coordinate to display the tooltip at.
 ---@return TooltipRegion region
-function Window:makeTooltip(text, x, y, r, b, tooltip_x, tooltip_y, apply_ui_scale)
+function Window:makeTooltip(text, u, v, r, b, tooltip_u, tooltip_v, apply_ui_scale)
   local region = {
-    text = text, x = x, y = y, r = r, b = b,
-    tooltip_x = tooltip_x or math.round((x + r) / 2), -- optional
-    tooltip_y = tooltip_y or y,                     -- optional
+    text = text, x = u, y = v, r = r, b = b,
+    tooltip_x = tooltip_u or math.round((u + r) / 2), -- optional
+    tooltip_y = tooltip_v or v,                     -- optional
   }
   self.tooltip_regions[#self.tooltip_regions + 1] = region
   return region
@@ -2201,18 +2202,18 @@ end
 --- Create a dynamic tooltip to be displayed in a certain region.
 --- tooltip_x and tooltip_y are optional; if not specified, it will default to top center of region.
 ---@param callback (function) A function that returns the string to display or nil for no tooltip.
----@param x (integer) The X coordinate relative to the top-left corner.
----@param y (integer) The Y coordinate relative to the top-left corner.
----@param r (integer) The right (X + width) coordinate relative to the top-left corner.
----@param b (integer) The bottom (Y + height) coordinate relative to the top-left corner.
----@param tooltip_x (integer?) The X coordinate to display the tooltip at.
----@param tooltip_y (integer?) The Y coordinate to display the tooltip at.
+---@param u (integer) The logical X coordinate relative to the top-left corner.
+---@param v (integer) The logical Y coordinate relative to the top-left corner.
+---@param r (integer) The right (u + width) logical coordinate relative to the top-left corner.
+---@param b (integer) The bottom (v + height) logical coordinate relative to the top-left corner.
+---@param tooltip_u (integer?) The logical X coordinate to display the tooltip at.
+---@param tooltip_v (integer?) The logical Y coordinate to display the tooltip at.
 ---@return TooltipRegion region
-function Window:makeDynamicTooltip(callback, x, y, r, b, tooltip_x, tooltip_y)
+function Window:makeDynamicTooltip(callback, u, v, r, b, tooltip_u, tooltip_v)
   local region = {
-    callback = callback, x = x, y = y, r = r, b = b,
-    tooltip_x = tooltip_x or math.round((x + r) / 2), -- optional
-    tooltip_y = tooltip_y or y,                     -- optional
+    callback = callback, x = u, y = v, r = r, b = b,
+    tooltip_x = tooltip_u or math.round((u + r) / 2), -- optional
+    tooltip_y = tooltip_v or v,                     -- optional
   }
   self.tooltip_regions[#self.tooltip_regions + 1] = region
   return region
@@ -2222,9 +2223,9 @@ end
 --- An 'element' can either be a panel, a button, or a tooltip region.
 ---@see Window:getTooltipAt
 ---@param elem (Panel|Button|TooltipRegion) A panel, button, or tooltip region
----@param x (number) co-ordinate
----@param y (number) co-ordinate
----@return {text: string, x: number, y: number} # contains tooltip text, and position
+---@param x (number) scaled co-ordinate relative to this window
+---@param y (number) scaled co-ordinate relative to this window
+---@return {text: string, x: number, y: number} # contains tooltip text, and scaled position in the game window
 function Window:getTooltipForElement(elem, x, y)
   local text
   if elem.callback then
@@ -2239,14 +2240,14 @@ function Window:getTooltipForElement(elem, x, y)
     apply_ui_scale = elem.panel_for_sprite.apply_ui_scale
   end
   local elem_scale = apply_ui_scale and TheApp.gfx:getUIScale() or 1
-  local xpos = elem.tooltip_x and elem.tooltip_x * elem_scale or nil
-  local ypos = elem.tooltip_y and elem.tooltip_y * elem_scale or nil
+  local xw = elem.tooltip_x and elem.tooltip_x * elem_scale or nil
+  local yw = elem.tooltip_y and elem.tooltip_y * elem_scale or nil
 
   local window_scale = self.apply_ui_scale and TheApp.gfx:getUIScale() or 1
-  if xpos then xpos = xpos + self.x * window_scale end -- NB: can be nil, then it means position at mouse cursor
-  if ypos then ypos = ypos + self.y * window_scale end
+  if xw then xw = xw + self.x * window_scale end -- NB: can be nil, then it means position at mouse cursor
+  if yw then yw = yw + self.y * window_scale end
   if text then
-    return { text = text, x = xpos, y = ypos }
+    return { text = text, x = xw, y = yw }
   end
 end
 
