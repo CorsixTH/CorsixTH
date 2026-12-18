@@ -37,6 +37,12 @@ function UIHireStaff:UIHireStaff(ui)
   self.height = 323
   self:setDefaultPosition(100, 100)
   self.panel_sprites = ui.app.gfx:loadSpriteTable("QData", "Req11V", true)
+
+  -- Prepare for the attention to detail bar even if the option to show it is off
+  self.staff_bg = ui.app.gfx:loadRaw("Staff01V", 640, 480, "QData", "QData", "Staff01V.pal", true)
+  local staff_palette = ui.app.gfx:getPalette("Staff01V.pal")
+  self.staff_bar_sprites = ui.app.gfx:loadSpriteTable("QData", "Staff02V", true, staff_palette)
+
   self.white_font = ui.app.gfx:loadFontAndSpriteTable("QData", "Font01V", nil, nil, { apply_ui_scale = true })
   self.face_parts = ui.app.gfx:loadRaw("Face01V", 65, 1350, nil, "Data", "MPalette.dat", false, { flags = DrawFlags.Nearest })
 
@@ -98,6 +104,11 @@ function UIHireStaff:UIHireStaff(ui)
   self:makeTooltip(_S.tooltip.hire_staff_window.psychiatrist, 137, 136, 164, 167)
   self:makeTooltip(_S.tooltip.hire_staff_window.researcher, 164, 136, 191, 167)
 
+  -- Attention to detail
+  if self.ui.app.config.enable_attention_display then
+    self:makeTooltip(_S.tooltip.hire_staff_window.attention, 82, 114, 136, 131)
+  end
+
   self:updateTooltips()
   self:registerKeyHandlers()
 end
@@ -110,6 +121,11 @@ end
 function UIHireStaff:updateTooltips()
   local cond = not not self.category
   self.tooltip_regions[1].enabled = cond
+
+  -- Attention to detail
+  if self.ui.app.config.enable_attention_display then
+    self.tooltip_regions[7].enabled = cond
+  end
 
   cond = cond and self.category == "Doctor"
   self.tooltip_regions[2].enabled = cond
@@ -160,6 +176,15 @@ function UIHireStaff:cannotAfford()
   end
 end
 
+-- Attention to detail bar. {bitmap_x, bitmap_y, width} spans of the pill, base point (147,371) in Staff01V
+local PILL_SPANS = {
+  {174, 385, 46}, {173, 386, 48}, {172, 387, 50}, {172, 388, 50},
+  {172, 389,  3}, {176, 389, 46}, {172, 390, 50}, {172, 391, 49},
+  {173, 392, 47}, {175, 393, 45}, {177, 394,  3}, {188, 394,  1},
+  {197, 394,  3}, {208, 394,  1}, {217, 394,  3}, {177, 395, 43},
+  {178, 396, 41}, {179, 397, 39},
+}
+
 function UIHireStaff:draw(canvas, x, y)
   Window.draw(self, canvas, x, y)
 
@@ -196,7 +221,26 @@ function UIHireStaff:draw(canvas, x, y)
         end
       end
     end
+
     if self.category == "Doctor" then
+      -- Attention-to-detail bar: pill from the staff-management art, tucked under the skill bar (all staff)
+      if self.ui.app.config.enable_attention_display and self.skill_bg_panel.visible then
+        local dest_x = x + 59 * s
+        local dest_y = y + 102 * s
+
+        canvas:scale(s, "bitmap")
+        for _, sp in ipairs(PILL_SPANS) do
+          self.staff_bg:draw(canvas, dest_x + (sp[1] - 147) * s, dest_y + (sp[2] - 371) * s, sp[1], sp[2], sp[3], 1)
+        end
+        canvas:scale(1, "bitmap")
+
+        -- blue fill (bitmap fill point 178,387 -> base + 31,16)
+        local att_width = math.floor(profile.attention_to_detail * 40 * s + 0.5)
+        for dx = 0, att_width - 1, s do
+          self.staff_bar_sprites:draw(canvas, 13, dest_x + 31 * s + dx, dest_y + 16 * s, { scaleFactor = s })
+        end
+      end
+
       -- Junior / Doctor / Consultant marker
       self.panel_sprites:draw(canvas, 258, x + 71 * s, y + 49 * s, { scaleFactor = s })
       if profile.is_junior then
@@ -283,12 +327,19 @@ function UIHireStaff:close()
 end
 
 function UIHireStaff:afterLoad(old, new)
+  local TheApp = _G["TheApp"] ---@type App
   Window.afterLoad(self, old, new)
   self:registerKeyHandlers()
 
   if old < 236 then
     self.white_font = TheApp.gfx:loadFontAndSpriteTable("QData", "Font01V", nil, nil, { apply_ui_scale = true })
     self.face_parts = TheApp.gfx:loadRaw("Face01V", 65, 1350, nil, "Data", "MPalette.dat", false, { flags = DrawFlags.Nearest })
+  end
+  if not self.staff_bg then
+    -- Prepare for the attention to detail bar even if the option to show it is off
+    self.staff_bg = TheApp.gfx:loadRaw("Staff01V", 640, 480, "QData", "QData", "Staff01V.pal", true)
+    local staff_palette = TheApp.gfx:getPalette("Staff01V.pal")
+    self.staff_bar_sprites = TheApp.gfx:loadSpriteTable("QData", "Staff02V", true, staff_palette)
   end
 end
 

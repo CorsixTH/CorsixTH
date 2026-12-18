@@ -84,6 +84,12 @@ function UIStaff:UIStaff(ui, staff)
   end
   self:setDefaultPosition(-20, 30)
   self.panel_sprites = app.gfx:loadSpriteTable("QData", "Req01V", true)
+
+  -- Prepare for the attention to detail bar even if the option is off
+  self.staff_bg = app.gfx:loadRaw("Staff01V", 640, 480, "QData", "QData", "Staff01V.pal", true)
+  local staff_palette = app.gfx:getPalette("Staff01V.pal")
+  self.staff_bar_sprites = app.gfx:loadSpriteTable("QData", "Staff02V", true, staff_palette)
+
   self.white_font = app.gfx:loadFontAndSpriteTable("QData", "Font01V", nil, nil, { apply_ui_scale = true })
   self.face_parts = app.gfx:loadRaw("Face01V", 65, 1350, nil, "Data", "MPalette.dat", false, { flags = DrawFlags.Nearest })
 
@@ -130,6 +136,11 @@ function UIStaff:UIStaff(ui, staff)
   self:makeTooltip(_S.tooltip.staff_window.tiredness, 113,  74, 204, 109)
   self:makeTooltip(_S.tooltip.staff_window.ability,   113, 109, 204, 134)
 
+  -- Hover region over the attention-to-detail pill (all staff)
+  if self.ui.app.config.enable_attention_display then
+    self:makeTooltip(_S.tooltip.staff_window.attention, 133, 130, 184, 144)
+  end
+
   if class.is(staff, Doctor) then
     self:makeTooltip(_S.tooltip.staff_window.doctor_seniority, 30, 141, 111, 182)
     self:makeTooltip(_S.tooltip.staff_window.skills, 111, 146, 141, 179)
@@ -171,6 +182,15 @@ function UIStaff:getStaffPosition(dx, dy)
   local px, py = staff.th:getSecondaryMarker()
   return x + px - (dx or 0), y + py - (dy or 0)
 end
+
+-- Attention to detail bar. {bitmap_x, bitmap_y, width} spans of the pill, base point (147,371) in Staff01V
+local PILL_SPANS = {
+  {174, 385, 46}, {173, 386, 48}, {172, 387, 50}, {172, 388, 50},
+  {172, 389,  3}, {176, 389, 46}, {172, 390, 50}, {172, 391, 49},
+  {173, 392, 47}, {175, 393, 45}, {177, 394,  3}, {188, 394,  1},
+  {197, 394,  3}, {208, 394,  1}, {217, 394,  3}, {177, 395, 43},
+  {178, 396, 41}, {179, 397, 39},
+}
 
 function UIStaff:draw(canvas, x_, y_)
   local s = TheApp.gfx:getUIScale()
@@ -238,8 +258,26 @@ function UIStaff:draw(canvas, x_, y_)
     end
   end
 
+
   local Doctor = cth_require("entities.humanoids.staff.doctor")
   if class.is(self.staff, Doctor) then
+    -- Attention to detail pill under the skill bar
+    if self.ui.app.config.enable_attention_display then
+      local dest_x = x + 108 * s
+      local dest_y = y + 117 * s  -- Same spot for all staff, under the skill bar
+
+      canvas:scale(s, "bitmap")
+      for _, sp in ipairs(PILL_SPANS) do
+        self.staff_bg:draw(canvas, dest_x + (sp[1] - 147) * s, dest_y + (sp[2] - 371) * s, sp[1], sp[2], sp[3], 1)
+      end
+      canvas:scale(1, "bitmap")
+
+      local att_width = math.floor(profile.attention_to_detail * 40 * s + 0.5)
+      for dx = 0, att_width - 1, s do
+        self.staff_bar_sprites:draw(canvas, 13, dest_x + 31 * s + dx, dest_y + 16 * s, { scaleFactor = s })
+      end
+    end
+
     -- Junior / Doctor / Consultant marker
     if profile.is_junior then
       self.panel_sprites:draw(canvas, 347, x + 38 * s, y + 173 * s, { scaleFactor = s })
@@ -423,10 +461,16 @@ function UIStaff:afterLoad(old, new)
     self:close()
   end
   Window.afterLoad(self, old, new)
+  local TheApp = _G["TheApp"] ---@type App
   if old < 236 then
-    local TheApp = _G["TheApp"] ---@type App
     self.white_font = TheApp.gfx:loadFontAndSpriteTable("QData", "Font01V", nil, nil, { apply_ui_scale = true })
     self.face_parts = TheApp.gfx:loadRaw("Face01V", 65, 1350, nil, "Data", "MPalette.dat", false, { flags = DrawFlags.Nearest })
+  end
+  if not self.staff_bg then
+    -- Prepare for the attention to detail bar even if the option is off
+    self.staff_bg = TheApp.gfx:loadRaw("Staff01V", 640, 480, "QData", "QData", "Staff01V.pal", true)
+    local staff_palette = TheApp.gfx:getPalette("Staff01V.pal")
+    self.staff_bar_sprites = TheApp.gfx:loadSpriteTable("QData", "Staff02V", true, staff_palette)
   end
 end
 
