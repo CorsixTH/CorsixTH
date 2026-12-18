@@ -817,6 +817,15 @@ function Button:setDynamicTooltip(callback, x, y)
   return self
 end
 
+--- Whether a point hit the button.
+---@param x (number) co-ordinate position
+---@param y (number) co-ordinate position
+---@return boolean # true if the point is inside the button
+function Button:hitTest(x, y)
+  local bs = self.panel_for_sprite.apply_ui_scale and TheApp.gfx:getUIScale() or 1
+  return self.x * bs <= x and x < self.r * bs and self.y * bs <= y and y < self.b * bs
+end
+
 --- Called whenever a click on the button should be handled. This depends on the type of button.
 --- Normally this is called when a MouseUp occurs over the button (if the MouseDown occurred over
 --- this or another button). However for repeat buttons, it is called once on MouseDown and, after
@@ -1789,9 +1798,7 @@ function Window:onMouseDown(button, x, y)
   end
   if not repaint and (button == "left" or button == "right") then
     for _, btn in ipairs(self.buttons) do
-      local bs = btn.panel_for_sprite.apply_ui_scale and TheApp.gfx:getUIScale() or 1
-      if btn.enabled and
-          btn.x * bs <= x and x < btn.r * bs and btn.y * bs <= y and y < btn.b * bs and
+      if btn.enabled and btn:hitTest(x, y) and
           (button == "left" or btn.on_rightclick ~= nil) then
         btn.panel_for_sprite.sprite_index = btn.sprite_index_active
         self.active_button = btn
@@ -1880,13 +1887,12 @@ function Window:onMouseUp(button, x, y)
   if button == "left" or button == "right" then
     local btn = self.active_button
     if btn then
-      local bs = btn.panel_for_sprite.apply_ui_scale and TheApp.gfx:getUIScale() or 1
       btn.panel_for_sprite.sprite_index = btn.sprite_index_normal
       btn.active = false
       btn.panel_for_sprite.lowered = btn.panel_lowered_normal
       self.active_button = false
       self.btn_repeat_delay = nil
-      if btn.enabled and not btn.is_repeat and btn.x * bs <= x and x < btn.r * bs and btn.y * bs <= y and y < btn.b * bs then
+      if btn.enabled and not btn.is_repeat and btn:hitTest(x, y) then
         btn:handleClick(button)
       end
       repaint = true
