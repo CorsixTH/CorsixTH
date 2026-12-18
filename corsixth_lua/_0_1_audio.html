@@ -36,6 +36,9 @@
  <a href="_0_1_audio.html#_0_1_audio_1clear_callbacks">clearCallbacks</a>()
  </li>
  <li class="self">
+ <a href="_0_1_audio.html#_0_1_audio_1clear_game_pause_claim">clearGamePauseClaim</a>()
+ </li>
+ <li class="self">
  <a href="_0_1_audio.html#_0_1_audio_1destroy">destroy</a>()
  </li>
  <li class="self">
@@ -78,16 +81,13 @@
  <a href="_0_1_audio.html#_0_1_audio_1notify_jukebox">notifyJukebox</a>()
  </li>
  <li class="self">
- <a href="_0_1_audio.html#_0_1_audio_1on_end_pause">onEndPause</a>()
- </li>
- <li class="self">
  <a href="_0_1_audio.html#_0_1_audio_1on_music_over">onMusicOver</a>()
  </li>
  <li class="self">
  <a href="_0_1_audio.html#_0_1_audio_1on_sound_played">onSoundPlayed</a>(<span class="p">played_callbacks_id</span>)
  </li>
  <li class="self">
- <a href="_0_1_audio.html#_0_1_audio_1pause_background_track">pauseBackgroundTrack</a>()
+ <a href="_0_1_audio.html#_0_1_audio_1pause_music">pauseMusic</a>(<span class="p">owner?</span>)
  </li>
  <li class="self">
  <a href="_0_1_audio.html#_0_1_audio_1play_background_track">playBackgroundTrack</a>(<span class="p">index</span>)
@@ -153,7 +153,13 @@
  <a href="_0_1_audio.html#_0_1_audio_1tell_interested_entities_they_can_now_play_sounds">tellInterestedEntitiesTheyCanNowPlaySounds</a>()
  </li>
  <li class="self">
+ <a href="_0_1_audio.html#_0_1_audio_1toggle_pause_music">togglePauseMusic</a>()
+ </li>
+ <li class="self">
  <a href="_0_1_audio.html#_0_1_audio_1toggle_pause_sound">togglePauseSound</a>(<span class="p">sound</span>)
+ </li>
+ <li class="self">
+ <a href="_0_1_audio.html#_0_1_audio_1unpause_music_if_owned">unpauseMusicIfOwned</a>(<span class="p">owner</span>)
  </li>
  <li class="self">
  <a href="_0_1_audio.html#_0_1_audio_1update_playlist_preferences">updatePlaylistPreferences</a>()
@@ -188,6 +194,8 @@
  <li><span class="p">not_loaded</span>
  </li>
  <li><span class="p">old_bg_music_volume</span>
+ </li>
+ <li><span class="p">pause_music_owner</span>
  </li>
  <li><span class="p">played_sound_callbacks</span>
  </li>
@@ -251,9 +259,16 @@
  </p>
  </div>
  <div class="method">
+ <h5><a name="_0_1_audio_1clear_game_pause_claim">function Audio:clearGamePauseClaim()</a></h5>
+ <p>
+ Clears the game pause claim on the background music.<br/><br/>
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/audio.lua#L731">line 731 of Lua/audio.lua</a>.
+ </p>
+ </div>
+ <div class="method">
  <h5><a name="_0_1_audio_1destroy">function Audio:destroy()</a></h5>
  <p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/audio.lua#L878">line 878 of Lua/audio.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/audio.lua#L919">line 919 of Lua/audio.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -293,7 +308,7 @@
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/audio.lua#L848">line 848 of Lua/audio.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/audio.lua#L889">line 889 of Lua/audio.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -340,7 +355,7 @@ when it isn't in their view.</td>
  <div class="method">
  <h5><a name="_0_1_audio_1find_index_of_current_track">function Audio:findIndexOfCurrentTrack()</a></h5>
  <p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/audio.lua#L575">line 575 of Lua/audio.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/audio.lua#L569">line 569 of Lua/audio.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -360,7 +375,7 @@ when it isn't in their view.</td>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/audio.lua#L685">line 685 of Lua/audio.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/audio.lua#L716">line 716 of Lua/audio.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -431,26 +446,20 @@ when it isn't in their view.</td>
  <div class="method">
  <h5><a name="_0_1_audio_1is_playing_with_midi_player">function Audio:isPlayingWithMidiPlayer()</a></h5>
  <p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/audio.lua#L615">line 615 of Lua/audio.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/audio.lua#L609">line 609 of Lua/audio.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_audio_1notify_jukebox">function Audio:notifyJukebox()</a></h5>
  <p>
  search for jukebox and notify it to update its play button<br/><br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/audio.lua#L856">line 856 of Lua/audio.lua</a>.
- </p>
- </div>
- <div class="method">
- <h5><a name="_0_1_audio_1on_end_pause">function Audio:onEndPause()</a></h5>
- <p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/audio.lua#L531">line 531 of Lua/audio.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/audio.lua#L897">line 897 of Lua/audio.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_audio_1on_music_over">function Audio:onMusicOver()</a></h5>
  <p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/audio.lua#L798">line 798 of Lua/audio.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/audio.lua#L839">line 839 of Lua/audio.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -470,15 +479,31 @@ when it isn't in their view.</td>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/audio.lua#L537">line 537 of Lua/audio.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/audio.lua#L531">line 531 of Lua/audio.lua</a>.
  </p>
  </div>
  <div class="method">
- <h5><a name="_0_1_audio_1pause_background_track">function Audio:pauseBackgroundTrack()</a></h5>
+ <h5><a name="_0_1_audio_1pause_music">function Audio:pauseMusic(<span class="p">owner?</span>)</a></h5>
  <p>
- Returns whether music is currently paused or not after the call.<br/><br/>
- If nil is returned music might either be playing or completely stopped.<br/><br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/audio.lua#L619">line 619 of Lua/audio.lua</a>.
+ Pause the background music, claiming it for the given owner if specified.
+The music will only be paused if it is already in a playing state. The
+ownership will also only be claimed if this call caused the music to be
+paused.<br/><br/>
+ <strong>Parameters:</strong>
+ <table class="params">
+ <tr>
+ <th class="n">Name</th>
+ <th class="t">Type</th>
+ <th>Description</th>
+ </tr>
+ <tr>
+ <td class="n">owner?</td>
+ <td class="t">any</td>
+ <td class="d">An owner token.</td>
+ </tr>
+ </table>
+ </p><p>
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/audio.lua#L613">line 613 of Lua/audio.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -500,7 +525,7 @@ when it isn't in their view.</td>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/audio.lua#L700">line 700 of Lua/audio.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/audio.lua#L737">line 737 of Lua/audio.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -552,7 +577,7 @@ when it isn't in their view.</td>
  <div class="method">
  <h5><a name="_0_1_audio_1play_next_background_track">function Audio:playNextBackgroundTrack()</a></h5>
  <p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/audio.lua#L607">line 607 of Lua/audio.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/audio.lua#L601">line 601 of Lua/audio.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -572,19 +597,19 @@ when it isn't in their view.</td>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/audio.lua#L585">line 585 of Lua/audio.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/audio.lua#L579">line 579 of Lua/audio.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_audio_1play_previous_background_track">function Audio:playPreviousBackgroundTrack()</a></h5>
  <p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/audio.lua#L611">line 611 of Lua/audio.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/audio.lua#L605">line 605 of Lua/audio.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_audio_1play_random_background_track">function Audio:playRandomBackgroundTrack()</a></h5>
  <p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/audio.lua#L558">line 558 of Lua/audio.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/audio.lua#L552">line 552 of Lua/audio.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -675,14 +700,14 @@ not be used outside of the Audio class.<br/><br/>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/audio.lua#L827">line 827 of Lua/audio.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/audio.lua#L868">line 868 of Lua/audio.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_audio_1read_playlist_preferences">function Audio:readPlaylistPreferences()</a></h5>
  <p>
  Load the playlist disabled tracks file<br/><br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/audio.lua#L904">line 904 of Lua/audio.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/audio.lua#L945">line 945 of Lua/audio.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -690,7 +715,7 @@ not be used outside of the Audio class.<br/><br/>
  <p>
  Restart the audio system. This may be because of a global audio change<br/><br/>
  or changing music sources.<br/><br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/audio.lua#L886">line 886 of Lua/audio.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/audio.lua#L927">line 927 of Lua/audio.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -710,13 +735,13 @@ not be used outside of the Audio class.<br/><br/>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/audio.lua#L872">line 872 of Lua/audio.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/audio.lua#L913">line 913 of Lua/audio.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_audio_1reserve_channel">function Audio:reserveChannel()</a></h5>
  <p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/audio.lua#L864">line 864 of Lua/audio.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/audio.lua#L905">line 905 of Lua/audio.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -757,7 +782,7 @@ not be used outside of the Audio class.<br/><br/>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/audio.lua#L852">line 852 of Lua/audio.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/audio.lua#L893">line 893 of Lua/audio.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -777,7 +802,7 @@ not be used outside of the Audio class.<br/><br/>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/audio.lua#L805">line 805 of Lua/audio.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/audio.lua#L846">line 846 of Lua/audio.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -804,7 +829,7 @@ not be used outside of the Audio class.<br/><br/>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/audio.lua#L818">line 818 of Lua/audio.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/audio.lua#L859">line 859 of Lua/audio.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -827,7 +852,7 @@ number (position in the list of sounds)</td>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/audio.lua#L546">line 546 of Lua/audio.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/audio.lua#L540">line 540 of Lua/audio.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -835,7 +860,7 @@ number (position in the list of sounds)</td>
  <p>
  Stops playing background music for the time being.<br/><br/>
  Does not affect the configuration setting play_music.<br/><br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/audio.lua#L669">line 669 of Lua/audio.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/audio.lua#L700">line 700 of Lua/audio.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -864,7 +889,15 @@ be called for the stopped sound.<br/><br/>
  <div class="method">
  <h5><a name="_0_1_audio_1tell_interested_entities_they_can_now_play_sounds">function Audio:tellInterestedEntitiesTheyCanNowPlaySounds()</a></h5>
  <p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/audio.lua#L839">line 839 of Lua/audio.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/audio.lua#L878">line 878 of Lua/audio.lua</a>.
+ </p>
+ </div>
+ <div class="method">
+ <h5><a name="_0_1_audio_1toggle_pause_music">function Audio:togglePauseMusic()</a></h5>
+ <p>
+ Toggle the pause state of the background music.
+If nil is returned music might either be playing or completely stopped.<br/><br/>
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/audio.lua#L647">line 647 of Lua/audio.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -889,10 +922,36 @@ be called for the stopped sound.<br/><br/>
  </p>
  </div>
  <div class="method">
+ <h5><a name="_0_1_audio_1unpause_music_if_owned">function Audio:unpauseMusicIfOwned(<span class="p">owner</span>)</a></h5>
+ <p>
+ Resume the background music if it was paused by the given owner.
+Combined with pauseMusic these two methods can ensure that music paused
+by one operation, say the pausing of the game, does not interfere with
+music that had already been paused by another action, such as through the
+jukebox.
+Any operation which should have complete/direct control should use<br/><br/>
+ <strong>Parameters:</strong>
+ <table class="params">
+ <tr>
+ <th class="n">Name</th>
+ <th class="t">Type</th>
+ <th>Description</th>
+ </tr>
+ <tr>
+ <td class="n">owner</td>
+ <td class="t">any</td>
+ <td class="d">Only resumes if this owner owns the pause.</td>
+ </tr>
+ </table>
+ </p><p>
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/audio.lua#L628">line 628 of Lua/audio.lua</a>.
+ </p>
+ </div>
+ <div class="method">
  <h5><a name="_0_1_audio_1update_playlist_preferences">function Audio:updatePlaylistPreferences()</a></h5>
  <p>
  Create a set of playlist filenames that are disabled and write this to file<br/><br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/audio.lua#L917">line 917 of Lua/audio.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/audio.lua#L958">line 958 of Lua/audio.lua</a>.
  </p>
  </div>
 </div>
