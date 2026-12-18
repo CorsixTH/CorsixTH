@@ -32,6 +32,9 @@
  <h4>Method Index</h4>
  <ul>
  <li class="self">
+ <a href="_0_1_u_i_bottom_panel.html#_0_1_u_i_bottom_panel_1__count_down_queued_messages">_countDownQueuedMessages</a>()
+ </li>
+ <li class="self">
  <a href="_0_1_u_i_bottom_panel.html#_0_1_u_i_bottom_panel_1__factory_icon_width">_factoryIconWidth</a>()
  </li>
  <li class="self">
@@ -48,6 +51,9 @@
  </li>
  <li class="self">
  <a href="_0_1_u_i_bottom_panel.html#_0_1_u_i_bottom_panel_1__show_message_icon">_showMessageIcon</a>(<span class="p">index</span>)
+ </li>
+ <li class="self">
+ <a href="_0_1_u_i_bottom_panel.html#_0_1_u_i_bottom_panel_1__start_queued_messages">_startQueuedMessages</a>()
  </li>
  <li class="inherited">
  <a href="_0_1_window.html#_0_1_window_1add_bevel_panel">addBevelPanel</a>(<span class="p">x</span>, <span class="p">y</span>, <span class="p">w</span>, <span class="p">h</span>, <span class="p">colour</span>, <span class="p">highlight_colour?</span>, <span class="p">shadow_colour?</span>, <span class="p">disabled_colour?</span>, <span class="p">lowered_colour?</span>, <span class="p">apply_ui_scale?</span>)
@@ -260,9 +266,9 @@
  <a href="_0_1_u_i_bottom_panel.html#_0_1_u_i_bottom_panel_1on_tick">onTick</a>()
  (overrides <a href="_0_1_window.html#_0_1_window_1on_tick">Window:onTick</a>)
  </li>
- <li class="inherited">
- <a href="_0_1_window.html#_0_1_window_1on_world_tick">onWorldTick</a>()
- (inherited from <a href="_0_1_window.html">Window</a>)
+ <li class="self">
+ <a href="_0_1_u_i_bottom_panel.html#_0_1_u_i_bottom_panel_1on_world_tick">onWorldTick</a>()
+ (overrides <a href="_0_1_window.html#_0_1_window_1on_world_tick">Window:onWorldTick</a>)
  </li>
  <li class="self">
  <a href="_0_1_u_i_bottom_panel.html#_0_1_u_i_bottom_panel_1open_first_message">openFirstMessage</a>()
@@ -496,23 +502,29 @@
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/bottom_panel.lua#L34">line 34 of Lua/dialogs/bottom_panel.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/bottom_panel.lua#L35">line 35 of Lua/dialogs/bottom_panel.lua</a>.
+ </p>
+ </div>
+ <div class="method">
+ <h5><a name="_0_1_u_i_bottom_panel_1__count_down_queued_messages">function UIBottomPanel:_countDownQueuedMessages()</a></h5>
+ <p>
+ Count down the deadlines of messages that are ready to be shown but still
+wait for the door animation. Shown messages count down themselves.<br/><br/>
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/bottom_panel.lua#L634">line 634 of Lua/dialogs/bottom_panel.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_u_i_bottom_panel_1__factory_icon_width">function UIBottomPanel:_factoryIconWidth()</a></h5>
  <p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/bottom_panel.lua#L487">line 487 of Lua/dialogs/bottom_panel.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/bottom_panel.lua#L489">line 489 of Lua/dialogs/bottom_panel.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_u_i_bottom_panel_1__find_message_to_show">function UIBottomPanel:_findMessageToShow()</a></h5>
  <p>
- Return the index of the first fax message in the queue that is suitable to be
-shown, and nil if there are none. A message is suitable to be shown if there
-are less than 5 currently shown messages, no message of the same type is
-already shown.<br/><br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/bottom_panel.lua#L589">line 589 of Lua/dialogs/bottom_panel.lua</a>.
+ Return the index of the first fax message in the queue that is ready to be
+shown (see UIBottomPanel:_startQueuedMessages), and nil if there are none.<br/><br/>
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/bottom_panel.lua#L591">line 591 of Lua/dialogs/bottom_panel.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -532,7 +544,7 @@ already shown.<br/><br/>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/bottom_panel.lua#L181">line 181 of Lua/dialogs/bottom_panel.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/bottom_panel.lua#L183">line 183 of Lua/dialogs/bottom_panel.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -553,13 +565,13 @@ already shown.<br/><br/>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/bottom_panel.lua#L491">line 491 of Lua/dialogs/bottom_panel.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/bottom_panel.lua#L493">line 493 of Lua/dialogs/bottom_panel.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_u_i_bottom_panel_1__message_door_tick">function UIBottomPanel:_messageDoorTick()</a></h5>
  <p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/bottom_panel.lua#L700">line 700 of Lua/dialogs/bottom_panel.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/bottom_panel.lua#L750">line 750 of Lua/dialogs/bottom_panel.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -582,7 +594,17 @@ in the queue is popped.<br/><br/>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/bottom_panel.lua#L654">line 654 of Lua/dialogs/bottom_panel.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/bottom_panel.lua#L704">line 704 of Lua/dialogs/bottom_panel.lua</a>.
+ </p>
+ </div>
+ <div class="method">
+ <h5><a name="_0_1_u_i_bottom_panel_1__start_queued_messages">function UIBottomPanel:_startQueuedMessages()</a></h5>
+ <p>
+ Make queued messages ready to be shown, in the order they came, and start
+their deadlines. A message can be made ready if fewer than
+MAX_SHOWN_MESSAGES messages are shown or ready, and none of them has the
+same type.<br/><br/>
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/bottom_panel.lua#L604">line 604 of Lua/dialogs/bottom_panel.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -607,7 +629,7 @@ in the queue is popped.<br/><br/>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/bottom_panel.lua#L1021">line 1021 of Lua/dialogs/bottom_panel.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/bottom_panel.lua#L1071">line 1071 of Lua/dialogs/bottom_panel.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -633,7 +655,7 @@ in the queue is popped.<br/><br/>
  </table>
  </p><p>
  <strong>Overrides:</strong> <a href="_0_1_window.html#_0_1_window_1after_load">Window:afterLoad</a>.<br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/bottom_panel.lua#L1070">line 1070 of Lua/dialogs/bottom_panel.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/bottom_panel.lua#L1120">line 1120 of Lua/dialogs/bottom_panel.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -669,7 +691,7 @@ and epidemics use the timer, so both faxes cannot appear at the same time.<br/><
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/bottom_panel.lua#L521">line 521 of Lua/dialogs/bottom_panel.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/bottom_panel.lua#L523">line 523 of Lua/dialogs/bottom_panel.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -692,7 +714,7 @@ Handles the cancelling of the event which the fax pertains to.
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/bottom_panel.lua#L559">line 559 of Lua/dialogs/bottom_panel.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/bottom_panel.lua#L561">line 561 of Lua/dialogs/bottom_panel.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -732,7 +754,7 @@ says what to do with the patient.<br/><br/>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/bottom_panel.lua#L619">line 619 of Lua/dialogs/bottom_panel.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/bottom_panel.lua#L669">line 669 of Lua/dialogs/bottom_panel.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -752,7 +774,7 @@ says what to do with the patient.<br/><br/>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/bottom_panel.lua#L987">line 987 of Lua/dialogs/bottom_panel.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/bottom_panel.lua#L1037">line 1037 of Lua/dialogs/bottom_panel.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -777,7 +799,7 @@ says what to do with the patient.<br/><br/>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/bottom_panel.lua#L729">line 729 of Lua/dialogs/bottom_panel.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/bottom_panel.lua#L779">line 779 of Lua/dialogs/bottom_panel.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -797,7 +819,7 @@ says what to do with the patient.<br/><br/>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/bottom_panel.lua#L721">line 721 of Lua/dialogs/bottom_panel.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/bottom_panel.lua#L771">line 771 of Lua/dialogs/bottom_panel.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -817,13 +839,13 @@ says what to do with the patient.<br/><br/>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/bottom_panel.lua#L725">line 725 of Lua/dialogs/bottom_panel.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/bottom_panel.lua#L775">line 775 of Lua/dialogs/bottom_panel.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_u_i_bottom_panel_1dialog_build_room">function UIBottomPanel:dialogBuildRoom()</a></h5>
  <p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/bottom_panel.lua#L753">line 753 of Lua/dialogs/bottom_panel.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/bottom_panel.lua#L803">line 803 of Lua/dialogs/bottom_panel.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -843,7 +865,7 @@ says what to do with the patient.<br/><br/>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/bottom_panel.lua#L939">line 939 of Lua/dialogs/bottom_panel.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/bottom_panel.lua#L989">line 989 of Lua/dialogs/bottom_panel.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -863,19 +885,19 @@ says what to do with the patient.<br/><br/>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/bottom_panel.lua#L864">line 864 of Lua/dialogs/bottom_panel.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/bottom_panel.lua#L914">line 914 of Lua/dialogs/bottom_panel.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_u_i_bottom_panel_1dialog_furnish_corridor">function UIBottomPanel:dialogFurnishCorridor()</a></h5>
  <p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/bottom_panel.lua#L779">line 779 of Lua/dialogs/bottom_panel.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/bottom_panel.lua#L829">line 829 of Lua/dialogs/bottom_panel.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_u_i_bottom_panel_1dialog_hire_staff">function UIBottomPanel:dialogHireStaff()</a></h5>
  <p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/bottom_panel.lua#L805">line 805 of Lua/dialogs/bottom_panel.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/bottom_panel.lua#L855">line 855 of Lua/dialogs/bottom_panel.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -895,7 +917,7 @@ says what to do with the patient.<br/><br/>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/bottom_panel.lua#L971">line 971 of Lua/dialogs/bottom_panel.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/bottom_panel.lua#L1021">line 1021 of Lua/dialogs/bottom_panel.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -915,7 +937,7 @@ says what to do with the patient.<br/><br/>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/bottom_panel.lua#L955">line 955 of Lua/dialogs/bottom_panel.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/bottom_panel.lua#L1005">line 1005 of Lua/dialogs/bottom_panel.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -935,7 +957,7 @@ says what to do with the patient.<br/><br/>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/bottom_panel.lua#L880">line 880 of Lua/dialogs/bottom_panel.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/bottom_panel.lua#L930">line 930 of Lua/dialogs/bottom_panel.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -955,7 +977,7 @@ says what to do with the patient.<br/><br/>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/bottom_panel.lua#L832">line 832 of Lua/dialogs/bottom_panel.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/bottom_panel.lua#L882">line 882 of Lua/dialogs/bottom_panel.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -975,7 +997,7 @@ says what to do with the patient.<br/><br/>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/bottom_panel.lua#L923">line 923 of Lua/dialogs/bottom_panel.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/bottom_panel.lua#L973">line 973 of Lua/dialogs/bottom_panel.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -995,7 +1017,7 @@ says what to do with the patient.<br/><br/>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/bottom_panel.lua#L848">line 848 of Lua/dialogs/bottom_panel.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/bottom_panel.lua#L898">line 898 of Lua/dialogs/bottom_panel.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -1026,7 +1048,7 @@ says what to do with the patient.<br/><br/>
  </table>
  </p><p>
  <strong>Overrides:</strong> <a href="_0_1_window.html#_0_1_window_1draw">Window:draw</a>.<br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/bottom_panel.lua#L269">line 269 of Lua/dialogs/bottom_panel.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/bottom_panel.lua#L271">line 271 of Lua/dialogs/bottom_panel.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -1057,13 +1079,13 @@ says what to do with the patient.<br/><br/>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/bottom_panel.lua#L326">line 326 of Lua/dialogs/bottom_panel.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/bottom_panel.lua#L328">line 328 of Lua/dialogs/bottom_panel.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_u_i_bottom_panel_1draw_panels">function UIBottomPanel:drawPanels()</a></h5>
  <p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/bottom_panel.lua#L82">line 82 of Lua/dialogs/bottom_panel.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/bottom_panel.lua#L84">line 84 of Lua/dialogs/bottom_panel.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -1096,19 +1118,19 @@ y is the y-coordinate of the reputation meter<br/><br/>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/bottom_panel.lua#L316">line 316 of Lua/dialogs/bottom_panel.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/bottom_panel.lua#L318">line 318 of Lua/dialogs/bottom_panel.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_u_i_bottom_panel_1edit_room">function UIBottomPanel:editRoom()</a></h5>
  <p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/bottom_panel.lua#L1055">line 1055 of Lua/dialogs/bottom_panel.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/bottom_panel.lua#L1105">line 1105 of Lua/dialogs/bottom_panel.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_u_i_bottom_panel_1give_research_advice">function UIBottomPanel:giveResearchAdvice()</a></h5>
  <p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/bottom_panel.lua#L909">line 909 of Lua/dialogs/bottom_panel.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/bottom_panel.lua#L959">line 959 of Lua/dialogs/bottom_panel.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -1139,20 +1161,20 @@ y is the y-coordinate of the reputation meter<br/><br/>
  </table>
  </p><p>
  <strong>Overrides:</strong> <a href="_0_1_window.html#_0_1_window_1hit_test">Window:hitTest</a>.<br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/bottom_panel.lua#L435">line 435 of Lua/dialogs/bottom_panel.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/bottom_panel.lua#L437">line 437 of Lua/dialogs/bottom_panel.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_u_i_bottom_panel_1machine_menu_button_exists">function UIBottomPanel:machineMenuButtonExists()</a></h5>
  <p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/bottom_panel.lua#L66">line 66 of Lua/dialogs/bottom_panel.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/bottom_panel.lua#L68">line 68 of Lua/dialogs/bottom_panel.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_u_i_bottom_panel_1on_change_resolution">function UIBottomPanel:onChangeResolution()</a></h5>
  <p>
  <strong>Overrides:</strong> <a href="_0_1_window.html#_0_1_window_1on_change_resolution">Window:onChangeResolution</a>.<br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/bottom_panel.lua#L76">line 76 of Lua/dialogs/bottom_panel.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/bottom_panel.lua#L78">line 78 of Lua/dialogs/bottom_panel.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -1188,39 +1210,46 @@ y is the y-coordinate of the reputation meter<br/><br/>
  </table>
  </p><p>
  <strong>Overrides:</strong> <a href="_0_1_window.html#_0_1_window_1on_mouse_move">Window:onMouseMove</a>.<br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/bottom_panel.lua#L410">line 410 of Lua/dialogs/bottom_panel.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/bottom_panel.lua#L412">line 412 of Lua/dialogs/bottom_panel.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_u_i_bottom_panel_1on_tick">function UIBottomPanel:onTick()</a></h5>
  <p>
  <strong>Overrides:</strong> <a href="_0_1_window.html#_0_1_window_1on_tick">Window:onTick</a>.<br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/bottom_panel.lua#L675">line 675 of Lua/dialogs/bottom_panel.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/bottom_panel.lua#L725">line 725 of Lua/dialogs/bottom_panel.lua</a>.
+ </p>
+ </div>
+ <div class="method">
+ <h5><a name="_0_1_u_i_bottom_panel_1on_world_tick">function UIBottomPanel:onWorldTick()</a></h5>
+ <p>
+ <strong>Overrides:</strong> <a href="_0_1_window.html#_0_1_window_1on_world_tick">Window:onWorldTick</a>.<br/>
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/bottom_panel.lua#L654">line 654 of Lua/dialogs/bottom_panel.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_u_i_bottom_panel_1open_first_message">function UIBottomPanel:openFirstMessage()</a></h5>
  <p>
  Opens the first available message in the list of message_windows.<br/><br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/bottom_panel.lua#L612">line 612 of Lua/dialogs/bottom_panel.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/bottom_panel.lua#L662">line 662 of Lua/dialogs/bottom_panel.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_u_i_bottom_panel_1open_jukebox">function UIBottomPanel:openJukebox()</a></h5>
  <p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/bottom_panel.lua#L236">line 236 of Lua/dialogs/bottom_panel.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/bottom_panel.lua#L238">line 238 of Lua/dialogs/bottom_panel.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_u_i_bottom_panel_1open_load">function UIBottomPanel:openLoad()</a></h5>
  <p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/bottom_panel.lua#L248">line 248 of Lua/dialogs/bottom_panel.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/bottom_panel.lua#L250">line 250 of Lua/dialogs/bottom_panel.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_u_i_bottom_panel_1open_save">function UIBottomPanel:openSave()</a></h5>
  <p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/bottom_panel.lua#L243">line 243 of Lua/dialogs/bottom_panel.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/bottom_panel.lua#L245">line 245 of Lua/dialogs/bottom_panel.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -1277,37 +1306,37 @@ choices = {
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/bottom_panel.lua#L440">line 440 of Lua/dialogs/bottom_panel.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/bottom_panel.lua#L442">line 442 of Lua/dialogs/bottom_panel.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_u_i_bottom_panel_1quick_load">function UIBottomPanel:quickLoad()</a></h5>
  <p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/bottom_panel.lua#L257">line 257 of Lua/dialogs/bottom_panel.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/bottom_panel.lua#L259">line 259 of Lua/dialogs/bottom_panel.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_u_i_bottom_panel_1quick_save">function UIBottomPanel:quickSave()</a></h5>
  <p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/bottom_panel.lua#L253">line 253 of Lua/dialogs/bottom_panel.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/bottom_panel.lua#L255">line 255 of Lua/dialogs/bottom_panel.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_u_i_bottom_panel_1quit">function UIBottomPanel:quit()</a></h5>
  <p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/bottom_panel.lua#L265">line 265 of Lua/dialogs/bottom_panel.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/bottom_panel.lua#L267">line 267 of Lua/dialogs/bottom_panel.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_u_i_bottom_panel_1register_key_handlers">function UIBottomPanel:registerKeyHandlers()</a></h5>
  <p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/bottom_panel.lua#L191">line 191 of Lua/dialogs/bottom_panel.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/bottom_panel.lua#L193">line 193 of Lua/dialogs/bottom_panel.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_u_i_bottom_panel_1restart">function UIBottomPanel:restart()</a></h5>
  <p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/bottom_panel.lua#L261">line 261 of Lua/dialogs/bottom_panel.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/bottom_panel.lua#L263">line 263 of Lua/dialogs/bottom_panel.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -1329,7 +1358,7 @@ choices = {
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/bottom_panel.lua#L375">line 375 of Lua/dialogs/bottom_panel.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/bottom_panel.lua#L377">line 377 of Lua/dialogs/bottom_panel.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -1355,7 +1384,7 @@ choices = {
  </table>
  </p><p>
  <strong>Overrides:</strong> <a href="_0_1_window.html#_0_1_window_1set_position">Window:setPosition</a>.<br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/bottom_panel.lua#L311">line 311 of Lua/dialogs/bottom_panel.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/bottom_panel.lua#L313">line 313 of Lua/dialogs/bottom_panel.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -1380,7 +1409,7 @@ choices = {
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/bottom_panel.lua#L418">line 418 of Lua/dialogs/bottom_panel.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/bottom_panel.lua#L420">line 420 of Lua/dialogs/bottom_panel.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -1415,19 +1444,19 @@ messages. Used for the level completed message.<br/><br/>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/bottom_panel.lua#L572">line 572 of Lua/dialogs/bottom_panel.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/bottom_panel.lua#L574">line 574 of Lua/dialogs/bottom_panel.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_u_i_bottom_panel_1toggle_information">function UIBottomPanel:toggleInformation()</a></h5>
  <p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/bottom_panel.lua#L998">line 998 of Lua/dialogs/bottom_panel.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/bottom_panel.lua#L1048">line 1048 of Lua/dialogs/bottom_panel.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_u_i_bottom_panel_1update_button_states">function UIBottomPanel:updateButtonStates()</a></h5>
  <p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/bottom_panel.lua#L1013">line 1013 of Lua/dialogs/bottom_panel.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/bottom_panel.lua#L1063">line 1063 of Lua/dialogs/bottom_panel.lua</a>.
  </p>
  </div>
 </div>
