@@ -91,14 +91,14 @@ int l_map_depersist(lua_State* L) {
   return 0;
 }
 
-void l_map_load_obj_cb(void* pL, int iX, int iY, object_type eTHOB,
+void l_map_load_obj_cb(void* pL, vec2<int> pos, object_type eTHOB,
                        uint8_t iFlags) {
   lua_State* L = static_cast<lua_State*>(pL);
   lua_createtable(L, 4, 0);
 
-  lua_pushinteger(L, 1 + (lua_Integer)iX);
+  lua_pushinteger(L, 1 + (lua_Integer)pos.x());
   lua_rawseti(L, -2, 1);
-  lua_pushinteger(L, 1 + (lua_Integer)iY);
+  lua_pushinteger(L, 1 + (lua_Integer)pos.y());
   lua_rawseti(L, -2, 2);
   lua_pushinteger(L, (lua_Integer)eTHOB);
   lua_rawseti(L, -2, 3);
@@ -225,7 +225,7 @@ int l_map_gettemperature(lua_State* L) {
   level_map* pMap = luaT_testuserdata<level_map>(L);
   int iX = static_cast<int>(luaL_checkinteger(L, 2)) - 1;
   int iY = static_cast<int>(luaL_checkinteger(L, 3)) - 1;
-  const map_tile* pNode = pMap->get_tile(iX, iY);
+  const map_tile* pNode = pMap->get_tile({iX, iY});
   uint16_t iTemp = pMap->get_tile_temperature(pNode);
   lua_pushnumber(
       L, static_cast<lua_Number>(iTemp) / static_cast<lua_Number>(65535));
@@ -298,7 +298,7 @@ int l_map_updateblueprint(lua_State* L) {
     // the passable flag).
     for (int iY = iOldY; iY < iOldY + iOldH; ++iY) {
       for (int iX = iOldX; iX < iOldX + iOldW; ++iX) {
-        map_tile* pNode = pMap->get_tile_unchecked(iX, iY);
+        map_tile* pNode = pMap->get_tile_unchecked({iX, iY});
         pNode->tile_layers[tile_layer::ui] = 0;
         pNode->flags.passable |= pNode->flags.passable_if_not_for_blueprint;
         pNode->flags.passable_if_not_for_blueprint = false;
@@ -308,7 +308,7 @@ int l_map_updateblueprint(lua_State* L) {
     // Add blueprint flag to new floor tiles.
     for (int iY = iNewY; iY < iNewY + iNewH; ++iY) {
       for (int iX = iNewX; iX < iNewX + iNewW; ++iX) {
-        map_tile* pNode = pMap->get_tile_unchecked(iX, iY);
+        map_tile* pNode = pMap->get_tile_unchecked({iX, iY});
         if (is_valid(entire_invalid, pNode, pMap, player_id)) {
           pNode->tile_layers[tile_layer::ui] = iFloorTileGood;
         } else {
@@ -321,22 +321,21 @@ int l_map_updateblueprint(lua_State* L) {
 
     // Set center floor tiles
     if (iNewW >= 2 && iNewH >= 2) {
-      int iCenterX = iNewX + (iNewW - 2) / 2;
-      int iCenterY = iNewY + (iNewH - 2) / 2;
+      vec2<int> center{iNewX + (iNewW - 2) / 2, iNewY + (iNewH - 2) / 2};
 
-      map_tile* pNode = pMap->get_tile_unchecked(iCenterX, iCenterY);
+      map_tile* pNode = pMap->get_tile_unchecked(center);
       if (pNode->tile_layers[tile_layer::ui] == iFloorTileGood)
         pNode->tile_layers[tile_layer::ui] = iFloorTileGoodCenter + 2;
 
-      pNode = pMap->get_tile_unchecked(iCenterX + 1, iCenterY);
+      pNode = pMap->get_tile_unchecked(center.shift<0>(1));
       if (pNode->tile_layers[tile_layer::ui] == iFloorTileGood)
         pNode->tile_layers[tile_layer::ui] = iFloorTileGoodCenter + 1;
 
-      pNode = pMap->get_tile_unchecked(iCenterX, iCenterY + 1);
+      pNode = pMap->get_tile_unchecked(center.shift<1>(1));
       if (pNode->tile_layers[tile_layer::ui] == iFloorTileGood)
         pNode->tile_layers[tile_layer::ui] = iFloorTileGoodCenter + 0;
 
-      pNode = pMap->get_tile_unchecked(iCenterX + 1, iCenterY + 1);
+      pNode = pMap->get_tile_unchecked(center + vec2<int>{1, 1});
       if (pNode->tile_layers[tile_layer::ui] == iFloorTileGood)
         pNode->tile_layers[tile_layer::ui] = iFloorTileGoodCenter + 3;
     }
@@ -355,7 +354,7 @@ int l_map_updateblueprint(lua_State* L) {
 
   int iNextAnim = 1;
   animation* pAnim = l_map_updateblueprint_getnextanim(L, iNextAnim);
-  map_tile* pNode = pMap->get_tile_unchecked(iNewX, iNewY);
+  map_tile* pNode = pMap->get_tile_unchecked({iNewX, iNewY});
   pAnim->set_animation(pAnims, iWallAnimTopCorner);
   pAnim->set_flags(wall_flags(pNode));
   pAnim->attach_to_tile({iNewX, iNewY}, pNode, 0);
@@ -363,36 +362,36 @@ int l_map_updateblueprint(lua_State* L) {
   for (int iX = iNewX; iX < iNewX + iNewW; ++iX) {
     if (iX != iNewX) {
       pAnim = l_map_updateblueprint_getnextanim(L, iNextAnim);
-      pNode = pMap->get_tile_unchecked(iX, iNewY);
+      pNode = pMap->get_tile_unchecked({iX, iNewY});
       pAnim->set_animation(pAnims, iWallAnim);
       pAnim->set_flags(wall_flags(pNode));
       pAnim->attach_to_tile({iX, iNewY}, pNode, 0);
-      pAnim->set_pixel_offset(0, 0);
+      pAnim->set_pixel_offset({});
     }
     pAnim = l_map_updateblueprint_getnextanim(L, iNextAnim);
-    pNode = pMap->get_tile_unchecked(iX, iNewY + iNewH - 1);
+    pNode = pMap->get_tile_unchecked({iX, iNewY + iNewH - 1});
     pAnim->set_animation(pAnims, iWallAnim);
     pAnim->set_flags(wall_flags(pNode));
-    pNode = pMap->get_tile_unchecked(iX, iNewY + iNewH);
+    pNode = pMap->get_tile_unchecked({iX, iNewY + iNewH});
     pAnim->attach_to_tile({iX, iNewY + iNewH}, pNode, 0);
-    pAnim->set_pixel_offset(0, -1);
+    pAnim->set_pixel_offset({0, -1});
   }
   for (int iY = iNewY; iY < iNewY + iNewH; ++iY) {
     if (iY != iNewY) {
       pAnim = l_map_updateblueprint_getnextanim(L, iNextAnim);
-      pNode = pMap->get_tile_unchecked(iNewX, iY);
+      pNode = pMap->get_tile_unchecked({iNewX, iY});
       pAnim->set_animation(pAnims, iWallAnim);
       pAnim->set_flags(thdf_flip_horizontal | wall_flags(pNode));
       pAnim->attach_to_tile({iNewX, iY}, pNode, 0);
-      pAnim->set_pixel_offset(2, 0);
+      pAnim->set_pixel_offset({2, 0});
     }
     pAnim = l_map_updateblueprint_getnextanim(L, iNextAnim);
-    pNode = pMap->get_tile_unchecked(iNewX + iNewW - 1, iY);
+    pNode = pMap->get_tile_unchecked({iNewX + iNewW - 1, iY});
     pAnim->set_animation(pAnims, iWallAnim);
     pAnim->set_flags(thdf_flip_horizontal | wall_flags(pNode));
-    pNode = pMap->get_tile_unchecked(iNewX + iNewW, iY);
+    pNode = pMap->get_tile_unchecked({iNewX + iNewW, iY});
     pAnim->attach_to_tile({iNewX + iNewW, iY}, pNode, 0);
-    pAnim->set_pixel_offset(2, -1);
+    pAnim->set_pixel_offset({2, -1});
   }
 
   // Clear away extra animations
@@ -437,14 +436,14 @@ int l_map_set_player_count(lua_State* L) {
 
 int l_map_get_player_camera(lua_State* L) {
   level_map* pMap = luaT_testuserdata<level_map>(L);
-  int iX, iY;
+  vec2<int> pos{};
   int iPlayer = static_cast<int>(luaL_optinteger(L, 2, 1));
-  bool bGood = pMap->get_player_camera_tile(iPlayer - 1, &iX, &iY);
+  bool bGood = pMap->get_player_camera_tile(iPlayer - 1, &pos);
   if (!bGood) {
     return luaL_error(L, "Player index out of range: %d", iPlayer);
   }
-  lua_pushinteger(L, iX + 1);
-  lua_pushinteger(L, iY + 1);
+  lua_pushinteger(L, pos.x() + 1);
+  lua_pushinteger(L, pos.y() + 1);
   return 2;
 }
 
@@ -458,20 +457,20 @@ int l_map_set_player_camera(lua_State* L) {
     return luaL_error(L, "Player index out of range: %i", iPlayer);
   }
 
-  pMap->set_player_camera_tile(iPlayer - 1, iX, iY);
+  pMap->set_player_camera_tile(iPlayer - 1, {iX, iY});
   return 0;
 }
 
 int l_map_get_player_heliport(lua_State* L) {
   level_map* pMap = luaT_testuserdata<level_map>(L);
-  int iX, iY;
+  vec2<int> pos{};
   int iPlayer = static_cast<int>(luaL_optinteger(L, 2, 1));
-  bool bGood = pMap->get_player_heliport_tile(iPlayer - 1, &iX, &iY);
+  bool bGood = pMap->get_player_heliport_tile(iPlayer - 1, &pos);
   if (!bGood) {
     return luaL_error(L, "Player index out of range: %d", iPlayer);
   }
-  lua_pushinteger(L, iX + 1);
-  lua_pushinteger(L, iY + 1);
+  lua_pushinteger(L, pos.x() + 1);
+  lua_pushinteger(L, pos.y() + 1);
   return 2;
 }
 
@@ -485,7 +484,7 @@ int l_map_set_player_heliport(lua_State* L) {
     return luaL_error(L, "Player index out of range: %i", iPlayer);
   }
 
-  pMap->set_player_heliport_tile(iPlayer - 1, iX, iY);
+  pMap->set_player_heliport_tile(iPlayer - 1, {iX, iY});
   return 0;
 }
 
@@ -496,7 +495,7 @@ int l_map_getcell(lua_State* L) {
   int iX = static_cast<int>(luaL_checkinteger(L, 2) -
                             1);  // Lua arrays start at 1 - pretend
   int iY = static_cast<int>(luaL_checkinteger(L, 3) - 1);  // the map does too.
-  map_tile* pNode = pMap->get_tile(iX, iY);
+  map_tile* pNode = pMap->get_tile({iX, iY});
   if (pNode == nullptr) {
     return luaL_argerror(L, 2,
                          lua_pushfstring(L,
@@ -583,7 +582,7 @@ int l_map_get_room_id(lua_State* L) {
                             1);  // Lua arrays start at 1 - pretend
   int iY = static_cast<int>(luaL_checkinteger(L, 3) - 1);  // the map does too.
 
-  map_tile* pNode = pMap->get_tile(iX, iY);
+  map_tile* pNode = pMap->get_tile({iX, iY});
   if (pNode == nullptr) {
     return luaL_argerror(L, 2, "Map coordinates out of bounds");
   }
@@ -604,7 +603,7 @@ int l_map_getcellflags(lua_State* L) {
   int iX = static_cast<int>(luaL_checkinteger(L, 2) -
                             1);  // Lua arrays start at 1 - pretend
   int iY = static_cast<int>(luaL_checkinteger(L, 3) - 1);  // the map does too.
-  map_tile* pNode = pMap->get_tile(iX, iY);
+  map_tile* pNode = pMap->get_tile({iX, iY});
   if (pNode == nullptr) {
     return luaL_argerror(L, 2, "Map coordinates out of bounds");
   }
@@ -634,7 +633,7 @@ int l_map_getcellraw(lua_State* L) {
   int iX = static_cast<int>(luaL_checkinteger(L, 2) -
                             1);  // Lua arrays start at 1 - pretend
   int iY = static_cast<int>(luaL_checkinteger(L, 3) - 1);  // the map does too.
-  map_tile* pNode = pMap->get_tile(iX, iY);
+  map_tile* pNode = pMap->get_tile({iX, iY});
   if (pNode == nullptr) {
     return luaL_argerror(L, 2, "Map coordinates out of bounds");
   }
@@ -654,7 +653,7 @@ int l_map_erase_thobs(lua_State* L) {
   int iX = static_cast<int>(luaL_checkinteger(L, 2) -
                             1);  // Lua arrays start at 1 - pretend
   int iY = static_cast<int>(luaL_checkinteger(L, 3) - 1);  // the map does too.
-  map_tile* pNode = pMap->get_tile(iX, iY);
+  map_tile* pNode = pMap->get_tile({iX, iY});
   if (pNode == nullptr) {
     return luaL_argerror(L, 2, "Map coordinates out of bounds");
   }
@@ -667,7 +666,7 @@ int l_map_remove_cell_thob(lua_State* L) {
   int iX = static_cast<int>(luaL_checkinteger(L, 2) -
                             1);  // Lua arrays start at 1 - pretend
   int iY = static_cast<int>(luaL_checkinteger(L, 3) - 1);  // the map does too.
-  map_tile* pNode = pMap->get_tile(iX, iY);
+  map_tile* pNode = pMap->get_tile({iX, iY});
   if (pNode == nullptr) {
     return luaL_argerror(L, 2, "Map coordinates out of bounds");
   }
@@ -689,7 +688,7 @@ int l_map_setcellflags(lua_State* L) {
   int iX = static_cast<int>(luaL_checkinteger(L, 2) -
                             1);  // Lua arrays start at 1 - pretend
   int iY = static_cast<int>(luaL_checkinteger(L, 3) - 1);  // the map does too.
-  map_tile* pNode = pMap->get_tile(iX, iY);
+  map_tile* pNode = pMap->get_tile({iX, iY});
   if (pNode == nullptr) {
     return luaL_argerror(L, 2, "Map coordinates out of bounds");
   }
@@ -739,7 +738,7 @@ int l_map_setcell(lua_State* L) {
   int iX = static_cast<int>(luaL_checkinteger(L, 2) - 1);
   int iY = static_cast<int>(luaL_checkinteger(L, 3) - 1);
 
-  map_tile* pNode = pMap->get_tile(iX, iY);
+  map_tile* pNode = pMap->get_tile({iX, iY});
   if (pNode == nullptr) {
     return luaL_argerror(L, 2, "Map coordinates out of bounds");
   }
@@ -798,7 +797,7 @@ int l_map_mark_room(lua_State* L) {
 
   for (int iY = iY_; iY < iY_ + iH; ++iY) {
     for (int iX = iX_; iX < iX_ + iW; ++iX) {
-      map_tile* pNode = pMap->get_tile_unchecked(iX, iY);
+      map_tile* pNode = pMap->get_tile_unchecked({iX, iY});
       pNode->tile_layers[tile_layer::ground] = iTile;
       pNode->tile_layers[tile_layer::ui] = 0;
       pNode->flags.room = true;
@@ -828,8 +827,8 @@ int l_map_unmark_room(lua_State* L) {
 
   for (int iY = iY_; iY < iY_ + iH; ++iY) {
     for (int iX = iX_; iX < iX_ + iW; ++iX) {
-      const map_tile* orig_tile = pMap->get_original_tile_unchecked(iX, iY);
-      map_tile* pNode = pMap->get_tile_unchecked(iX, iY);
+      const map_tile* orig_tile = pMap->get_original_tile_unchecked({iX, iY});
+      map_tile* pNode = pMap->get_tile_unchecked({iX, iY});
 
       pNode->tile_layers[tile_layer::ground] =
           orig_tile->tile_layers[tile_layer::ground];
@@ -851,12 +850,13 @@ int l_map_draw(lua_State* L) {
   level_map* pMap = luaT_testuserdata<level_map>(L);
   render_target* pCanvas = luaT_testuserdata<render_target>(L, 2);
 
-  pMap->draw(pCanvas, static_cast<int>(luaL_checkinteger(L, 3)),
-             static_cast<int>(luaL_checkinteger(L, 4)),
+  pMap->draw(pCanvas,
+             {static_cast<int>(luaL_checkinteger(L, 3)),
+              static_cast<int>(luaL_checkinteger(L, 4))},
              static_cast<int>(luaL_checkinteger(L, 5)),
              static_cast<int>(luaL_checkinteger(L, 6)),
-             static_cast<int>(luaL_optinteger(L, 7, 0)),
-             static_cast<int>(luaL_optinteger(L, 8, 0)));
+             {static_cast<int>(luaL_optinteger(L, 7, 0)),
+              static_cast<int>(luaL_optinteger(L, 8, 0))});
 
   lua_settop(L, 1);
   return 1;
@@ -866,8 +866,9 @@ int l_map_hittest(lua_State* L) {
   ZoneScoped;
 
   level_map* pMap = luaT_testuserdata<level_map>(L);
-  drawable* pObject = pMap->hit_test(static_cast<int>(luaL_checkinteger(L, 2)),
-                                     static_cast<int>(luaL_checkinteger(L, 3)));
+  drawable* pObject =
+      pMap->hit_test({static_cast<int>(luaL_checkinteger(L, 2)),
+                      static_cast<int>(luaL_checkinteger(L, 3))});
   if (pObject == nullptr) {
     return 0;
   }
@@ -907,17 +908,15 @@ int l_map_set_parcel_owner(lua_State* L) {
   } else {
     lua_settop(L, 4);
   }
-  std::vector<std::pair<int, int>> vSplitTiles =
-      pMap->set_parcel_owner(parcelId, player);
-  for (std::vector<std::pair<int, int>>::size_type i = 0;
-       i != vSplitTiles.size(); i++) {
+  std::vector<vec2<int>> vSplitTiles = pMap->set_parcel_owner(parcelId, player);
+  for (std::vector<vec2<int>>::size_type i = 0; i != vSplitTiles.size(); i++) {
     lua_pushinteger(L, i + 1);
     lua_createtable(L, 0, 2);
     lua_pushinteger(L, 1);
-    lua_pushinteger(L, vSplitTiles[i].first + 1);
+    lua_pushinteger(L, vSplitTiles[i].x() + 1);
     lua_settable(L, 6);
     lua_pushinteger(L, 2);
-    lua_pushinteger(L, vSplitTiles[i].second + 1);
+    lua_pushinteger(L, vSplitTiles[i].y() + 1);
     lua_settable(L, 6);
     lua_settable(L, 4);
   }
@@ -957,7 +956,7 @@ int l_map_get_litter_fraction(lua_State* L) {
   double litter_count = 0;
   for (int x = 0; x < pMap->get_width(); x++) {
     for (int y = 0; y < pMap->get_height(); y++) {
-      const map_tile* pNode = pMap->get_tile_unchecked(x, y);
+      const map_tile* pNode = pMap->get_tile_unchecked({x, y});
       if (pNode->iParcelId == 0 ||
           owner != pMap->get_parcel_owner(pNode->iParcelId) ||
           pNode->iRoomId != 0) {
@@ -1021,14 +1020,13 @@ int l_path_is_reachable_from_hospital(lua_State* L) {
 
   int start_x = static_cast<int>(luaL_checkinteger(L, 2) - 1);
   int start_y = static_cast<int>(luaL_checkinteger(L, 3) - 1);
-  bool found = pPathfinder->find_path_to_hospital(nullptr, start_x, start_y);
+  bool found = pPathfinder->find_path_to_hospital(nullptr, {start_x, start_y});
 
   if (found) {
     lua_pushboolean(L, 1);
-    int iX, iY;
-    pPathfinder->get_path_end(&iX, &iY);
-    lua_pushinteger(L, iX + 1);
-    lua_pushinteger(L, iY + 1);
+    vec2<int> pos = pPathfinder->get_path_end();
+    lua_pushinteger(L, pos.x() + 1);
+    lua_pushinteger(L, pos.y() + 1);
     return 3;
   } else {
     lua_pushboolean(L, 0);
@@ -1045,7 +1043,8 @@ int l_path_distance(lua_State* L) {
   int start_y = static_cast<int>(luaL_checkinteger(L, 3) - 1);
   int end_x = static_cast<int>(luaL_checkinteger(L, 4) - 1);
   int end_y = static_cast<int>(luaL_checkinteger(L, 5) - 1);
-  bool found = pPathfinder->find_path(nullptr, start_x, start_y, end_x, end_y);
+  bool found =
+      pPathfinder->find_path(nullptr, {start_x, start_y}, {end_x, end_y});
 
   if (found) {
     lua_pushinteger(L, pPathfinder->get_path_length());
@@ -1064,7 +1063,7 @@ int l_path_path(lua_State* L) {
   int start_y = static_cast<int>(luaL_checkinteger(L, 3) - 1);
   int end_x = static_cast<int>(luaL_checkinteger(L, 4) - 1);
   int end_y = static_cast<int>(luaL_checkinteger(L, 5) - 1);
-  pPathfinder->find_path(nullptr, start_x, start_y, end_x, end_y);
+  pPathfinder->find_path(nullptr, {start_x, start_y}, {end_x, end_y});
   pPathfinder->push_result(L);
   return 2;
 }
@@ -1085,14 +1084,13 @@ int l_path_idle(lua_State* L) {
   int opt_parcel = static_cast<int>(luaL_optinteger(L, 5, 0));
 
   bool found =
-      pPathfinder->find_idle_tile(nullptr, queue_x, queue_y, n, opt_parcel);
+      pPathfinder->find_idle_tile(nullptr, {queue_x, queue_y}, n, opt_parcel);
   if (!found) {
     return 0;
   }
-  int iX, iY;
-  pPathfinder->get_path_end(&iX, &iY);
-  lua_pushinteger(L, iX + 1);
-  lua_pushinteger(L, iY + 1);
+  vec2<int> pos = pPathfinder->get_path_end();
+  lua_pushinteger(L, pos.x() + 1);
+  lua_pushinteger(L, pos.y() + 1);
   return 2;
 }
 
@@ -1107,7 +1105,7 @@ int l_path_visit(lua_State* L) {
   lua_Integer obj_number = luaL_checkinteger(L, 4);
   object_type obj_type = static_cast<object_type>(obj_number);
   int max_distance = static_cast<int>(luaL_checkinteger(L, 5));
-  bool found = pPathfinder->visit_objects(nullptr, start_x, start_y, obj_type,
+  bool found = pPathfinder->visit_objects(nullptr, {start_x, start_y}, obj_type,
                                           max_distance, L, 6,
                                           obj_number == 0 ? true : false);
 
