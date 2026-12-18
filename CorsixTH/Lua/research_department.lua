@@ -560,7 +560,9 @@ function ResearchDepartment:discoverObject(object, automatic)
       end
       if unveil_room then
         room_disc.is_discovered = true
-        if automatic then
+        if object.id == "autopsy" then
+          self.hospital:giveAdvice({_A.information.initial_general_advice.autopsy_available})
+        elseif automatic then
           self.hospital:giveAdvice({_A.research.new_available:format(object.name)})
         else
           self.hospital:giveAdvice({_A.research.new_machine_researched:format(object.name)})
