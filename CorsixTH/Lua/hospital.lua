@@ -1617,6 +1617,11 @@ function Hospital:getTreatmentPrice(disease)
   end
 end
 
+-- How many months of payments each insurance company keeps for the bank
+-- manager's graph (Hospital.insurance_paid). The graph shows them and the
+-- three payments to come.
+local INSURANCE_HISTORY = 9
+
 --- At the end of a month every insurance company pays what it owes for the
 --- month before last (Hospital.insurance_balance). The payment is kept for
 --- the bank manager's graph (Hospital.insurance_paid).
@@ -1632,17 +1637,12 @@ function Hospital:payInsuranceCompanies()
     -- Keep it for the bank manager's graph
     local paid = self.insurance_paid[i]
     table.insert(paid, 1, payout_amount)
-    paid[Hospital.INSURANCE_HISTORY + 1] = nil
+    paid[INSURANCE_HISTORY + 1] = nil
     -- Shift the amounts to the left
     table.remove(company, 3)
     table.insert(company, 1, 0) -- The new month have no payments yet
   end
 end
-
---- How many months of payments each insurance company keeps for the bank
---- manager's graph (Hospital.insurance_paid). The graph shows them and the
---- three payments to come.
-Hospital.INSURANCE_HISTORY = 9
 
 --- The bank manager's graph of an insurance company: twelve months, one a
 --- point, the oldest first. The first nine are what it paid at the end of the
@@ -1655,7 +1655,7 @@ Hospital.INSURANCE_HISTORY = 9
 function Hospital:insuranceGraph(company)
   local points = {}
   local paid = self.insurance_paid[company]
-  local history = Hospital.INSURANCE_HISTORY
+  local history = INSURANCE_HISTORY
   for back = 1, history do
     points[history + 1 - back] = paid[back]
   end

@@ -21,7 +21,7 @@ SOFTWARE. --]]
 -- The insurance companies' graphs in the bank manager: each company keeps what
 -- it paid at the end of the last nine months, and the graph shows those and
 -- the three payments it owes.
-describe("Insurance graphs", function()
+describe("Bank manager insurance graphs:", function()
   local Hospital, UIBankManager
 
   setup(function()
