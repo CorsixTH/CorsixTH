@@ -70,6 +70,7 @@ function UIAdviserHistory:UIAdviserHistory(ui)
   self:UIResizable(ui, total_width, total_height, col_bg)
   self:setDefaultPosition(0.05, 0.05)
   self:createControls()
+  self:registerKeyHandlers()
   self:update()
 end
 
@@ -179,6 +180,34 @@ function UIAdviserHistory:scrollbarMoved()
   end
 end
 
+function UIAdviserHistory:registerKeyHandlers()
+  self:addKeyHandler("ingame_scroll_up", self.scrollUp)
+  self:addKeyHandler("ingame_scroll_down", self.scrollDown)
+end
+
+function UIAdviserHistory:scrollUp()
+  local adviser_messages = self.ui.adviser.message_history
+  self.scrollbar:setRange(1, math.max(1, #adviser_messages), self.rows_shown, math.max(self.scrollbar.value - 1, 1))
+  self:scrollbarMoved()
+end
+
+function UIAdviserHistory:scrollDown()
+  local adviser_messages = self.ui.adviser.message_history
+  self.scrollbar:setRange(1, math.max(1, #adviser_messages), self.rows_shown, self.scrollbar.value + 1)
+  self:scrollbarMoved()
+end
+
+function UIAdviserHistory:onMouseWheel(x, y)
+  if not UIResizable.onMouseWheel(self, x, y) then
+    if y > 0 then
+      self:scrollUp()
+    else
+      self:scrollDown()
+    end
+  end
+  return true
+end
+
 function UIAdviserHistory:onTick()
   -- The adviser.message_history has a cap of 20 messages by default
   -- New messages only get added to the top (it's a stack) or, if duplicate, a message
@@ -196,6 +225,8 @@ function UIAdviserHistory:onTick()
 end
 
 function UIAdviserHistory:afterLoad(old, new)
+  self:registerKeyHandlers()
+
   if old < 249 then
     self:close()
   end

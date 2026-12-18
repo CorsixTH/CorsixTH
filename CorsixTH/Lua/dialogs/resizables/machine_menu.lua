@@ -72,6 +72,7 @@ function UIMachineMenu:UIMachineMenu(ui)
   self.sort_method = "sortByRatio"
   self.rows_shown = 0
   self:createControls()
+  self:registerKeyHandlers()
 
   self:update()
 end
@@ -396,6 +397,32 @@ function UIMachineMenu:scrollbarMoved()
   end
 end
 
+function UIMachineMenu:registerKeyHandlers()
+  self:addKeyHandler("ingame_scroll_up", self.scrollUp)
+  self:addKeyHandler("ingame_scroll_down", self.scrollDown)
+end
+
+function UIMachineMenu:scrollUp()
+  self.scrollbar:setRange(1, math.max(1, #self.machine_list), self.rows_shown, math.max(self.scrollbar.value - 1, 1))
+  self:scrollbarMoved()
+end
+
+function UIMachineMenu:scrollDown()
+  self.scrollbar:setRange(1, math.max(1, #self.machine_list), self.rows_shown, self.scrollbar.value + 1)
+  self:scrollbarMoved()
+end
+
+function UIMachineMenu:onMouseWheel(x, y)
+  if not UIResizable.onMouseWheel(self, x, y) then
+    if y > 0 then
+      self:scrollUp()
+    else
+      self:scrollDown()
+    end
+  end
+  return true
+end
+
 function UIMachineMenu:onTick()
   -- menu updates not every tick
   tick_timer = tick_timer - 1
@@ -410,6 +437,8 @@ function UIMachineMenu:close()
 end
 
 function UIMachineMenu:afterLoad(old, new)
+  self:registerKeyHandlers()
+
   if old < 236 then
     self.white_font = TheApp.gfx:loadFontAndSpriteTable("QData", "Font01V", nil, nil, { apply_ui_scale = true })
   end
