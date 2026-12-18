@@ -52,6 +52,9 @@ class "World"
 ---@overload fun(app: App, free_build_mode: boolean): World
 local World = _G["World"] ---@type World
 
+--- Owner token for passing to audio. Intended to be left empty.
+local pause_game_token = {}
+
 ---@param app App
 ---@param free_build_mode boolean
 function World:World(app, free_build_mode)
@@ -798,6 +801,9 @@ function World:setSpeed(new_speed)
 
   if new_speed == "Pause" then
     self.ui.hospital:tickEarthquake("pause")
+    if self:shouldPauseMusicWithGame() then
+      TheApp.audio:pauseMusic(pause_game_token)
+    end
   end
 
   local old_speed = self:getCurrentSpeed()
@@ -812,7 +818,8 @@ function World:setSpeed(new_speed)
   local new_hours_per_tick, new_tick_rate = unpack(tick_rates[new_speed])
 
   if was_paused then
-    self.app.audio:onEndPause()
+    self.app.audio:unpauseMusicIfOwned(pause_game_token)
+    self.app.audio:tellInterestedEntitiesTheyCanNowPlaySounds()
     self.tick_timer = new_tick_rate
   else
     self.tick_timer = math.ceil((self.tick_timer or 0) / old_tick_rate * new_tick_rate)
@@ -906,6 +913,13 @@ end
 function World:isUserActionProhibited()
   if self:isMustPauseActive() then return true end
   return self:isCurrentSpeed("Pause") and not self.user_actions_allowed
+end
+
+--- Whether pausing the game should pause the background music too.
+---@return boolean # True if the music should pause with the game
+function World:shouldPauseMusicWithGame()
+  if not self:isGameUserPaused() then return false end
+  return not TheApp.config.allow_user_actions_while_paused
 end
 
 -- Outside (air) temperatures based on climate data for Oxford, taken from
