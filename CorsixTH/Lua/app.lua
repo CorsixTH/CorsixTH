@@ -32,8 +32,8 @@ local SDL = require("sdl")
 -- and add compatibility code in afterLoad functions
 -- Recommended: Also replace/Update the summary comment
 
--- Add awards and trophies for staff and patient happiness
-local SAVEGAME_VERSION = 274
+-- Add emergency related end game criteria
+local SAVEGAME_VERSION = 275
 
 --- Controls the main CorsixTH application
 class "App"

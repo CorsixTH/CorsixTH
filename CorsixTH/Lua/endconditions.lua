@@ -23,7 +23,7 @@ local ReputationAccount = cth_require("reputation")
 -- The "Winning and Losing Conditions" section of level files uses Criteria
 --   numbers from the order of this table. Any Criteria numbers higher than
 --   the size of this table will be silently ignored.
---   Icon, icon_file, formats and two_tooltips are used in the progress report dialog.
+--   Icon, icon_file, png, formats and two_tooltips are used in the progress report dialog.
 local local_criteria_variable = {
   {name = "reputation",       icon = 10, formats = 2},
   {name = "balance",          icon = 11, formats = 2, two_tooltips = true},
@@ -35,6 +35,9 @@ local local_criteria_variable = {
   {name = "staff_happiness",  icon = 16, icon_file = "MPointer", formats = 2, two_tooltips = true},
   {name = "patient_happiness",icon = 18, icon_file = "MPointer", formats = 2, two_tooltips = true},
   {name = "months_played",    icon = 46, icon_file = "Font04V",  formats = 4, two_tooltips = true},
+  {name = "emergency_count",    png = true, icon_file = "emergencyCount",  formats = 2},
+  {name = "emergency_cured",    png = true, icon_file = "emergencyCured",  formats = 2},
+  {name = "emergency_visitors", png = true, icon_file = "emergencyVisitors",  formats = 2},
 }
 
 -- A table of functions for fetching criteria values that cannot be measured
@@ -95,6 +98,7 @@ function EndConditions:_loadGoals(criteria_tbl, goals, start, win)
         max_min = values.MaxMin,
         icon = local_criteria_variable[values.Criteria].icon,
         icon_file = local_criteria_variable[values.Criteria].icon_file,
+        png = local_criteria_variable[values.Criteria].png,
         formats = local_criteria_variable[values.Criteria].formats,
         two_tooltips = local_criteria_variable[values.Criteria].two_tooltips,
         start = start[crit_name] or 0,
