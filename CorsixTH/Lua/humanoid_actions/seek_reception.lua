@@ -141,7 +141,7 @@ local function action_seek_reception_start(action, humanoid)
       end
     else
       local _, hosp_x, hosp_y = world.pathfinder:isReachableFromHospital(humanoid.tile_x, humanoid.tile_y)
-      procrastination = WalkAction(hosp_x, hosp_y):setMustHappen(action.must_happen)
+      procrastination = WalkAction(hosp_x, hosp_y, true):setMustHappen(action.must_happen)
     end
     humanoid:queueAction(procrastination, 0)
   end
