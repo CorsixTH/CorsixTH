@@ -138,9 +138,9 @@ function UINewGame:UINewGame(ui)
     :setToggleState(self.start_tutorial)
 
   -- Start and Cancel
-  self:addBevelPanel(20, 165, 140, 40, col.button):setLabel(_S.new_game_window.start)
+  self:addBevelPanel(165, 165, 140, 40, col.button):setLabel(_S.new_game_window.start)
     :makeButton(0, 0, 135, 40, nil, self.buttonStart):setTooltip(_S.tooltip.new_game_window.start)
-  self:addBevelPanel(165, 165, 140, 40, col.button):setLabel(_S.new_game_window.cancel)
+  self:addBevelPanel(20, 165, 140, 40, col.button):setLabel(_S.new_game_window.cancel)
     :makeButton(0, 0, 135, 40, nil, self.buttonCancel):setTooltip(_S.tooltip.new_game_window.cancel)
 end
 

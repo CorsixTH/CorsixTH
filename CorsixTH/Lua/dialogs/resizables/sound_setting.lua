@@ -97,13 +97,13 @@ function UISoundSettings:UISoundSettings(ui, mode)
   local btn_width = (self.label_width + self.btn_width) / 2
   local x_pos, x_pos2 = self.margin, self.margin + btn_width + 5
   -- Jukebox
-  self:addBevelPanel(x_pos, y_pos, btn_width, self.big_button_height, col.bg)
+  self:addBevelPanel(x_pos2, y_pos, btn_width, self.big_button_height, col.bg)
       :setLabel(_S.audio_window.jukebox)
       :makeButton(0, 0, btn_width, self.big_button_height, nil, self.buttonJukebox)
       :setTooltip(_S.tooltip.audio_window.jukebox)
 
-  -- Back button at custom level below jukebox
-  self:addBevelPanel(x_pos2, y_pos, btn_width, self.big_button_height, col.bg)
+  -- Back button at custom level next to the jukebox button
+  self:addBevelPanel(x_pos, y_pos, btn_width, self.big_button_height, col.bg)
       :setLabel(_S.audio_window.back)
       :makeButton(0, 0, btn_width, self.big_button_height, nil, self.buttonBack)
       :setTooltip(_S.tooltip.audio_window.back)
