@@ -32,8 +32,8 @@ local SDL = require("sdl")
 -- and add compatibility code in afterLoad functions
 -- Recommended: Also replace/Update the summary comment
 
--- Add emergency related end game criteria
-local SAVEGAME_VERSION = 275
+-- Keep what the insurance companies paid, for the bank manager's graphs
+local SAVEGAME_VERSION = 276
 
 --- Controls the main CorsixTH application
 class "App"
