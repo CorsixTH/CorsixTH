@@ -55,7 +55,7 @@ function UIChooseSoundfont:UIChooseSoundfont(ui, mode, soundOptionsUI, choiceCal
   else
     root = FilteredFileTreeNode(roots[1], file_extensions)
   end
-  self:UIFileBrowser(ui, mode, _S.audio_window.soundfont_location_caption:format(".sf2, .sf3"), 265, root)
+  self:UIFileBrowser(ui, mode, _S.audio_window.soundfont_location_caption:format(".sf2, .sf3"), 265, root, false, nil, TheApp.config.soundfont)
 end
 
 --! Callback when a file is chosen
