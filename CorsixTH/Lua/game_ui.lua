@@ -138,6 +138,8 @@ end
 function GameUI:setupGlobalKeyHandlers()
   UI.setupGlobalKeyHandlers(self)
 
+  self.handled_keys = {}
+
   -- Set the scrolling keys.
   self.scroll_keys = {
      [tostring(self.app.hotkeys["ingame_scroll_up"])] = {x = 0, y = -key_scroll_speed},
@@ -348,7 +350,7 @@ end
 function GameUI:updateKeyScroll()
   local dx, dy = 0, 0
   for key, scr in pairs(self.scroll_keys) do
-    if self.buttons_down[key] then
+    if self.buttons_down[key] and not self.handled_keys[key] then
       dx = dx + scr.x
       dy = dy + scr.y
     end
@@ -388,11 +390,14 @@ end
 ---@param is_repeat boolean Key event is repeating (e.g. from held down key)
 ---@return boolean? do_frame If true request a draw call
 function GameUI:onKeyDown(rawchar, modifiers, is_repeat)
+  local key = rawchar:lower()
   if UI.onKeyDown(self, rawchar, modifiers, is_repeat) then
     -- Key has been handled already
+    self.handled_keys[key] = true
     return true
   end
-  local key = rawchar:lower()
+
+  self.handled_keys[key] = nil
   -- If key is shift speed key...
   for _, v in pairs(self.shift_scroll_key_long) do
     if v == key then
@@ -409,11 +414,13 @@ end
 ---@param modifiers modifiers
 ---@return boolean? do_frame If true request a draw call
 function GameUI:onKeyUp(rawchar, modifiers)
+  local key = rawchar:lower()
+  self.handled_keys[key] = nil
+
   if UI.onKeyUp(self, rawchar, modifiers) then
     return true
   end
 
-  local key = rawchar:lower()
   for _, v in pairs(self.shift_scroll_key_long) do
     if v == key then
       self.shift_scroll_speed_pressed = false
