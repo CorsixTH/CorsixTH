@@ -249,6 +249,7 @@ function UIStaffManagement:selectIndex(idx)
   end
   self.page = math.floor((idx - 1) / 10) + 1
   self.selected_staff = idx
+  self:updateScrollDotVisibility()
 end
 
 -- Function to select a given staff member.
