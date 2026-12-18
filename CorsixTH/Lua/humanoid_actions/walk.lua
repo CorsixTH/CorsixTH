@@ -215,7 +215,10 @@ local action_walk_tick; action_walk_tick = permanent"action_walk_tick"( function
   map:getCellFlags(x2, y2, flags_there)
   local avoid = (not flags_here.avoidTile) and flags_there.avoidTile
   local not_passable = flags_here.passable and (not flags_there.passable)
-  local obstacle_on_the_way = not_passable or avoid -- approaching avoidable or impassable tile
+  -- Approaching avoidable or impassable tile. Ignore avoidable tile for the
+  -- second try.
+  local obstacle_on_the_way = not_passable or
+      (avoid and not action.path_unavoidable)
 
   -- Also make sure that a room hasn't unexpectedly been built on top of the
   -- path since the route was calculated.
@@ -248,6 +251,10 @@ local action_walk_tick; action_walk_tick = permanent"action_walk_tick"( function
       if action.trimmed then -- request new route
         humanoid:finishAction(action)
         return
+      end
+      if avoid then
+        -- No path avoids avoidable; ignore it
+        action.path_unavoidable = true
       end
       -- find new path
       return action:on_restart(humanoid)
