@@ -410,7 +410,8 @@ function App:init()
     end
 
     local UIDirectoryBrowser = _G["UIDirectoryBrowser"] ---@type UIDirectoryBrowser
-    self.ui:addWindow(UIDirectoryBrowser(self.ui, nil, _S.install.th_directory, "InstallDirTreeNode", callback))
+    self.ui:addWindow(UIDirectoryBrowser(self.ui, nil, _S.install.th_directory,
+        "InstallDirTreeNode", callback, TheApp.config.theme_hospital_install))
     return true
   end
 

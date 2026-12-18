@@ -227,6 +227,10 @@ local function new_hotkeys_defaults()
     ingame_scroll_left = "left",
     ingame_scroll_right = "right",
     ingame_scroll_shift = "shift",
+    ingame_scroll_page_up = "page up",
+    ingame_scroll_page_down = "page down",
+    ingame_scroll_home = "home",
+    ingame_scroll_end = "end",
     ingame_zoom_in = "=",
     ingame_zoom_in_more = {"shift", "="},
     ingame_zoom_out = "-",
@@ -892,7 +896,11 @@ param(hotkeys_values, 'ingame_scroll_up') ..
 param(hotkeys_values, 'ingame_scroll_down') ..
 param(hotkeys_values, 'ingame_scroll_left') ..
 param(hotkeys_values, 'ingame_scroll_right') ..
-param(hotkeys_values, 'ingame_scroll_shift') .. [=[
+param(hotkeys_values, 'ingame_scroll_shift') ..
+param(hotkeys_values, 'ingame_scroll_page_up') ..
+param(hotkeys_values, 'ingame_scroll_page_down') ..
+param(hotkeys_values, 'ingame_scroll_home') ..
+param(hotkeys_values, 'ingame_scroll_end') .. [=[
 
 --------------------------------------Zoom-------------------------------------
 -- These are keys used to zoom the camera in and out.

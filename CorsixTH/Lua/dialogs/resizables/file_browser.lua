@@ -74,7 +74,7 @@ end
 class "FilteredTreeControl" (TreeControl)
 
 ---@class FilteredTreeControl: TreeControl
----@overload fun(root: TreeNode, x: integer, y: integer, width: integer, height: integer, col_bg: THRgba, col_fg: THRgba, has_font: boolean, show_dates: boolean): FilteredTreeControl
+---@overload fun(root: TreeNode, x: integer, y: integer, width: integer, height: integer, col_bg: THRgba, col_fg: THRgba, has_font: boolean, path: string?, show_dates: boolean): FilteredTreeControl
 local FilteredTreeControl = _G["FilteredTreeControl"] ---@type FilteredTreeControl
 
 ---@param root (TreeNode) The single root node of the tree (use a `DummyRootNode` here if multiple root nodes are desired).
@@ -85,9 +85,10 @@ local FilteredTreeControl = _G["FilteredTreeControl"] ---@type FilteredTreeContr
 ---@param col_bg (THRgba) The background colour of the control
 ---@param col_fg (THRgba) The colour used for the scrollbar and highlighted items.
 ---@param has_font (boolean)
+---@param path (string?) Try to locate this path.
 ---@param show_dates (boolean)
-function FilteredTreeControl:FilteredTreeControl(root, x, y, width, height, col_bg, col_fg, has_font, show_dates)
-  self:TreeControl(root, x, y, width, height, col_bg, col_fg, 14, has_font)
+function FilteredTreeControl:FilteredTreeControl(root, x, y, width, height, col_bg, col_fg, has_font, path, show_dates)
+  self:TreeControl(root, x, y, width, height, col_bg, col_fg, 14, has_font, path)
 
   self.num_rows = (self.tree_rect.h - self.y_offset) / self.row_height
 
@@ -163,7 +164,7 @@ class "UIFileBrowser" (UIResizable)
 
 ---@class UIFileBrowser: UIResizable
 ---@field FilteredFileTreeNode FilteredFileTreeNode
----@overload fun(ui: UI, mode: FileBrowserMode, title: string, vertical_size: number, root: Button, show_dates: boolean, submit_text: string?): UIFileBrowser
+---@overload fun(ui: UI, mode: FileBrowserMode, title: string, vertical_size: number, root: Button, show_dates: boolean, submit_text: string?, path: string?): UIFileBrowser
 local UIFileBrowser = _G["UIFileBrowser"] ---@type UIFileBrowser
 
 ---@type THRgba
@@ -181,7 +182,8 @@ local col_caption = {
 ---@param root Button
 ---@param show_dates (boolean) Whether to show date last modified
 ---@param submit_text (string?) Optional alternative labelling of the OK button
-function UIFileBrowser:UIFileBrowser(ui, mode, title, vertical_size, root, show_dates, submit_text)
+---@param path (string?) Try to locate this path.
+function UIFileBrowser:UIFileBrowser(ui, mode, title, vertical_size, root, show_dates, submit_text, path)
   ---@type THRgba
   self.col_bg = {
     red = 154,
@@ -210,7 +212,7 @@ function UIFileBrowser:UIFileBrowser(ui, mode, title, vertical_size, root, show_
     .lowered = true
 
   -- Initialize the tree control
-  self.control = FilteredTreeControl(root, 5, 35, h_size - 10, vertical_size, self.col_bg, self.col_scrollbar, true, show_dates)
+  self.control = FilteredTreeControl(root, 5, 35, h_size - 10, vertical_size, self.col_bg, self.col_scrollbar, true, path, show_dates)
     :setSelectCallback(--[[persistable:file_browser_select_callback]] function(node)
       if self:checkChoice(node) then self:choiceMade(node.path) end
     end)
@@ -236,6 +238,57 @@ function UIFileBrowser:UIFileBrowser(ui, mode, title, vertical_size, root, show_
         if self:checkChoice(sel_node) then self:choiceMade(sel_node.path) end
       end
     end)):setTooltip(_S.tooltip.menu_list_window.ok)
+
+  self:registerKeyHandlers()
+end
+
+--! Add the key handlers for navigating the tree with the arrow keys.
+function UIFileBrowser:registerKeyHandlers()
+  self:addKeyHandler("ingame_scroll_up", self.selectPrevNode)
+  self:addKeyHandler("ingame_scroll_down", self.selectNextNode)
+  self:addKeyHandler("ingame_scroll_left", self.collapseSelectedNode)
+  self:addKeyHandler("ingame_scroll_right", self.expandSelectedNode)
+  self:addKeyHandler("ingame_scroll_page_up", self.selectPrevPageNode)
+  self:addKeyHandler("ingame_scroll_page_down", self.selectNextPageNode)
+  self:addKeyHandler("ingame_scroll_home", self.selectFirstNode)
+  self:addKeyHandler("ingame_scroll_end", self.selectLastNode)
+  self:addKeyHandler("global_confirm", self.confirmSelection)
+end
+
+function UIFileBrowser:selectPrevNode()
+  return self.control:selectPrevNode()
+end
+
+function UIFileBrowser:selectNextNode()
+  return self.control:selectNextNode()
+end
+
+function UIFileBrowser:collapseSelectedNode()
+  return self.control:collapseSelectedNode()
+end
+
+function UIFileBrowser:expandSelectedNode()
+  return self.control:expandSelectedNode()
+end
+
+function UIFileBrowser:selectPrevPageNode()
+  return self.control:selectPrevPageNode()
+end
+
+function UIFileBrowser:selectNextPageNode()
+  return self.control:selectNextPageNode()
+end
+
+function UIFileBrowser:selectFirstNode()
+  return self.control:selectFirstNode()
+end
+
+function UIFileBrowser:selectLastNode()
+  return self.control:selectLastNode()
+end
+
+function UIFileBrowser:confirmSelection()
+  return self.control:confirmSelection()
 end
 
 --! Function stub for dialogs to override. This function is called each time a file is chosen.

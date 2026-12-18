@@ -128,7 +128,7 @@ function UIFolder:buttonBrowseForSavegames()
     end
   end
   local UIDirectoryBrowser = cth_require("dialogs.resizables.directory_browser")
-  local browser = UIDirectoryBrowser(self.ui, self.mode, _S.folders_window.savegames_location, "DirTreeNode", callback)
+  local browser = UIDirectoryBrowser(self.ui, self.mode, _S.folders_window.savegames_location, "DirTreeNode", callback, app.savegame_dir)
   self.ui:addWindow(browser)
 end
 
@@ -140,7 +140,7 @@ function UIFolder:buttonBrowseForTHInstall()
     app:reset()
   end
   local UIDirectoryBrowser = cth_require("dialogs.resizables.directory_browser")
-  local browser = UIDirectoryBrowser(self.ui, self.mode, _S.folders_window.new_th_location, "InstallDirTreeNode", callback)
+  local browser = UIDirectoryBrowser(self.ui, self.mode, _S.folders_window.new_th_location, "InstallDirTreeNode", callback, TheApp.config.theme_hospital_install)
   self.ui:addWindow(browser)
 end
 
@@ -156,7 +156,7 @@ function UIFolder:buttonBrowseForScreenshots()
     end
   end
   local UIDirectoryBrowser = cth_require("dialogs.resizables.directory_browser")
-  local browser = UIDirectoryBrowser(self.ui, self.mode, _S.folders_window.screenshots_location, "DirTreeNode", callback)
+  local browser = UIDirectoryBrowser(self.ui, self.mode, _S.folders_window.screenshots_location, "DirTreeNode", callback, app.screenshot_dir)
   self.ui:addWindow(browser)
 end
 
@@ -177,7 +177,7 @@ function UIFolder:buttonBrowseForAudio_music()
     self.buttons.audio_music:setLabel(app.config.audio_music, self.built_in_font)
   end
   local UIDirectoryBrowser = cth_require("dialogs.resizables.directory_browser")
-  local browser = UIDirectoryBrowser(self.ui, self.mode, _S.folders_window.music_location, "DirTreeNode", callback)
+  local browser = UIDirectoryBrowser(self.ui, self.mode, _S.folders_window.music_location, "DirTreeNode", callback, TheApp.config.audio_music)
   self.ui:addWindow(browser)
 end
 
