@@ -43,6 +43,7 @@ local UIZoomSpeed = _G["UIZoomSpeed"] ---@type UIZoomSpeed
 function UIZoomSpeed:UIZoomSpeed(ui, callback)
   self:UIResizable(ui, 200, 140, col.bg)
 
+  self.modern_ui = true
   self.on_top = true
   self.esc_closes = true
   self.resizable = false
@@ -118,6 +119,7 @@ local UIScrollSpeed = _G["UIScrollSpeed"] ---@type UIScrollSpeed
 function UIScrollSpeed:UIScrollSpeed(ui, callback)
   self:UIResizable(ui, 200, 140, col.bg)
 
+  self.modern_ui = true
   self.on_top = true
   self.esc_closes = true
   self.resizable = false
@@ -190,6 +192,7 @@ local UIShiftScrollSpeed = _G["UIShiftScrollSpeed"] ---@type UIShiftScrollSpeed
 function UIShiftScrollSpeed:UIShiftScrollSpeed(ui, callback)
   self:UIResizable(ui, 200, 140, col.bg)
 
+  self.modern_ui = true
   self.on_top = true
   self.esc_closes = true
   self.resizable = false
