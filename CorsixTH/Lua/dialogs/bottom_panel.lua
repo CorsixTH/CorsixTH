@@ -266,6 +266,30 @@ function UIBottomPanel:quit()
   self.ui:quit()
 end
 
+local si_prefixes = { "k", "M", "G", "T", "P" }
+
+local function shortenNumber(number)
+  number = math.floor(number)
+  local value = number < 0 and -number or number
+  local max_value = number < 0 and 1000000 or 10000000
+  if value < max_value then
+    return ("%i"):format(number)
+  end
+
+  local power3 = 0
+  max_value = number < 0 and 100000 or 1000000
+  while value >= max_value and power3 < #si_prefixes do
+    value = math.floor(value / 1000)
+    power3 = power3 + 1
+  end
+
+  local str = ("%i"):format(value)
+  if power3 > 0 then
+    str = str .. si_prefixes[power3]
+  end
+  return number < 0 and "-" .. str or str
+end
+
 function UIBottomPanel:draw(canvas, x, y)
   Window.draw(self, canvas, x, y)
 
@@ -277,9 +301,9 @@ function UIBottomPanel:draw(canvas, x, y)
     offset_x = 4
     offset_y = 2
   end
-  local balance = math.floor(self.ui.hospital.balance)
-  local i = 7 - tostring(balance):len() -- Indent balances under 100k
-  for digit in ("%7i"):format(balance):gmatch("[-0-9]") do
+  local balance = shortenNumber(self.ui.hospital.balance)
+  local i = 7 - balance:len() -- Indent numbers shorter than 7 chars
+  for digit in balance:gmatch(".") do
     self.money_font:draw(canvas, digit, x + offset_x * s + 44 * s + i * 13 * s, y + offset_y * s + 9 * s)
     i = i + 1
   end
