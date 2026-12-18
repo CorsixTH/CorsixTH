@@ -187,6 +187,15 @@ end
 -- Plays the actual sound of the announcements, if available.
 -- Also queues random announcements if no announcements have been played for a while.
 function Announcer:onTick()
+  -- An announcement without sound ends when its subtitle is gone
+  if self.silent_ticks then
+    self.silent_ticks = self.silent_ticks - 1
+    if self.silent_ticks == 0 then
+      self.silent_ticks = nil
+      self.playing = false
+    end
+  end
+
   local staffedDesk = self.app.world:getLocalPlayerHospital():hasReceptionDesk(true)
   local criticalAnnounces = #self.entries.priorities[AnnouncementPriority.Critical]
   if not self.app.world:isCurrentSpeed("Pause") then
@@ -237,9 +246,11 @@ end
 --!param entry (AnnouncementEntry) The announcement to play.
 function Announcer:_play(entry)
   self.playing = true
-  local name = self.app.audio:resolveFilenameWildcard(entry.name)
-  self.app.audio:playSound(name, nil, true, function () self:_onPlayed(entry) end, entry.played_callback_delay)
-  self.app.ui.subtitles:queueSubtitle(name)
+  local name = self.app.audio:resolveFilenameWildcard(entry.name) or
+      self.app.ui.subtitles:resolveFilenameWildcard(entry.name)
+  local sound = self.app.audio:playSound(name, nil, true, function () self:_onPlayed(entry) end, entry.played_callback_delay)
+  local duration = self.app.ui.subtitles:queueSubtitle(name)
+  self.silent_ticks = not sound and (duration or 1) or nil
   self.ticks_since_last_announcement = 0
 end
 
