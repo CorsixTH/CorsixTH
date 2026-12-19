@@ -251,6 +251,7 @@ AnimationEffect.Jelly = 2
 --- @class Colours Predefined colours
 --- @field PanelDefault THRgba
 --- @field Disabled THRgba
+--- @field Confirm THRgba
 --- @field Setting THRgba
 --- @field SettingHover THRgba
 --- @field SettingActive THRgba
@@ -278,6 +279,9 @@ Colours.PanelDefault = { -- CorsixTH's default panel colour (pale purple)
 }
 Colours.Disabled = { -- Specific grey with purplish aspect
   red = 127, green = 123, blue = 149
+}
+Colours.Confirm = { -- Green of the original confirmation buttons
+  red = 73, green = 195, blue = 93,
 }
 Colours.Setting = Colours.PanelDefault
 Colours.SettingHover = { -- Slightly darkened from a pale purple

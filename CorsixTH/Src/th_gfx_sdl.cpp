@@ -1664,7 +1664,8 @@ bool sprite_sheet::is_sprite_visible(size_t iSprite) const {
 
 void sprite_sheet::draw_sprite(render_target* pCanvas, size_t iSprite, float iX,
                                float iY, uint32_t iFlags, size_t effect_ticks,
-                               animation_effect effect, int scale_factor) {
+                               animation_effect effect, float scale_factor,
+                               const SDL_Rect& src_rect) {
   if (iSprite >= sprite_count || pCanvas == nullptr || pCanvas != target)
     return;
   sprite& sprite = sprites[iSprite];
@@ -1738,8 +1739,11 @@ void sprite_sheet::draw_sprite(render_target* pCanvas, size_t iSprite, float iX,
     }
   } else {
     SDL_Rect rcSrc = {0, 0, sprite.width, sprite.height};
-    SDL_FRect rcDest = {iX, iY, static_cast<float>(sprite.width * scale_factor),
-                        static_cast<float>(sprite.height * scale_factor)};
+    if (src_rect.w != 0 && src_rect.h != 0) {
+      rcSrc = src_rect;
+    }
+    SDL_FRect rcDest = {iX, iY, static_cast<float>(rcSrc.w * scale_factor),
+                        static_cast<float>(rcSrc.h * scale_factor)};
 
     pCanvas->draw(pTexture, &rcSrc, &rcDest, iFlags);
   }

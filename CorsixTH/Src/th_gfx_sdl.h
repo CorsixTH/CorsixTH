@@ -695,11 +695,12 @@ class sprite_sheet {
       @param effect_ticks The number of ticks into the effect animation.
       @param effect The animation effect to apply to the sprite.
       @param scale_factor How much to scale the sprite when drawing.
+      @param src_rect Sub-region of the sprite to draw.
   */
   void draw_sprite(render_target* pCanvas, size_t iSprite, float iX, float iY,
                    uint32_t iFlags, size_t effect_ticks = 0u,
                    animation_effect effect = animation_effect::none,
-                   int scale_factor = 1);
+                   float scale_factor = 1.0f, const SDL_Rect& src_rect = {});
 
   //! Test whether a sprite was hit.
   /*!
