@@ -31,7 +31,7 @@ SOFTWARE. --]]
 -- file's language if that would help other translators.
 
 Font("cp437")
-Language(utf8 "Português", "Portuguese", "pt", "pt")
+Language(utf8 "Português", "Portuguese", "", "pt", "pt")
 Inherit("english")
 IsArabicNumerals(true)
 

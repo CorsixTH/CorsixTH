@@ -30,6 +30,7 @@ SOFTWARE.
 
 #include <climits>
 #include <cstdint>
+#include <string>
 #include <unordered_map>
 #include <utility>
 
@@ -304,6 +305,30 @@ class freetype_font final : public font {
   std::pair<int, int> get_glyph_kerning(uint32_t left,
                                         uint32_t right) const override;
 
+  //! Get the FreeType face of the font.
+  FT_Face get_face() const { return font_face; }
+
+  //! Get the language of the text drawn with this font.
+  const std::string& get_language() const { return language; }
+
+  //! Set the language of the text drawn with this font.
+  /*!
+      The language is a BCP-47 language tag (e.g. "zh-Hans"), used for
+      selecting locale glyph variants (the OpenType locl feature) when
+      shaping. Changing it clears the text cache.
+      @param lang The language tag, or an empty string (or nullptr)
+          for no specific language.
+  */
+  void set_language(const char* lang);
+
+  //! Query if 1-bit monochrome or 8-bit grayscale rendering should be used.
+  /*!
+      @return true if 1-bit monochrome rendering should be used, false if
+          8-bit grayscale rendering should be used (though in the latter
+          case, 1-bit rendering might still get used).
+  */
+  bool is_monochrome() const;
+
   text_layout get_text_dimensions(const char* sMessage, size_t iMessageLength,
                                   int iMaxWidth = INT_MAX) const override;
 
@@ -382,6 +407,7 @@ class freetype_font final : public font {
   static constexpr int cache_size_log2{10};
   FT_Face font_face{nullptr};
   argb_colour font_color{0};
+  std::string language{};
   font_shadow_options shadow_opts{};
   bool is_done_freetype_init{false};
   mutable std::unordered_map<FT_UInt, cached_glyph> glyph_cache;
@@ -389,15 +415,7 @@ class freetype_font final : public font {
 
   const cached_glyph& get_glyph(FT_UInt index) const;
 
-  // The following five methods are implemented by the rendering engine.
-
-  //! Query if 1-bit monochrome or 8-bit grayscale rendering should be used.
-  /*!
-      @return true if 1-bit monochrome rendering should be used, false if
-          8-bit grayscale rendering should be used (though in the latter
-          case, 1-bit rendering might still get used).
-  */
-  bool is_monochrome() const;
+  // The following four methods are implemented by the rendering engine.
 
   //! Convert a cache canvas containing rendered text into a texture.
   /*!

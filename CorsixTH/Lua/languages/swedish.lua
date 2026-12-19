@@ -29,7 +29,7 @@ SOFTWARE. --]]
 -- file's language if that would help other translators.
 
 Font("cp437")
-Language("Svenska", "Swedish", "sv", "swe")
+Language("Svenska", "Swedish", "", "sv", "swe")
 Inherit("english")
 Inherit("original_strings", 5)
 Encoding(utf8)

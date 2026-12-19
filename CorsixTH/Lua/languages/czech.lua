@@ -19,7 +19,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE. --]]
 
 Font("unicode")
-Language("Čeština", "Czech", "cs", "cze", "cz")
+Language("Čeština", "Czech", "", "cs", "cze", "cz")
 Inherit("English")
 IsArabicNumerals(true)
 
@@ -3837,14 +3837,3 @@ subtitles = {
   vip005 = "Je mezi námi celebrita.",
   vip008 = "Náměstek ministra v nemocnici.",
 }
-
-
-
-
-
-
-
-
-
-
-

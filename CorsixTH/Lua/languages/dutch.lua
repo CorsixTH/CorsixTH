@@ -41,7 +41,7 @@ Artsen; Zusters; Conciërges; Receptionistes
 -- file's language if that would help other translators.
 
 Font("cp437")
-Language("Nederlands", "Dutch", "nl", "dut", "nld")
+Language("Nederlands", "Dutch", "", "nl", "dut", "nld")
 Inherit("English")
 IsArabicNumerals(true)
 

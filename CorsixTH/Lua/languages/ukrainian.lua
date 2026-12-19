@@ -19,7 +19,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE. --]]
 
 Font("unicode")
-Language("Українська", "Ukrainian", "uk", "ukr")
+Language("Українська", "Ukrainian", "", "uk", "ukr")
 Inherit("english")
 Encoding(utf8)
 IsArabicNumerals(true)

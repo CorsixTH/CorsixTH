@@ -29,7 +29,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE. --]]
 
 Font("unicode")
-Language("Polski", "Polish", "pl", "pol")
+Language("Polski", "Polish", "", "pl", "pol")
 Inherit("English")
 Encoding(utf8)
 IsArabicNumerals(true)

@@ -29,7 +29,7 @@ SOFTWARE. --]]
 -- file's language if that would help other translators.
 
 Font("cp437")
-Language("Español", "Spanish", "es", "spa", "esp", "sp")
+Language("Español", "Spanish", "", "es", "spa", "esp", "sp")
 Inherit("english")
 Inherit("original_strings", 4)
 IsArabicNumerals(true)

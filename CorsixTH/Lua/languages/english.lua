@@ -19,7 +19,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE. --]]
 
 Font("cp437")
-Language("English", "English", "en", "eng")
+Language("English", "English", "", "en", "eng")
 Inherit("original_strings", 0)
 IsArabicNumerals(true)
 
