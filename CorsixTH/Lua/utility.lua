@@ -344,6 +344,35 @@ Colours.Yellow = {
   red = 255, green = 255, blue = 000
 }
 
+-- Convert a colour from RGB to YUV (ITU-R BT.601).
+local function rgb2yuv(rgb)
+  local y = 0.299 * rgb.red + 0.587 * rgb.green + 0.114 * rgb.blue
+  return {
+    y = y,
+    u = 0.492 * (rgb.blue - y),
+    v = 0.877 * (rgb.red - y),
+  }
+end
+
+-- Convert a colour from YUV (ITU-R BT.601) to RGB.
+local function yuv2rgb(yuv)
+  local function clamp(val)
+    return math.floor(math.max(0, math.min(255, val)) + 0.5)
+  end
+
+  return {
+    red = clamp(yuv.y + 1.140 * yuv.v),
+    green = clamp(yuv.y - 0.394 * yuv.u - 0.581 * yuv.v),
+    blue = clamp(yuv.y + 2.032 * yuv.u),
+  }
+end
+
+function lumin_adjust(col, lumin)
+  local yuv = rgb2yuv(col)
+  yuv.y = yuv.y + lumin
+  return yuv2rgb(yuv)
+end
+
 -- Compare values of two simple (non-nested) tables
 function compare_tables(t1, t2)
   local count1 = 0

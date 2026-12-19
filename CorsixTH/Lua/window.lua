@@ -286,14 +286,14 @@ end
 ---@return Panel
 function Panel:setColour(col, preserve_disable)
   self.colour = self.colour and TheApp.video:mapRGB(col.red, col.green, col.blue)
-  self.highlight_colour = self.highlight_colour and TheApp.video:mapRGB(
-    sanitize(col.red + 60),
-    sanitize(col.green + 60),
-    sanitize(col.blue + 60))
-  self.shadow_colour = self.shadow_colour and TheApp.video:mapRGB(
-    sanitize(col.red - 60),
-    sanitize(col.green - 60),
-    sanitize(col.blue - 60))
+  if not self.highlight_colour then
+    local col_hi = lumin_adjust(col, 60)
+    self.highlight_colour = TheApp.video:mapRGB(col_hi.red, col_hi.green, col_hi.blue)
+  end
+  if not self.shadow_colour then
+    local col_lo = lumin_adjust(col, -60)
+    self.shadow_colour = TheApp.video:mapRGB(col_lo.red, col_lo.green, col_lo.blue)
+  end
   if preserve_disable then return self end
   self.disabled_colour = self.disabled_colour and TheApp.video:mapRGB(
     sanitize(math.floor((col.red + 100) / 2)),
@@ -559,16 +559,8 @@ end
 ---@param apply_ui_scale? (boolean) If true, will adjust based on set scaling level
 ---@return Panel
 function Window:addBevelPanel(x, y, w, h, colour, highlight_colour, shadow_colour, disabled_colour, lowered_colour, apply_ui_scale)
-  highlight_colour = highlight_colour or {
-    red = sanitize(colour.red + 60),
-    green = sanitize(colour.green + 60),
-    blue = sanitize(colour.blue + 60),
-  }
-  shadow_colour = shadow_colour or {
-    red = sanitize(colour.red - 60),
-    green = sanitize(colour.green - 60),
-    blue = sanitize(colour.blue - 60),
-  }
+  highlight_colour = highlight_colour or lumin_adjust(colour, 60)
+  shadow_colour = shadow_colour or lumin_adjust(colour, -60)
   disabled_colour = disabled_colour or {
     red = sanitize(math.floor((colour.red + 100) / 2)),
     green = sanitize(math.floor((colour.green + 100) / 2)),
