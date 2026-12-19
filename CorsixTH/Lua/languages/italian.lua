@@ -30,7 +30,7 @@ SOFTWARE. --]]
 -- file's language if that would help other translators.
 
 Font("cp437")
-Language("Italiano", "Italian", "it", "ita")
+Language("Italiano", "Italian", "", "it", "ita")
 Inherit("english")
 Inherit("original_strings", 3)
 Encoding(utf8)

@@ -620,14 +620,15 @@ local shadow_to_cache_key = function(ttf_shadow)
 end
 
 local language_font_cache_key = function(name, font_options)
-  return string.format("%s,%d,%d,%s,%s,%s,%s",
+  return string.format("%s,%d,%d,%s,%s,%s,%s,%s",
     name or "nil",
     font_options.x_sep or 0,
     font_options.y_sep or 0,
     ttf_col_to_cache_key(font_options.ttf_color),
     font_options.force_bitmap and "T" or "F",
     shadow_to_cache_key(font_options.ttf_shadow),
-    font_options.apply_ui_scale and "s" or "f")
+    font_options.apply_ui_scale and "s" or "f",
+    font_options.ttf_language or "nil")
 end
 
 local sprite_table_cache_key = function(name, palette)
@@ -678,6 +679,9 @@ end
 --- @param sprite_table (THSpriteSheet) The sprite table of the font this font is replacing. Used for default colour and metrics.
 --- @param font_options (THFontOptions) A table with font options.
 function Graphics:_loadTrueTypeFont(name, sprite_table, font_options)
+  font_options.ttf_language = font_options.ttf_language or
+      self.app.strings and self.app.strings.getLangCode and
+      self.app.strings:getOpenTypeTag()
   local cache_key = language_font_cache_key(name, font_options)
   local cache = self.cache.language_fonts[cache_key]
   local font = cache and cache[sprite_table]

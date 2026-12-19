@@ -65,6 +65,7 @@ function Strings:init()
   self.chunk_to_font = {}
   self.chunk_to_names = {}
   self.language_to_lang_code = {}
+  self.lang_code_to_opentype_tag = {}
   self.languages_with_arabic_numerals = {}
   for chunk, filename in pairs(self.language_chunks) do
     -- To allow the file to set global variables without causing an error, it
@@ -98,7 +99,10 @@ function Strings:init()
         -- Associate every passed name with this file, case-independently
         for _, name in pairs(names) do
           self.language_to_chunk[name:lower()] = chunk
-          self.language_to_lang_code[name:lower()] = names[3]
+          self.language_to_lang_code[name:lower()] = names[4]
+          if names[4] then
+            self.lang_code_to_opentype_tag[names[4]] = names[3]
+          end
         end
         self.chunk_to_names[chunk] = names
         error(good_error_marker)
@@ -302,6 +306,10 @@ end
 function Strings:getLangCode(language)
   local lang = language or self.app.config.language
   return self.language_to_lang_code[lang:lower()]
+end
+
+function Strings:getOpenTypeTag(language)
+  return self.lang_code_to_opentype_tag[self:getLangCode(language)]
 end
 
 function Strings:isArabicNumerals(language)

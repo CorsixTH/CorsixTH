@@ -29,7 +29,7 @@ SOFTWARE. --]]
 -- file's language if that would help other translators.
 
 Font("mik")
-Language("Русский", "Russian", "ru", "rus")
+Language("Русский", "Russian", "", "ru", "rus")
 Inherit("English")
 Encoding(utf8)
 IsArabicNumerals(true)
@@ -3925,4 +3925,3 @@ subtitles = {
 
   machwarn = "*Сигнал тревоги аппарата*.",
 }
-

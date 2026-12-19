@@ -30,6 +30,7 @@ SOFTWARE.
 
 #include <climits>
 #include <cstdint>
+#include <string>
 #include <unordered_map>
 #include <utility>
 
@@ -307,6 +308,19 @@ class freetype_font final : public font {
   //! Get the FreeType face of the font.
   FT_Face get_face() const { return font_face; }
 
+  //! Get the language of the text drawn with this font.
+  const std::string& get_language() const { return language; }
+
+  //! Set the language of the text drawn with this font.
+  /*!
+      The language is a BCP-47 language tag (e.g. "zh-Hans"), used for
+      selecting locale glyph variants (the OpenType locl feature) when
+      shaping. Changing it clears the text cache.
+      @param lang The language tag, or an empty string (or nullptr)
+          for no specific language.
+  */
+  void set_language(const char* lang);
+
   //! Query if 1-bit monochrome or 8-bit grayscale rendering should be used.
   /*!
       @return true if 1-bit monochrome rendering should be used, false if
@@ -393,6 +407,7 @@ class freetype_font final : public font {
   static constexpr int cache_size_log2{10};
   FT_Face font_face{nullptr};
   argb_colour font_color{0};
+  std::string language{};
   font_shadow_options shadow_opts{};
   bool is_done_freetype_init{false};
   mutable std::unordered_map<FT_UInt, cached_glyph> glyph_cache;

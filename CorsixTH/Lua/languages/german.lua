@@ -33,7 +33,7 @@ SOFTWARE. --]]
 -- Note: This file contains UTF-8 text. Make sure your editor is set to UTF-8.
 
 Font("cp437")
-Language("Deutsch", "German", "de", "ger", "deu")
+Language("Deutsch", "German", "", "de", "ger", "deu")
 Inherit("english")
 Inherit("original_strings", 2)
 IsArabicNumerals(true)

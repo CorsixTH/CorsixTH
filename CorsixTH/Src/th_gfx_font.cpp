@@ -457,6 +457,17 @@ std::pair<int, int> freetype_font::get_glyph_kerning(uint32_t left,
   return {static_cast<int>(kerning.x), static_cast<int>(kerning.y)};
 }
 
+void freetype_font::set_language(const char* lang) {
+  if (lang == nullptr) {
+    lang = "";
+  }
+  if (language == lang) {
+    return;
+  }
+  language = lang;
+  clear_cache();
+}
+
 text_layout freetype_font::get_text_dimensions(const char* sMessage,
                                                size_t iMessageLength,
                                                int iMaxWidth) const {

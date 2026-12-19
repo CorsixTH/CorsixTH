@@ -19,7 +19,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE. --]]
 
 Font("unicode")
-Language("Ελληνικά", "Greek", "el", "gre", "ell")
+Language("Ελληνικά", "Greek", "", "el", "gre", "ell")
 Inherit("English")
 Encoding(utf8)
 IsArabicNumerals(true)

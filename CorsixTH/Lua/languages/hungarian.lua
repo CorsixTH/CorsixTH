@@ -68,7 +68,7 @@ This file contains UTF-8 text. Make sure your editor is set to UTF-8.
 
 
 Font("unicode")
-Language("Magyar", "Hungarian", "hu", "hun")
+Language("Magyar", "Hungarian", "", "hu", "hun")
 Inherit("English")
 Encoding(utf8)
 IsArabicNumerals(true)

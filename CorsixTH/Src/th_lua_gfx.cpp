@@ -406,6 +406,10 @@ argb_colour read_color_from_lua(lua_State* L, argb_colour defaultColor) {
 //!    <dt>ttf_height</dt>
 //!    <dd>Desired nominal character height, in pixels. If omitted, the height
 //!    is calculated from the sprite sheet.</dd>
+//!    <dt>ttf_language</dt>
+//!    <dd>A BCP-47 language tag (e.g. "zh-Hans") of the text to be drawn with
+//!    the font, used for locale glyph variants (the OpenType locl feature).
+//!    If omitted, no specific language is applied.</dd>
 //!    <dt>ttf_shadow</dt>
 //!    <dd>A table with fields "offset_x", "offset_y" and "color". The color
 //!        field has the same format as ttf_color. If this field is present, the
@@ -445,6 +449,12 @@ int l_freetype_font_set_font_options(lua_State* L) {
   lua_getfield(L, 3, "ttf_height");
   if (lua_isnumber(L, -1)) {
     height = static_cast<int>(lua_tointeger(L, -1));
+  }
+  lua_pop(L, 1);
+
+  lua_getfield(L, 3, "ttf_language");
+  if (lua_isstring(L, -1)) {
+    pFont->set_language(lua_tostring(L, -1));
   }
   lua_pop(L, 1);
 

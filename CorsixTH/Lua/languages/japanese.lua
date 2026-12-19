@@ -19,7 +19,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE. --]]
 
 Font("unicode")
-Language("日本語", "Japanese", "ja", "jp")
+Language("日本語", "Japanese", "JAN", "ja", "jp")
 Inherit("english")
 Inherit("original_strings", 6)
 Encoding(utf8)
