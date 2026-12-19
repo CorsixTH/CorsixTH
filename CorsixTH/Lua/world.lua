@@ -1387,7 +1387,7 @@ function World:winGame(player_no)
     else
       local level_info = self.app:readLevelFile(self.map.level_number)
       text[1] = _S.letter.dear_player:format(self.hospitals[player_no].name)
-      text[2] = level_info.end_praise and level_info.end_praise or _S.letter.custom_level_completed
+      text[2] = level_info and level_info.end_praise or _S.letter.custom_level_completed
       text[3] = _S.letter.return_to_main_menu
       choice_text = _S.fax.choices.return_to_main_menu
       choice = "return_to_main_menu"
