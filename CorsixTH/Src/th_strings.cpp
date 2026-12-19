@@ -2,8 +2,7 @@
 
 #include "config.h"
 
-#include <cwctype>
-#include <stdexcept>
+namespace {
 
 size_t discard_leading_set_bits(uint8_t& byte) {
   size_t count = 0;
@@ -15,47 +14,39 @@ size_t discard_leading_set_bits(uint8_t& byte) {
   return count;
 }
 
-unsigned int next_utf8_codepoint(const char*& sString, const char* end) {
-  if (sString >= end) {
-    throw std::out_of_range("pointer is outside of string");
+}  // namespace
+
+std::pair<unsigned int, size_t> next_utf8_codepoint(std::string_view sv) {
+  if (sv.empty()) {
+    return {invalid_char_codepoint, 0};
   }
 
-  uint8_t cur_byte = *reinterpret_cast<const uint8_t*>(sString++);
+  uint8_t cur_byte = static_cast<uint8_t>(sv.front());
   size_t leading_bit_count = discard_leading_set_bits(cur_byte);
+  if (leading_bit_count == 0) {
+    return {cur_byte, 1};
+  }
+  if (leading_bit_count > sv.size()) {
+    return {invalid_char_codepoint, sv.size()};
+  }
 
   if (leading_bit_count == 1 || leading_bit_count > 4) {
     // A single leading bit is a continuation character. A utf-8 character
     // can be at most 4 bytes long.
-    return invalid_char_codepoint;
+    return {invalid_char_codepoint, 1};
   }
 
   unsigned int codepoint = cur_byte;
   for (size_t i = 1; i < leading_bit_count; ++i) {
-    if (sString == end) {
-      return invalid_char_codepoint;
-    }
-
-    cur_byte = *reinterpret_cast<const uint8_t*>(sString++);
+    cur_byte = static_cast<uint8_t>(sv[i]);
     size_t continue_leading_bits = discard_leading_set_bits(cur_byte);
-
     if (continue_leading_bits != 1) {
       // Not enough continuation characters
-      return invalid_char_codepoint;
+      return {invalid_char_codepoint, i + 1};
     }
     codepoint = (codepoint << 6) | cur_byte;
   }
-  return codepoint;
-}
-
-unsigned int decode_utf8(const char* sString, const char* end) {
-  return next_utf8_codepoint(sString, end);
-}
-
-const char* previous_utf8_codepoint(const char* sString) {
-  do {
-    --sString;
-  } while (((*sString) & 0xC0) == 0x80);
-  return sString;
+  return {codepoint, leading_bit_count};
 }
 
 constexpr uint16_t unicode_to_cp437_table[0x60] = {

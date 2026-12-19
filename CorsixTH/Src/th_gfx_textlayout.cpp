@@ -125,7 +125,8 @@ glyph_text layout_text(const font& font, std::string_view sv, int width) {
   const char* cur = str.data();
   while (cur < end) {
     const char* prev = cur;
-    unsigned int cp = next_utf8_codepoint(cur, end);
+    auto [cp, length] = next_utf8_codepoint(std::string_view(cur, end - cur));
+    cur += length;
 
     if (cp == '\n') {
       text.push_back(std::move(line));

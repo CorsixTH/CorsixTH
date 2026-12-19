@@ -5,6 +5,7 @@
 
 #include <string>
 #include <string_view>
+#include <utility>
 
 constexpr unsigned int invalid_char_codepoint = 0xFFFD;
 
@@ -23,13 +24,18 @@ inline std::string& rstrip(std::string& s,
   return s;
 }
 
-size_t discard_leading_set_bits(uint8_t& byte);
+//! Decode the first UTF-8 codepoint of a string.
+/*!
+    If failed to decode, `invalid_char_codepoint` is returned.
 
-unsigned int next_utf8_codepoint(const char*& sString, const char* end);
+    Non-zero sequence length is guaranteed for non-empty `sv`, even for invalid
+    codepoints.
 
-unsigned int decode_utf8(const char* sString, const char* end);
-
-const char* previous_utf8_codepoint(const char* sString);
+    @param sv String view starting at the codepoint to decode.
+    @return The decoded codepoint and the length of its byte sequence.
+*/
+[[nodiscard]] std::pair<unsigned int, size_t> next_utf8_codepoint(
+    std::string_view sv);
 
 unsigned int unicode_to_codepage_437(unsigned int iCodePoint);
 
