@@ -135,6 +135,12 @@ local function assign_menu_levels(menu, level)
   end
 end
 
+-- The width of the tick sprite (PullDV sprite 10).
+local tick_indent = 14
+
+-- Air between neighbouring menu bar titles.
+local bar_title_gap = 46
+
 --! Add a menu to the menu bar.
 --!param title Title of the menu (at the bar).
 --!param menu Menu to add.
@@ -150,7 +156,7 @@ function UIMenuBar:addMenu(title, menu)
   if self.menus[1] then
     menu_item.x = self.menus[#self.menus].x + self.menus[#self.menus].width
   end
-  menu_item.width = math.ceil(self.white_font:sizeOf(title) / TheApp.gfx:getUIScale() + 32)
+  menu_item.width = math.ceil(self.white_font:sizeOf(title) / TheApp.gfx:getUIScale() + tick_indent + bar_title_gap)
   self.menus[#self.menus + 1] = menu_item
 end
 
@@ -185,7 +191,7 @@ function UIMenuBar:draw(canvas)
   panel_sprites_draw(panel_sprites, canvas, 9, x, 10 * s, { scaleFactor = s })
 
   for _, menu in ipairs(self.menus) do
-    self.white_font:draw(canvas, menu.title, menu.x * s, menu.y * s, 0, menu.height * s)
+    self.white_font:draw(canvas, menu.title, (menu.x + tick_indent) * s, menu.y * s, 0, menu.height * s)
   end
   for _, menu in ipairs(self.open_menus) do
     self:drawMenu(menu, canvas)
@@ -227,7 +233,7 @@ function UIMenuBar:drawMenu(menu, canvas)
     if i == menu.hover_index then
       font = self.blue_font
     end
-    font:draw(canvas, item.title, x, y)
+    font:draw(canvas, item.title, x + tick_indent * s, y)
     if item.submenu then
       font:draw(canvas, "+", x + w - 10 * s, y)
     elseif item.checked then
@@ -462,6 +468,7 @@ function UIMenuBar:calculateMenuSize(menu)
     if h < 20 then
       h = 20
     end
+    w = w + tick_indent
     menu.width = w
     menu.height = h
     menu.has_size = self

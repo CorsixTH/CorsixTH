@@ -107,35 +107,7 @@ text_layout bitmap_font::get_text_dimensions(const char* sMessage,
 
 void bitmap_font::draw_text(render_target* pCanvas, const char* sMessage,
                             size_t iMessageLength, float iX, float iY) const {
-  // Keep text pixel aligned for readability
-  iX = std::round(iX);
-  iY = std::round(iY);
-
-  pCanvas->start_nonoverlapping_draws();
-  if (iMessageLength != 0 && sheet != nullptr) {
-    const unsigned int iFirstASCII = 31;
-    unsigned int iLastASCII =
-        static_cast<unsigned int>(sheet->get_sprite_count()) + iFirstASCII;
-    const char* sMessageEnd = sMessage + iMessageLength;
-    int scaled_letter_spacing = letter_spacing * scale_factor;
-
-    while (sMessage != sMessageEnd) {
-      unsigned int iChar = unicode_to_font_character(
-          next_utf8_codepoint(sMessage, sMessageEnd), character_set);
-      if (iFirstASCII <= iChar && iChar <= iLastASCII) {
-        iChar -= iFirstASCII;
-        int iWidth;
-        int iHeight;
-        sheet->draw_sprite(pCanvas, iChar, iX, iY, thdf_nearest, 0,
-                           animation_effect::none, scale_factor);
-        sheet->get_sprite_size_unchecked(iChar, &iWidth, &iHeight);
-        iWidth *= scale_factor;
-        iHeight *= scale_factor;
-        iX += static_cast<float>(iWidth + scaled_letter_spacing);
-      }
-    }
-  }
-  pCanvas->finish_nonoverlapping_draws();
+  draw_text_wrapped(pCanvas, sMessage, iMessageLength, iX, iY, INT_MAX);
 }
 
 text_layout bitmap_font::draw_text_wrapped(render_target* pCanvas,
@@ -157,7 +129,8 @@ text_layout bitmap_font::draw_text_wrapped(render_target* pCanvas,
 
     // Split the message into lines, and determine the position within the
     // line for each character.
-    glyph_text oLines = layout_text(*this, sMessage, iMessageLength, iWidth);
+    glyph_text oLines =
+        layout_text(*this, std::string_view(sMessage, iMessageLength), iWidth);
 
     int iLineWidth = 0, iAlignDelta = 0, iWidestLine = 0;
     int iLineTop = 0;
@@ -534,8 +507,8 @@ text_layout freetype_font::draw_text_wrapped(render_target* pCanvas,
 
     // Split the message into lines, and determine the position within the
     // line for each character.
-    glyph_text oLines =
-        layout_text(*this, sMessage, iMessageLength, width_before_shadow);
+    glyph_text oLines = layout_text(
+        *this, std::string_view(sMessage, iMessageLength), width_before_shadow);
 
     // Finalise the position of each character (alignment might change X,
     // and baseline / lines will change Y), and calculate overall height
