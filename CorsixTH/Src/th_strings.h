@@ -24,6 +24,15 @@ inline std::string& rstrip(std::string& s,
   return s;
 }
 
+[[nodiscard]] inline std::string_view rstrip(
+    std::string_view sv, std::string_view chars = " \t\n\r\f\v") {
+  auto pos = sv.find_last_not_of(chars);
+  if (pos == std::string_view::npos) {
+    return {};
+  }
+  return sv.substr(0, pos + 1);
+}
+
 //! Decode the first UTF-8 codepoint of a string.
 /*!
     If failed to decode, `invalid_char_codepoint` is returned.

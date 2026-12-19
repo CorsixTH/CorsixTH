@@ -304,6 +304,17 @@ class freetype_font final : public font {
   std::pair<int, int> get_glyph_kerning(uint32_t left,
                                         uint32_t right) const override;
 
+  //! Get the FreeType face of the font.
+  FT_Face get_face() const { return font_face; }
+
+  //! Query if 1-bit monochrome or 8-bit grayscale rendering should be used.
+  /*!
+      @return true if 1-bit monochrome rendering should be used, false if
+          8-bit grayscale rendering should be used (though in the latter
+          case, 1-bit rendering might still get used).
+  */
+  bool is_monochrome() const;
+
   text_layout get_text_dimensions(const char* sMessage, size_t iMessageLength,
                                   int iMaxWidth = INT_MAX) const override;
 
@@ -389,15 +400,7 @@ class freetype_font final : public font {
 
   const cached_glyph& get_glyph(FT_UInt index) const;
 
-  // The following five methods are implemented by the rendering engine.
-
-  //! Query if 1-bit monochrome or 8-bit grayscale rendering should be used.
-  /*!
-      @return true if 1-bit monochrome rendering should be used, false if
-          8-bit grayscale rendering should be used (though in the latter
-          case, 1-bit rendering might still get used).
-  */
-  bool is_monochrome() const;
+  // The following four methods are implemented by the rendering engine.
 
   //! Convert a cache canvas containing rendered text into a texture.
   /*!
