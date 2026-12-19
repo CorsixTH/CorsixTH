@@ -106,11 +106,6 @@ if(NOT ATOMIC_BUILTIN)
   target_link_libraries(CorsixTH_lib PRIVATE atomic)
 endif()
 
-# Generate source files list
-# Note: Done after generating targets
-add_subdirectory(${PROJECT_SOURCE_DIR}/Src)
-add_subdirectory(${PROJECT_SOURCE_DIR}/SrcUnshared)
-
 # Set language standard
 set_property(TARGET CorsixTH_lib PROPERTY CXX_STANDARD 17)
 set_property(TARGET CorsixTH_lib PROPERTY CXX_EXTENSIONS OFF)
@@ -244,6 +239,19 @@ if(CORSIX_TH_USE_FFMPEG)
   endif()
 endif()
 
+# Find ICU
+set(WITH_ICU_LIB OFF)
+if(WITH_ICU)
+  find_package(ICU COMPONENTS i18n uc)
+  if(ICU_FOUND)
+    target_link_libraries(CorsixTH_lib PRIVATE ICU::i18n ICU::uc)
+    set(WITH_ICU_LIB ON)
+    message("  ICU found")
+  else()
+    message(FATAL_ERROR "Error: ICU library not found")
+  endif()
+endif()
+
 # FreeType and HarfBuzz
 find_package(Freetype REQUIRED)
 if(VCPKG_TARGET_TRIPLET)
@@ -368,6 +376,11 @@ else()
         "zstd was found, but no supported CMake target was exported")
 endif()
 target_link_libraries(CorsixTH_lib PRIVATE "${CORSIXTH_ZSTD_TARGET}")
+
+# Generate source files list
+# Note: Done after library configuration
+add_subdirectory(${PROJECT_SOURCE_DIR}/Src)
+add_subdirectory(${PROJECT_SOURCE_DIR}/SrcUnshared)
 
 # Launch script to facilitate out of source builds
 if(USE_SOURCE_DATADIRS)

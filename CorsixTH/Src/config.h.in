@@ -57,6 +57,10 @@ SOFTWARE.
 // If defined then support playing MIDI on attached MIDI devices.
 #cmakedefine WITH_MIDI_DEVICE
 
+/** Line breaking options **/
+// If defined then ICU is used to find line break opportunities.
+#cmakedefine WITH_ICU_LIB
+
 /** Lua modules options */
 // If defined then lua modules are considered to have been linked into the
 // binary instead of loaded at runtime.
