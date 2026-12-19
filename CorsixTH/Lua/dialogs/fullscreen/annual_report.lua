@@ -49,9 +49,8 @@ function UIAnnualReport:UIAnnualReport(ui, world)
   self:UIFullscreen(ui)
   self.ui = ui
   local gfx   = ui.app.gfx
-  self.won_amount = 0
-  self.award_won_amount = 0
-  self.rep_amount = 0
+  self.trophies = {}
+  self.awards = {}
 
   if not pcall(function()
     local palette = gfx:getPalette("Award02V.pal")
@@ -124,16 +123,18 @@ function UIAnnualReport:UIAnnualReport(ui, world)
   self.fourth_close = self:addPanel(0, 369, 358):makeButton(0, 0, 26, 26, 2, self.showAwardMotivation)
   setActive(self.fourth_close, false)
 
-  -- How many awards the player got this year. Will increase after the checkup.
-  self.no_awards = 0
-  self.awards = {}
+  -- While all trophies and awards are given to all hospitals, only a few are shown in the UI
+  local trophies = self.ui.hospital.trophies
+  local awards = self.ui.hospital.awards
+  for _ = 1, math.min(3, #trophies) do
+    local trophy = table.remove(trophies, math.random(#trophies))
+    self:addTrophy(trophy.text, trophy.award_type, trophy.amount)
+  end
 
-  -- Trophies. Currently the soda and the reputation award have been implemented
-  self.no_trophies = 0
-  self.trophies = {}
-
-  -- Check which awards and trophies the player should get.
-  self:checkTrophiesAndAwards(world)
+  for _ = 1, math.min(6, #awards) do
+    local award = table.remove(awards, math.random(#awards))
+    self:addAward(award.text, award.award_type, award.amount)
+  end
 
   -- Get and sort values used on the statistics screen.
   -- The six categories. The extra tables are used to be able to sort the values.
@@ -170,196 +171,6 @@ end
 -- Make sure this window pauses the game, we want to let the player browse their awards
 function UIAnnualReport:mustPause()
   return true
-end
-
---- Finds out which awards and/or trophies the player has been awarded this year.
-function UIAnnualReport:checkTrophiesAndAwards(world)
-
-  local hosp = self.ui.hospital
-  local level_config = world.map.level_config
-  local prices = level_config and level_config.awards_trophies or nil
-
-  local anybody_cured = hosp.num_cured_ty > 1
-
-  -- Check CuresAward so that we know the new config settings are available
-  if not (prices and prices.TrophyMayorBonus) then return end
-
-  local extra_awards = self.ui.app.config.enable_extra_awards
-  self.won_amount = 0
-  self.rep_amount = 0
-  self.award_won_amount = 0
-
-  -- The trophies and certificated awards/penalties available at this time --
-
-  -------------------------------- Trophies ---------------------------------
-  -- Coke sales
-  if hosp.sodas_sold > prices.CansofCoke then
-    -- Bonus
-    self:addTrophy(_S.trophy_room.sold_drinks.trophies[math.random(1, 3)], "money", prices.CansofCokeBonus)
-    self.won_amount = self.won_amount + prices.CansofCokeBonus
-  end
-  -- Impressive VIP visits
-  if anybody_cured and hosp.num_vips_ty > 0 and hosp.pleased_vips_ty == hosp.num_vips_ty then
-    -- Bonus
-    local win_value = (prices.TrophyMayorBonus * hosp.pleased_vips_ty) + math.random(1, 5)
-    self:addTrophy(_S.trophy_room.happy_vips.trophies[math.random(1, 3)], "reputation", win_value)
-    self.rep_amount = self.rep_amount + win_value
-  end
-  -- Impressive Reputation in the year (above a threshold throughout the year)
-  if anybody_cured and hosp.has_impressive_reputation then
-    -- Bonus
-    self:addTrophy(_S.trophy_room.consistant_rep.trophies[math.random(1, 2)], "money", prices.TrophyReputationBonus)
-    self.won_amount = self.won_amount + prices.TrophyReputationBonus
-  end
-  -- Everyone treated successfully, no deaths, or around a 100% Cure rate in the year
-  if anybody_cured and hosp.num_deaths_this_year == 0 and hosp.not_cured_ty == 0 then
-    -- Bonus
-    self:addTrophy(_S.trophy_room.all_cured.trophies[math.random(1, 2)], "money", prices.TrophyAllCuredBonus)
-    self.won_amount = self.won_amount + prices.TrophyAllCuredBonus
-  elseif anybody_cured and hosp.num_deaths_this_year == 0 then
-    -- Bonus
-    self:addTrophy(_S.trophy_room.no_deaths.trophies[math.random(1, 3)], "money", prices.TrophyDeathBonus)
-    self.won_amount = self.won_amount + prices.TrophyDeathBonus
-  elseif anybody_cured and hosp.num_cured_ty > (hosp.not_cured_ty * 0.9) then
-    -- Bonus
-    self:addTrophy(_S.trophy_room.many_cured.trophies[math.random(1, 3)], "money", prices.TrophyCuresBonus)
-    self.won_amount = self.won_amount + prices.TrophyCuresBonus
-  end
-
-  -- Staff happiness
-  local sh_score = 0
-  if extra_awards then
-    local sh_count, sh_total = 0, 0
-    for _, month in pairs(hosp.staff_happiness) do
-      if month > 0 then
-         sh_count = sh_count + 1
-         sh_total = sh_total + month
-      end
-    end
-    if sh_count > 0 then sh_score = sh_total / sh_count * 100
-      if sh_score > prices.TrophyStaffHappiness then
-        self:addTrophy(_S.trophy_room.happy_staff.trophies[math.random(1, 3)], "money", prices.TrophyStaffHappinessBonus)
-        self.won_amount = self.won_amount + prices.TrophyStaffHappinessBonus
-      end
-    end
-  end
-
-  -------------------- Certificate Awards or Penalties ---------------------
-  -- Reputation
-  if anybody_cured and hosp.reputation > prices.ReputationAward then
-    -- Bonus
-    self:addAward(_S.trophy_room.high_rep.awards[math.random(1, 2)], "money", prices.AwardReputationBonus)
-    self.award_won_amount = self.award_won_amount + prices.AwardReputationBonus
-  elseif hosp.reputation < prices.ReputationPoor then
-    -- Penalty
-    self:addAward(_S.trophy_room.high_rep.penalty[math.random(1, 2)], "money", prices.AwardReputationPenalty)
-    self.award_won_amount = self.award_won_amount + prices.AwardReputationPenalty
-  end
-
-  -- Hospital Value
-  if anybody_cured and hosp.value > prices.HospValueAward then
-    -- Bonus
-    local win_value = prices.HospValueBonus * math.random(1, 15)
-    self:addAward(_S.trophy_room.hosp_value.awards[1], "reputation", win_value)
-    self.rep_amount = self.rep_amount + win_value
-  elseif hosp.value < prices.HospValuePoor then
-    -- Penalty
-    local lose_value = prices.HospValuePenalty * math.random(1, 15)
-    self:addAward(_S.trophy_room.hosp_value.penalty[1], "reputation", lose_value)
-    self.rep_amount = self.rep_amount + lose_value
-  end
-
-  -- Should these next few be linked so that you can only get one or should you get more than one if you met the targets?
-
-  -- Cures
-  if anybody_cured and hosp.num_cured_ty > prices.CuresAward then
-    -- Bonus
-    self:addAward(_S.trophy_room.many_cured.awards[math.random(1, 2)], "money", prices.CuresBonus)
-    self.award_won_amount = self.award_won_amount + prices.CuresBonus
-  elseif hosp.num_cured_ty < prices.CuresPoor then
-    -- Penalty
-    self:addAward(_S.trophy_room.many_cured.penalty[math.random(1, 2)], "money", prices.CuresPenalty)
-    self.award_won_amount = self.award_won_amount + prices.CuresPenalty
-  end
-
-  -- Deaths
-  if anybody_cured and hosp.num_deaths_this_year == 0 and hosp.not_cured_ty == 0 then
-    -- Bonus
-    self:addAward(_S.trophy_room.no_deaths.awards[1], "money", prices.AllCuresBonus)
-    self.award_won_amount = self.award_won_amount + prices.AllCuresBonus
-  elseif anybody_cured and hosp.num_deaths_this_year < prices.DeathsAward then
-    -- Bonus
-    self:addAward(_S.trophy_room.no_deaths.awards[math.random(1, 2)], "money", prices.DeathsBonus)
-    self.award_won_amount = self.award_won_amount + prices.DeathsBonus
-  elseif hosp.num_deaths_this_year > prices.DeathsPoor then
-    -- Penalty
-    self:addAward(_S.trophy_room.no_deaths.penalty[math.random(1, 2)], "money", prices.DeathsPenalty)
-    self.award_won_amount = self.award_won_amount + prices.DeathsPenalty
-  end
-
-  -- Cures v Deaths
-  -- This value is not really a ratio since the level files cannot contain decimal values.
-  local cure_ratio = 100
-  if hosp.num_deaths_this_year > 0 then
-    cure_ratio = hosp.num_cured_ty / hosp.num_deaths_this_year
-  end
-  if anybody_cured and cure_ratio > prices.CuresVDeathsAward then
-    -- Bonus
-    self:addAward(_S.trophy_room.curesvdeaths.awards[1], "money", prices.CuresVDeathsBonus)
-    self.award_won_amount = self.award_won_amount + prices.CuresVDeathsBonus
-  elseif cure_ratio <= prices.CuresVDeathsPoor then
-    -- Penalty
-    self:addAward(_S.trophy_room.curesvdeaths.penalty[1], "money", prices.CuresVDeathsPenalty)
-    self.award_won_amount = self.award_won_amount + prices.CuresVDeathsPenalty
-  end
-
-  -- Happiness
-  if extra_awards then
-    -- Staff happiness
-    if sh_score > 0 then
-      if sh_score > prices.StaffHappinessAward then
-        self:addTrophy(_S.trophy_room.happy_staff.awards[math.random(1, 2)], "money", prices.AwardStaffHappinessBonus)
-        self.won_amount = self.won_amount + prices.AwardStaffHappinessBonus
-      elseif sh_score < prices.StaffHappinessPoor then
-        self:addTrophy(_S.trophy_room.happy_staff.penalty[1], "money", prices.AwardStaffHappinessPenalty)
-        self.won_amount = self.won_amount + prices.AwardStaffHappinessPenalty
-      end
-    end
-    -- Patient happiness is measured on despawn, on death, and all current patients
-    local ph_count, ph_total = 0, 0
-    for _, measure in pairs(hosp.patient_happiness) do
-      ph_count = ph_count + 1
-      ph_total = ph_total + measure
-    end
-    for _, p in pairs(hosp.patients) do
-      ph_count = ph_count + 1
-      ph_total = ph_total + p:getAttribute("happiness")
-    end
-    if ph_count > 0 then
-      local ph_score = ph_total / ph_count * 100
-      if ph_score > prices.PeepHappinessAward then
-        self:addTrophy(_S.trophy_room.happy_patients.awards[math.random(1, 2)], "money", prices.PeepHappinessBonus)
-        self.won_amount = self.won_amount + prices.PeepHappinessBonus
-      elseif ph_score < prices.PeepHappinessPoor then
-        self:addTrophy(_S.trophy_room.happy_patients.penalty[math.random(1, 2)], "money", prices.PeepHappinessPenalty)
-        self.won_amount = self.won_amount + prices.PeepHappinessPenalty
-      end
-    end
-  end
-end
-
-function UIAnnualReport:updateAwards()
-  -- Now apply the won/lost values.
-  local hosp = self.ui.hospital
-  if self.won_amount ~= 0 then
-    hosp:receiveMoney(self.won_amount, _S.transactions.eoy_trophy_bonus)
-  end
-  if self.award_won_amount ~= 0 then
-    hosp:receiveMoney(self.award_won_amount, _S.transactions.eoy_bonus_penalty)
-  end
-  if self.rep_amount ~= 0 then
-    hosp:changeReputationByPoints(math.floor(self.rep_amount))
-  end
 end
 
 -- A table defining which type of shadow each award should have.
@@ -402,28 +213,24 @@ local trophy_prop = {
 --- @param award_type ("reputation" | "money") Kind of award
 --- @param amount (integer) How much the player got/lost.
 function UIAnnualReport:addTrophy(text, award_type, amount)
-  local no = self.no_trophies + 1
-  -- Only show up to three trophies visually.
-  if no <= 3 then
-    local prop = trophy_prop[no]
-    -- The actual figure and a button on it.
-    local trophy_parts = {}
-    trophy_parts.is_table = true
-    -- Insert the info for later reference
-    trophy_parts.info = {
-      text = text,
-      award_type = award_type,
-      amount = math.floor(amount)
-    }
+  local no = #self.trophies + 1
+  local prop = trophy_prop[no]
+  -- The actual figure and a button on it.
+  local trophy_parts = {}
+  trophy_parts.is_table = true
+  -- Insert the info for later reference
+  trophy_parts.info = {
+    text = text,
+    award_type = award_type,
+    amount = math.floor(amount)
+  }
 
-    local --[[persistable:annual_report_show_trophy_motivation]] function change() self:showTrophyMotivation(no) end
-    trophy_parts[1] = self:addPanel(prop.sprite, prop.x, prop.y)
-    trophy_parts[2] = trophy_parts[1]:makeButton(0, 0, prop.w, prop.h, prop.sprite, change)
+  local --[[persistable:annual_report_show_trophy_motivation]] function change() self:showTrophyMotivation(no) end
+  trophy_parts[1] = self:addPanel(prop.sprite, prop.x, prop.y)
+  trophy_parts[2] = trophy_parts[1]:makeButton(0, 0, prop.w, prop.h, prop.sprite, change)
 
-    setActive(trophy_parts, false)
-    self.trophies[no] = trophy_parts
-  end
-  self.no_trophies = no
+  setActive(trophy_parts, false)
+  self.trophies[no] = trophy_parts
 end
 
 --! Adds an award frame with some text if the player clicks on it.
@@ -432,47 +239,41 @@ end
 --!param amount (integer) How much the player got/lost.
 function UIAnnualReport:addAward(text, award_type, amount)
   -- How many awards the player has got up to this point.
-  local no = self.no_awards + 1
-  if no <= 6 then
-    -- Only visually show the first six awards.
-    -- Add them one column at a time from the left.
-    local x = no <= 3 and 16 or 525
-    local y = 74
-    if no % 3 == 2 then
-      y = 189
-    elseif no % 3 == 0 then
-      y = 304
-    end
-    local award_parts = {}
-    award_parts.is_table = true
-    -- Insert the info for later reference
-    award_parts.info = {
-      text = text,
-      award_type = award_type,
-      amount = math.floor(amount)
-    }
-
-    -- The plaque
-    if amount > 0 then
-      -- A positive award
-      award_parts[1] = self:addPanel(10, x + 12, y + 11)
-    else
-      -- A bad award
-      award_parts[1] = self:addPanel(11, x + 12, y + 11)
-    end
-    -- The frame
-    award_parts[2] = self:addPanel(23, x, y)
-    -- The shadow
-    award_parts[3] = self:addPanel(award_shadows[no].shadow, x, y)
-    -- Make a button so that the player can click and see the motivation
-    local --[[persistable:annual_report_show_award_motivation]] function change() self:showAwardMotivation(no) end
-    award_parts[4] = award_parts[3]:makeButton(0, 0, 105, 103, award_shadows[no].shadow, change)
-    self.awards[no] = award_parts
-    setActive(award_parts, false)
-  end
-
   -- The economic part of the award.
-  self.no_awards = no
+  local no = #self.awards + 1
+  local x = no <= 3 and 16 or 525
+  local y = 74
+  if no % 3 == 2 then
+    y = 189
+  elseif no % 3 == 0 then
+    y = 304
+  end
+  local award_parts = {}
+  award_parts.is_table = true
+  -- Insert the info for later reference
+  award_parts.info = {
+    text = text,
+    award_type = award_type,
+    amount = math.floor(amount)
+  }
+
+  -- The plaque
+  if amount > 0 then
+    -- A positive award
+    award_parts[1] = self:addPanel(10, x + 12, y + 11)
+  else
+    -- A bad award
+    award_parts[1] = self:addPanel(11, x + 12, y + 11)
+  end
+  -- The frame
+  award_parts[2] = self:addPanel(23, x, y)
+  -- The shadow
+  award_parts[3] = self:addPanel(award_shadows[no].shadow, x, y)
+  -- Make a button so that the player can click and see the motivation
+  local --[[persistable:annual_report_show_award_motivation]] function change() self:showAwardMotivation(no) end
+  award_parts[4] = award_parts[3]:makeButton(0, 0, 105, 103, award_shadows[no].shadow, change)
+  self.awards[no] = award_parts
+  setActive(award_parts, false)
 end
 
 --- Activates the motivation scroll with the given text on it.
@@ -521,7 +322,7 @@ function UIAnnualReport:close()
   if TheApp.world:getLocalPlayerHospital().game_won then
     TheApp.video:setBlueFilterActive(false)
   end
-  self:updateAwards()
+  TheApp.world:applyTrophies()
   Window.close(self)
   self.ui.app.world:checkIfGameWon()
 end
