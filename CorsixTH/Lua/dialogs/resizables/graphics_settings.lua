@@ -221,9 +221,9 @@ function UIWindowSize:UIWindowSize(ui, callback)
     :makeTextbox():allowedInput("numbers"):characterLimit(4):setText(tostring(app.config.height))
 
   -- Apply and cancel
-  self:addBevelPanel(20, 90, 80, 40, col.button):setLabel(_S.graphics_window.apply)
+  self:addBevelPanelStyled(100, 90, 80, 40, "confirm"):setLabel(_S.graphics_window.apply)
     :makeButton(0, 0, 80, 40, nil, self.ok):setTooltip(_S.tooltip.graphics_window.apply)
-  self:addBevelPanel(100, 90, 80, 40, col.button):setLabel(_S.graphics_window.cancel)
+  self:addBevelPanelStyled(20, 90, 80, 40, "cancel"):setLabel(_S.graphics_window.cancel)
     :makeButton(0, 0, 80, 40, nil, self.cancel):setTooltip(_S.tooltip.graphics_window.cancel)
 end
 

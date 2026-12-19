@@ -26,7 +26,7 @@ globals = { -- Globals
             "class", "Colours", "compare_tables", "DrawFlags",
             "DrawingLayers", "destrict", "flag_clear", "flag_isset",
             "flag_set", "flag_toggle", "lfs", "list_to_set",
-            "loadfile_envcall", "loadstring_envcall",
+            "loadfile_envcall", "loadstring_envcall", "lumin_adjust",
             "pause_gc_and_use_weak_keys", "permanent",
             "rangeMapLookup", "rnc", "strict_declare_global",
             "unpermanent", "values", "serialize",

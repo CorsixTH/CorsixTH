@@ -223,11 +223,10 @@ function UIFileBrowser:UIFileBrowser(ui, mode, title, vertical_size, root, show_
   -- Create the back and ok buttons.
   local button_size = 135
   local indent = math.floor((h_size - (2*button_size))/3)
-  self:addBevelPanel(indent, 340, button_size, 30, self.col_bg):setLabel(_S.menu_list_window.back)
+  self:addBevelPanelStyled(indent, 340, button_size, 30, "cancel"):setLabel(_S.menu_list_window.back)
     :makeButton(0, 0, button_size, 40, nil, self.buttonBack):setTooltip(_S.tooltip.menu_list_window.back)
 
-  self:addBevelPanel(h_size - button_size - indent, 340, button_size, 30,
-  self.col_bg):setLabel(submit_text or _S.menu_list_window.ok)
+  self:addBevelPanelStyled(h_size - button_size - indent, 340, button_size, 30, "confirm"):setLabel(submit_text or _S.menu_list_window.ok)
     :makeButton(0, 0, button_size, 40, nil, (--[[persistable:filebrowser_ok_callback]] function()
       if self.confirmName then
         self:confirmName()

@@ -229,8 +229,9 @@ int l_spritesheet_draw(lua_State* L) {
   float x = static_cast<float>(luaL_optnumber(L, 4, 0));
   float y = static_cast<float>(luaL_optnumber(L, 5, 0));
 
-  int scale_factor = 1;
+  float scale_factor = 1;
   uint32_t flags = 0;
+  SDL_Rect src_rect{};
   int arg6type = lua_type(L, 6);
   if (arg6type == LUA_TTABLE) {
     lua_getfield(L, 6, "flags");
@@ -238,15 +239,31 @@ int l_spritesheet_draw(lua_State* L) {
     lua_pop(L, 1);
 
     lua_getfield(L, 6, "scaleFactor");
-    scale_factor = static_cast<int>(luaL_optinteger(L, -1, 1));
+    scale_factor = static_cast<float>(luaL_optnumber(L, -1, 1));
     lua_pop(L, 1);
+
+    lua_getfield(L, 6, "source");
+    if (!lua_isnil(L, -1)) {
+      luaL_checktype(L, -1, LUA_TTABLE);
+      lua_getfield(L, -1, "x");
+      src_rect.x = static_cast<int>(luaL_optinteger(L, -1, 0));
+      lua_getfield(L, -2, "y");
+      src_rect.y = static_cast<int>(luaL_optinteger(L, -1, 0));
+      lua_getfield(L, -3, "w");
+      src_rect.w = static_cast<int>(luaL_optinteger(L, -1, 0));
+      lua_getfield(L, -4, "h");
+      src_rect.h = static_cast<int>(luaL_optinteger(L, -1, 0));
+      lua_pop(L, 5);
+    } else {
+      lua_pop(L, 1);
+    }
   } else if (arg6type != LUA_TNONE) {
     luaL_error(L, "Expected table for draw options");
   }
 
   // TODO: Support float coordinates
   pSheet->draw_sprite(pCanvas, iSprite, x, y, flags, 0, animation_effect::none,
-                      scale_factor);
+                      scale_factor, src_rect);
 
   lua_settop(L, 1);
   return 1;

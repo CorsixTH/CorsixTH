@@ -286,14 +286,14 @@ end
 ---@return Panel
 function Panel:setColour(col, preserve_disable)
   self.colour = self.colour and TheApp.video:mapRGB(col.red, col.green, col.blue)
-  self.highlight_colour = self.highlight_colour and TheApp.video:mapRGB(
-    sanitize(col.red + 60),
-    sanitize(col.green + 60),
-    sanitize(col.blue + 60))
-  self.shadow_colour = self.shadow_colour and TheApp.video:mapRGB(
-    sanitize(col.red - 60),
-    sanitize(col.green - 60),
-    sanitize(col.blue - 60))
+  if not self.highlight_colour then
+    local col_hi = lumin_adjust(col, 60)
+    self.highlight_colour = TheApp.video:mapRGB(col_hi.red, col_hi.green, col_hi.blue)
+  end
+  if not self.shadow_colour then
+    local col_lo = lumin_adjust(col, -60)
+    self.shadow_colour = TheApp.video:mapRGB(col_lo.red, col_lo.green, col_lo.blue)
+  end
   if preserve_disable then return self end
   self.disabled_colour = self.disabled_colour and TheApp.video:mapRGB(
     sanitize(math.floor((col.red + 100) / 2)),
@@ -394,6 +394,9 @@ function Panel:drawLabel(canvas, x, y, limit)
   end
 
   local s = self.apply_ui_scale and TheApp.gfx:getUIScale() or 1
+  local label_indent = self.icon and self.icon.label_indent or 0
+  local text_x = math.floor(x + self.x * s + (2 + label_indent) * s)
+  local text_w = math.floor(self.w * s - (4 + label_indent) * s)
   local next_y = y + self.y * s + s
   local last_x = x + self.x * s + 2 * s
   for i, line in ipairs(text) do
@@ -402,17 +405,17 @@ function Panel:drawLabel(canvas, x, y, limit)
       line = line:sub(1, limit[2])
     end
     if self.auto_clip then
-      line = self:clipLine(line, self.w * s - 4 * s)
+      line = self:clipLine(line, text_w)
     end
 
     if wrapped then
-      next_y, last_x = self.label_font:drawWrapped(canvas, line, x + self.x * s + 2 * s, old_y, self.w * s - 4 * s, self.align)
+      next_y, last_x = self.label_font:drawWrapped(canvas, line, text_x, old_y, text_w, self.align)
     else
-      next_y, last_x = self.label_font:draw(canvas, line, x + self.x * s + 2 * s, old_y, (self.w * s - 4 * s), (center_y and self.h * s or 0), self.align)
+      next_y, last_x = self.label_font:draw(canvas, line, text_x, old_y, text_w, (center_y and self.h * s or 0), self.align)
     end
     if not line:find("%S") then
       -- Special handling for empty lines or lines with only space
-      next_y = self.label_font:draw(nil, "A", (x + self.x * s + 2 * s), old_y, (self.w * s - 4 * s), (center_y and self.h * s or 0), self.align)
+      next_y = self.label_font:draw(nil, "A", text_x, old_y, text_w, (center_y and self.h * s or 0), self.align)
     end
     if limit and limit[1] == i then
       break
@@ -450,6 +453,34 @@ end
 ---@return Panel
 function Panel:setTextWrap(enabled)
   self.wrap_text = enabled
+  return self
+end
+
+--- Set a icon for the panel.
+---@param sprite_table (THSpriteSheet) The sprite sheet containing the icon.
+---@param sprite (integer) Index of the icon sprite in the sheet.
+---@param src_rect (table) The source rectangle for the icon within the sprite.
+---@param scale (number?) Scale to shrink or grow the icon by.
+---@return Panel
+function Panel:setIcon(sprite_table, sprite, src_rect, scale)
+  if not sprite_table then
+    return self
+  end
+
+  scale = scale or 1
+  scale = math.min(scale, (self.w - 2) / src_rect.w)
+  scale = math.min(scale, (self.h - 2) / src_rect.h)
+  src_rect = shallow_clone(src_rect)
+  local icon = {
+    sprite_table = sprite_table,
+    sprite = sprite,
+    src_rect = src_rect,
+    scale = scale,
+    offset_x = math.max(self.h / 2 - src_rect.w * scale / 2, 1),
+    offset_y = math.max(self.h / 2 - src_rect.h * scale / 2, 1),
+  }
+  icon.label_indent = icon.offset_x + src_rect.w * scale
+  self.icon = icon
   return self
 end
 
@@ -537,6 +568,11 @@ local --[[persistable: window_panel_bevel_draw]] function panel_bevel_draw(panel
     canvas:drawRect(panel.highlight_colour, x + panel.x * s, y + panel.y * s, panel.w * s - s, panel.h * s - s)
     canvas:drawRect(panel.colour, x + panel.x * s + s, y + panel.y * s + s, panel.w * s - 2 * s, panel.h * s - 2 * s)
   end
+  if panel.icon then
+    panel.icon.sprite_table:draw(canvas, panel.icon.sprite,
+        x + (panel.x + panel.icon.offset_x) * s, y + (panel.y + panel.icon.offset_y) * s,
+        { scaleFactor = s * panel.icon.scale, source = panel.icon.src_rect })
+  end
   if panel.label then
     panel:drawLabel(canvas, x, y)
   end
@@ -559,16 +595,8 @@ end
 ---@param apply_ui_scale? (boolean) If true, will adjust based on set scaling level
 ---@return Panel
 function Window:addBevelPanel(x, y, w, h, colour, highlight_colour, shadow_colour, disabled_colour, lowered_colour, apply_ui_scale)
-  highlight_colour = highlight_colour or {
-    red = sanitize(colour.red + 60),
-    green = sanitize(colour.green + 60),
-    blue = sanitize(colour.blue + 60),
-  }
-  shadow_colour = shadow_colour or {
-    red = sanitize(colour.red - 60),
-    green = sanitize(colour.green - 60),
-    blue = sanitize(colour.blue - 60),
-  }
+  highlight_colour = highlight_colour or lumin_adjust(colour, 60)
+  shadow_colour = shadow_colour or lumin_adjust(colour, -60)
   disabled_colour = disabled_colour or {
     red = sanitize(math.floor((colour.red + 100) / 2)),
     green = sanitize(math.floor((colour.green + 100) / 2)),
@@ -593,6 +621,47 @@ function Window:addBevelPanel(x, y, w, h, colour, highlight_colour, shadow_colou
     lowered = false,
   }, panel_mt)
   self.panels[#self.panels + 1] = panel
+  return panel
+end
+
+local panel_styles = {
+  confirm = {
+    colour = Colours.Confirm,
+    sprite_table_dir = "QData",
+    sprite_table_name = "Req04V",
+    sprite = 362,
+    src_rect = { x = 27, y = 15, w = 29, h = 24, },
+  },
+  cancel = {
+    colour = Colours.Confirm,
+    sprite_table_dir = "QData",
+    sprite_table_name = "Req04V",
+    sprite = 360,
+    src_rect = { x = 35, y = 15, w = 29, h = 24, },
+  },
+}
+
+--- Add a beveled `Panel` to the window with a predefined style.
+---@param x (integer) The X pixel position to start the panel at.
+---@param y (integer) The Y pixel position to start the panel at.
+---@param w (integer) The width of the panel, in pixels.
+---@param h (integer) The height of the panel, in pixels.
+---@param kind (string) The style to use.
+---@return Panel
+function Window:addBevelPanelStyled(x, y, w, h, kind)
+  local style = panel_styles[kind]
+  if not style then
+    error("Unknown panel style: " .. tostring(kind))
+  end
+
+  local panel = self:addBevelPanel(x, y, w, h, style.colour)
+  -- The initial directory selection also use the style. Continue without the icon.
+  local ok, icons = pcall(
+      TheApp.gfx.loadSpriteTable, TheApp.gfx, style.sprite_table_dir,
+      style.sprite_table_name, true)
+  if ok then
+    panel:setIcon(icons, style.sprite, style.src_rect)
+  end
   return panel
 end
 
@@ -706,6 +775,18 @@ local button_mt = permanent("Window.<button_mt>", getmetatable(Button()))
 ---@return Button
 function Button:setDisabledSprite(index)
   self.sprite_index_disabled = index
+  return self
+end
+
+--- Set a sprite icon to be drawn on the button face, before its label text.
+--- See Panel:setIcon for the details of the placement.
+---@param sprite_table (THSpriteSheet) The sprite sheet containing the icon.
+---@param sprite (integer) Index of the icon sprite in the sheet.
+---@param src_rect (table) The source rectangle for the icon within the sprite.
+---@param scale (number?) Extra factor to shrink or grow the icon by. Default 1.
+---@return Button
+function Button:setIcon(sprite_table, sprite, src_rect, scale)
+  self.panel_for_sprite:setIcon(sprite_table, sprite, src_rect, scale)
   return self
 end
 
