@@ -170,15 +170,19 @@ text_layout bitmap_font::draw_text_wrapped(render_target* pCanvas,
 
       int iLineHeight = 0;
       iLineWidth = 0;
-      for (const auto& oGlyphPos : oLine) {
-        int iCharWidth = 0;
-        int iCharHeight = 0;
-        sheet->get_sprite_size_unchecked(oGlyphPos.index - 1, &iCharWidth,
-                                         &iCharHeight);
-        iCharWidth = (iCharWidth * scale_factor) << 6;
-        iCharHeight = (iCharHeight * scale_factor) << 6;
-        iLineWidth = oGlyphPos.x + iCharWidth;
-        if (iCharHeight > iLineHeight) iLineHeight = iCharHeight;
+      int iRunX = 0;
+      for (const auto& oRun : oLine) {
+        for (const auto& oGlyphPos : oRun.glyphs) {
+          int iCharWidth = 0;
+          int iCharHeight = 0;
+          sheet->get_sprite_size_unchecked(oGlyphPos.index - 1, &iCharWidth,
+                                           &iCharHeight);
+          iCharHeight = (iCharHeight * scale_factor) << 6;
+          if (iCharHeight > iLineHeight) iLineHeight = iCharHeight;
+          iLineWidth = iRunX + oGlyphPos.x +
+                       (((iCharWidth + letter_spacing) * scale_factor) << 6);
+        }
+        iRunX += oRun.x_advance;
       }
 
       iAlignDelta = 0;
@@ -197,11 +201,16 @@ text_layout bitmap_font::draw_text_wrapped(render_target* pCanvas,
 
       if (pCanvas) {
         pCanvas->start_nonoverlapping_draws();
-        for (const auto& oGlyphPos : oLine) {
-          sheet->draw_sprite(pCanvas, oGlyphPos.index - 1,
-                             iX + ((iAlignDelta + oGlyphPos.x) >> 6),
-                             iY + ((iLineTop + oGlyphPos.y) >> 6), thdf_nearest,
-                             0, animation_effect::none, scale_factor);
+        int iRunX = 0;
+        for (const auto& oRun : oLine) {
+          for (const auto& oGlyphPos : oRun.glyphs) {
+            sheet->draw_sprite(pCanvas, oGlyphPos.index - 1,
+                               iX + ((iAlignDelta + iRunX + oGlyphPos.x) >> 6),
+                               iY + ((iLineTop + oGlyphPos.y) >> 6),
+                               thdf_nearest, 0, animation_effect::none,
+                               scale_factor);
+          }
+          iRunX += oRun.x_advance;
         }
         pCanvas->finish_nonoverlapping_draws();
       }
@@ -527,9 +536,8 @@ text_layout freetype_font::draw_text_wrapped(render_target* pCanvas,
 
     // Split the message into lines, and determine the position within the
     // line for each character.
-    glyph_text oLines =
-        layout_text(*this, std::string_view(sMessage, iMessageLength),
-                    width_before_shadow);
+    glyph_text oLines = layout_text(
+        *this, std::string_view(sMessage, iMessageLength), width_before_shadow);
 
     // Finalise the position of each character (alignment might change X,
     // and baseline / lines will change Y), and calculate overall height
@@ -556,12 +564,10 @@ text_layout freetype_font::draw_text_wrapped(render_target* pCanvas,
 
       // Calculate the X change resulting from alignment.
       iLineWidth = 0;
-      if (!oLine.empty()) {
-        const glyph_pos& oLastGlyphPos = oLine.back();
-        const cached_glyph& oLastGlyph = get_glyph(oLastGlyphPos.index);
-        iLineWidth = oLastGlyphPos.x + oLastGlyph.metrics.horiBearingX +
-                     oLastGlyph.metrics.width;
+      for (const auto& oRun : oLine) {
+        iLineWidth += oRun.x_advance;
       }
+      iAlignDelta = 0;
       if (iLineWidth < iWidth && eAlign != text_alignment::left) {
         iAlignDelta = ((iWidth - iLineWidth) * static_cast<int>(eAlign)) / 2;
       }
@@ -570,12 +576,14 @@ text_layout freetype_font::draw_text_wrapped(render_target* pCanvas,
       // Calculate the line height and baseline position.
       FT_Pos iLineHeight = 0;
       FT_Pos iBaselinePos = 0;
-      for (const auto& oGlyphPos : oLine) {
-        const cached_glyph& oGlyph = get_glyph(oGlyphPos.index);
-        FT_Pos iBearingY = oGlyph.metrics.horiBearingY;
-        FT_Pos iCoBearingY = oGlyph.metrics.height - iBearingY;
-        if (iBearingY > iBaselinePos) iBaselinePos = iBearingY;
-        if (iCoBearingY > iLineHeight) iLineHeight = iCoBearingY;
+      for (const auto& oRun : oLine) {
+        for (const auto& oGlyphPos : oRun.glyphs) {
+          const cached_glyph& oGlyph = get_glyph(oGlyphPos.index);
+          FT_Pos iBearingY = oGlyph.metrics.horiBearingY;
+          FT_Pos iCoBearingY = oGlyph.metrics.height - iBearingY;
+          if (iBearingY > iBaselinePos) iBaselinePos = iBearingY;
+          if (iCoBearingY > iLineHeight) iLineHeight = iCoBearingY;
+        }
       }
 
       iBaselinePos = pixel_align(iBaselinePos);
@@ -613,22 +621,27 @@ text_layout freetype_font::draw_text_wrapped(render_target* pCanvas,
     // Render each character to the canvas.
     for (int i = 0; i < vOffsets.size(); ++i) {
       const auto& oOffset = vOffsets[i];
-      for (const auto& oGlyphPos : oLines[iSkipRows + i]) {
-        const auto& oGlyphData = get_glyph(oGlyphPos.index);
-        FT_BitmapGlyph pGlyph =
-            reinterpret_cast<FT_BitmapGlyph>(oGlyphData.glyph);
-        FT_Pos x = pGlyph->left + ((oOffset.first + oGlyphPos.x) >> 6);
-        FT_Pos y = ((oOffset.second + oGlyphPos.y) >> 6) - pGlyph->top;
-        // We may have asked for grayscale but been given monochrome,
-        // hence use the bitmap's pixel_mode to pick a renderer.
-        switch (pGlyph->bitmap.pixel_mode) {
-          case FT_PIXEL_MODE_GRAY:
-            render_gray(pEntry, &pGlyph->bitmap, x, y);
-            break;
-          case FT_PIXEL_MODE_MONO:
-            render_mono(pEntry, &pGlyph->bitmap, x, y);
-            break;
+      FT_Pos iRunX = 0;
+      for (const auto& oRun : oLines[iSkipRows + i]) {
+        for (const auto& oGlyphPos : oRun.glyphs) {
+          const auto& oGlyphData = get_glyph(oGlyphPos.index);
+          FT_BitmapGlyph pGlyph =
+              reinterpret_cast<FT_BitmapGlyph>(oGlyphData.glyph);
+          FT_Pos x =
+              pGlyph->left + ((oOffset.first + iRunX + oGlyphPos.x) >> 6);
+          FT_Pos y = ((oOffset.second + oGlyphPos.y) >> 6) - pGlyph->top;
+          // We may have asked for grayscale but been given monochrome,
+          // hence use the bitmap's pixel_mode to pick a renderer.
+          switch (pGlyph->bitmap.pixel_mode) {
+            case FT_PIXEL_MODE_GRAY:
+              render_gray(pEntry, &pGlyph->bitmap, x, y);
+              break;
+            case FT_PIXEL_MODE_MONO:
+              render_mono(pEntry, &pGlyph->bitmap, x, y);
+              break;
+          }
         }
+        iRunX += oRun.x_advance;
       }
     }
 

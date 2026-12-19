@@ -22,9 +22,18 @@ SOFTWARE.
 
 #include "th_gfx_textlayout.h"
 
-#include <map>
+#include <ft2build.h>  // IWYU pragma: keep
+// IWYU pragma: no_include "freetype/config/ftheader.h"
+
+#include <hb-ft.h>
+#include <hb.h>
+
+#include FT_FREETYPE_H
+
+#include <algorithm>
 #include <string>
 #include <string_view>
+#include <utility>
 
 #include "th_gfx_font.h"
 #include "th_strings.h"
@@ -94,46 +103,17 @@ std::vector<std::string> unescape_th_text(std::string_view sv) {
   return text;
 }
 
-}  // namespace
-
-glyph_text layout_text(const font& font, std::string_view sv, int width) {
-  glyph_text text;
-  if (sv.empty() || width <= 0) {
-    return text;
-  }
-
-  std::vector<std::string> paragraphs = unescape_th_text(sv);
-  std::string str;
-  for (const auto& s : paragraphs) {
-    if (!str.empty()) {
-      str.push_back('\n');
-    }
-    str.append(s);
-  }
-  glyph_line line;
+glyph_run shape_run(const bitmap_font& font, std::string_view sv) {
+  glyph_run run{};
 
   int x = 0;
   int y = 0;
   uint32_t glyph_index_prev = 0;
 
-  const char* end = str.data() + str.size();
-  const char* line_start = str.data();
-  const char* break_pos = line_start;
-  size_t break_glyphs_cnt = 0;
-
-  const char* cur = str.data();
-  while (cur < end) {
-    const char* prev = cur;
-    unsigned int cp = next_utf8_codepoint(cur, end);
-
-    if (cp == '\n') {
-      text.push_back(std::move(line));
-      line = glyph_line();
-      x = y = 0;
-      glyph_index_prev = 0;
-      line_start = break_pos = cur;
-      continue;
-    }
+  const char* p = sv.data();
+  const char* end = sv.data() + sv.size();
+  while (p != end) {
+    unsigned int cp = next_utf8_codepoint(p, end);
 
     glyph_metrics glyph = font.get_glyph_metrics(cp);
 
@@ -145,43 +125,208 @@ glyph_text layout_text(const font& font, std::string_view sv, int width) {
       y += kerning.second;
     }
 
+    glyph_index_prev = glyph.index;
+    run.glyphs.push_back({glyph.index, x, y});
+    x += glyph.horiAdvance;
+  }
+  run.x_advance = x;
+
+  return run;
+}
+
+std::vector<int> build_prefix_widths(const bitmap_font& font,
+                                     std::string_view sv) {
+  std::vector<int> widths;
+  widths.reserve(sv.size() + 1);
+
+  int x = 0;
+  uint32_t glyph_index_prev = 0;
+
+  const char* p = sv.data();
+  const char* end = sv.data() + sv.size();
+  while (p != end) {
+    const char* start = p;
+    unsigned int cp = next_utf8_codepoint(p, end);
+    while (widths.size() < static_cast<size_t>(start - sv.data())) {
+      widths.push_back(x);
+    }
+
+    glyph_metrics glyph = font.get_glyph_metrics(cp);
+
+    // Apply kerning
+    if (glyph_index_prev != 0) {
+      x += font.get_glyph_kerning(glyph_index_prev, glyph.index).first;
+    }
+    glyph_index_prev = glyph.index;
+    x += glyph.horiAdvance;
+  }
+  while (widths.size() < sv.size() + 1) {
+    widths.push_back(x);
+  }
+  return widths;
+}
+
+struct HbBlobDeleter {
+  void operator()(hb_blob_t* p) const { hb_blob_destroy(p); }
+};
+struct HbFaceDeleter {
+  void operator()(hb_face_t* p) const { hb_face_destroy(p); }
+};
+struct HbFontDeleter {
+  void operator()(hb_font_t* p) const { hb_font_destroy(p); }
+};
+struct HbBufferDeleter {
+  void operator()(hb_buffer_t* p) const { hb_buffer_destroy(p); }
+};
+
+using UniqueHbBlob = std::unique_ptr<hb_blob_t, HbBlobDeleter>;
+using UniqueHbFace = std::unique_ptr<hb_face_t, HbFaceDeleter>;
+using UniqueHbFont = std::unique_ptr<hb_font_t, HbFontDeleter>;
+using UniqueHbBuffer = std::unique_ptr<hb_buffer_t, HbBufferDeleter>;
+
+std::pair<UniqueHbFont, UniqueHbBuffer> shape_text(const freetype_font& font,
+                                                   std::string_view sv) {
+  UniqueHbFont hb_font{hb_ft_font_create_referenced(font.get_face())};
+  UniqueHbBuffer hb_buf{hb_buffer_create()};
+
+  hb_ft_font_set_load_flags(hb_font.get(), font.is_monochrome()
+                                               ? FT_LOAD_TARGET_MONO
+                                               : FT_LOAD_TARGET_NORMAL);
+  hb_buffer_add_utf8(hb_buf.get(), sv.data(), static_cast<int>(sv.size()), 0,
+                     static_cast<int>(sv.size()));
+
+  hb_buffer_guess_segment_properties(hb_buf.get());
+  hb_buffer_set_direction(hb_buf.get(), HB_DIRECTION_LTR);
+  hb_buffer_set_cluster_level(hb_buf.get(),
+                              HB_BUFFER_CLUSTER_LEVEL_MONOTONE_GRAPHEMES);
+  hb_shape(hb_font.get(), hb_buf.get(), nullptr, 0);
+
+  return std::make_pair(std::move(hb_font), std::move(hb_buf));
+}
+
+glyph_run shape_run(const freetype_font& font, std::string_view sv) {
+  auto [hb_font, hb_buf] = shape_text(font, sv);
+
+  unsigned int cnt = 0;
+  const hb_glyph_info_t* info = hb_buffer_get_glyph_infos(hb_buf.get(), &cnt);
+  const hb_glyph_position_t* pos =
+      hb_buffer_get_glyph_positions(hb_buf.get(), &cnt);
+
+  glyph_run run{};
+  run.glyphs.reserve(cnt);
+  for (unsigned int i = 0; i < cnt; ++i) {
+    run.glyphs.push_back({static_cast<uint32_t>(info[i].codepoint),
+                          run.x_advance + pos[i].x_offset, pos[i].y_offset});
+    run.x_advance += pos[i].x_advance;
+  }
+
+  return run;
+}
+
+std::vector<int> build_prefix_widths(const freetype_font& font,
+                                     std::string_view sv) {
+  auto [hb_font, hb_buf] = shape_text(font, sv);
+
+  unsigned int cnt = 0;
+  const hb_glyph_info_t* info = hb_buffer_get_glyph_infos(hb_buf.get(), &cnt);
+  const hb_glyph_position_t* pos =
+      hb_buffer_get_glyph_positions(hb_buf.get(), &cnt);
+
+  std::vector<std::pair<uint32_t, int>> runs;
+  runs.reserve(cnt);
+  for (unsigned int i = 0; i < cnt; ++i) {
+    runs.emplace_back(info[i].cluster, pos[i].x_advance);
+  }
+  std::sort(runs.begin(), runs.end());
+
+  std::vector<int> widths;
+  widths.reserve(sv.size());
+  int total = 0;
+  for (const auto& [cluster, x_advance] : runs) {
+    while (widths.size() < cluster) {
+      widths.emplace_back(total);
+    }
+    total += x_advance;
+  }
+  while (widths.size() < sv.size() + 1) {
+    widths.emplace_back(total);
+  }
+  return widths;
+}
+
+// Fill the glyph data of the run.
+glyph_run shape_run(const font& font, std::string_view sv) {
+  if (const freetype_font* ttf = dynamic_cast<const freetype_font*>(&font)) {
+    return shape_run(*ttf, sv);
+  }
+  return shape_run(*dynamic_cast<const bitmap_font*>(&font), sv);
+}
+
+// Build an array with the width of the text before each byte offset.
+std::vector<int> build_prefix_widths(const font& font, std::string_view sv) {
+  if (const freetype_font* ttf = dynamic_cast<const freetype_font*>(&font)) {
+    return build_prefix_widths(*ttf, sv);
+  }
+  return build_prefix_widths(*dynamic_cast<const bitmap_font*>(&font), sv);
+}
+
+void layout_paragraph(const font& font, std::string_view sv, int width,
+                      glyph_text& text) {
+  if (sv.empty()) {
+    text.push_back({});
+    return;
+  }
+
+  // Build the prefix width dict.
+  std::vector<int> widths = build_prefix_widths(font, sv);
+
+  size_t line_start = 0;
+  size_t break_pos = line_start;
+  size_t next;
+
+  for (size_t cur = 0; cur < sv.size(); cur = next) {
+    const char* p = sv.data() + cur;
+    unsigned int cp = next_utf8_codepoint(p, sv.data() + sv.size());
+    next = p - sv.data();
+
     // Determine if a line can be broken at the current position.
     CJK_breakable cjk_breakable = is_cjk_break_character(cp);
     if (cp == ' ' || cjk_breakable == CJK_breakable::break_before) {
-      break_pos = prev;
-      break_glyphs_cnt = line.size();
+      break_pos = cur;
     }
 
     // Make an automatic line break if one is needed.
-    int line_width_next = x + glyph.horiBearingX + glyph.width;
-    if (line_width_next >= width) {
-      x = y = 0;
-      glyph_index_prev = 0;
-      if (line_start != break_pos) {
-        line.resize(break_glyphs_cnt);
-        text.push_back(std::move(line));
-        line = glyph_line();
-        cur = line_start = break_pos;
-      } else {
-        text.push_back(std::move(line));
-        line = glyph_line();
-        cur = line_start = break_pos = prev;
+    if (widths[next] - widths[line_start] >= width) {
+      if (line_start == break_pos) {
+        break_pos = next;
       }
+      text.push_back(
+          {shape_run(font, sv.substr(line_start, break_pos - line_start))});
+
+      break_pos = sv.find_first_not_of(" \t\n\r\f\v", break_pos);
+      next = line_start = break_pos;
       continue;
     }
 
     if (cjk_breakable == CJK_breakable::break_after) {
-      // break after this codepoint (cjk codepoints are 3 bytes in utf-8)
-      break_pos = prev + 3;
-      break_glyphs_cnt = line.size() + 1;
+      break_pos = next;
     }
-
-    glyph_index_prev = glyph.index;
-    line.push_back({glyph.index, x, y});
-    x += glyph.horiAdvance;
   }
-  if (!line.empty()) {
-    text.push_back(std::move(line));
+  if (line_start < sv.size()) {
+    text.push_back({shape_run(font, sv.substr(line_start))});
+  }
+}
+
+}  // namespace
+
+glyph_text layout_text(const font& font, std::string_view sv, int width) {
+  glyph_text text{};
+  if (sv.empty() || width <= 0) {
+    return text;
+  }
+
+  for (const auto& str : unescape_th_text(sv)) {
+    layout_paragraph(font, str, width, text);
   }
 
   return text;

@@ -40,14 +40,23 @@ struct glyph_pos {
   //! The glyph's index
   uint32_t index;
 
-  //! Horizontal pen position within the line
+  //! Horizontal pen position within its run
   int x;
 
   //! Vertical offset from the baseline
   int y;
 };
 
-using glyph_line = std::vector<glyph_pos>;
+//! A run of glyphs, sharing the same direction and font.
+struct glyph_run {
+  //! The glyphs, positioned relative to the run origin
+  std::vector<glyph_pos> glyphs;
+
+  //! Horizontal advance of the run
+  int x_advance;
+};
+
+using glyph_line = std::vector<glyph_run>;
 
 using glyph_text = std::vector<glyph_line>;
 
