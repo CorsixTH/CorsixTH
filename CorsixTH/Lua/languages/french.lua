@@ -768,7 +768,7 @@ letter = {
   custom_level_completed = "Félicitations ! Vous avez réussi tous les objectifs de ce niveau personnalisé !",
   return_to_main_menu = "Voulez-vous retourner au menu principal ou continuer la partie ?",
   campaign_completed = "Incroyable ! Vous avez réussi à terminer tous les niveaux. Vous pouvez maintenant vous détendre et vous amuser à raconter vos exploits sur les forums Internet. Bonne chance !",
-  campaign_level_missing = "Désolé, mais le prochain niveau de cette campagne semble manquer. (Nom : %s)",
+  campaign_level_missing = "Désolé, mais le prochain niveau ou carte de cette campagne semble manquer. (Nom : %s)",
   campaign_level_completed = "Bon travail ! Vous avez terminé le niveau. Mais ce n'est pas fini !\n Aimeriez-vous un poste à l'hôpital %s ?"
 }
 
