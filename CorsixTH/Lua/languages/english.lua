@@ -21,7 +21,7 @@ SOFTWARE. --]]
 Font("cp437")
 Language("English", "English", "en", "eng")
 Inherit("original_strings", 0)
-IsArabicNumerals(true)
+
 
 --Note: All strings should use a single space after full-stops. Only exception is level descriptions.
 -------------------------------  OVERRIDE  ----------------------------------

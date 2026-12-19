@@ -34,7 +34,7 @@ Language("Italiano", "Italian", "it", "ita")
 Inherit("english")
 Inherit("original_strings", 3)
 Encoding(utf8)
-IsArabicNumerals(true)
+
 
 -- override
 -- TODO? Any more original strings that are off in italian translation?

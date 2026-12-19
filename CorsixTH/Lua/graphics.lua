@@ -722,7 +722,9 @@ function Graphics:loadFontAndSpriteTable(dir, name, complex, palette, font_optio
 
   font_options = font_options or {}
   if font_options.force_bitmap == nil then
-    font_options.force_bitmap = (name == "Font05V" and self:arabicNumerals())
+    -- All languages use bitmap for money font
+    local is_money_bar_font = name == "Font05V"
+    font_options.force_bitmap = is_money_bar_font
   end
 
   return self:loadFont(sprite_table, font_options)
@@ -774,17 +776,6 @@ function Graphics:loadFont(sprite_table, font_options, y_sep, ttf_color, force_b
   font = setmetatable({ _proxy = font }, font_proxy_mt)
   self.load_info[font] = { self.loadFont, self, sprite_table, font_options }
   return font
-end
-
-function Graphics:arabicNumerals()
-  local strings = self.app.strings
-  local language = self.app.config.language
-  local arabic_numerals = strings:isArabicNumerals(language)
-  return arabic_numerals
-end
-
-function Graphics:drawNumbersFromUnicode()
-  return self.language_font and not self:arabicNumerals()
 end
 
 function Graphics:loadAnimations(dir, prefix)
