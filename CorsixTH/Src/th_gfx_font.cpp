@@ -157,7 +157,8 @@ text_layout bitmap_font::draw_text_wrapped(render_target* pCanvas,
 
     // Split the message into lines, and determine the position within the
     // line for each character.
-    glyph_text oLines = layout_text(*this, sMessage, iMessageLength, iWidth);
+    glyph_text oLines =
+        layout_text(*this, std::string_view(sMessage, iMessageLength), iWidth);
 
     int iLineWidth = 0, iAlignDelta = 0, iWidestLine = 0;
     int iLineTop = 0;
@@ -527,7 +528,8 @@ text_layout freetype_font::draw_text_wrapped(render_target* pCanvas,
     // Split the message into lines, and determine the position within the
     // line for each character.
     glyph_text oLines =
-        layout_text(*this, sMessage, iMessageLength, width_before_shadow);
+        layout_text(*this, std::string_view(sMessage, iMessageLength),
+                    width_before_shadow);
 
     // Finalise the position of each character (alignment might change X,
     // and baseline / lines will change Y), and calculate overall height

@@ -23,6 +23,8 @@ SOFTWARE.
 #include "th_gfx_textlayout.h"
 
 #include <map>
+#include <string>
+#include <string_view>
 
 #include "th_gfx_font.h"
 #include "th_strings.h"
@@ -51,36 +53,86 @@ CJK_breakable is_cjk_break_character(unsigned int charcode) {
   return CJK_breakable::nonbreakable;
 }
 
+// Paragraph breaks ("//" or "\n\n") split the message and yield a blank
+// line. A single '\n' is treated as a space. Leading and trailing spaces are
+// trimmed.
+std::vector<std::string> unescape_th_text(std::string_view sv) {
+  std::vector<std::string> text;
+  text.push_back({});
+  bool leading_newline = false;
+
+  for (const char& c : sv) {
+    std::string& str = text.back();
+    if (str.empty()) {
+      if (!is_ascii_space(c)) {
+        str.push_back(c);
+      } else if (c != '\n') {
+        leading_newline = false;
+      } else if (!leading_newline) {
+        leading_newline = true;
+      } else {
+        text.push_back({});
+        leading_newline = false;
+      }
+    } else if (str.back() == c && (c == '/' || c == '\n')) {
+      str.pop_back();
+      rstrip(str);
+      text.push_back({});
+      leading_newline = false;
+    } else {
+      if (str.back() == '\n') {
+        str.back() = ' ';
+      }
+      str.push_back(c);
+    }
+  }
+
+  rstrip(text.back());
+  if (text.back().empty()) {
+    text.pop_back();
+  }
+  return text;
+}
+
 }  // namespace
 
-glyph_text layout_text(const font& font, const char* str, size_t len,
-                       int width) {
+glyph_text layout_text(const font& font, std::string_view sv, int width) {
   glyph_text text;
-  if (str == nullptr || len == 0 || width <= 0) {
+  if (sv.empty() || width <= 0) {
     return text;
   }
 
+  std::vector<std::string> paragraphs = unescape_th_text(sv);
+  std::string str;
+  for (const auto& s : paragraphs) {
+    if (!str.empty()) {
+      str.push_back('\n');
+    }
+    str.append(s);
+  }
   glyph_line line;
 
   int x = 0;
   int y = 0;
   uint32_t glyph_index_prev = 0;
 
-  const char* end = str + len;
-  const char* line_start = str;
+  const char* end = str.data() + str.size();
+  const char* line_start = str.data();
   const char* break_pos = line_start;
   size_t break_glyphs_cnt = 0;
 
-  const char* cur = str;
+  const char* cur = str.data();
   while (cur < end) {
     const char* prev = cur;
     unsigned int cp = next_utf8_codepoint(cur, end);
-    unsigned int cp_next = *reinterpret_cast<const unsigned char*>(cur);
-    bool is_newline =
-        (cp == '\n' && cp_next == '\n') || (cp == '/' && cp_next == '/');
-    // Just replace single line breaks with space.
-    if (!is_newline && cp == '\n') {
-      cp = ' ';
+
+    if (cp == '\n') {
+      text.push_back(std::move(line));
+      line = glyph_line();
+      x = y = 0;
+      glyph_index_prev = 0;
+      line_start = break_pos = cur;
+      continue;
     }
 
     glyph_metrics glyph = font.get_glyph_metrics(cp);
@@ -102,37 +154,18 @@ glyph_text layout_text(const font& font, const char* str, size_t len,
 
     // Make an automatic line break if one is needed.
     int line_width_next = x + glyph.horiBearingX + glyph.width;
-    if (is_newline || line_width_next >= width) {
-      if (is_newline) {
-        break_pos = prev;
-        break_glyphs_cnt = line.size();
-      }
+    if (line_width_next >= width) {
       x = y = 0;
       glyph_index_prev = 0;
       if (line_start != break_pos) {
         line.resize(break_glyphs_cnt);
         text.push_back(std::move(line));
         line = glyph_line();
-        if (is_newline) {
-          text.emplace_back();
-          // skip // or \n\n
-          next_utf8_codepoint(break_pos, end);
-          next_utf8_codepoint(break_pos, end);
-        }
         cur = line_start = break_pos;
-        // Skip leading white space on a line
-        skip_utf8_whitespace(cur, end);
       } else {
         text.push_back(std::move(line));
         line = glyph_line();
-        if (is_newline) {
-          // skip // or \n\n
-          next_utf8_codepoint(cur, end);
-          next_utf8_codepoint(cur, end);
-          line_start = break_pos = cur;
-        } else {
-          cur = line_start = break_pos = prev;
-        }
+        cur = line_start = break_pos = prev;
       }
       continue;
     }
@@ -147,7 +180,7 @@ glyph_text layout_text(const font& font, const char* str, size_t len,
     line.push_back({glyph.index, x, y});
     x += glyph.horiAdvance;
   }
-  if (line_start < end) {
+  if (!line.empty()) {
     text.push_back(std::move(line));
   }
 

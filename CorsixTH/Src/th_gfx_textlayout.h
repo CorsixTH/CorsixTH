@@ -26,6 +26,7 @@ SOFTWARE.
 #include <climits>
 #include <cstddef>
 #include <cstdint>
+#include <string_view>
 #include <utility>
 #include <vector>
 
@@ -59,13 +60,12 @@ using glyph_text = std::vector<glyph_line>;
     Leading whitespace is skipped at the start of each line.
 
     @param font The font to look up glyphs (and kerning) with.
-    @param str The message to lay out, encoded in UTF-8.
-    @param len The length (in bytes) of str.
+    @param sv The message to lay out, encoded in UTF-8.
     @param width The maximum width of each line of text, in FreeType metrics
         (1/64 pixel).
     @return Lines of the message as positioned glyphs.
 */
-glyph_text layout_text(const font& font, const char* str, size_t len,
+glyph_text layout_text(const font& font, std::string_view sv,
                        int width = INT_MAX);
 
 #endif  // CORSIX_TH_TH_GFX_TEXTLAYOUT_H_
