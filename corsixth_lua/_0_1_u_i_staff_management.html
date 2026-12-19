@@ -75,6 +75,9 @@
  <li class="self">
  <a href="_0_1_u_i_staff_management.html#_0_1_u_i_staff_management_1fire">fire</a>()
  </li>
+ <li class="self">
+ <a href="_0_1_u_i_staff_management.html#_0_1_u_i_staff_management_1first_staff">firstStaff</a>()
+ </li>
  <li class="inherited">
  <a href="_0_1_window.html#_0_1_window_1get_real_x_y">getRealXY</a>()
  (inherited from <a href="_0_1_window.html">Window</a>)
@@ -117,6 +120,9 @@
  </li>
  <li class="self">
  <a href="_0_1_u_i_staff_management.html#_0_1_u_i_staff_management_1increase_salary">increaseSalary</a>()
+ </li>
+ <li class="self">
+ <a href="_0_1_u_i_staff_management.html#_0_1_u_i_staff_management_1last_staff">lastStaff</a>()
  </li>
  <li class="inherited">
  <a href="_0_1_window.html#_0_1_window_1make_button_on_panel">makeButtonOnPanel</a>(<span class="p">panel</span>, <span class="p">x</span>, <span class="p">y</span>, <span class="p">w</span>, <span class="p">h</span>, <span class="p">sprite</span>, <span class="p">on_click</span>, <span class="p">on_click_self</span>, <span class="p">on_rightclick</span>)
@@ -187,6 +193,12 @@
  <li class="inherited">
  <a href="_0_1_window.html#_0_1_window_1on_world_tick">onWorldTick</a>()
  (inherited from <a href="_0_1_window.html">Window</a>)
+ </li>
+ <li class="self">
+ <a href="_0_1_u_i_staff_management.html#_0_1_u_i_staff_management_1page_down">pageDown</a>()
+ </li>
+ <li class="self">
+ <a href="_0_1_u_i_staff_management.html#_0_1_u_i_staff_management_1page_up">pageUp</a>()
  </li>
  <li class="self">
  <a href="_0_1_u_i_staff_management.html#_0_1_u_i_staff_management_1pay_bonus">payBonus</a>()
@@ -476,14 +488,14 @@
  </table>
  </p><p>
  <strong>Overrides:</strong> <a href="_0_1_u_i_fullscreen.html#_0_1_u_i_fullscreen_1after_load">UIFullscreen:afterLoad</a>.<br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/fullscreen/staff_management.lua#L698">line 698 of Lua/dialogs/fullscreen/staff_management.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/fullscreen/staff_management.lua#L725">line 725 of Lua/dialogs/fullscreen/staff_management.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_u_i_staff_management_1close">function UIStaffManagement:close()</a></h5>
  <p>
  <strong>Overrides:</strong> <a href="_0_1_window.html#_0_1_window_1close">Window:close</a>.<br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/fullscreen/staff_management.lua#L692">line 692 of Lua/dialogs/fullscreen/staff_management.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/fullscreen/staff_management.lua#L719">line 719 of Lua/dialogs/fullscreen/staff_management.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -514,31 +526,43 @@
  </table>
  </p><p>
  <strong>Overrides:</strong> <a href="_0_1_u_i_fullscreen.html#_0_1_u_i_fullscreen_1draw">UIFullscreen:draw</a>.<br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/fullscreen/staff_management.lua#L266">line 266 of Lua/dialogs/fullscreen/staff_management.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/fullscreen/staff_management.lua#L271">line 271 of Lua/dialogs/fullscreen/staff_management.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_u_i_staff_management_1fire">function UIStaffManagement:fire()</a></h5>
  <p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/fullscreen/staff_management.lua#L672">line 672 of Lua/dialogs/fullscreen/staff_management.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/fullscreen/staff_management.lua#L699">line 699 of Lua/dialogs/fullscreen/staff_management.lua</a>.
+ </p>
+ </div>
+ <div class="method">
+ <h5><a name="_0_1_u_i_staff_management_1first_staff">function UIStaffManagement:firstStaff()</a></h5>
+ <p>
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/fullscreen/staff_management.lua#L635">line 635 of Lua/dialogs/fullscreen/staff_management.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_u_i_staff_management_1increase_salary">function UIStaffManagement:increaseSalary()</a></h5>
  <p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/fullscreen/staff_management.lua#L662">line 662 of Lua/dialogs/fullscreen/staff_management.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/fullscreen/staff_management.lua#L689">line 689 of Lua/dialogs/fullscreen/staff_management.lua</a>.
+ </p>
+ </div>
+ <div class="method">
+ <h5><a name="_0_1_u_i_staff_management_1last_staff">function UIStaffManagement:lastStaff()</a></h5>
+ <p>
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/fullscreen/staff_management.lua#L639">line 639 of Lua/dialogs/fullscreen/staff_management.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_u_i_staff_management_1next_category">function UIStaffManagement:nextCategory()</a></h5>
  <p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/fullscreen/staff_management.lua#L588">line 588 of Lua/dialogs/fullscreen/staff_management.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/fullscreen/staff_management.lua#L593">line 593 of Lua/dialogs/fullscreen/staff_management.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_u_i_staff_management_1next_staff">function UIStaffManagement:nextStaff()</a></h5>
  <p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/fullscreen/staff_management.lua#L607">line 607 of Lua/dialogs/fullscreen/staff_management.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/fullscreen/staff_management.lua#L612">line 612 of Lua/dialogs/fullscreen/staff_management.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -569,7 +593,7 @@
  </table>
  </p><p>
  <strong>Overrides:</strong> <a href="_0_1_u_i_fullscreen.html#_0_1_u_i_fullscreen_1on_mouse_down">UIFullscreen:onMouseDown</a>.<br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/fullscreen/staff_management.lua#L465">line 465 of Lua/dialogs/fullscreen/staff_management.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/fullscreen/staff_management.lua#L470">line 470 of Lua/dialogs/fullscreen/staff_management.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -605,7 +629,7 @@
  </table>
  </p><p>
  <strong>Overrides:</strong> <a href="_0_1_window.html#_0_1_window_1on_mouse_move">Window:onMouseMove</a>.<br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/fullscreen/staff_management.lua#L504">line 504 of Lua/dialogs/fullscreen/staff_management.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/fullscreen/staff_management.lua#L509">line 509 of Lua/dialogs/fullscreen/staff_management.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -636,7 +660,7 @@
  </table>
  </p><p>
  <strong>Overrides:</strong> <a href="_0_1_window.html#_0_1_window_1on_mouse_up">Window:onMouseUp</a>.<br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/fullscreen/staff_management.lua#L538">line 538 of Lua/dialogs/fullscreen/staff_management.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/fullscreen/staff_management.lua#L543">line 543 of Lua/dialogs/fullscreen/staff_management.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -662,25 +686,37 @@
  </table>
  </p><p>
  <strong>Overrides:</strong> <a href="_0_1_window.html#_0_1_window_1on_mouse_wheel">Window:onMouseWheel</a>.<br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/fullscreen/staff_management.lua#L554">line 554 of Lua/dialogs/fullscreen/staff_management.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/fullscreen/staff_management.lua#L559">line 559 of Lua/dialogs/fullscreen/staff_management.lua</a>.
+ </p>
+ </div>
+ <div class="method">
+ <h5><a name="_0_1_u_i_staff_management_1page_down">function UIStaffManagement:pageDown()</a></h5>
+ <p>
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/fullscreen/staff_management.lua#L628">line 628 of Lua/dialogs/fullscreen/staff_management.lua</a>.
+ </p>
+ </div>
+ <div class="method">
+ <h5><a name="_0_1_u_i_staff_management_1page_up">function UIStaffManagement:pageUp()</a></h5>
+ <p>
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/fullscreen/staff_management.lua#L621">line 621 of Lua/dialogs/fullscreen/staff_management.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_u_i_staff_management_1pay_bonus">function UIStaffManagement:payBonus()</a></h5>
  <p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/fullscreen/staff_management.lua#L651">line 651 of Lua/dialogs/fullscreen/staff_management.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/fullscreen/staff_management.lua#L678">line 678 of Lua/dialogs/fullscreen/staff_management.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_u_i_staff_management_1previous_category">function UIStaffManagement:previousCategory()</a></h5>
  <p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/fullscreen/staff_management.lua#L578">line 578 of Lua/dialogs/fullscreen/staff_management.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/fullscreen/staff_management.lua#L583">line 583 of Lua/dialogs/fullscreen/staff_management.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_u_i_staff_management_1previous_staff">function UIStaffManagement:previousStaff()</a></h5>
  <p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/fullscreen/staff_management.lua#L598">line 598 of Lua/dialogs/fullscreen/staff_management.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/fullscreen/staff_management.lua#L603">line 603 of Lua/dialogs/fullscreen/staff_management.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -692,13 +728,13 @@
  <div class="method">
  <h5><a name="_0_1_u_i_staff_management_1scroll_down">function UIStaffManagement:scrollDown()</a></h5>
  <p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/fullscreen/staff_management.lua#L625">line 625 of Lua/dialogs/fullscreen/staff_management.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/fullscreen/staff_management.lua#L652">line 652 of Lua/dialogs/fullscreen/staff_management.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_u_i_staff_management_1scroll_up">function UIStaffManagement:scrollUp()</a></h5>
  <p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/fullscreen/staff_management.lua#L616">line 616 of Lua/dialogs/fullscreen/staff_management.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/fullscreen/staff_management.lua#L643">line 643 of Lua/dialogs/fullscreen/staff_management.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -720,7 +756,7 @@ Includes jumping to correct page.<br/><br/>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/fullscreen/staff_management.lua#L244">line 244 of Lua/dialogs/fullscreen/staff_management.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/fullscreen/staff_management.lua#L248">line 248 of Lua/dialogs/fullscreen/staff_management.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -742,7 +778,7 @@ Includes switching to correct category and page.<br/><br/>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/fullscreen/staff_management.lua#L254">line 254 of Lua/dialogs/fullscreen/staff_management.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/fullscreen/staff_management.lua#L259">line 259 of Lua/dialogs/fullscreen/staff_management.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -762,21 +798,21 @@ Includes switching to correct category and page.<br/><br/>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/fullscreen/staff_management.lua#L226">line 226 of Lua/dialogs/fullscreen/staff_management.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/fullscreen/staff_management.lua#L230">line 230 of Lua/dialogs/fullscreen/staff_management.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_u_i_staff_management_1update_scroll_dot">function UIStaffManagement:updateScrollDot()</a></h5>
  <p>
  Updates the position of the paging scroll indicator<br/><br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/fullscreen/staff_management.lua#L634">line 634 of Lua/dialogs/fullscreen/staff_management.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/fullscreen/staff_management.lua#L661">line 661 of Lua/dialogs/fullscreen/staff_management.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_u_i_staff_management_1update_scroll_dot_visibility">function UIStaffManagement:updateScrollDotVisibility()</a></h5>
  <p>
  Updates whether the paging scroll indicator is visible and its position if visible<br/><br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/fullscreen/staff_management.lua#L641">line 641 of Lua/dialogs/fullscreen/staff_management.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/fullscreen/staff_management.lua#L668">line 668 of Lua/dialogs/fullscreen/staff_management.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -796,13 +832,13 @@ Includes switching to correct category and page.<br/><br/>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/fullscreen/staff_management.lua#L170">line 170 of Lua/dialogs/fullscreen/staff_management.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/fullscreen/staff_management.lua#L174">line 174 of Lua/dialogs/fullscreen/staff_management.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_u_i_staff_management_1update_tooltips">function UIStaffManagement:updateTooltips()</a></h5>
  <p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/fullscreen/staff_management.lua#L158">line 158 of Lua/dialogs/fullscreen/staff_management.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/fullscreen/staff_management.lua#L162">line 162 of Lua/dialogs/fullscreen/staff_management.lua</a>.
  </p>
  </div>
 </div>
