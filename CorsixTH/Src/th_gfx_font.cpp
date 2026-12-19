@@ -362,15 +362,13 @@ FT_Error freetype_font::set_ideal_character_size(int iWidth, int iHeight) {
   // Go with the original size request if there was no bitmap strike, unless
   // the size was very small, in which case scale things up, as vector fonts
   // look rather poor at small sizes.
-  if (iHeight < 14) {
-    iWidth = iWidth * 14 / iHeight;
-    iHeight = 14;
-  }
-  if (iWidth < 9) {
-    iHeight = iHeight * 9 / iWidth;
-    iWidth = 9;
-  }
-  return FT_Set_Pixel_Sizes(font_face, iWidth, iHeight);
+  //
+  // A single size is used for both axes. FreeType scales the horizontal and
+  // vertical axes independently when both a width and a height are requested,
+  // which draws the glyphs stretched out of proportion.
+  int iCharSize = std::max(iWidth, iHeight);
+  if (iCharSize < 14) iCharSize = 14;
+  return FT_Set_Pixel_Sizes(font_face, 0, iCharSize);
 }
 
 void freetype_font::set_font_color(argb_colour color) { font_color = color; }
@@ -534,16 +532,20 @@ text_layout freetype_font::draw_text_wrapped(render_target* pCanvas,
     // and widest line.
     FT_Pos iPriorLinesHeight = 0;
     FT_Pos iLineWidth = 0, iAlignDelta = 0, iWidestLine = 0;
-    const FT_Pos iLineSpacing = 2 << 6;
-    const cached_glyph& oGlyph = get_glyph(FT_Get_Char_Index(font_face, 'l'));
-    FT_Pos iBearingY = oGlyph.metrics.horiBearingY;
-    FT_Pos iNormalLineHeight = oGlyph.metrics.height - iBearingY;
 
-    iBearingY = pixel_align(iBearingY);
-    iNormalLineHeight += iBearingY;
-    iNormalLineHeight += iLineSpacing;
-
-    iNormalLineHeight = pixel_align(iNormalLineHeight);
+    // Both the baseline position and the distance to the next line come from
+    // the font metrics rather than from the glyphs in each line, so that the
+    // vertical spacing of the text does not change with its content.
+    const FT_Pos iBaselinePos = pixel_align(font_face->size->metrics.ascender);
+    // How far ink sits below the baseline. FreeType reports the descent as a
+    // negative offset.
+    const FT_Pos iDescentPos = pixel_align(-font_face->size->metrics.descender);
+    // Distance between consecutive baselines. Never less than the height a
+    // single line needs, which keeps the lines of fonts that ask for a tight
+    // line advance from overlapping.
+    const FT_Pos iLineHeight =
+        std::max(pixel_align(font_face->size->metrics.height),
+                 iBaselinePos + iDescentPos);
 
     std::vector<std::pair<int, int>> vOffsets;
     vOffsets.reserve(oLines.size());
@@ -565,35 +567,17 @@ text_layout freetype_font::draw_text_wrapped(render_target* pCanvas,
       }
       if (iLineWidth > iWidestLine) iWidestLine = iLineWidth;
 
-      // Calculate the line height and baseline position.
-      FT_Pos iLineHeight = 0;
-      FT_Pos iBaselinePos = 0;
-      for (const auto& oGlyphPos : oLine) {
-        const cached_glyph& oGlyph = get_glyph(oGlyphPos.index);
-        FT_Pos iBearingY = oGlyph.metrics.horiBearingY;
-        FT_Pos iCoBearingY = oGlyph.metrics.height - iBearingY;
-        if (iBearingY > iBaselinePos) iBaselinePos = iBearingY;
-        if (iCoBearingY > iLineHeight) iLineHeight = iCoBearingY;
-      }
-
-      iBaselinePos = pixel_align(iBaselinePos);
-      iLineHeight += iBaselinePos;
-      iLineHeight += iLineSpacing;
-      iLineHeight = pixel_align(iLineHeight);
-
-      iNormalLineHeight = std::max(iNormalLineHeight, iLineHeight);
-
       // Save the character position changes.
       vOffsets.push_back({iAlignDelta, iPriorLinesHeight + iBaselinePos});
-      // Empty lines is a special case
-      if (oLine.empty()) {
-        iPriorLinesHeight += iNormalLineHeight;
-      } else {
-        iPriorLinesHeight += iLineHeight;
-      }
+      iPriorLinesHeight += iLineHeight;
       iNumRows++;
     }
-    if (iPriorLinesHeight > 0) iPriorLinesHeight -= iLineSpacing;
+    // The canvas needs the ascent above the first baseline and the descent
+    // below the last one, rather than the advance below the last baseline.
+    if (iNumRows > 0) {
+      iPriorLinesHeight -= iLineHeight;
+      iPriorLinesHeight += iBaselinePos + iDescentPos;
+    }
     pEntry->height = static_cast<int>(1 + (iPriorLinesHeight >> 6));
     pEntry->widest_line_width = static_cast<int>(1 + (iWidestLine >> 6));
     if (shadow_opts.enabled) {
