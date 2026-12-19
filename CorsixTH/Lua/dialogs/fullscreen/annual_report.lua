@@ -133,7 +133,18 @@ function UIAnnualReport:UIAnnualReport(ui, world)
   self.trophies = {}
 
   -- Check which awards and trophies the player should get.
-  self:checkTrophiesAndAwards(world)
+  -- Check CuresAward so that we know the new config settings are available
+  local hosp = self.ui.hospital
+  local level_config = world.map.level_config
+  local prices = level_config and level_config.awards_trophies
+  if prices and prices.TrophyMayorBonus then
+    self:_checkTrophies(world, hosp, level_config, prices)
+    self:_checkAwards(world, hosp, level_config, prices)
+    if self.ui.app.config.enable_extra_awards then
+      self:_checkExtraTrophies(world, hosp, level_config, prices)
+      self:_checkExtraAwards(world, hosp, level_config, prices)
+    end
+  end
 
   -- Get and sort values used on the statistics screen.
   -- The six categories. The extra tables are used to be able to sort the values.
@@ -172,26 +183,14 @@ function UIAnnualReport:mustPause()
   return true
 end
 
---- Finds out which awards and/or trophies the player has been awarded this year.
-function UIAnnualReport:checkTrophiesAndAwards(world)
-
-  local hosp = self.ui.hospital
-  local level_config = world.map.level_config
-  local prices = level_config and level_config.awards_trophies or nil
-
+--- Finds out which trophies the player has been awarded this year.
+--- @param world World
+--- @param hosp hospital
+--- @param level_config table
+--- @param prices table<string, integer>
+--- @private
+function UIAnnualReport:_checkTrophies(world, hosp, level_config, prices)
   local anybody_cured = hosp.num_cured_ty > 1
-
-  -- Check CuresAward so that we know the new config settings are available
-  if not (prices and prices.TrophyMayorBonus) then return end
-
-  local extra_awards = self.ui.app.config.enable_extra_awards
-  self.won_amount = 0
-  self.rep_amount = 0
-  self.award_won_amount = 0
-
-  -- The trophies and certificated awards/penalties available at this time --
-
-  -------------------------------- Trophies ---------------------------------
   -- Coke sales
   if hosp.sodas_sold > prices.CansofCoke then
     -- Bonus
@@ -225,26 +224,16 @@ function UIAnnualReport:checkTrophiesAndAwards(world)
     self:addTrophy(_S.trophy_room.many_cured.trophies[math.random(1, 3)], "money", prices.TrophyCuresBonus)
     self.won_amount = self.won_amount + prices.TrophyCuresBonus
   end
+end
 
-  -- Staff happiness
-  local sh_score = 0
-  if extra_awards then
-    local sh_count, sh_total = 0, 0
-    for _, month in pairs(hosp.staff_happiness) do
-      if month > 0 then
-         sh_count = sh_count + 1
-         sh_total = sh_total + month
-      end
-    end
-    if sh_count > 0 then sh_score = sh_total / sh_count * 100
-      if sh_score > prices.TrophyStaffHappiness then
-        self:addTrophy(_S.trophy_room.happy_staff.trophies[math.random(1, 3)], "money", prices.TrophyStaffHappinessBonus)
-        self.won_amount = self.won_amount + prices.TrophyStaffHappinessBonus
-      end
-    end
-  end
-
-  -------------------- Certificate Awards or Penalties ---------------------
+--- Finds out which awards the player has been awarded this year.
+--- @param world World
+--- @param hosp hospital
+--- @param level_config table
+--- @param prices table<string, integer>
+--- @private
+function UIAnnualReport:_checkAwards(world, hosp, level_config, prices)
+  local anybody_cured = hosp.num_cured_ty > 1
   -- Reputation
   if anybody_cured and hosp.reputation > prices.ReputationAward then
     -- Bonus
@@ -312,38 +301,70 @@ function UIAnnualReport:checkTrophiesAndAwards(world)
     self:addAward(_S.trophy_room.curesvdeaths.penalty[1], "money", prices.CuresVDeathsPenalty)
     self.award_won_amount = self.award_won_amount + prices.CuresVDeathsPenalty
   end
+end
 
+--- Finds out which extra trophies the player has been awarded this year.
+--- @param world World
+--- @param hosp hospital
+--- @param level_config table
+--- @param prices table<string, integer>
+--- @private
+function UIAnnualReport:_checkExtraTrophies(world, hosp, level_config, prices)
+  -- Staff happiness
+  local sh_score = 0
+  local sh_count, sh_total = 0, 0
+  for _, month in pairs(hosp.staff_happiness) do
+    if month > 0 then
+       sh_count = sh_count + 1
+       sh_total = sh_total + month
+    end
+  end
+  if sh_count > 0 then sh_score = sh_total / sh_count * 100
+    if sh_score > prices.TrophyStaffHappiness then
+      self:addTrophy(_S.trophy_room.happy_staff.trophies[math.random(1, 3)], "money", prices.TrophyStaffHappinessBonus)
+      self.won_amount = self.won_amount + prices.TrophyStaffHappinessBonus
+    end
+  end
+  self.sh_score = sh_score
+end
+
+--- Finds out which extra awards the player has been awarded this year.
+--- @param world World
+--- @param hosp hospital
+--- @param level_config table
+--- @param prices table<string, integer>
+--- @private
+function UIAnnualReport:_checkExtraAwards(world, hosp, level_config, prices)
   -- Happiness
-  if extra_awards then
-    -- Staff happiness
-    if sh_score > 0 then
-      if sh_score > prices.StaffHappinessAward then
-        self:addTrophy(_S.trophy_room.happy_staff.awards[math.random(1, 2)], "money", prices.AwardStaffHappinessBonus)
-        self.won_amount = self.won_amount + prices.AwardStaffHappinessBonus
-      elseif sh_score < prices.StaffHappinessPoor then
-        self:addTrophy(_S.trophy_room.happy_staff.penalty[1], "money", prices.AwardStaffHappinessPenalty)
-        self.won_amount = self.won_amount + prices.AwardStaffHappinessPenalty
-      end
+  -- Staff happiness
+  local sh_score = self.sh_score
+  if sh_score > 0 then
+    if sh_score > prices.StaffHappinessAward then
+      self:addTrophy(_S.trophy_room.happy_staff.awards[math.random(1, 2)], "money", prices.AwardStaffHappinessBonus)
+      self.won_amount = self.won_amount + prices.AwardStaffHappinessBonus
+    elseif sh_score < prices.StaffHappinessPoor then
+      self:addTrophy(_S.trophy_room.happy_staff.penalty[1], "money", prices.AwardStaffHappinessPenalty)
+      self.won_amount = self.won_amount + prices.AwardStaffHappinessPenalty
     end
-    -- Patient happiness is measured on despawn, on death, and all current patients
-    local ph_count, ph_total = 0, 0
-    for _, measure in pairs(hosp.patient_happiness) do
-      ph_count = ph_count + 1
-      ph_total = ph_total + measure
-    end
-    for _, p in pairs(hosp.patients) do
-      ph_count = ph_count + 1
-      ph_total = ph_total + p:getAttribute("happiness")
-    end
-    if ph_count > 0 then
-      local ph_score = ph_total / ph_count * 100
-      if ph_score > prices.PeepHappinessAward then
-        self:addTrophy(_S.trophy_room.happy_patients.awards[math.random(1, 2)], "money", prices.PeepHappinessBonus)
-        self.won_amount = self.won_amount + prices.PeepHappinessBonus
-      elseif ph_score < prices.PeepHappinessPoor then
-        self:addTrophy(_S.trophy_room.happy_patients.penalty[math.random(1, 2)], "money", prices.PeepHappinessPenalty)
-        self.won_amount = self.won_amount + prices.PeepHappinessPenalty
-      end
+  end
+  -- Patient happiness is measured on despawn, on death, and all current patients
+  local ph_count, ph_total = 0, 0
+  for _, measure in pairs(hosp.patient_happiness) do
+    ph_count = ph_count + 1
+    ph_total = ph_total + measure
+  end
+  for _, p in pairs(hosp.patients) do
+    ph_count = ph_count + 1
+    ph_total = ph_total + p:getAttribute("happiness")
+  end
+  if ph_count > 0 then
+    local ph_score = ph_total / ph_count * 100
+    if ph_score > prices.PeepHappinessAward then
+      self:addTrophy(_S.trophy_room.happy_patients.awards[math.random(1, 2)], "money", prices.PeepHappinessBonus)
+      self.won_amount = self.won_amount + prices.PeepHappinessBonus
+    elseif ph_score < prices.PeepHappinessPoor then
+      self:addTrophy(_S.trophy_room.happy_patients.penalty[math.random(1, 2)], "money", prices.PeepHappinessPenalty)
+      self.won_amount = self.won_amount + prices.PeepHappinessPenalty
     end
   end
 end
