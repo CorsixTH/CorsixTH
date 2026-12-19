@@ -263,7 +263,7 @@ function App:init()
     local font = self.gfx:loadBuiltinFont()
     if self.gfx:hasLanguageFont("unicode") then
       notices[#notices + 1] = TH.freetype_font.getCopyrightNotice()
-      font = self.gfx:loadLanguageFont("unicode", font:getSheet())
+      font = self.gfx:loadLanguageFont("unicode", font:getSheet(), { ttf_language = "" })
     end
     local notices_text = table.concat(notices)
     if notices_text ~= "" then
@@ -637,6 +637,10 @@ function App:verifyPlayerMusicDir(path)
     return false, msg
   end
   return true
+end
+
+function App:getLangCode(language)
+  return self.strings:getLangCode(language)
 end
 
 --- Initialises the application's language based on the player's choice.

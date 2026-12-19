@@ -30,6 +30,7 @@ SOFTWARE.
 
 #include <climits>
 #include <cstdint>
+#include <string>
 #include <unordered_map>
 #include <utility>
 
@@ -106,6 +107,19 @@ class font {
  public:
   virtual ~font() = default;
 
+  //! Get the language of the text drawn with this font.
+  const std::string& get_language() const { return language; }
+
+  //! Set the language of the text drawn with this font.
+  /*!
+      The language is a BCP-47 language tag, used for selecting locale glyph
+      variants when shaping, and for tailored line breaking. Changing it clears
+      the text cache.
+      @param lang The language tag, or an empty string (or nullptr)
+          for no specific language.
+  */
+  virtual void set_language(const char* lang) { language = lang ? lang : ""; };
+
   //! Get the data of the glyph of a codepoint.
   /*!
       @param cp The Unicode codepoint to look up.
@@ -176,6 +190,9 @@ class font {
       render_target* pCanvas, const char* sMessage, size_t iMessageLength,
       float iX, float iY, int iWidth, int iMaxRows = INT_MAX, int iSkipRows = 0,
       text_alignment eAlign = text_alignment::left) const = 0;
+
+ protected:
+  std::string language{};
 };
 
 class bitmap_font final : public font {
@@ -298,6 +315,8 @@ class freetype_font final : public font {
   void set_font_color(argb_colour color);
 
   void set_shadow_options(const font_shadow_options& options);
+
+  void set_language(const char* lang) override;
 
   glyph_metrics get_glyph_metrics(unsigned int cp) const override;
 

@@ -512,6 +512,8 @@ local font_proxy_mt = {
 }
 
 function Graphics:onChangeLanguage()
+  self.cache.language_fonts = {} -- Tainted by OpenType locl
+
   pause_gc_and_use_weak_keys(function(g)
     -- Some fonts might need changing between bitmap and freetype
     local load_info = g.load_info
@@ -695,10 +697,14 @@ function Graphics:_loadTrueTypeFont(name, sprite_table, font_options)
       font_options.scale_factor = s
     end
 
+    local locl_options = shallow_clone(font_options)
+    locl_options.ttf_language = locl_options.ttf_language or
+        self.app:getLangCode()
+
     font = TH.freetype_font()
     -- TODO: Choose face based on "name" rather than always using same face.
     font:setFace(self.ttf_font_data)
-    font:setFontOptions(sprite_table, font_options)
+    font:setFontOptions(sprite_table, locl_options)
     self.reload_functions_last[font] = font_reloader
 
     if not cache then

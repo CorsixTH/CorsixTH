@@ -34,7 +34,7 @@ SOFTWARE. --]]
 -- file's language if that would help other translators.
 
 Font("cp437")
-Language("Português Brasileiro", "Brazilian Portuguese", "pt_br", "br")
+Language("Português Brasileiro", "Brazilian Portuguese", "pt-br", "pt_br", "br")
 Inherit("English")
 Encoding(utf8)
 

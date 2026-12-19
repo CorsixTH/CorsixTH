@@ -369,6 +369,17 @@ void freetype_font::set_shadow_options(const font_shadow_options& options) {
   shadow_opts = options;
 }
 
+void freetype_font::set_language(const char* lang) {
+  if (lang == nullptr) {
+    lang = "";
+  }
+  if (language == lang) {
+    return;
+  }
+  language = lang;
+  clear_cache();
+}
+
 freetype_font::cached_glyph::cached_glyph(cached_glyph&& o) noexcept
     : glyph(o.glyph), metrics(o.metrics) {
   o.glyph = nullptr;

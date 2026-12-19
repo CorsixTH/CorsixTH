@@ -200,6 +200,11 @@ std::pair<UniqueHbFont, UniqueHbBuffer> shape_text(const freetype_font& font,
   hb_buffer_add_utf8(hb_buf.get(), sv.data(), static_cast<int>(sv.size()), 0,
                      static_cast<int>(sv.size()));
 
+  const std::string& lang = font.get_language();
+  if (!lang.empty()) {
+    hb_buffer_set_language(hb_buf.get(),
+                           hb_language_from_string(lang.c_str(), -1));
+  }
   hb_buffer_guess_segment_properties(hb_buf.get());
   hb_buffer_set_direction(hb_buf.get(), HB_DIRECTION_LTR);
   hb_buffer_set_cluster_level(hb_buf.get(),
