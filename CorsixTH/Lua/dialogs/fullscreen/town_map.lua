@@ -202,10 +202,14 @@ function UITownMap:draw(canvas, x, y)
       math.floor(((hospital.heating.radiator_heat *10)* radiators)* 7.5)
   self.info_font:draw(canvas, ("%8i"):format(heating_costs),  x + 100 * s, y + 355 * s)
 
+  -- Hospital balance
   local balance = math.floor(hospital.balance)
   local i = 7 - tostring(balance):len() -- Indent balances under 100k
+  local balance_start_x, balance_start_y, digit_pos_x =
+      49 * s, 431 * s, 13 * s
   for digit in ("%7i"):format(balance):gmatch("[-0-9]") do
-    self.money_font:draw(canvas, digit, x + 49 * s + i * 13 * s, y  + 431 * s)
+    self.money_font:draw(canvas, digit,
+        x + balance_start_x + i * digit_pos_x , y + balance_start_y)
     i = i + 1
   end
 

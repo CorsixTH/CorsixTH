@@ -271,14 +271,17 @@ end
 function UIBottomPanel:draw(canvas, x, y)
   Window.draw(self, canvas, x, y)
 
-  -- Draw balance with temporary offset in unicode languages
+  -- Hospital balance
   local s = TheApp.gfx:getUIScale()
   x, y = x + self.x * s, y + self.y * s
 
   local balance = math.floor(self.ui.hospital.balance)
   local i = 7 - tostring(balance):len() -- Indent balances under 100k
+  local balance_start_x, balance_start_y, digit_pos_x =
+      44 * s, 9 * s, 13 * s
   for digit in ("%7i"):format(balance):gmatch("[-0-9]") do
-    self.money_font:draw(canvas, digit, x + 44 * s + i * 13 * s, y + 9 * s)
+    self.money_font:draw(canvas, digit,
+        x + balance_start_x + i * digit_pos_x, y + balance_start_y)
     i = i + 1
   end
   local game_date = self.world:date()
