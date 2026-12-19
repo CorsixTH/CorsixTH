@@ -33,7 +33,7 @@ Language("Svenska", "Swedish", "sv", "swe")
 Inherit("english")
 Inherit("original_strings", 5)
 Encoding(utf8)
-IsArabicNumerals(true)
+
 
 -------------------------------  OVERRIDE  ----------------------------------
 object.reception_desk = "Reception"

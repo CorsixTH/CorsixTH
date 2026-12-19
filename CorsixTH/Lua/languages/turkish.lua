@@ -22,7 +22,7 @@ Font("unicode")
 Language("Türkçe", "Turkish", "tr", "tur")
 Inherit("English")
 Encoding(utf8)
-IsArabicNumerals(true)
+
 
 
 casebook = {

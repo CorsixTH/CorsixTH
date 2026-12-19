@@ -33,7 +33,7 @@ SOFTWARE. --]]
 Font("cp437")
 Language(utf8 "Português", "Portuguese", "pt", "pt")
 Inherit("english")
-IsArabicNumerals(true)
+
 
 -------------------------------  OVERRIDE  ----------------------------------
 adviser.warnings.money_low = "Estás a ficar sem dinheiro!" -- Funny. Exists in German translation, but not existent in english?

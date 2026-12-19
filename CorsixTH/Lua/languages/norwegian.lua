@@ -78,7 +78,7 @@ Font("cp437")
 Language("Norsk", "Norwegian", "nb", "nob")
 Inherit("english")
 Encoding(utf8)
-IsArabicNumerals(true)
+
 
 -- 2. Faxes
 fax = {

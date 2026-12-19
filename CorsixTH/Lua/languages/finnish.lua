@@ -79,7 +79,7 @@ This file contains UTF-8 text. Make sure your editor is set to UTF-8.
 Font("cp437")
 Language("Suomi", "Finnish", "fi", "fin")
 Inherit("english")
-IsArabicNumerals(true)
+
 
 -- 2. Faxes
 fax = {
