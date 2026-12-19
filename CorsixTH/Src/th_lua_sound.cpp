@@ -207,6 +207,7 @@ int l_soundfx_set_sound_effects_on(lua_State* L) {
 Uint32 played_sound_callback(void* userdata, SDL_TimerID timer_id,
                              Uint32 interval) {
   SDL_Event e;
+  SDL_zero(e);
   e.type = SDL_USEREVENT_SOUND_OVER;
   e.user.data1 = userdata;
   int iSoundID = *(static_cast<int*>(userdata));

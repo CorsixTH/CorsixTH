@@ -123,15 +123,15 @@ object.orientations = {
 class "OperatingTable" (Machine)
 
 ---@class OperatingTable: Machine
----@operator call: OperatingTable
+---@overload fun(hospital: Hospital, object_type: any, x:integer, y:integer, direction: CompassDirection | integer, etc: string?): OperatingTable
 local OperatingTable = _G["OperatingTable"] ---@type OperatingTable
 
 OperatingTable:slaveMixinClass()
 
-function OperatingTable:machineUsed(...)
+function OperatingTable:machineUsed(hospital, object_type, x, y, direction, etc)
   -- Only if the table is the primary/master of the pair
   if not self.master then
-    return Machine.machineUsed(self, ...)
+    return Machine.machineUsed(self, hospital, object_type, x, y, direction, etc)
   end
 end
 

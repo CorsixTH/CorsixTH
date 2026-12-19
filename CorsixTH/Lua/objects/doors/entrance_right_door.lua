@@ -36,9 +36,15 @@ object.supports_creation_for_map = true
 class "EntranceDoor" (Object)
 
 ---@class EntranceDoor: Object
----@operator call: EntranceDoor
+---@overload fun(hospital: Hospital, object_type: any, x:integer, y:integer, direction: CompassDirection | integer, etc: string?): EntranceDoor
 local EntranceDoor = _G["EntranceDoor"] ---@type EntranceDoor
 
+---@param hospital Hospital The hospital owning the object.
+---@param object_type any
+---@param x integer X position of the object.
+---@param y integer Y position of the object.
+---@param direction (CompassDirection | integer) Direction of the object.
+---@param etc (string?)
 function EntranceDoor:EntranceDoor(hospital, object_type, x, y, direction, etc)
   self.is_master = object_type == object
   self:Object(hospital, object_type, x, y, direction, etc)

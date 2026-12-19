@@ -35,7 +35,7 @@ local col_bg = {
 }
 
 ---@param ui UI
-function UITipOfTheDay:UITipOfTheDay(ui)
+function UITipOfTheDay:UITipOfTheDay(ui, tip_num)
   local app = ui.app
   -- If the application window is not wide enough,
   --  the tips window is narrower and taller to fit beside the main menu
@@ -57,7 +57,10 @@ function UITipOfTheDay:UITipOfTheDay(ui)
     self:close()
     return
   end
-  self.tip_num = math.cosmetic_random(1, self.num_tips)
+  self.tip_num = tip_num
+  if tip_num == nil then
+    self.tip_num = math.cosmetic_random(1, self.num_tips)
+  end
 
   -- Previous button's y, next button's x, button width
   local function add_nav_buttons(y1, x2, btn_width)
@@ -102,7 +105,7 @@ end
 --! Called after the resolution of the game window changes
 function UITipOfTheDay:onChangeResolution()
   self:close()
-  self.ui:addWindow(UITipOfTheDay(self.ui))
+  self.ui:addWindow(UITipOfTheDay(self.ui, self.tip_num))
   Window.onChangeResolution(self)
 end
 

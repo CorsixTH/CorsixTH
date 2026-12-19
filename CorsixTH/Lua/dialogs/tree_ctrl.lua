@@ -211,8 +211,8 @@ function FileTreeNode:isDirectory()
   return lfs.attributes(self.path, "mode") == "directory"
 end
 
----@param file_name_filter? string # Optional file name to check against
----@return FileTreeNode? root_child # nil if no child file is found otherwise return the FileTreedNode for mostly recently modified child file.
+---@param file_name_filter? string Optional file name to check against
+---@return FileTreeNode? root_child Nil if no child file is found otherwise return the FileTreedNode for mostly recently modified child file.
 function FileTreeNode:getMostRecentlyModifiedChildFile(file_name_filter)
   self:checkForChildren()
   self:reSortChildren("date", "descending")

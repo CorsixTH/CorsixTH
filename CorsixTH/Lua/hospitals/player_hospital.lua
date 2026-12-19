@@ -27,12 +27,15 @@ local Hospital = _G['Hospital'] ---@type Hospital
 class "PlayerHospital" (Hospital)
 
 ---@class PlayerHospital: Hospital
----@operator call: PlayerHospital
+---@overload fun(world: World, avail_rooms: table, name: string): PlayerHospital
 local PlayerHospital = _G["PlayerHospital"] ---@type PlayerHospital
 
 local num_sitting_ratios = 15 -- Number of stored recent sitting ratio measurements.
 local ratio_interval = 2 -- Measurement interval in days.
 
+---@param world World
+---@param avail_rooms table
+---@param name string
 function PlayerHospital:PlayerHospital(world, avail_rooms, name)
   self:Hospital(world, avail_rooms, name)
 
@@ -47,6 +50,7 @@ function PlayerHospital:PlayerHospital(world, avail_rooms, name)
     no_doctor_no_gp_office = nil, -- Whether advice was given about patients waiting for a doctor and a GP's office
     last_patient_not_paying_month = nil, -- Whether advice was given about a patient leaving the hospital without paying
     end_conditions = nil, -- The last piece of advice relating to win/lose goal given, not to be repeated this month
+    first_helicopter = false, -- Whether the first time advice about helicopters has been given
   }
 
   self.win_declined = false -- Has not yet declined the level win fax
@@ -883,6 +887,16 @@ function PlayerHospital:adviseNoGPOffice()
       self.world.ui.adviser:say(_A.warnings.no_doctor_no_gp_office)
       self.adviser_data.no_doctor_no_gp_office = true
     end
+  end
+end
+
+--! Give advice on an incoming helicopter
+function PlayerHospital:adviseHelicopter()
+  if not self.adviser_data.first_helicopter then
+    self:giveAdvice({_A.information.initial_general_advice.first_emergency})
+    self.adviser_data.first_helicopter = true
+  else
+    self:giveAdvice({_A.information.emergency})
   end
 end
 

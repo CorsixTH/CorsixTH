@@ -32,14 +32,14 @@ local SDL = require("sdl")
 -- and add compatibility code in afterLoad functions
 -- Recommended: Also replace/Update the summary comment
 
--- Use level config values for staff room rest
-local SAVEGAME_VERSION = 273
+-- Add emergency related end game criteria
+local SAVEGAME_VERSION = 275
 
 --- Controls the main CorsixTH application
 class "App"
 
 ---@class App
----@operator call: App
+---@overload fun(): App
 local App = _G["App"] ---@type App
 
 App.MIN_WINDOW_WIDTH = 640
@@ -81,6 +81,7 @@ function App:App()
   self.check_for_updates = TH.GetCompileOptions().update_check
   self.idle_tick = 0
   self.window_active_status = false -- whether window is in focus, set after App:init
+  self.last_save_name = nil
 end
 
 function App:setCommandLine(...)
@@ -94,8 +95,8 @@ function App:setCommandLine(...)
 end
 
 --- Returns the full path of the local path given
---- @param folders (string | table) A string of one segment or an set of many segments of the path
---- @param trailing_slash (boolean) Whether the path needs to end with a local path separator
+--- @param folders? (string | table) A string of one segment or an set of many segments of the path. Defaults to empty.
+--- @param trailing_slash? (boolean) Whether the path needs to end with a local path separator. Defaults to false.
 --- @return (string) fullpath The OS dependent full path
 function App:getFullPath(folders, trailing_slash)
   if type(folders) ~= "table" then folders = {folders} end
@@ -395,7 +396,7 @@ function App:init()
   end
 
   -- Load UI
-  cth_require("ui")
+  local UI = cth_require("ui")
   if good_install_folder then
     cth_require("game_ui")
     self.ui = UI(self, true)
@@ -705,11 +706,12 @@ function App:initLanguage()
 end
 
 function App:worldExited()
+  self.last_save_name = nil
   self.audio:clearCallbacks()
 end
 
 --- Initialise CorsixTH's main menu screen including relevant windows
---- @param message (string) Something to display to the user
+--- @param message? (string) Something to display to the user
 function App:loadMainMenu(message)
   if self.world then
     self:worldExited()
@@ -723,7 +725,7 @@ function App:loadMainMenu(message)
   self.world = nil
   self.map = nil
 
-  local UI = _G["UI"] ---@type UI
+  local UI = cth_require("ui")
   local UIMainMenu = _G["UIMainMenu"] ---@type UIMainMenu
   local UITipOfTheDay = _G["UITipOfTheDay"] ---@type UITipOfTheDay
   local UIInformation = _G["UIInformation"] ---@type UIInformation
@@ -895,9 +897,10 @@ end
 --- error to the player
 --- @param error_prefix (string) (Optional) Prefixes the error relevant to what was loaded
 --- return (boolean) The outcome of the pcall
-function App:loadLevel(level, difficulty, level_name, level_file, level_intro, map_editor, error_prefix, campaign_info)
+function App:loadLevel(level, difficulty, level_name, level_file, level_intro, map_editor,
+    error_prefix, campaign_info, time_limit)
   local status, err = pcall(self._loadLevel, self, level, difficulty, level_name,
-      level_file, level_intro, map_editor, campaign_info)
+      level_file, level_intro, map_editor, campaign_info, time_limit)
   tracy.Message("Loading level: " .. (level_name or level or "map editor"))
   if not status then
     err = error_prefix and error_prefix .. err or "Error while loading level: " .. err
@@ -922,8 +925,10 @@ end
 --- @param map_editor (boolean) True for opening the map editor
 --- @param campaign_info (string[]) Information about campaign in case loading level
 -- is a part of a campaign. if not part of a campaign then campaign_info is nil.
+--- @param time_limit (boolean) True for the demo player's choice of a time limit in the new game window
 --- @private
-function App:_loadLevel(level, difficulty, level_name, level_file, level_intro, map_editor, campaign_info)
+function App:_loadLevel(level, difficulty, level_name, level_file, level_intro, map_editor,
+    campaign_info, time_limit)
   if self.world then
     self:worldExited()
   end
@@ -931,7 +936,8 @@ function App:_loadLevel(level, difficulty, level_name, level_file, level_intro, 
   -- Check that we can load the data before unloading current map
   local Map = _G["Map"] ---@type Map
   local new_map = Map(self)
-  local map_objects, errors = new_map:load(level, difficulty, level_name, level_file, level_intro, map_editor)
+  local map_objects, errors = new_map:load(level, difficulty, level_name, level_file,
+      level_intro, map_editor, time_limit)
   if not map_objects then
     local UIInformation = _G["UIInformation"] ---@type UIInformation
     self.ui:addWindow(UIInformation(self.ui, { errors }))
@@ -968,7 +974,7 @@ function App:_loadLevel(level, difficulty, level_name, level_file, level_intro, 
   self.audio:playSoundEffects(self.config.play_sounds)
 
   -- Load UI
-  local GameUI = _G["GameUI"] ---@type GameUI
+  local GameUI = cth_require("game_ui")
   self.ui = GameUI(self, self.world:getLocalPlayerHospital(), map_editor)
   self.world:setUI(self.ui) -- Function call allows world to set up its keyHandlers
 
@@ -1206,7 +1212,7 @@ end
 --- Tries to open the given file or a file in OS's temp dir.
 --- Returns the file handler, and true if it was written to the intended file.
 --- @param file (string) The full path of the intended file
---- @param mode (string) The mode in which the file is opened, defaults to write
+--- @param mode? (string) The mode in which the file is opened, defaults to write
 --- @return any # File handle if data was written.
 --- @return boolean handle_is_valid
 function App:writeToFileOrTmp(file, mode)
@@ -1253,13 +1259,18 @@ function App:errorHandler(last_dispatch_type, st)
   print("A stack trace is included below, and the handler has been disconnected.")
   print(st)
   print("")
-  self.video:setCaptureMouse(false) -- Free the mouse, so the user can eg close the window.
+
+  -- Free the mouse, so the user can eg close the window.
+  self.video:setCaptureMouse(false)
+
   if self.world then
     self.world:gameLog("Error in " .. last_dispatch_type .. " handler: ")
     self.world:gameLog(st)
     self.world:dumpGameLog()
   end
-  if self.world and last_dispatch_type == "timer" and self.world.current_tick_entity then
+
+  if self.world and last_dispatch_type == "timer" and
+      self.world.current_tick_entity then
     -- Disconnecting the tick handler is quite a drastic measure, so give
     -- the option of just disconnecting the offending entity and attempting
     -- to continue.
@@ -1273,22 +1284,37 @@ function App:errorHandler(last_dispatch_type, st)
     local handler = self.eventHandlers[last_dispatch_type]
     local entity = self.world.current_tick_entity
     self.world.current_tick_entity = nil
+
     if class.is(entity, Patient) then
       self.ui:addWindow(UIPatient(self.ui, entity))
     elseif class.is(entity, Staff) then
       self.ui:addWindow(UIStaff(self.ui, entity))
     end
-    self.ui:addWindow(UIConfirmDialog(self.ui, true,
-            "Sorry, but an error has occurred. There can be many reasons - see the " ..
-                    "log window for details. Would you like to attempt a recovery?",
-    --[[persistable:app_attempt_recovery]] function()
-              self.world:gameLog("Recovering from error in timer handler...")
-              entity.ticks = false
-              self.eventHandlers.timer = handler
-            end
+
+    self.ui:addWindow(UIConfirmDialog(
+      self.ui,
+      true,
+      _S.errors.recoverable,
+      --[[persistable:app_attempt_recovery]] function()
+        self.world:gameLog("Recovering from error in timer handler...")
+        entity.ticks = false
+        self.eventHandlers.timer = handler
+      end
+    ))
+  elseif self.world then
+    local can_reset = last_dispatch_type ~= "buttonup" and
+      last_dispatch_type ~= "buttondown" and
+      last_dispatch_type ~= "motion"
+
+    self.ui:addWindow(UIFatalError(
+      self.ui,
+      self.gamelog_path,
+      can_reset
     ))
   end
+
   self.eventHandlers[last_dispatch_type] = nil
+
   if last_dispatch_type ~= "frame" then
     -- If it wasn't the drawing code which failed, then it would be useful
     -- to ensure that a draw happens, as with events disconnected, a frame
@@ -1312,12 +1338,13 @@ function App:dispatch(evt_type, ...)
   end
 end
 
-function App:onTick(...)
+---@return boolean? do_frame If true request a draw call
+function App:onTick()
   if (not self.moviePlayer.playing) then
     if self.world then
-      self.world:onTick(...)
+      self.world:onTick()
     end
-    self.ui:onTick(...)
+    self.ui:onTick()
   end
   return true -- tick events always result in a repaint
 end
@@ -1381,92 +1408,145 @@ function App:getFPS()
   end
 end
 
-function App:onKeyDown(...)
-  return self.ui:onKeyDown(...)
+---@param key string Raw key
+---@param modifiers KeyModifiers Modifiers held, such as shift, ctrl, alt
+---@param is_repeat boolean Key event is repeating (e.g. from held down key)
+---@return boolean? do_frame If true request a draw call
+function App:onKeyDown(key, modifiers, is_repeat)
+  return self.ui:onKeyDown(key, modifiers, is_repeat)
 end
 
-function App:onKeyUp(...)
-  return self.ui:onKeyUp(...)
+---@param key string Raw key
+---@param modifiers KeyModifiers Modifiers held, such as shift, ctrl, alt
+---@return boolean? do_frame If true request a draw call
+function App:onKeyUp(key, modifiers)
+  return self.ui:onKeyUp(key, modifiers)
 end
 
-function App:onEditingText(...)
-  return self.ui:onEditingText(...)
+---@param text string The editing text
+---@param start integer The cursor position of the edit, -1 if not set
+---@param length integer The length of selected text, -1 if not set
+---@return boolean? do_frame If true request a draw call
+function App:onEditingText(text, start, length)
+  return self.ui:onEditingText(text, start, length)
 end
 
-function App:onTextInput(...)
-  return self.ui:onTextInput(...)
+---@param text string The input text (utf-8)
+---@return boolean? do_frame If true request a draw call
+function App:onTextInput(text)
+  return self.ui:onTextInput(text)
 end
 
-function App:onMouseUp(...)
-  return self.ui:onMouseUp(...)
+---@param btn integer Mouse button index
+---@param x number X coordinate
+---@param y number Y coordinate
+---@return boolean? do_frame If true request a draw call
+function App:onMouseUp(btn, x, y)
+  return self.ui:onMouseUp(btn, x, y)
 end
 
-function App:onMouseDown(...)
-  return self.ui:onMouseDown(...)
+---@param btn integer Mouse button index
+---@param x number X coordinate
+---@param y number Y coordinate
+---@return boolean? do_frame If true request a draw call
+function App:onMouseDown(btn, x, y)
+  return self.ui:onMouseDown(btn, x, y)
 end
 
-function App:onMouseMove(...)
-  return self.ui:onMouseMove(...)
+---@param x number X coordinate
+---@param y number Y coordinate
+---@param dx number X coordinate relative to last position
+---@param dy number Y coordinate relative to last position
+---@return boolean? do_frame If true request a draw call
+function App:onMouseMove(x, y, dx, dy)
+  return self.ui:onMouseMove(x, y, dx, dy)
 end
 
-function App:onMouseWheel(...)
-  return self.ui:onMouseWheel(...)
+---@param x number Horizontal scroll amount (negative for left)
+---@param y number Vertical scroll amount (negative for towards user)
+---@param touch boolean Triggered by touch device like trackpad
+---@param flipped boolean x and y are reversed
+---@return boolean? do_frame If true request a draw call
+function App:onMouseWheel(x, y, touch, flipped)
+  return self.ui:onMouseWheel(x, y, touch, flipped)
 end
 
-function App:onWindowActive(...)
-  return self.ui:onWindowActive(...)
+---@param active integer 1 if focus is gained and 0 if it is lost
+---@return boolean? do_frame If true request a draw call
+function App:onWindowActive(active)
+  return self.ui:onWindowActive(active)
 end
 
 --- Window has been resized by the user.
 --- Call the UI to report the new window size
-function App:onWindowResized(...)
-  return self.ui:onWindowResized(...)
+---@param w integer Width in window pixels
+---@param h integer Height in window pixels
+---@param state SDLWindowState The state of the window
+---@return boolean? do_frame If true request a draw call
+function App:onWindowResized(w, h, state)
+  return self.ui:onWindowResized(w, h, state)
 end
 
 --- Render size has changed.
 --- Call the UI to adjust to the new render size
-function App:onWindowPixelSizeChanged(...)
-  return self.ui:onWindowPixelSizeChanged(...)
+---@param w integer New renderer width
+---@param h integer New renderer height
+---@return boolean? do_frame If true request a draw call
+function App:onWindowPixelSizeChanged(w, h)
+  return self.ui:onWindowPixelSizeChanged(w, h)
 end
 
-function App:onWindowDisplayScaleChanged(...)
-  return self.ui:onWindowDisplayScaleChanged(...)
+--- Display scale changed for the window
+---@param scale number New display scale
+---@return boolean? do_frame If true request a draw call
+function App:onWindowDisplayScaleChanged(scale)
+  return self.ui:onWindowDisplayScaleChanged(scale)
 end
 
 --- Window has been maximize by the user.
 --- Call the UI to report the new window mode
-function App:onWindowMaximised(...)
-  return self.ui:onWindowMaximised(...)
+---@return boolean? do_frame If true request a draw call
+function App:onWindowMaximised()
+  return self.ui:onWindowMaximised()
 end
 
 --- Window has been restored (remove maximize/minimize) by the user.
 --- Call the UI to report the new window mode
-function App:onWindowRestored(...)
-  return self.ui:onWindowRestored(...)
+---@return boolean? do_frame If true request a draw call
+function App:onWindowRestored()
+  return self.ui:onWindowRestored()
 end
 
-function App:onMusicOver(...)
-  return self.audio:onMusicOver(...)
+---@return boolean? do_frame If true request a draw call
+function App:onMusicOver()
+  return self.audio:onMusicOver()
 end
 
-function App:onMovieOver(...)
-  self.moviePlayer:onMovieOver(...)
+---@return boolean? do_frame If true request a draw call
+function App:onMovieOver()
+  self.moviePlayer:onMovieOver()
 end
 
-function App:onSoundOver(...)
-  return self.audio:onSoundPlayed(...)
+---@param callback_id integer ID that was passed in when the sound was played
+---@return boolean? do_frame If true request a draw call
+function App:onSoundOver(callback_id)
+  return self.audio:onSoundPlayed(callback_id)
 end
 
-function App:onPinchBegin(...)
-  return self.ui:onPinchUpdate(...)
+---@return boolean? do_frame If true request a draw call
+function App:onPinchBegin()
+  return self.ui:onPinchBegin()
 end
 
-function App:onPinchUpdate(...)
-  return self.ui:onPinchUpdate(...)
+---@param scale number Scale change since the last pinch update
+---@return boolean? do_frame If true request a draw call
+function App:onPinchUpdate(scale)
+  return self.ui:onPinchUpdate(scale)
 end
 
-function App:onPinchEnd(...)
-  return self.ui:onPinchEnd(...)
+---@return boolean? do_frame If true request a draw call
+function App:onPinchEnd()
+  return self.ui:onPinchEnd()
 end
 
 function App:isThemeHospitalPath(path)
@@ -1673,15 +1753,12 @@ end
 
 --- Read a data file of the application into memory (possibly with decompression).
 --- @param dir (string) Directory to read from. "Bitmap" and "Levels" are meta-directories, and get resolved to real directories in the function.
---- @param filename (string?) If specified, the file to load. If 'nil', the dir' parameter is the filename in the "Data" directory.
+--- @param filename (string) The file to load.
 function App:readDataFile(dir, filename)
   if dir == "Bitmap" then
     return self:readBitmapDataFile(filename)
   elseif dir == "Levels" then
     return self:readMapDataFile(filename)
-  end
-  if filename == nil then
-    dir, filename = "Data", dir
   end
 
   local data = assert(self.fs:readContents(dir .. pathsep .. filename))
@@ -1898,6 +1975,13 @@ function App:compareVersions(version_a, version_b, method)
   end
 end
 
+function App:setLastSaveName(filename)
+  -- Eliminate full path and file extension
+  local name = (filename
+      :match("([^" .. pathsep .. "]+)$") or filename)
+      :gsub("%.[^.]*$", "")
+  self.last_save_name = name
+end
 
 function App:save(filename)
   return SaveGameFile(filename)
@@ -1956,7 +2040,7 @@ end
 
 --- Check that a file at a full path exists, or find it, or expand filename to full paths
 --- @param test_file (string) A full path or a filename of a level or map file
---- @return (string) # A full path that exists
+--- @return (string?) # A full path that exists
 --- @private
 function App:_checkOrFind(test_file, campaign_dir)
   -- Check if test_file is a full path (file in a subfolder)
@@ -2242,8 +2326,9 @@ function App:getVideoOptions(overrides)
       min_width = overrides.min_width or App.MIN_WINDOW_WIDTH,
       min_height = overrides.min_height or App.MIN_WINDOW_HEIGHT,
       modes = overrides.modes or self.modes,
-      resolution_width = overrides.override_resolution_width or self.config.override_resolution_width,
-      resolution_height = overrides.override_resolution_height or self.config.override_resolution_height,
+      resolution_width = overrides.resolution_width or self.config.override_resolution_width,
+      resolution_height = overrides.resolution_height or self.config.override_resolution_height,
+      resolution_scale_mode = overrides.resolution_scale_mode or self.config.override_resolution_scale_mode,
     }
 end
 

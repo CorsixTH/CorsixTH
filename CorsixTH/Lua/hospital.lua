@@ -24,9 +24,12 @@ local ReputationAccount = cth_require("reputation")
 class "Hospital"
 
 ---@class Hospital
----@operator call: Hospital
+---@overload fun(world: World, avail_rooms: table, name: string): Hospital
 local Hospital = _G["Hospital"] ---@type Hospital
 
+---@param world World
+---@param avail_rooms table
+---@param name string
 function Hospital:Hospital(world, avail_rooms, name)
   self.world = world
   local level_config = world.map.level_config
@@ -34,10 +37,12 @@ function Hospital:Hospital(world, avail_rooms, name)
   local balance, interest_rate_numerator, overdraft_differential_numerator
 
   if level_config.towns and level_config.towns[level] then
+    -- Original TH97 campaign
     balance = level_config.towns[level].StartCash
     interest_rate_numerator = level_config.towns[level].InterestRate
     overdraft_differential_numerator = level_config.towns[level].OverdraftDiff
   elseif level_config.town then
+    -- Custom level/campaign
     balance = level_config.town.StartCash
     interest_rate_numerator = level_config.town.InterestRate
     overdraft_differential_numerator = level_config.town.OverdraftDiff
@@ -183,6 +188,9 @@ function Hospital:Hospital(world, avail_rooms, name)
   self.debug_patients = {} -- right-click-commandable patients for testing
   self.disease_casebook = {}
   self.discovered_diseases = {} -- a list
+  self.emergency_count = 0
+  self.emergency_cured = 0
+  self.emergency_visitors = 0
 
   -- Create a cheats instance for each hospital. AIHospitals don't know how to cheat (we hope!)
   self.hosp_cheats = Cheats(self)
@@ -280,6 +288,9 @@ function Hospital:Hospital(world, avail_rooms, name)
         build_cost = not self.free_build_mode and avail_room.build_cost or 0,
       }
   end
+  -- Measure staff and patient happiness for a trophy at the end of the year
+  self.staff_happiness = {}
+  self.patient_happiness = {}
 end
 
 --! Checks if a room has been discovered
@@ -547,6 +558,15 @@ function Hospital:afterLoad(old, new)
     self.reputation = nil
     self:updateReputation()
   end
+  if old < 274 then
+    self.staff_happiness = {}
+    self.patient_happiness = {}
+  end
+  if old < 275 then
+    self.emergency_count = 0
+    self.emergency_cured = 0
+    self.emergency_visitors = 0
+  end
 
   -- Update other objects in the hospital (added in version 106).
   if self.epidemic then self.epidemic:afterLoad(old, new) end
@@ -755,11 +775,11 @@ end
 
 --- Check if a rathole is in our current viewport
 ---@param map Map
----@param hole Rathole # Rathole to look for
----@param left number # Viewport left by tiles
----@param top number # Viewport top by tiles
----@param right number # Viewport right by tiles
----@param bottom number # sViewport bottom by tiles
+---@param hole Rathole Rathole to look for
+---@param left number Viewport left by tiles
+---@param top number Viewport top by tiles
+---@param right number Viewport right by tiles
+---@param bottom number Viewport bottom by tiles
 local function isRatholeInView(map, hole, left, top, right, bottom)
   if hole.wall ~= "north" and hole.wall ~= "west" then return false end
   local x, y = map:WorldToScreen(hole.x, hole.y)
@@ -768,10 +788,10 @@ end
 
 --- Retrieve all wall tiles from a given starting point using Manhattan distance
 --- or all wall tiles if no distance is specified
----@param visible_wall boolean # If true, get visible walls faces only
----@param start_x number # Starting x co-ordinate
----@param start_y number # Starting y co-ordinate
----@param look_distance? number # How many tiles to look from starting point
+---@param visible_wall boolean If true, get visible walls faces only
+---@param start_x number Starting x co-ordinate
+---@param start_y number Starting y co-ordinate
+---@param look_distance? number How many tiles to look from starting point
 ---@return table wall_tiles # Found wall tiles from search
 function Hospital:getWallTiles(visible_wall, start_x, start_y, look_distance)
   local function findPreferredWall(walls)
@@ -843,10 +863,10 @@ end
 
 --- Retrieve all wall tiles not containing a rathole from a given starting
 --- point using Manhattan distance or all wall tiles if no distance is specified
----@param visible_only boolean # If true, get visible walls faces only
----@param start_x number # Starting x co-ordinate
----@param start_y number # Starting y co-ordinate
----@param look_distance? number # How many tiles to look from starting point
+---@param visible_only boolean If true, get visible walls faces only
+---@param start_x number Starting x co-ordinate
+---@param start_y number Starting y co-ordinate
+---@param look_distance? number How many tiles to look from starting point
 ---@return table available_tiles # Found wall tiles from search
 function Hospital:_getWallTilesWithoutRathole(visible_only, start_x, start_y, look_distance)
   local function hasRathole(ratholes, hole)
@@ -876,11 +896,11 @@ end
 
 --- Find visible corridor wall tiles inside the hospital that are suitable for
 --- ratholes, nearest to the centre of the current view first.
----@param count integer # Maximum number of tiles to return.
----@param left number # Left edge of the current view in map screen coordinates.
----@param top number # Top edge of the current view in map screen coordinates.
----@param right number # Right edge of the current view in map screen coordinates.
----@param bottom number # Bottom edge of the current view in map screen coordinates.
+---@param count integer Maximum number of tiles to return.
+---@param left number Left edge of the current view in map screen coordinates.
+---@param top number Top edge of the current view in map screen coordinates.
+---@param right number Right edge of the current view in map screen coordinates.
+---@param bottom number Bottom edge of the current view in map screen coordinates.
 ---@return table result # (list of {x, y, wall, parcel}) Up to 'count' suitable tiles.
 function Hospital:_findTilesForRatholesNearestViewport(count, left, top, right, bottom)
   local map = self.world.map
@@ -916,10 +936,10 @@ function Hospital:_findTilesForRatholesNearestViewport(count, left, top, right, 
 end
 
 --- Debug helper: ensure two visible ratholes exist, then spawn a rat from one.
----@param left number # Left edge of the current view in map screen coordinates.
----@param top number # Top edge of the current view in map screen coordinates.
----@param right number # Right edge of the current view in map screen coordinates.
----@param bottom number # Bottom edge of the current view in map screen coordinates.
+---@param left number Left edge of the current view in map screen coordinates.
+---@param top number Top edge of the current view in map screen coordinates.
+---@param right number Right edge of the current view in map screen coordinates.
+---@param bottom number Bottom edge of the current view in map screen coordinates.
 function Hospital:makeDebugRat(left, top, right, bottom)
   local visible_holes = {}
   for _, hole in ipairs(self.ratholes) do
@@ -1004,7 +1024,7 @@ end
 
 --- Daily update of the ratholes.
 --- Each day, the maximum of one rathole will be spawned.
----@param minimum_holes number # Number of holes requested to exist
+---@param minimum_holes number Number of holes requested to exist
 function Hospital:_dailyUpdateRatholes(minimum_holes)
   local map = self.world.map
   local th = map.th
@@ -1164,6 +1184,7 @@ function Hospital:onEndMonth()
   self.money_in = 0
   self.money_out = 0
   self.next_month_start = true
+  self.staff_happiness[self.world:date():monthOfGame()] = self:getAverageStaffAttribute("happiness", 0)
 end
 
 --! Returns whether this hospital is controlled by a real person or not.
@@ -1212,6 +1233,7 @@ function Hospital:onEndYear()
   self.not_cured_ty = 0
   self.num_visitors_ty = 0
   self.num_deaths_this_year = 0
+  self.patient_happiness = {}
 
   self.has_impressive_reputation = true
   self:updateReputation() -- Reset self.has_impressive_reputation
@@ -1285,6 +1307,10 @@ function Hospital:resolveEmergency()
     self:reputationEvent(ReputationAccount.event_emergency_lost,
         emer.disease, total - rescued_patients)
   end
+  -- Increment counts for EndConditions
+  self.emergency_count = self.emergency_count + 1
+  self.emergency_cured = self.emergency_cured + rescued_patients
+  self.emergency_visitors = self.emergency_visitors + total
 
   self.world:nextEmergency()
 end
@@ -1933,6 +1959,7 @@ end
 --  Also if a debug patient, they are also removed from the debug list.
 --!param patient (Patient) Patient to remove.
 function Hospital:removePatient(patient)
+  self.patient_happiness[#self.patient_happiness + 1] = patient:getAttribute("happiness")
   if patient.is_debug then self:removeDebugPatient(patient) end
   RemoveByValue(self.patients, patient)
 end
@@ -2755,4 +2782,8 @@ end
 
 --! Give advice that a patient is waiting for the player to build a GP's office
 function Hospital:adviseNoGPOffice()
+end
+
+--! Give advice on an incoming helicopter
+function Hospital:adviseHelicopter()
 end

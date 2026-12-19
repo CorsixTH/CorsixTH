@@ -26,42 +26,46 @@ local UIResizable = cth_require("dialogs.resizable")
 class "UICheats" (UIResizable)
 
 ---@class UICheats: UIResizable
----@operator call: UICheats
+---@overload fun(ui: UI): UICheats
 local UICheats = _G["UICheats"] ---@type UICheats
 
+---@type THRgba
 local col_bg = {
   red = 154,
   green = 146,
   blue = 198,
 }
 
+---@type THRgba
 local col_caption = {
   red = 174,
   green = 166,
   blue = 218,
 }
 
+---@type THRgba
 local col_border = {
   red = 134,
   green = 126,
   blue = 178,
 }
 
+---@type THRgba
 local col_cheated_no = {
   red = 36,
   green = 154,
   blue = 36,
 }
 
+---@type THRgba
 local col_cheated_yes = {
   red = 224,
   green = 36,
   blue = 36,
 }
 
---[[ Constructs the cheat dialog.
-!param ui (UI) The active ui.
-]]
+--- Constructs the cheat dialog.
+---@param ui (UI) The active ui.
 function UICheats:UICheats(ui)
   self.cheats = ui.hospital.hosp_cheats
   self.cheat_list = ui.hospital.hosp_cheats.cheat_list
@@ -130,8 +134,8 @@ function UICheats:updateCheatedStatus()
   self.cheated_panel:setColour(cheated and col_cheated_yes or col_cheated_no)
 end
 
---! Handles the choice of a cheat from the dialog
---!param num (number) the index in the cheat list
+--- Handles the choice of a cheat from the dialog
+---@param num (number) the index in the cheat list
 function UICheats:buttonClicked(num)
   -- If the menu was opened by fax code, allow player to use it
   if self.ui.hospital.world:isUserActionProhibited() and not self.ui:getWindow(UIFax) then

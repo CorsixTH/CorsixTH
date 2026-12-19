@@ -1220,6 +1220,10 @@ errors = {
       missing_setting = "Aucune difficulté ni aucun numéro de niveau n'est indiqué dans le champ overlay du niveau personnalisé.",
     },
     cannot_restart_missing_files = "Désolé, ce niveau ne peut pas être redémarré car les fichiers %s ou %s sont manquants.",
+  recoverable = "Navré, mais une erreur s'est produite. Plusieurs raisons peuvent expliquer ce problème - consultez la console pour plus de détails. Souhaitez-vous tenter une récupération ?",
+  fatal_can_reset = "Une erreur fatale s'est produite avec CorsixTH et n'a pas pu être récupéré. Veuillez appuyer sur 'X' pour redémarrer le programme. Votre dernière sauvegarde était probablement ' %s '. // Pour signaler ce problème aux développeurs (corsixth.com/issues), le journal de jeu de cette session est disponible à l'adresse ://",
+  fatal_can_debug = "Une erreur fatale s'est produite avec CorsixTH et n'a pas pu être récupéré. Veuillez appuyer sur 'X' pour redémarrer le programme. Votre dernière sauvegarde était probablement ' %s '. // Les développeurs peuvent appuyer sur 'X' pour fermer ce message et débogger. Le journal de jeu de cette session est disponible à l'adresse ://",
+  fatal_cant_reset = "Une erreur fatale s'est produite avec CorsixTH et n'a pas pu être corrigée. Veuillez fermer le programme et le relancer. Votre dernière sauvegarde était probablement ' %s '. // Pour signaler ce problème aux développeurs (corsixth.com/issues), le journal de jeu de cette session est disponible à l'adresse suivante ://"
 }
 
 -- Confirmation dialog
@@ -1361,7 +1365,7 @@ tooltip.cheats_window = {
 
 -- Introduction Texts
 introduction_texts = {
-  demo = "Bienvenue dans l'hôpital de démonstration !// " .. "Malheureusement, la version démo ne contient que ce niveau. Malgré tout, il y a assez à faire ici pour vous occuper un moment ! " .. "Vous allez rencontrer différentes maladies qui nécessitent des salles pour les soigner. De temps en temps, des urgences peuvent se produire. Et vous aurez besoin d'une salle de recherche pour trouver de nouvelles salles. " ..
+  demo = "Bienvenue dans l'hôpital de démonstration !//" .. "Malheureusement, la version démo ne contient que ce niveau. Malgré tout, il y a assez à faire ici pour vous occuper un moment ! " .. "Vous allez rencontrer différentes maladies qui nécessitent des salles pour les soigner. De temps en temps, des urgences peuvent se produire. Et vous aurez besoin d'une salle de recherche pour trouver de nouvelles salles. " ..
       "Votre but est de gagner $100,000, de faire monter la valeur de votre hôpital à 70,000$ et d'obtenir une réputation de 700, tout en ayant soigné au moins 75 % de vos patients. " .. "Veillez à ce que votre réputation ne tombe pas en dessous de 300 et à ne pas tuer plus de 40 % de vos patients, ou vous perdrez.//" .. "Bonne chance !",
   level1 = "Bienvenue dans votre premier hôpital !//Démarrez l'activité en installant un bureau de réception et " .. "en construisant un cabinet de médecine générale. Embauchez une réceptionniste et un médecin. Il vous " .. "suffit d'attendre des admissions. Il serait bon de construire un cabinet de psychiatrie et d'embaucher " .. "un médecin formé dans ce domaine. Une pharmacie et une infirmière sont également indispensables pour soigner " ..
       "les patients. Attention aux cas d'encéphalantiasis : une salle de gonflage suffit pour traiter cette maladie. " .. "Il vous faut soigner 10 personnes et vous assurer que votre réputation ne tombe pas en dessous de 200.",

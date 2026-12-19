@@ -44,6 +44,9 @@ adviser.goals.lose.kill = "Kill another %d patients to lose the level!"
 -- Improve tooltips in staff window to mention hidden features
 tooltip.staff_window.face = "This person's face - click to open management screen"
 tooltip.staff_window.center_view = "Left click to zoom to staff, right click to cycle through staff members"
+-- And the new feature of the attention to the detail bar
+tooltip.staff_window.attention = "Attention to Detail"
+tooltip.hire_staff_window.attention = "Attention to Detail"
 
 -- Improve tooltips in Build Rooms menu
 tooltip.rooms.inflation = "A Doctor uses the Inflation Room to cure patients with Bloaty Head"
@@ -101,15 +104,16 @@ staff_descriptions.misc[11] = "Distils whisky. "
 pay_rise.regular[1] = "I'm totally frazzled. I need a good rest, plus a rise of %d if you don't want to see me jack in this poxy job."
 
 -- Level description overrides where there are typos. Note: This is the only portion of the game that SHOULD use double space after fullstops etc.
-introduction_texts.level17 = " Last word of warning - keep a keen eye on your Reputation - this is what will attract the patients from far and wide to your establishment.  If you don't kill too many people and keep them reasonably happy you shouldn't have too much trouble on this level!// You're on you own now.  Good luck and all that."
-introduction_texts.level11 = " You've been given the chance to build the ultimate in hospitals.  This is an exceedingly prestigious area, and the Ministry would like to see the best possible hospital.  We'll be expecting you to make big money, have a superbly high reputation and cover every possible eventuality.  It's an important job, this.  You'll have to be something special to pull it off.  Note, too, that there have been sightings of UFOs in the area.  Make sure your staff are prepared for some unexpected visitors.  Your hospital will need to be worth $240,000, you'll need $500,000 in the bank, and your reputation will need to be 700."
-introduction_texts.level9 = " Having filled the Ministry's bank account and paid for a new limousine for the Minister himself, you can now get back to creating a caring, well-run hospital for the benefit of the unwell and needy.  You can expect a lot of different problems to crop up here.  If you have enough well-trained staff and rooms, you should have all the angles covered.  Your hospital will need to be worth $200,000, and you'll need $400,000 in the bank.  Any less and you won't be able to finish the level."
-introduction_texts.level16 = " Once you have diagnosed some of the patients you will need to build treatment facilities and clinics to cure them - a good one to start off with is the Pharmacy.  You'll also need a Nurse to dispense the various drugs in the Pharmacy."
-introduction_texts.level10 = " As well as covering all the illnesses which crop up in this neck of the woods, the Ministry request that you spend some time concentrating on the efficiency of your drugs.  There have been some complaints from Ofsick, the Health Watchdog, so in order to look good you must make sure all your drugs are extremely efficient.  Also, make sure your hospital is above reproach as well. Keep those deaths down.  As a hint, you might like to keep space free for a Jelly Vat.  Develop all your drugs to at least 80 per cent efficiency, get a reputation of 650 and stash $500,000 in the bank to win."
-introduction_texts.level12 = " You've got the mother of all challenges now.  Impressed with your success, the Ministry has got the top job for you; they want someone to build another ultimate hospital, make a vast amount of dosh and have an incredible reputation.  You'll also be expected to buy all the land you can, cure everything (and we mean everything) and win all the awards.  Think you're up to it?  Earn $650,000, cure 750 people, and get a reputation of 800 to win this one."
-introduction_texts.level15 = " Okay that's the basic mechanics of putting a hospital together.// Your Doctors are going to need all the help they can get to diagnose some of these patients.  You can assist them by building another diagnosis facility such as the General Diagnosis Room."
+-- Do not start the text (nor continue after a //) with a space: the information box draws it, indenting the line. See issue #2467.
+introduction_texts.level17 = "Last word of warning - keep a keen eye on your Reputation - this is what will attract the patients from far and wide to your establishment.  If you don't kill too many people and keep them reasonably happy you shouldn't have too much trouble on this level!//You're on you own now.  Good luck and all that."
+introduction_texts.level11 = "You've been given the chance to build the ultimate in hospitals.  This is an exceedingly prestigious area, and the Ministry would like to see the best possible hospital.  We'll be expecting you to make big money, have a superbly high reputation and cover every possible eventuality.  It's an important job, this.  You'll have to be something special to pull it off.  Note, too, that there have been sightings of UFOs in the area.  Make sure your staff are prepared for some unexpected visitors.  Your hospital will need to be worth $240,000, you'll need $500,000 in the bank, and your reputation will need to be 700."
+introduction_texts.level9 = "Having filled the Ministry's bank account and paid for a new limousine for the Minister himself, you can now get back to creating a caring, well-run hospital for the benefit of the unwell and needy.  You can expect a lot of different problems to crop up here.  If you have enough well-trained staff and rooms, you should have all the angles covered.  Your hospital will need to be worth $200,000, and you'll need $400,000 in the bank.  Any less and you won't be able to finish the level."
+introduction_texts.level16 = "Once you have diagnosed some of the patients you will need to build treatment facilities and clinics to cure them - a good one to start off with is the Pharmacy.  You'll also need a Nurse to dispense the various drugs in the Pharmacy."
+introduction_texts.level10 = "As well as covering all the illnesses which crop up in this neck of the woods, the Ministry request that you spend some time concentrating on the efficiency of your drugs.  There have been some complaints from Ofsick, the Health Watchdog, so in order to look good you must make sure all your drugs are extremely efficient.  Also, make sure your hospital is above reproach as well. Keep those deaths down.  As a hint, you might like to keep space free for a Jelly Vat.  Develop all your drugs to at least 80 per cent efficiency, get a reputation of 650 and stash $500,000 in the bank to win."
+introduction_texts.level12 = "You've got the mother of all challenges now.  Impressed with your success, the Ministry has got the top job for you; they want someone to build another ultimate hospital, make a vast amount of dosh and have an incredible reputation.  You'll also be expected to buy all the land you can, cure everything (and we mean everything) and win all the awards.  Think you're up to it?  Earn $650,000, cure 750 people, and get a reputation of 800 to win this one."
+introduction_texts.level15 = "Okay that's the basic mechanics of putting a hospital together.//Your Doctors are going to need all the help they can get to diagnose some of these patients.  You can assist them by building another diagnosis facility such as the General Diagnosis Room."
 -- A small error in the introduction text of level 2
-introduction_texts.level2 = " There is a greater variety of ailments in this area.  Set up your hospital to deal with more patients, " ..
+introduction_texts.level2 = "There is a greater variety of ailments in this area.  Set up your hospital to deal with more patients, " ..
                             "and plan to build a Research Department.  Remember to keep your establishment clean, and try to get your " ..
                             "reputation as high as possible - you'll be dealing with diseases like Slack Tongue, so you'll need a Slack " ..
                             "Tongue Clinic.  You can also build a Cardiogram to help you diagnose new illnesses.  Both these rooms will " ..
@@ -523,17 +527,24 @@ graphics_window = {
   fullscreen = "Fullscreen",
   window_size = "Window Size",
   original_aspect_ratio = "Original Aspect (4:3)",
+  hidpi = "HiDPI",
   ui_scale = "UI Scale",
   scale_auto = "Auto",
   cursor_scale = "Cursor Scale",
   custom_window_size = "Custom...",
   override_resolution = "Override Resolution",
+  override_resolution_scale_mode = "Override Mode",
+  scale_mode_none = "None",
+  scale_mode_integer = "Integer",
+  scale_mode_nearest = "Nearest",
+  scale_mode_linear = "Linear",
   width = "Width",
   height = "Height",
   option_on = "On",
   option_off = "Off",
   apply = "Apply",
   cancel = "Cancel",
+  restart_required = "For this change to take effect a restart is required",
 }
 
 autosave_frequency = {
@@ -572,12 +583,19 @@ tooltip.graphics_window = {
   window_size = "The window size the game should run in",
   select_window_size = "Select a new window size",
   original_aspect_ratio = "Apply black bars if necessary to preserve the original game's 4:3 aspect ratio",
+  hidpi = "Hint to OS to use HiDPI, effect varies by system and display. Requires a restart.",
   window_size_does_not_fit = "The window size does not fit the current display",
   ui_scale = "Scale the user interface.",
   select_ui_scale = "Select a new user interface scale",
+  select_ui_scale_capped = "Select a new user interface scale. Capped to %d%% with the current window size.",
   cursor_scale = "Scale the cursor.",
   select_cursor_scale = "Select a new cursor scale",
-  override_resolution = "Specify a resolution to use instead of the native window resolution. When off the native monitor resolution is used instead.",
+  override_resolution = "Specify a resolution to use instead of the native window resolution. When off the native monitor resolution is used instead. The resolutions that would look best on your current display at fullscreen are marked with a *.",
+  override_resolution_scale_mode = "Type of scaling to use for the override resolution to fit the window or display.",
+  scale_mode_none = "Draw in the center of the window with no scaling",
+  scale_mode_integer = "Draw each pixel at 1x, 2x, 3x, ... size as fits in the window",
+  scale_mode_nearest = "Apply nearest pixel sampling to scale the resolution to fit the window",
+  scale_mode_linear = "Apply linear filtering to scale the resolution to fit the window",
   width = "Enter desired window width",
   height = "Enter desired window height",
   apply = "Apply the entered window size",
@@ -639,6 +657,8 @@ customise_window = {
   remove_destroyed_rooms = "Remove destroyed rooms",
   machine_menu_button = "Machine menu button",
   enable_insurance_blue_banknote = "Insurance Blue Banknote",
+  enable_extra_awards = "Extra yearly awards",
+  enable_attention_display = "Show attention to detail",
 }
 
 tooltip.customise_window = {
@@ -651,6 +671,8 @@ tooltip.customise_window = {
   remove_destroyed_rooms = "In the original Theme Hospital, exploded machines made rooms permanently unusable. If you would like to be able to remove destroyed rooms for a fee, turn this option on",
   machine_menu_button = "If you would like to have a machine menu button in bottom panel, turn this option on. Keep in mind that this button will not be available in small screen resolutions",
   enable_insurance_blue_banknote = "Patient payments made via an insurance company feature a blue floating banknote animation, allowing for immediate visual distinction from payments made directly to the hospital. If you prefer the original display style, where all payments are in green, you can disable this option",
+  enable_extra_awards = "In the original Theme Hospital, certain awards and trophies were not implemented. If you would like to play with these in the game, turn this option on",
+  enable_attention_display = "Show a doctor's attention to detail attribute in the staff hire and staff display windows",
   back = "Close this menu and go back to the Settings Menu",
 }
 
@@ -861,6 +883,7 @@ new_game_window = {
   option_on = "On",
   option_off = "Off",
   difficulty = "Difficulty",
+  demo_time_limit = "Time limited",
   easy = "Junior (Easy)",
   medium = "Doctor (Medium)",
   hard = "Consultant (Hard)",
@@ -872,6 +895,7 @@ new_game_window = {
 tooltip.new_game_window = {
   player_name = "Enter the name you wish to be referred to as in the game",
   difficulty = "Select the difficulty level you want to play the game in",
+  demo_time_limit = "The demo game will authentically end after one year",
   easy = "If you are new to simulation games this is the option for you",
   medium = "This is the middle way to go if you are unsure what to choose",
   hard = "If you are used to this kind of game and want more of a challenge, pick this option",
@@ -925,6 +949,10 @@ errors = {
     missing_setting = "No difficulty and level number given in overlay field of custom level.",
   },
   cannot_restart_missing_files = "Sorry, but this level cannot be restarted because of missing files %s or %s.",
+  recoverable = "Sorry, but an error has occurred. There can be many reasons - see the console for details. Would you like to attempt a recovery?",
+  fatal_can_reset = "A fatal error occured with CorsixTH and it couldn't recover. Please press the 'X' to restart the program. Your last save was most likely '%s'.// If you want to report this to the developers (corsixth.com/issues) the gamelog for this session is available at://",
+  fatal_can_debug = "A fatal error occured with CorsixTH and it couldn't recover. Your last save was most likely '%s'.// Developers can press 'X' to dismiss this message for debugging. The gamelog for this session is available at://",
+  fatal_cant_reset = "A fatal error occured with CorsixTH and it couldn't recover. Please close the program and launch it again. Your last save was most likely '%s'.// If you want to report this to the developers (corsixth.com/issues) the gamelog for this session is available at://"
 }
 
 warnings = {
@@ -959,6 +987,9 @@ information = {
     staff_happiness = "Your average staff happiness fell below %d%.",
     patient_happiness = "Your average patient happiness fell below %d%.",
     months_played = "You didn't meet the level goals within %d months.",
+    emergency_count = "You need to have completed more emergencies.",
+    emergency_cured = "You need to have cured more emergency patients.",
+    emergency_visitors = "You need to have had more patients from emergencies.",
   },
   cheat_not_possible = "You cannot use that cheat on this level.",
 }
@@ -1199,7 +1230,10 @@ tooltip.status = {
     patient_happiness = "Your average patient happiness should not be less than %d%. Currently it's %d%",
     months_played = "You need to win by the end of %s %d. Currently it's %s %d",
     years_played = "You need to reach the year %d. Currently it's the year %d",
-  }
+  },
+  emergency_count = "You need to have completed %d emergencies and have only had %d so far",
+  emergency_cured = "You need to have cured %d patients from emergencies, so far only %d",
+  emergency_visitors = "You need to have had %d patients from emergencies, so far only %d",
 }
 
 subtitles = {

@@ -23,7 +23,7 @@ local ReputationAccount = cth_require("reputation")
 -- The "Winning and Losing Conditions" section of level files uses Criteria
 --   numbers from the order of this table. Any Criteria numbers higher than
 --   the size of this table will be silently ignored.
---   Icon, icon_file, formats and two_tooltips are used in the progress report dialog.
+--   Icon, icon_file, png, formats and two_tooltips are used in the progress report dialog.
 local local_criteria_variable = {
   {name = "reputation",       icon = 10, formats = 2},
   {name = "balance",          icon = 11, formats = 2, two_tooltips = true},
@@ -35,6 +35,9 @@ local local_criteria_variable = {
   {name = "staff_happiness",  icon = 16, icon_file = "MPointer", formats = 2, two_tooltips = true},
   {name = "patient_happiness",icon = 18, icon_file = "MPointer", formats = 2, two_tooltips = true},
   {name = "months_played",    icon = 46, icon_file = "Font04V",  formats = 4, two_tooltips = true},
+  {name = "emergency_count",    png = true, icon_file = "emergencyCount",  formats = 2},
+  {name = "emergency_cured",    png = true, icon_file = "emergencyCured",  formats = 2},
+  {name = "emergency_visitors", png = true, icon_file = "emergencyVisitors",  formats = 2},
 }
 
 -- A table of functions for fetching criteria values that cannot be measured
@@ -48,7 +51,7 @@ local get_custom_criteria = {
 class "EndConditions"
 
 ---@class EndConditions
----@operator call: EndConditions
+---@overload fun(level_config: table, level_number: integer, free_build: boolean): EndConditions
 local EndConditions = _G["EndConditions"] ---@type EndConditions
 
 --- Collect the end conditions for this level, if they exist
@@ -95,6 +98,7 @@ function EndConditions:_loadGoals(criteria_tbl, goals, start, win)
         max_min = values.MaxMin,
         icon = local_criteria_variable[values.Criteria].icon,
         icon_file = local_criteria_variable[values.Criteria].icon_file,
+        png = local_criteria_variable[values.Criteria].png,
         formats = local_criteria_variable[values.Criteria].formats,
         two_tooltips = local_criteria_variable[values.Criteria].two_tooltips,
         start = start[crit_name] or 0,
@@ -262,11 +266,11 @@ end
 
 -- Judge the hospital's measure of the criterion from start (or 0) to target
 -- Good progress (towards win or away from lose) is positive.
----@param measure number # Current measured value
----@param target integer # Target value to reach
----@param start integer # Starting baseline value
----@param is_lose_goal boolean # Whether this is a lose goal
----@param max_min 0 | 1 # 0 for minimum, 1 for maximum
+---@param measure number Current measured value
+---@param target integer Target value to reach
+---@param start integer Starting baseline value
+---@param is_lose_goal boolean Whether this is a lose goal
+---@param max_min 0 | 1 0 for minimum, 1 for maximum
 ---@return -3 | -2 | -1 | 0 | 1 | 2 | 3 | 4 # The judgement on a scale of -3 to 4
 local function get_progress(measure, target, start, is_lose_goal, max_min)
   if measure == target and not is_lose_goal then return 4 end
@@ -343,7 +347,7 @@ local format_map = {
 }
 
 -- Generate advice for this hospital on achieving the world goals
----@param hospital Hospital # The player's hospital
+---@param hospital Hospital The player's hospital
 ---@return table # All relevant advice
 ---@return table # All high priority and relevant advice
 function EndConditions:generateAdvice(hospital)

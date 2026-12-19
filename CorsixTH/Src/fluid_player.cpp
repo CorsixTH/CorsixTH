@@ -39,6 +39,7 @@ void wait_for_end_of_track(fluid_player_t* player,
   // fire the music over callback when the track completes.
   if (!stopped_manually.test_and_set()) {
     SDL_Event e;
+    SDL_zero(e);
     e.type = SDL_USEREVENT_MUSIC_OVER;
     SDL_PushEvent(&e);
   }

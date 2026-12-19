@@ -290,6 +290,47 @@ void apply_letterbox(SDL_Renderer* renderer, bool apply_aspect_4_3) {
   SDL_SetRenderViewport(renderer, &viewport);
 }
 
+/**
+ * Applies or removes letterboxing while preserving 1:1 pixel output
+ * with the renderer for crisp output.
+ *
+ * It is assumed that no existing viewport is applied when this function is
+ * called.
+ *
+ * \param renderer - The SDL_Renderer to apply to
+ * \param size - The target area to letterbox
+ */
+void apply_letterbox_for_target_size(SDL_Renderer* renderer, render_size size) {
+  int w;
+  int h;
+  // Get the true render size (without any letterbox/logical voodoo)
+  SDL_GetRenderOutputSize(renderer, &w, &h);
+
+  SDL_Rect viewport = {(w - size.width) / 2, (h - size.height) / 2, size.width,
+                       size.height};
+  SDL_SetRenderViewport(renderer, &viewport);
+}
+
+void apply_resolution_override(SDL_Renderer* renderer, render_size size,
+                               scale_mode scale_mode) {
+  switch (scale_mode) {
+    case scale_mode::none:
+      SDL_SetRenderLogicalPresentation(renderer, size.width, size.height,
+                                       SDL_LOGICAL_PRESENTATION_DISABLED);
+      apply_letterbox_for_target_size(renderer, size);
+      break;
+    case scale_mode::integer:
+      SDL_SetRenderLogicalPresentation(renderer, size.width, size.height,
+                                       SDL_LOGICAL_PRESENTATION_INTEGER_SCALE);
+      break;
+    case scale_mode::nearest:
+    case scale_mode::linear:
+      SDL_SetRenderLogicalPresentation(renderer, size.width, size.height,
+                                       SDL_LOGICAL_PRESENTATION_LETTERBOX);
+      break;
+  }
+}
+
 }  // namespace
 
 void trigger_mouse_motion() {
@@ -546,7 +587,8 @@ render_target::scoped_target_texture::~scoped_target_texture() {
 render_target::render_target(const render_target_creation_params& params)
     : direct_zoom{params.direct_zoom},
       aspect_ratio_4_3{params.aspect_ratio_4_3 && !params.override_resolution},
-      override_resolution{params.override_resolution} {
+      override_resolution{params.override_resolution},
+      override_resolution_scale_mode{params.resolution_scale_mode} {
   pixel_format = SDL_GetPixelFormatDetails(SDL_PIXELFORMAT_ABGR8888);
 
   SDL_PropertiesID winProps = SDL_CreateProperties();
@@ -613,9 +655,8 @@ render_target::render_target(const render_target_creation_params& params)
   apply_letterbox(renderer, aspect_ratio_4_3);
 
   if (params.override_resolution) {
-    SDL_SetRenderLogicalPresentation(renderer, params.resolution.width,
-                                     params.resolution.height,
-                                     SDL_LOGICAL_PRESENTATION_LETTERBOX);
+    apply_resolution_override(renderer, params.resolution,
+                              override_resolution_scale_mode);
   }
 
   // Workaround for https://github.com/libsdl-org/SDL/issues/13920 on MacOS
@@ -644,6 +685,7 @@ bool render_target::update(const render_target_creation_params& params) {
   this->aspect_ratio_4_3 =
       params.aspect_ratio_4_3 && !params.override_resolution;
   this->override_resolution = params.override_resolution;
+  this->override_resolution_scale_mode = params.resolution_scale_mode;
   bool bIsFullscreen = ((SDL_GetWindowFlags(window) & SDL_WINDOW_FULLSCREEN) ==
                         SDL_WINDOW_FULLSCREEN);
   if (bIsFullscreen != params.fullscreen) {
@@ -671,9 +713,8 @@ bool render_target::update(const render_target_creation_params& params) {
 
   apply_letterbox(renderer, aspect_ratio_4_3);
   if (params.override_resolution) {
-    SDL_SetRenderLogicalPresentation(renderer, params.resolution.width,
-                                     params.resolution.height,
-                                     SDL_LOGICAL_PRESENTATION_LETTERBOX);
+    apply_resolution_override(renderer, params.resolution,
+                              override_resolution_scale_mode);
   } else {
     SDL_SetRenderLogicalPresentation(renderer, params.resolution.width,
                                      params.resolution.height,
@@ -692,54 +733,59 @@ bool render_target::set_scale_factor(double fScale, scaled_items eWhatToScale) {
   zoom_buffer.reset();
   scale_bitmaps = false;
 
-  if (fScale <= 0.000) {
-    return false;
-  } else if (0.999 <= fScale && fScale <= 1.001) {
-    if (eWhatToScale == scaled_items::all) {
-      global_scale_factor = 1.0;
-    }
+  bool no_zoom = fScale >= 0.999 && fScale <= 1.001;
+  if (no_zoom) {
+    fScale = 1.0;
+  }
+
+  if (eWhatToScale == scaled_items::bitmaps) {
+    scale_bitmaps = true;
+    bitmap_scale_factor = fScale;
     return true;
-  } else if (eWhatToScale == scaled_items::all && direct_zoom) {
-    global_scale_factor = fScale;
-    if ((SDL_GetWindowFlags(window) & SDL_WINDOW_FULLSCREEN) ==
-        SDL_WINDOW_FULLSCREEN) {
-      // Drawing to an intermediate screen sized buffer when fullscreen results
-      // in noticeably better text rendering quality.
+  }
+
+  if (fScale <= 0.000 || eWhatToScale != scaled_items::all) {
+    return false;
+  }
+
+  // no zoom case
+  if (direct_zoom || no_zoom) {
+    if (supports_target_textures && override_resolution &&
+        override_resolution_scale_mode == scale_mode::linear) {
+      // Even when not using zoom textures, we need to draw to a full screen
+      // texture to support linear scaling.
       auto [width, height] = get_size();
       zoom_buffer =
           std::make_unique<scoped_target_texture>(this, 0, 0, width, height,
                                                   /* bScale = */ true);
     }
-    return true;
-  } else if (eWhatToScale == scaled_items::all && supports_target_textures) {
-    // Draw everything from now until the next scale to zoom_texture
-    // with the appropriate virtual size, which will be copied scaled to
-    // fit the window.
-    auto [width, height] = get_size();
-    int virtWidth = static_cast<int>(width / fScale);
-    int virtHeight = static_cast<int>(height / fScale);
-
-    zoom_buffer = std::make_unique<scoped_target_texture>(
-        this, 0, 0, virtWidth, virtHeight, /* bScale = */ false);
-    if (!zoom_buffer->is_target()) {
-      global_scale_factor = 1.0;
-      std::cout << "Warning: Could not render to zoom texture - "
-                << SDL_GetError() << "\n";
-
-      return false;
-    }
-
-    // When zoom_buffer is allocated with bScale = false, this is only used for
-    // the scale to commit the zoom buffer back to the screen at.
     global_scale_factor = fScale;
     return true;
-  } else if (eWhatToScale == scaled_items::bitmaps) {
-    scale_bitmaps = true;
-    bitmap_scale_factor = fScale;
-
-    return true;
   }
-  return false;
+
+  // without target textures we cannot zoom
+  if (!supports_target_textures) {
+    return false;
+  }
+
+  // Draw everything from now until the next scale to zoom_texture
+  // with the appropriate virtual size, which will be copied scaled to
+  // fit the window.
+  auto [width, height] = get_size();
+  int virtWidth = static_cast<int>(width / fScale);
+  int virtHeight = static_cast<int>(height / fScale);
+
+  zoom_buffer = std::make_unique<scoped_target_texture>(
+      this, 0, 0, virtWidth, virtHeight, /* bScale = */ false);
+  if (!zoom_buffer->is_target()) {
+    std::cout << "Warning: Could not render to zoom texture - "
+              << SDL_GetError() << "\n";
+
+    return false;
+  }
+
+  global_scale_factor = fScale;
+  return true;
 }
 
 void render_target::set_caption(const char* sCaption) {
@@ -867,6 +913,18 @@ int render_target::get_scaled_width() const {
 int render_target::get_scaled_height() const {
   int h = get_size().height;
   return static_cast<int>(h / draw_scale());
+}
+
+render_size render_target::get_display_size() const {
+  const SDL_DisplayID display = SDL_GetDisplayForWindow(window);
+  const SDL_DisplayMode* dm = SDL_GetDesktopDisplayMode(display);
+
+  float pd = dm->pixel_density;
+  if (pd == 0.0) {
+    pd = 1.0f;
+  }
+  return {static_cast<int>(std::round(static_cast<float>(dm->w) * pd)),
+          static_cast<int>(std::round(static_cast<float>(dm->h) * pd))};
 }
 
 window_size render_target::get_window_size() const {

@@ -49,9 +49,14 @@ class "World"
 ---@class World
 ---@field app App The application.
 ---@field free_build_mode boolean Whether the level is played without money.
----@operator call: World
+---@overload fun(app: App, free_build_mode: boolean): World
 local World = _G["World"] ---@type World
 
+--- Owner token for passing to audio. Intended to be left empty.
+local pause_game_token = {}
+
+---@param app App
+---@param free_build_mode boolean
 function World:World(app, free_build_mode)
   local CallsDispatcher = _G["CallsDispatcher"] ---@type CallsDispatcher
   local EntityMap = _G["EntityMap"] ---@type EntityMap
@@ -220,7 +225,7 @@ end
 
 --- Initialize the game level (available diseases, winning conditions).
 --- @param app App Game application.
---- @param avail_rooms # Available rooms in the level.
+--- @param avail_rooms any Available rooms in the level.
 function World:initLevel(app, avail_rooms)
   local existing_rooms = {}
   for _, avail_room in ipairs(avail_rooms) do
@@ -796,6 +801,9 @@ function World:setSpeed(new_speed)
 
   if new_speed == "Pause" then
     self.ui.hospital:tickEarthquake("pause")
+    if self:shouldPauseMusicWithGame() then
+      TheApp.audio:pauseMusic(pause_game_token)
+    end
   end
 
   local old_speed = self:getCurrentSpeed()
@@ -810,7 +818,8 @@ function World:setSpeed(new_speed)
   local new_hours_per_tick, new_tick_rate = unpack(tick_rates[new_speed])
 
   if was_paused then
-    self.app.audio:onEndPause()
+    self.app.audio:unpauseMusicIfOwned(pause_game_token)
+    self.app.audio:tellInterestedEntitiesTheyCanNowPlaySounds()
     self.tick_timer = new_tick_rate
   else
     self.tick_timer = math.ceil((self.tick_timer or 0) / old_tick_rate * new_tick_rate)
@@ -906,6 +915,13 @@ function World:isUserActionProhibited()
   return self:isCurrentSpeed("Pause") and not self.user_actions_allowed
 end
 
+--- Whether pausing the game should pause the background music too.
+---@return boolean # True if the music should pause with the game
+function World:shouldPauseMusicWithGame()
+  if not self:isGameUserPaused() then return false end
+  return not TheApp.config.allow_user_actions_while_paused
+end
+
 -- Outside (air) temperatures based on climate data for Oxford, taken from
 -- Wikipedia. For scaling, 0 degrees C becomes 0 and 50 degrees C becomes 1
 local outside_temperatures = {
@@ -949,42 +965,45 @@ function World:onTick()
       self.earthquake:tick()
     end
 
-    local new_game_date = self.game_date:plusHours(self.hours_per_tick)
-    -- End of day/month/year
-    if self.game_date:dayOfMonth() ~= new_game_date:dayOfMonth() then
-      for _, hospital in ipairs(self.hospitals) do
-        hospital:onEndDay()
-      end
-      self:onEndDay()
-      if self.game_date:isLastDayOfMonth() then
+    -- Play the hours of the tick one at a time, each with its own date and
+    -- the end of day after the last hour of the day, so a tick of several
+    -- hours (Speed Up) plays the same as that many ticks of one hour.
+    for _ = 1, self.hours_per_tick do
+      local new_game_date = self.game_date:plusHours(1)
+      -- End of day/month/year, after the last hour of the day was played
+      if self.game_date:dayOfMonth() ~= new_game_date:dayOfMonth() then
         for _, hospital in ipairs(self.hospitals) do
-          hospital:onEndMonth()
+          hospital:onEndDay()
         end
-        -- Let the hospitals do what they need to do at end of month first.
-        if self:onEndMonth() then
-          -- Bail out as the game has already been ended.
-          return
-        end
+        self:onEndDay()
+        if self.game_date:isLastDayOfMonth() then
+          for _, hospital in ipairs(self.hospitals) do
+            hospital:onEndMonth()
+          end
+          -- Let the hospitals do what they need to do at end of month first.
+          if self:onEndMonth() then
+            -- Bail out as the game has already been ended.
+            return
+          end
 
-        if self.game_date:isLastDayOfYear() then
-          -- It is crucial that the annual report gets to initialize before onEndYear is called.
-          -- Yearly statistics are reset there.
-          local UIAnnualReport = _G["UIAnnualReport"] ---@type UIAnnualReport
-          self.ui:addWindow(UIAnnualReport(self.ui, self))
-          self:onEndYear()
+          if self.game_date:isLastDayOfYear() then
+            -- It is crucial that the annual report gets to initialize before onEndYear is called.
+            -- Yearly statistics are reset there.
+            local UIAnnualReport = _G["UIAnnualReport"] ---@type UIAnnualReport
+            self.ui:addWindow(UIAnnualReport(self.ui, self))
+            self:onEndYear()
+          end
         end
       end
-    end
-    self.game_date = new_game_date
+      self.game_date = new_game_date
 
-    for i = 1, self.hours_per_tick do
       self.anims:tick()
       for _, hospital in ipairs(self.hospitals) do
         hospital:tick()
       end
       -- A patient might arrive to the player hospital.
       -- TODO: Multiplayer support.
-      local spawn_count = self.spawn_hours[self.game_date:hourOfDay() + i - 1]
+      local spawn_count = self.spawn_hours[self.game_date:hourOfDay()]
       if spawn_count and self.hospitals[1].opened then
         -- TODO: Should check target hospital, not hospital 1
         for _ = 1, spawn_count do
@@ -1006,6 +1025,8 @@ function World:onTick()
         self.ui:onWorldTick()
       end
       self.dispatcher:onTick()
+      -- A window event during the current hour may have paused the game
+      if self:isPaused() then break end
     end
   end
   if self.hours_per_tick > 0 and self.floating_dollars then
@@ -2371,8 +2392,8 @@ function World:getObject(x, y, id, only_usable)
 end
 
 --- Retrieve all litter from a hospital
----@param hospital Hospital # The hospital to query litter for
----@return table hospital_litter # Found litter entries
+---@param hospital Hospital The hospital to query litter for
+---@return table hospital_litter Found litter entries
 function World:getAllLitter(hospital)
   assert(hospital, "Function called without a hospital")
   local entities = self.entities

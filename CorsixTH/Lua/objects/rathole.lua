@@ -55,11 +55,17 @@ object.orientations = {
 class "Rathole" (Object)
 
 ---@class Rathole: Object
----@operator call: Rathole
+---@overload fun(hospital: Hospital, object_type: any, x:integer, y:integer, direction: CompassDirection | integer, etc: string?): Rathole
 local Rathole = _G["Rathole"] ---@type Rathole
 
-function Rathole:Rathole(hospital, oject_type, x, y, direction, etc)
-  self:Object(hospital, oject_type, x, y, direction, etc)
+---@param hospital Hospital The hospital owning the object.
+---@param object_type any
+---@param x integer X position of the object.
+---@param y integer Y position of the object.
+---@param direction (CompassDirection | integer) Direction of the object.
+---@param etc (string?)
+function Rathole:Rathole(hospital, object_type, x, y, direction, etc)
+  self:Object(hospital, object_type, x, y, direction, etc)
 end
 
 function Rathole:getDrawingLayer()

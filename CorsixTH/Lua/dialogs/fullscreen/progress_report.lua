@@ -47,6 +47,9 @@ function UIProgressReport:UIProgressReport(ui)
       MPointer = gfx:loadSpriteTable("Data", "MPointer"),
       Rep02V = gfx:loadSpriteTable("QData", "Rep02V", true, palette),
       Font04V = gfx:loadSpriteTable("QData", "Font04V"),
+      emergencyCount = gfx:loadPNG("emergencyCount", 67, 40),
+      emergencyCured = gfx:loadPNG("emergencyCured", 67, 40),
+      emergencyVisitors = gfx:loadPNG("emergencyVisitors", 67, 40),
     }
     self.panel_sprites = self.panel_sprites_table.Rep02V -- The default goals icons
   end) then
@@ -245,7 +248,12 @@ function UIProgressReport:draw(canvas, x, y)
       self.panel_sprites:draw(canvas, 2 + sprite_offset, x + lx, y + 237 * s - result_y, { scaleFactor = s })
       if crit_table.icon_file then -- Icons not from QData/Rep02V
         local icon_sprites = self.panel_sprites_table[crit_table.icon_file]
-        icon_sprites:draw(canvas, crit_table.icon, x + lx, y + 240 * s, { scaleFactor = s, flags = DrawFlags.Nearest })
+        if crit_table.png then
+          icon_sprites:draw(canvas, x + lx, y + 240 * s, { scaleFactor = s, flags = DrawFlags.Nearest })
+        else
+          icon_sprites:draw(canvas, crit_table.icon, x + lx, y + 240 * s,
+              { scaleFactor = s, flags = DrawFlags.Nearest })
+        end
       end
       lx = lx + 30 * s
     end

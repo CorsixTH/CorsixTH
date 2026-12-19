@@ -19,6 +19,7 @@ target_sources(
     ${CMAKE_CURRENT_SOURCE_DIR}/th_gfx.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/th_gfx_font.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/th_gfx_sdl.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/th_gfx_textlayout.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/th_lua.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/th_lua_anims.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/th_lua_gfx.cpp
@@ -58,6 +59,7 @@ target_sources(
     ${CMAKE_CURRENT_SOURCE_DIR}/th_gfx.h
     ${CMAKE_CURRENT_SOURCE_DIR}/th_gfx_font.h
     ${CMAKE_CURRENT_SOURCE_DIR}/th_gfx_sdl.h
+    ${CMAKE_CURRENT_SOURCE_DIR}/th_gfx_textlayout.h
     ${CMAKE_CURRENT_SOURCE_DIR}/th_lua.h
     ${CMAKE_CURRENT_SOURCE_DIR}/th_lua_internal.h
     ${CMAKE_CURRENT_SOURCE_DIR}/th_lua_ui.h
@@ -67,6 +69,7 @@ target_sources(
     ${CMAKE_CURRENT_SOURCE_DIR}/th_pathfind.h
     ${CMAKE_CURRENT_SOURCE_DIR}/th_sound.h
     ${CMAKE_CURRENT_SOURCE_DIR}/th_strings.h
+    ${CMAKE_CURRENT_SOURCE_DIR}/vec2.h
     ${CMAKE_CURRENT_SOURCE_DIR}/xmi2mid.h
     ${CMAKE_BINARY_DIR}/CorsixTH/Src/config.h
 )

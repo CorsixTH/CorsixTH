@@ -26,11 +26,12 @@ class "Patient" (Humanoid)
 ---@class Patient: Humanoid
 ---@field is_debug (boolean) Whether the patient is a debug patient.
 ---@field is_emergency (boolean) Whether the patient came in by helicopter.
----@operator call: Patient
+---@overload fun(animation: THAnimation): Patient
 local Patient = _G["Patient"] ---@type Patient
 
-function Patient:Patient(...)
-  self:Humanoid(...)
+---@param animation THAnimation
+function Patient:Patient(animation)
+  self:Humanoid(animation)
   self.hover_cursor = TheApp.gfx:loadMainCursor("patient")
   self.should_knock_on_doors = true
   self.treatment_history = {}
@@ -379,6 +380,7 @@ end
 
 --! Patient died, process the event.
 function Patient:die()
+  self.hospital.patient_happiness[#self.hospital.patient_happiness + 1] = self:getAttribute("happiness")
   self.set_to_die = false
   if self.cured then return end
 

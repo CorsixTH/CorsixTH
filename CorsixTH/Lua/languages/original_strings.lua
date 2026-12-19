@@ -2137,7 +2137,11 @@ while true do
   elseif text == ".." then
     break
   else
-    T["level" .. level_index] = T["level" .. level_index] .. " " .. text
+    local current = T["level" .. level_index]
+    if current ~= "" and current:sub(-2) ~= "//" and current:sub(-1) ~= "\n" then
+      current = current .. " "
+    end
+    T["level" .. level_index] = current .. text
   end
   text_index = text_index + 1
 end

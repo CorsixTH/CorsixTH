@@ -23,14 +23,19 @@ local UIResizable = cth_require("dialogs.resizable")
 --! Customise window used in the main menu and ingame.
 class "UICustomise" (UIResizable)
 
+---@alias CustomizeMode "menu" At least "menu".
+
 ---@class UICustomise: UIResizable
----@operator call: UICustomise
+---@overload fun(ui: UI, mode: CustomizeMode): UICustomise
 local UICustomise = _G["UICustomise"] ---@type UICustomise
 
+---@type {["bg"] : THRgba}
 local col = {
-  bg             = Colours.PanelDefault,
+  bg = Colours.PanelDefault,
 }
 
+---@param ui UI
+---@param mode CustomizeMode
 function UICustomise:UICustomise(ui, mode)
   self:UIResizable(ui, 360, 375, col.bg)
 
@@ -61,6 +66,10 @@ function UICustomise:UICustomise(ui, mode)
     { name = "machine_menu_button" },
     -- Draw money paid by insurance in blue rather than green
     { name = "enable_insurance_blue_banknote" },
+    -- Allow extra awards and trophies
+    { name = "enable_extra_awards" },
+    -- Show a staff member's attention to detail
+    { name = "enable_attention_display" },
   }
 
   self:buildDialog()

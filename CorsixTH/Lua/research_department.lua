@@ -525,7 +525,7 @@ end
 
 --- Updates the dynamic info for each matching machine found in the player's
 ---hospital rooms.
---- @param machine_id # The machine ID for determining matches.
+--- @param machine_id any The machine ID for determining matches.
 function ResearchDepartment:updateMachinesDynamicInfo(machine_id)
   for _, room in pairs(self.world.rooms) do
     if room.hospital == self.hospital then
@@ -560,7 +560,9 @@ function ResearchDepartment:discoverObject(object, automatic)
       end
       if unveil_room then
         room_disc.is_discovered = true
-        if automatic then
+        if object.id == "autopsy" then
+          self.hospital:giveAdvice({_A.information.initial_general_advice.autopsy_available})
+        elseif automatic then
           self.hospital:giveAdvice({_A.research.new_available:format(object.name)})
         else
           self.hospital:giveAdvice({_A.research.new_machine_researched:format(object.name)})

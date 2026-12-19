@@ -73,11 +73,17 @@ cth_require("queue")
 class "ReceptionDesk" (Object)
 
 ---@class ReceptionDesk: Object
----@operator call: ReceptionDesk
+---@overload fun(hospital: Hospital, object_type: any, x:integer, y:integer, direction: CompassDirection | integer, etc: string?): ReceptionDesk
 local ReceptionDesk = _G["ReceptionDesk"] ---@type ReceptionDesk
 
-function ReceptionDesk:ReceptionDesk(...)
-  self:Object(...)
+---@param hospital Hospital The hospital owning the object.
+---@param object_type any
+---@param x integer X position of the object.
+---@param y integer Y position of the object.
+---@param direction (CompassDirection | integer) Direction of the object.
+---@param etc (string?)
+function ReceptionDesk:ReceptionDesk(hospital, object_type, x, y, direction, etc)
+  self:Object(hospital, object_type, x, y, direction, etc)
   self.queue = Queue()
   self.queue:setBenchThreshold(3) -- Keep 3 people standing in the queue even if there are benches
   self.queue:setMaxQueue(20) -- larger queues for reception desk

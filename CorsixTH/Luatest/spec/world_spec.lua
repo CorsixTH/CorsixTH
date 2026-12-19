@@ -502,6 +502,97 @@ describe("world.lua: ", function()
     assert.is.equal(rat, entity_map.entity_map[1][1].rats[1])
   end)
 
+  describe("onTick:", function()
+    -- A world with only what World:onTick uses. The log gets, in order, each
+    -- hour played (with its date), each end of day and each patient arrival.
+    local function makeTickWorld(hour, hours_per_tick)
+      local log = {}
+      local world = makeWorld({})
+      world.map = {onTick = function() end, th = {updateTemperatures = function() end}}
+      world.tick_timer = 0
+      world.tick_rate = 1
+      world.hours_per_tick = hours_per_tick
+      world.game_date = Date(1, 1, 1, hour)
+      world.spawn_hours = {}
+      world.hospitals = {{
+        opened = true,
+        heating = {radiator_heat = 0.5},
+        onEndDay = function() end,
+        tick = function() log[#log + 1] = "hour " .. world.game_date:tostring() end,
+      }}
+      world.earthquake = {tick = function() end}
+      world.anims = {tick = function() end}
+      world.dispatcher = {onTick = function() end}
+      world.ui = {onWorldTick = function() end}
+      -- Only pausing matters here, and World:setSpeed("Pause") sets 0 hours
+      -- per tick.
+      world.isCurrentSpeed = function(w, speed) return speed == "Pause" and w.hours_per_tick == 0 end
+      world.onEndDay = function() log[#log + 1] = "end of day" end
+      world.spawnPatient = function(w) log[#log + 1] = "patient " .. w.game_date:tostring() end
+      return world, log
+    end
+
+    it("runs the end of day after the last hour of the day at Speed Up", function()
+      local world, log = makeTickWorld(45, 8)
+
+      world:onTick()
+
+      assert.same({"hour 1-01-01T46", "hour 1-01-01T47", "hour 1-01-01T48", "hour 1-01-01T49",
+          "end of day", "hour 1-01-02T00", "hour 1-01-02T01", "hour 1-01-02T02",
+          "hour 1-01-02T03"}, log)
+      assert.are.equal("1-01-02T03", world.game_date:tostring())
+    end)
+
+    it("lets patients arrive in the first hours of a day at Speed Up", function()
+      local world, log = makeTickWorld(45, 8)
+      world.onEndDay = function() world.spawn_hours = {[1] = 1, [2] = 1} end
+
+      world:onTick()
+      world:onTick()
+
+      local arrivals = {}
+      for _, entry in ipairs(log) do
+        if entry:find("^patient") then arrivals[#arrivals + 1] = entry end
+      end
+      assert.same({"patient 1-01-02T01", "patient 1-01-02T02"}, arrivals)
+    end)
+
+    it("plays a Speed Up tick like eight ticks of one hour", function()
+      local function planArrivals(world, log)
+        world.onEndDay = function()
+          log[#log + 1] = "end of day"
+          world.spawn_hours = {[1] = 1, [5] = 2}
+        end
+      end
+      local fast, fast_log = makeTickWorld(40, 8)
+      local slow, slow_log = makeTickWorld(40, 1)
+      planArrivals(fast, fast_log)
+      planArrivals(slow, slow_log)
+
+      for _ = 1, 2 do fast:onTick() end
+      for _ = 1, 16 do slow:onTick() end
+
+      assert.same(slow_log, fast_log)
+      assert.are.equal(slow.game_date:tostring(), fast.game_date:tostring())
+    end)
+
+    it("plays no more hours of the tick once the game is paused", function()
+      local world, log = makeTickWorld(10, 8)
+      world.hospitals[1].tick = function()
+        log[#log + 1] = "hour " .. world.game_date:tostring()
+        if world.game_date:hourOfDay() == 12 then
+          -- What World:setSpeed("Pause") does when a window pauses the game.
+          world.hours_per_tick = 0
+        end
+      end
+
+      world:onTick()
+
+      assert.same({"hour 1-01-01T11", "hour 1-01-01T12"}, log)
+      assert.are.equal("1-01-01T12", world.game_date:tostring())
+    end)
+  end)
+
   it("detects a moving rat across the full proximity radius", function()
     local rat = {
       tile_x = 64,
@@ -522,5 +613,42 @@ describe("world.lua: ", function()
     -- This cursor is exactly 24 pixels farther west, crossing another tile.
     assert.is_true(world:isNearRat(-56, 2000))
     assert.is_false(world:isNearRat(-57, 2000))
+  end)
+
+  describe("shouldPauseMusicWithGame: ", function()
+    local build_allowed
+
+    before_each(function()
+      build_allowed = TheApp.config.allow_user_actions_while_paused
+    end)
+
+    after_each(function()
+      TheApp.config.allow_user_actions_while_paused = build_allowed
+    end)
+
+    local function makePausedWorld(user_paused)
+      local world = makeWorld({})
+      world.user_paused = user_paused
+      return world
+    end
+
+    it("pauses the music for a pause the player asked for", function()
+      TheApp.config.allow_user_actions_while_paused = false
+      assert.is_true(makePausedWorld(true):shouldPauseMusicWithGame())
+    end)
+
+    it("leaves the music alone when not paused by the player", function()
+      -- A must pause window reaches setSpeed("Pause") without the player
+      -- asking, and they did not choose to silence the music.
+      TheApp.config.allow_user_actions_while_paused = false
+      assert.is_false(makePausedWorld(false):shouldPauseMusicWithGame())
+      assert.is_false(makePausedWorld(nil):shouldPauseMusicWithGame())
+    end)
+
+    it("leaves the music alone while building on pause is allowed", function()
+      -- The player is building while paused, so silence would be odd.
+      TheApp.config.allow_user_actions_while_paused = true
+      assert.is_false(makePausedWorld(true):shouldPauseMusicWithGame())
+    end)
   end)
 end)
