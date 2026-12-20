@@ -38,6 +38,8 @@ SOFTWARE.
 #ifdef WITH_ICU_LIB
 #include <unicode/brkiter.h>
 #include <unicode/locid.h>
+#include <unicode/uchar.h>
+#include <unicode/uscript.h>
 #include <unicode/utext.h>
 #endif
 
@@ -55,16 +57,84 @@ namespace {
 
 /******************** unescaping ********************/
 
+// Whether the codepoint has an East Asian Width property (UAX #11) of
+// Fullwidth, Wide, or Halfwidth, and is neither Hangul nor emoji (emoji are
+// treated as Ambiguous).
+bool is_east_asian_wide(unsigned int cp) {
+#ifdef WITH_ICU_LIB
+  UChar32 c = static_cast<UChar32>(cp);
+  if (!U_IS_UNICODE_CHAR(c)) {
+    return false;
+  }
+  if (u_hasBinaryProperty(c, UCHAR_EMOJI)) {
+    return false;
+  }
+  switch (u_getIntPropertyValue(c, UCHAR_EAST_ASIAN_WIDTH)) {
+    case U_EA_FULLWIDTH:
+    case U_EA_WIDE:
+    case U_EA_HALFWIDTH:
+      return u_getIntPropertyValue(c, UCHAR_SCRIPT) != USCRIPT_HANGUL;
+    default:
+      return false;
+  }
+#else
+  return false;
+#endif
+}
+
 // sv.replace("//", "\n\n").split("\n\n").map(x => x.replace("\n", " ").strip())
 template <typename F>
 void unescape_th_text(std::string_view sv, F&& yield) {
   std::string str;
   bool leading_newline = false;
 
-  for (const char& c : sv) {
+  // Keep 2 codepoints for looking back
+  unsigned int cp_prev2 = 0;
+  // The codepoint being read, probably unfinished
+  unsigned int cp_prev = 0;
+  size_t cp_seq_len = 0;
+
+  auto push = [&](char c) {
+    str.push_back(c);
+
+    unsigned char uc = static_cast<unsigned char>(c);
+    if (cp_seq_len > 0 && (uc & 0xC0) == 0x80) {
+      // Continuation characters
+      cp_prev = (cp_prev << 6) | (uc & 0x3F);
+      --cp_seq_len;
+      return;
+    }
+
+    if (cp_seq_len > 0) {
+      // Broken sequence, resetting
+      cp_prev = 0;
+      cp_seq_len = 0;
+    }
+    // Start a new codepoint
+    cp_prev2 = cp_prev;
+
+    if (uc < 0x80) {
+      cp_prev = uc;
+    } else if ((uc & 0xE0) == 0xC0) {
+      cp_prev = uc & 0x1F;
+      cp_seq_len = 1;
+    } else if ((uc & 0xF0) == 0xE0) {
+      cp_prev = uc & 0x0F;
+      cp_seq_len = 2;
+    } else if ((uc & 0xF8) == 0xF0) {
+      cp_prev = uc & 0x07;
+      cp_seq_len = 3;
+    } else {
+      // Stray continuation byte or invalid lead: complete as invalid.
+      cp_prev = 0;
+    }
+  };
+
+  for (size_t i = 0; i < sv.size(); ++i) {
+    const char c = sv[i];
     if (str.empty()) {
       if (!is_ascii_space(c)) {
-        str.push_back(c);
+        push(c);
       } else if (c != '\n') {
         leading_newline = false;
       } else if (!leading_newline) {
@@ -85,9 +155,18 @@ void unescape_th_text(std::string_view sv, F&& yield) {
       leading_newline = false;
     } else {
       if (str.back() == '\n') {
-        str.back() = ' ';
+        unsigned int cp_next = next_utf8_codepoint(sv.substr(i)).first;
+        // css-text-3 4.1.3: remove the break at zero-width spaces, and between
+        // wide characters.
+        if (cp_prev2 != 0 &&
+            (cp_prev2 == 0x200B || cp_next == 0x200B ||
+             (is_east_asian_wide(cp_prev2) && is_east_asian_wide(cp_next)))) {
+          str.pop_back();
+        } else {
+          str.back() = ' ';
+        }
       }
-      str.push_back(c);
+      push(c);
     }
   }
 
