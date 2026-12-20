@@ -34,6 +34,8 @@ SOFTWARE.
 #include <stdexcept>
 #include <vector>
 
+#include "vec2.h"
+
 // Wrapper class for SDL_AudioLock that covers the C++ BasicLockable requirement
 class sdl_audio_mutex {
  public:
@@ -199,7 +201,7 @@ class sound_player {
   //! \param loops The number of times to play the sound, -1 for 'practically'
   //!              infinite.
   //! \return The sound handle or 0 on error
-  uint32_t play_at(size_t iIndex, int iX, int iY, int loops);
+  uint32_t play_at(size_t iIndex, vec2<int> pos, int loops);
 
   //! Plays the sound effect in the sound_archive with the given index with
   //! volume attenuation based on the distance from the given position to the
@@ -215,7 +217,7 @@ class sound_player {
   //! \param pitch The frequency ratio to play the sound at: 1.0 as recorded,
   //!        more is higher and faster, less is lower and slower.
   //! \return The sound handle or 0 on error
-  uint32_t play_at(size_t iIndex, double dVolume, int iX, int iY, int loops,
+  uint32_t play_at(size_t iIndex, double dVolume, vec2<int> pos, int loops,
                    double pitch = 1.0);
 
   //! Pause playback on a given channel if playing, or resume if paused.
@@ -240,7 +242,7 @@ class sound_player {
   void set_sound_effects_enabled(bool bOn);
 
   //! Sets the position of the camera for play_at calculations.
-  void set_camera(int iX, int iY, int iRadius);
+  void set_camera(vec2<int> pos, int iRadius);
 
   //! Reserves an SDL_mixer channel for exclusive use.
   //!
@@ -270,8 +272,7 @@ class sound_player {
 
   MIX_Audio** sounds;
   size_t sound_count;
-  int camera_x;
-  int camera_y;
+  vec2<int> camera;
   float camera_radius;
   float sound_effect_volume;
   bool sound_effects_enabled;

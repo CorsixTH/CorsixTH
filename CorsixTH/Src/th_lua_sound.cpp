@@ -247,9 +247,10 @@ int l_soundfx_play(lua_State* L) {
   if (lua_isnil(L, 4)) {
     handle = pEffects->play(iIndex, volume, loops, pitch);
   } else {
-    handle = pEffects->play_at(
-        iIndex, volume, static_cast<int>(luaL_checkinteger(L, 4)),
-        static_cast<int>(luaL_checkinteger(L, 5)), loops, pitch);
+    handle = pEffects->play_at(iIndex, volume,
+                               {static_cast<int>(luaL_checkinteger(L, 4)),
+                                static_cast<int>(luaL_checkinteger(L, 5))},
+                               loops, pitch);
   }
   // SDL SOUND_OVER Callback Timer:
   // 6: unusedPlayedCallbackID
@@ -335,8 +336,8 @@ int l_soundfx_is_playing(lua_State* L) {
 
 int l_soundfx_set_camera(lua_State* L) {
   sound_player* pEffects = luaT_testuserdata<sound_player>(L);
-  pEffects->set_camera(static_cast<int>(luaL_checkinteger(L, 2)),
-                       static_cast<int>(luaL_checkinteger(L, 3)),
+  pEffects->set_camera({static_cast<int>(luaL_checkinteger(L, 2)),
+                        static_cast<int>(luaL_checkinteger(L, 3))},
                        static_cast<int>(luaL_checkinteger(L, 4)));
   return 0;
 }
