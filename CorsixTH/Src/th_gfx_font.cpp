@@ -170,6 +170,10 @@ text_layout bitmap_font::draw_text_wrapped(render_target* pCanvas,
       int iLineHeight = 0;
       iLineWidth = 0;
       for (const auto& oGlyphPos : oLine) {
+        if (oGlyphPos.index == 0) {
+          continue;
+        }
+
         int iCharWidth = 0;
         int iCharHeight = 0;
         sheet->get_sprite_size_unchecked(oGlyphPos.index - 1, &iCharWidth,
@@ -197,6 +201,10 @@ text_layout bitmap_font::draw_text_wrapped(render_target* pCanvas,
       if (pCanvas) {
         pCanvas->start_nonoverlapping_draws();
         for (const auto& oGlyphPos : oLine) {
+          if (oGlyphPos.index == 0) {
+            continue;
+          }
+
           sheet->draw_sprite(pCanvas, oGlyphPos.index - 1,
                              iX + ((iAlignDelta + oGlyphPos.x) >> 6),
                              iY + ((iLineTop + oGlyphPos.y) >> 6), thdf_nearest,
