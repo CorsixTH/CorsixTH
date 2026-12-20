@@ -850,6 +850,8 @@ function Patient:_constructGetSodaAction(machine, lx, ly)
   local --[[persistable:patient_drinks_machine_after_use]] function after_use()
     self:changeAttribute("thirst", -(0.7 + math.random()*0.3))
     self:changeAttribute("toilet_need", 0.05 + math.random()*0.05)
+    local drink_happy = self.world.map.level_config.gbv.DrinkHappy / 100
+    self:changeAttribute("happiness", drink_happy)
     self:setMood("thirsty", "deactivate")
     -- The patient might be kicked while buying a drink
     if not self.going_home then

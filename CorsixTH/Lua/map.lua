@@ -991,4 +991,8 @@ function Map:afterLoad(old, new)
     gbv.RestGame = gbv.RestGame or 60
     gbv.RestSnooker = gbv.RestSnooker or 40
   end
+  if old < 276 then
+    gbv.DrinkHappy = gbv.DrinkHappy or 5
+    gbv.ToiletHappy = gbv.ToiletHappy or 15
+  end
 end
