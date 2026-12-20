@@ -119,17 +119,17 @@ function UIInformation:onChangeLanguage()
     end
 end
 
-function UIInformation:draw(canvas, x, y)
+function UIInformation:draw(canvas, xw, yw)
   local s = TheApp.gfx:getUIScale()
-  local dx, dy = x + self.x * s, y + self.y * s
+  local dxw, dyw = xw + self.x * s, yw + self.y * s
   local background = self.black_background and canvas:mapRGB(0, 0, 0) or canvas:mapRGB(255, 255, 255)
-  canvas:drawRect(background, dx + 4 * s, dy + 4 * s, self.width * s - 8 * s, self.height * s - 8 * s)
-  local last_y = dy + self.spacing.t * s
+  canvas:drawRect(background, dxw + 4 * s, dyw + 4 * s, self.width * s - 8 * s, self.height * s - 8 * s)
+  local last_yw = dyw + self.spacing.t * s
   for _, text in ipairs(self.text) do
-    last_y = self.black_font:drawWrapped(canvas, text, dx + self.spacing.l, last_y, self.text_width * s)
+    last_yw = self.black_font:drawWrapped(canvas, text, dxw + self.spacing.l * s, last_yw, self.text_width * s)
   end
 
-  Window.draw(self, canvas, x, y)
+  Window.draw(self, canvas, xw, yw)
 end
 
 function UIInformation:onMouseMove(x, y, dx, dy)

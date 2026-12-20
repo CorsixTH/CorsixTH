@@ -142,12 +142,12 @@ function UIResizable:setColour(colour)
   self.background_panel:setColour(colour)
 end
 
-function UIResizable:draw(canvas, x, y)
+function UIResizable:draw(canvas, xw, yw)
   local sprites = self.border_sprites
   if sprites then
     local s = TheApp.gfx:getUIScale()
-    local xabs = self.x * s + x
-    local yabs = self.y * s + y
+    local xabs = self.x * s + xw
+    local yabs = self.y * s + yw
 
     for xpos = xabs + border_size_x * s, xabs + self.border_pos.corner_right * s - 1, border_size_x * s do
       sprites:draw(canvas, 11, xpos, yabs + self.border_pos.upper * s, { scaleFactor = s }) -- upper edge
@@ -164,7 +164,7 @@ function UIResizable:draw(canvas, x, y)
     sprites:draw(canvas, 17, xabs + self.border_pos.corner_right * s, yabs + self.border_pos.corner_lower * s, { scaleFactor = s }) -- lower right corner
   end
   -- Draw window components
-  Window.draw(self, canvas, x, y)
+  Window.draw(self, canvas, xw, yw)
 end
 
 function UIResizable:onMouseDown(button, x, y)
@@ -195,8 +195,8 @@ function UIResizable:hitTest(x, y)
 end
 
 --! Tests if any of the four corners of the window border is hit
---!param x the x coordinate to test
---!param y the y coordinate to test
+--!param x the scaled x coordinate to test, relative to this window
+--!param y the scaled y coordinate to test, relative to this window
 --!return (boolean or string) false if not hit, else a string to denote which corner was hit (can be "ul", "ur", "ll" or "lr")
 function UIResizable:hitTestCorners(x, y)
   if self.border_sprites then
@@ -207,51 +207,52 @@ function UIResizable:hitTestCorners(x, y)
     local sprite_ids = {ul = 10, ur = 12, ll = 15, lr = 17}
     if yzone and xzone then
       local zone = yzone .. xzone
-      local dy = (yzone == "u" and self.border_pos.upper or self.border_pos.corner_lower)
-      local dx = (xzone == "l" and self.border_pos.left  or self.border_pos.corner_right)
-      return self.border_sprites:hitTest(sprite_ids[zone], x - dx, y - dy) and zone
+      local dv = (yzone == "u" and self.border_pos.upper or self.border_pos.corner_lower)
+      local du = (xzone == "l" and self.border_pos.left  or self.border_pos.corner_right)
+      return self.border_sprites:hitTest(sprite_ids[zone], x / s - du, y / s - dv) and zone
     end
   end
   return false
 end
 
 --[[ Initiate resizing of the resizable window.
-!param x The X position of the cursor in window coordinates.
-!param y The Y position of the cursor in window coordinates.
+!param x The scaled X position of the cursor in window coordinates.
+!param y The scaled Y position of the cursor in window coordinates.
 !param mode Either one of "ul", "ur", "ll" or "lr" to denote in which direction to resize. (upper/lower + left/right)
 ]]
 function UIResizable:beginResize(x, y, mode)
-  local orig_x = self.x
-  local orig_y = self.y
-  local ref_x = self.x + x
-  local ref_y = self.y + y
+  local s = TheApp.gfx:getUIScale()
+  local orig_u = self.x
+  local orig_v = self.y
+  local ref_xw = self.x * s + x
+  local ref_yw = self.y * s + y
   local orig_width = self.width
   local orig_height = self.height
 
   self.dragging = true
-  self.ui.drag_mouse_move = --[[persistable:window_resize_mouse_move]] function (sx, sy)
-    -- sx and sy are cursor screen co-ords. Convert to relative change.
-    sx = sx - ref_x
-    sy = sy - ref_y
+  self.ui.drag_mouse_move = --[[persistable:window_resize_mouse_move]] function (xw, yw)
+    -- xw and yw are scaled cursor game window co-ords. Convert to relative change in logical units.
+    local du = (xw - ref_xw) / s
+    local dv = (yw - ref_yw) / s
 
     local invert_x = mode == "ul" or mode == "ll"
     local invert_y = mode == "ul" or mode == "ur"
 
-    sx = invert_x and -sx or sx
-    sy = invert_y and -sy or sy
+    du = invert_x and -du or du
+    dv = invert_y and -dv or dv
 
-    self:setSize(orig_width + sx, orig_height + sy)
-    local new_x, new_y
+    self:setSize(orig_width + du, orig_height + dv)
+    local new_u, new_v
 
     if invert_x then
-      new_x = orig_x + orig_width - self.width
+      new_u = orig_u + orig_width - self.width
     end
     if invert_y then
-      new_y = orig_y + orig_height - self.height
+      new_v = orig_v + orig_height - self.height
     end
 
-    if new_x or new_y then
-      self:setPosition(new_x or orig_x, new_y or orig_y)
+    if new_u or new_v then
+      self:setPosition(new_u or orig_u, new_v or orig_v)
     end
   end
 end
