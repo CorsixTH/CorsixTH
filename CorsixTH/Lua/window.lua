@@ -38,6 +38,7 @@ class "Window"
 ---@field protected  parent Window
 ---@field private dragging boolean
 ---@field on_top boolean
+---@field modern_ui boolean? Whether this is a CorsixTH-drawn UI (not TH97 HUD).
 ---@field protected ui UI
 ---@overload fun(): Window
 local Window = _G["Window"] ---@type Window
@@ -2218,13 +2219,26 @@ function Window:makeDynamicTooltip(callback, x, y, r, b, tooltip_x, tooltip_y)
   return region
 end
 
+--- Whether this is a CorsixTH-drawn UI (not TH97 HUD)
+---@return boolean
+function Window:isModernUI()
+  local window = self
+  while window do
+    if window.modern_ui ~= nil then
+      return window.modern_ui
+    end
+    window = window.parent
+  end
+  return false
+end
+
 --- Grab tooltip for specified window element.
 --- An 'element' can either be a panel, a button, or a tooltip region.
 ---@see Window:getTooltipAt
 ---@param elem (Panel|Button|TooltipRegion) A panel, button, or tooltip region
 ---@param x (number) co-ordinate
 ---@param y (number) co-ordinate
----@return {text: string, x: number, y: number} # contains tooltip text, and position
+---@return {text: string, x: number?, y: number?} # contains tooltip text, and position, nil for at the mouse cursor
 function Window:getTooltipForElement(elem, x, y)
   local text
   if elem.callback then
@@ -2239,12 +2253,15 @@ function Window:getTooltipForElement(elem, x, y)
     apply_ui_scale = elem.panel_for_sprite.apply_ui_scale
   end
   local elem_scale = apply_ui_scale and TheApp.gfx:getUIScale() or 1
-  local xpos = elem.tooltip_x and elem.tooltip_x * elem_scale or nil
-  local ypos = elem.tooltip_y and elem.tooltip_y * elem_scale or nil
-
   local window_scale = self.apply_ui_scale and TheApp.gfx:getUIScale() or 1
-  if xpos then xpos = xpos + self.x * window_scale end -- NB: can be nil, then it means position at mouse cursor
-  if ypos then ypos = ypos + self.y * window_scale end
+  local xpos, ypos
+  -- NB: leaving both positions nil means position at mouse cursor.
+  if not self:isModernUI() then
+    xpos = elem.tooltip_x and elem.tooltip_x * elem_scale or nil
+    ypos = elem.tooltip_y and elem.tooltip_y * elem_scale or nil
+    if xpos then xpos = xpos + self.x * window_scale end
+    if ypos then ypos = ypos + self.y * window_scale end
+  end
   if text then
     return { text = text, x = xpos, y = ypos }
   end
@@ -2254,10 +2271,11 @@ end
 --- Tooltips are either associated with buttons, panels, or a region.
 -- (see Button:setTooltip, Panel:setTooltip, Window:make[Dynamic]Tooltip)
 --- Button tooltips take precedence over region tooltips, which again take precedence over panels.
--- Returns tooltip in form of { text = .. , x = .. , y = .. } or nil for no tooltip.
+-- Returns tooltip in form of { text = .. , x = .. , y = .. }, a nil position
+-- meaning the tooltip is drawn at the mouse cursor, or nil for no tooltip.
 ---@param x (integer) The X coordinate relative to the top-left corner.
 ---@param y (integer) The Y coordinate relative to the top-left corner.
----@return {text: string, x: number, y: number}?
+---@return {text: string, x: number?, y: number?}?
 function Window:getTooltipAt(x, y)
   local s = self.apply_ui_scale and TheApp.gfx:getUIScale() or 1
   if x < 0 or y < 0 or (self.width and x >= self.width * s) or (self.height and y >= self.height * s) then

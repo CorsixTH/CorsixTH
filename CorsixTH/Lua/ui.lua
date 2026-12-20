@@ -104,6 +104,7 @@ function UI:UI(app, minimal)
   end
   self.tooltip = nil
   self.tooltip_counter = 0
+  self.modern_ui = true
   self.background = false
   -- tick_scroll_amount will either hold a table containing x and y values, at
   -- at least one of which being non-zero. If both x and y are zero, then the
