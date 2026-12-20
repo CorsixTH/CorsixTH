@@ -53,14 +53,13 @@ void map_overlay_pair::set_second(map_overlay* pOverlay, bool bTakeOwnership) {
   owns_second = bTakeOwnership;
 }
 
-void map_overlay_pair::draw_cell(render_target* pCanvas, float iCanvasX,
-                                 float iCanvasY, const level_map* pMap,
-                                 int iNodeX, int iNodeY) {
+void map_overlay_pair::draw_cell(render_target* pCanvas, vec2<float> canvas_pos,
+                                 const level_map* pMap, vec2<int> node) {
   if (first) {
-    first->draw_cell(pCanvas, iCanvasX, iCanvasY, pMap, iNodeX, iNodeY);
+    first->draw_cell(pCanvas, canvas_pos, pMap, node);
   }
   if (second) {
-    second->draw_cell(pCanvas, iCanvasX, iCanvasY, pMap, iNodeX, iNodeY);
+    second->draw_cell(pCanvas, canvas_pos, pMap, node);
   }
 }
 
@@ -68,21 +67,20 @@ void map_text_overlay::set_background_sprite(size_t iSprite) {
   background_sprite = iSprite;
 }
 
-void map_text_overlay::draw_cell(render_target* pCanvas, float iCanvasX,
-                                 float iCanvasY, const level_map* pMap,
-                                 int iNodeX, int iNodeY) {
+void map_text_overlay::draw_cell(render_target* pCanvas, vec2<float> canvas_pos,
+                                 const level_map* pMap, vec2<int> node) {
   if (sprites && background_sprite) {
-    sprites->draw_sprite(pCanvas, background_sprite, iCanvasX, iCanvasY, 0);
+    sprites->draw_sprite(pCanvas, background_sprite, canvas_pos, 0);
   }
   if (font) {
-    draw_text(pCanvas, iCanvasX, iCanvasY, get_text(pMap, iNodeX, iNodeY));
+    draw_text(pCanvas, canvas_pos, get_text(pMap, node));
   }
 }
 
 const std::string map_positions_overlay::get_text(const level_map* pMap,
-                                                  int iNodeX, int iNodeY) {
+                                                  vec2<int> node) {
   std::ostringstream str;
-  str << iNodeX + 1 << ',' << iNodeY + 1;
+  str << node.x + 1 << ',' << node.y + 1;
   return str.str();
 }
 
@@ -91,97 +89,96 @@ map_typical_overlay::~map_typical_overlay() {
   set_font(nullptr, false);
 }
 
-void map_flags_overlay::draw_cell(render_target* pCanvas, float iCanvasX,
-                                  float iCanvasY, const level_map* pMap,
-                                  int iNodeX, int iNodeY) {
-  const map_tile* pNode = pMap->get_tile(iNodeX, iNodeY);
+void map_flags_overlay::draw_cell(render_target* pCanvas,
+                                  vec2<float> canvas_pos, const level_map* pMap,
+                                  vec2<int> node) {
+  const map_tile* pNode = pMap->get_tile(node);
   if (!pNode) {
     return;
   }
   if (sprites) {
     if (pNode->flags.passable) {
-      sprites->draw_sprite(pCanvas, 3, iCanvasX, iCanvasY, 0);
+      sprites->draw_sprite(pCanvas, 3, canvas_pos, 0);
     }
     if (pNode->flags.hospital) {
-      sprites->draw_sprite(pCanvas, 8, iCanvasX, iCanvasY, 0);
+      sprites->draw_sprite(pCanvas, 8, canvas_pos, 0);
     }
     if (pNode->flags.buildable) {
-      sprites->draw_sprite(pCanvas, 9, iCanvasX, iCanvasY, 0);
+      sprites->draw_sprite(pCanvas, 9, canvas_pos, 0);
     }
     if (pNode->flags.can_travel_n &&
-        pMap->get_tile(iNodeX, iNodeY - 1)->flags.passable) {
-      sprites->draw_sprite(pCanvas, 4, iCanvasX, iCanvasY, 0);
+        pMap->get_tile({node.x, node.y - 1})->flags.passable) {
+      sprites->draw_sprite(pCanvas, 4, canvas_pos, 0);
     }
     if (pNode->flags.can_travel_e &&
-        pMap->get_tile(iNodeX + 1, iNodeY)->flags.passable) {
-      sprites->draw_sprite(pCanvas, 5, iCanvasX, iCanvasY, 0);
+        pMap->get_tile({node.x + 1, node.y})->flags.passable) {
+      sprites->draw_sprite(pCanvas, 5, canvas_pos, 0);
     }
     if (pNode->flags.can_travel_s &&
-        pMap->get_tile(iNodeX, iNodeY + 1)->flags.passable) {
-      sprites->draw_sprite(pCanvas, 6, iCanvasX, iCanvasY, 0);
+        pMap->get_tile({node.x, node.y + 1})->flags.passable) {
+      sprites->draw_sprite(pCanvas, 6, canvas_pos, 0);
     }
     if (pNode->flags.can_travel_w &&
-        pMap->get_tile(iNodeX - 1, iNodeY)->flags.passable) {
-      sprites->draw_sprite(pCanvas, 7, iCanvasX, iCanvasY, 0);
+        pMap->get_tile({node.x - 1, node.y})->flags.passable) {
+      sprites->draw_sprite(pCanvas, 7, canvas_pos, 0);
     }
   }
   if (font) {
     if (!pNode->objects.empty()) {
       std::ostringstream str;
       str << 'T' << static_cast<int>(pNode->objects.front());
-      draw_text(pCanvas, iCanvasX, iCanvasY - 8, str.str());
+      draw_text(pCanvas, {canvas_pos.x, canvas_pos.y - 8}, str.str());
     }
     if (pNode->iRoomId) {
       std::ostringstream str;
       str << 'R' << static_cast<int>(pNode->iRoomId);
-      draw_text(pCanvas, iCanvasX, iCanvasY + 8, str.str());
+      draw_text(pCanvas, {canvas_pos.x, canvas_pos.y + 8}, str.str());
     }
   }
 }
 
 namespace {
 
-// The sprite to include if the tile in the direction indicated by dx,dy is
-// not from the same parcel.
+// The sprite to include if the tile in the direction indicated by dir is not
+// from the same parcel.
 struct parcel_edge_sprite {
-  int dx;
-  int dy;
+  vec2<int> dir;
   size_t sprite;
 };
 
 // Parcel edge sprites for all four directions
 constexpr std::array<parcel_edge_sprite, 4> parcel_edges{
-    {{0, -1, 18}, {1, 0, 19}, {0, 1, 20}, {-1, 0, 21}}};
+    {{{0, -1}, 18}, {{1, 0}, 19}, {{0, 1}, 20}, {{-1, 0}, 21}}};
 
 }  // namespace
 
-void map_parcels_overlay::draw_cell(render_target* pCanvas, float iCanvasX,
-                                    float iCanvasY, const level_map* pMap,
-                                    int iNodeX, int iNodeY) {
-  const map_tile* pNode = pMap->get_tile(iNodeX, iNodeY);
+void map_parcels_overlay::draw_cell(render_target* pCanvas,
+                                    vec2<float> canvas_pos,
+                                    const level_map* pMap, vec2<int> node) {
+  const map_tile* pNode = pMap->get_tile(node);
   if (!pNode) {
     return;
   }
   if (font) {
-    draw_text(pCanvas, iCanvasX, iCanvasY, std::to_string(pNode->iParcelId));
+    draw_text(pCanvas, canvas_pos, std::to_string(pNode->iParcelId));
   }
   if (sprites) {
     for (const parcel_edge_sprite& dir_sprite : parcel_edges) {
-      const map_tile* dir_node =
-          pMap->get_tile(iNodeX + dir_sprite.dx, iNodeY + dir_sprite.dy);
+      const map_tile* dir_node = pMap->get_tile(
+          {node.x + dir_sprite.dir.x, node.y + dir_sprite.dir.y});
       if (!dir_node || dir_node->iParcelId == pNode->iParcelId) {
-        sprites->draw_sprite(pCanvas, dir_sprite.sprite, iCanvasX, iCanvasY, 0);
+        sprites->draw_sprite(pCanvas, dir_sprite.sprite, canvas_pos, 0);
       }
     }
   }
 }
 
-void map_typical_overlay::draw_text(render_target* pCanvas, float iX, float iY,
+void map_typical_overlay::draw_text(render_target* pCanvas, vec2<float> pos,
                                     const std::string_view str) {
   text_layout oArea = font->get_text_dimensions(str.data(), str.length());
   font->draw_text(pCanvas, str.data(), str.length(),
-                  iX + static_cast<float>(64 - oArea.end_x) / 2,
-                  iY + static_cast<float>(32 - oArea.end_y) / 2);
+                  {pos.x + static_cast<float>(64 - oArea.end.x) / 2,
+                   pos.y + static_cast<float>(32 - oArea.end.y) / 2});
 }
 
 void map_typical_overlay::set_sprites(sprite_sheet* pSheet,

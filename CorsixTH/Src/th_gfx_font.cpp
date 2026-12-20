@@ -85,42 +85,39 @@ glyph_metrics bitmap_font::get_glyph_metrics(unsigned int cp) const {
     return {};
   }
 
-  int width;
-  int height;
-  sheet->get_sprite_size_unchecked(font_cp - first_ascii, &width, &height);
+  vec2<int> size{};
+  sheet->get_sprite_size_unchecked(font_cp - first_ascii, &size);
 
-  return {font_cp - first_ascii + 1, (width * scale_factor) << 6, 0,
-          ((width + letter_spacing) * scale_factor) << 6};
+  return {font_cp - first_ascii + 1, (size.x * scale_factor) << 6, 0,
+          ((size.x + letter_spacing) * scale_factor) << 6};
 }
 
-std::pair<int, int> bitmap_font::get_glyph_kerning(uint32_t left,
-                                                   uint32_t right) const {
+vec2<int> bitmap_font::get_glyph_kerning(uint32_t left, uint32_t right) const {
   return {(letter_spacing * scale_factor) << 6, 0};
 }
 
 text_layout bitmap_font::get_text_dimensions(const char* sMessage,
                                              size_t iMessageLength,
                                              int iMaxWidth) const {
-  return draw_text_wrapped(nullptr, sMessage, iMessageLength, 0, 0, iMaxWidth,
+  return draw_text_wrapped(nullptr, sMessage, iMessageLength, {}, iMaxWidth,
                            INT_MAX, 0);
 }
 
 void bitmap_font::draw_text(render_target* pCanvas, const char* sMessage,
-                            size_t iMessageLength, float iX, float iY) const {
-  draw_text_wrapped(pCanvas, sMessage, iMessageLength, iX, iY, INT_MAX);
+                            size_t iMessageLength, vec2<float> pos) const {
+  draw_text_wrapped(pCanvas, sMessage, iMessageLength, pos, INT_MAX);
 }
 
 text_layout bitmap_font::draw_text_wrapped(render_target* pCanvas,
                                            const char* sMessage,
-                                           size_t iMessageLength, float iX,
-                                           float iY, int iWidth, int iMaxRows,
-                                           int iSkipRows,
+                                           size_t iMessageLength,
+                                           vec2<float> pos, int iWidth,
+                                           int iMaxRows, int iSkipRows,
                                            text_alignment eAlign) const {
   text_layout oDrawArea = {};
   if (iMessageLength != 0 && sheet != nullptr) {
     // Keep text pixel aligned for readability
-    iX = std::round(iX);
-    iY = std::round(iY);
+    pos = round(pos);
 
     // Convert to FreeType metrics
     iWidth = iWidth > ft_max_width ? INT_MAX : iWidth << 6;
@@ -149,14 +146,12 @@ text_layout bitmap_font::draw_text_wrapped(render_target* pCanvas,
             continue;
           }
 
-          int iCharWidth = 0;
-          int iCharHeight = 0;
-          sheet->get_sprite_size_unchecked(oGlyphPos.index - 1, &iCharWidth,
-                                           &iCharHeight);
-          iCharHeight = (iCharHeight * scale_factor) << 6;
+          vec2<int> size{};
+          sheet->get_sprite_size_unchecked(oGlyphPos.index - 1, &size);
+          int iCharHeight = (size.y * scale_factor) << 6;
           if (iCharHeight > iLineHeight) iLineHeight = iCharHeight;
-          iLineWidth = iRunX + oGlyphPos.x +
-                       (((iCharWidth + letter_spacing) * scale_factor) << 6);
+          iLineWidth = iRunX + oGlyphPos.pos.x +
+                       (((size.x + letter_spacing) * scale_factor) << 6);
         }
         iRunX += oRun.x_advance;
       }
@@ -184,11 +179,12 @@ text_layout bitmap_font::draw_text_wrapped(render_target* pCanvas,
               continue;
             }
 
-            sheet->draw_sprite(pCanvas, oGlyphPos.index - 1,
-                               iX + ((iAlignDelta + iRunX + oGlyphPos.x) >> 6),
-                               iY + ((iLineTop + oGlyphPos.y) >> 6),
-                               thdf_nearest, 0, animation_effect::none,
-                               scale_factor);
+            sheet->draw_sprite(
+                pCanvas, oGlyphPos.index - 1,
+                pos + ((vec2<int>{iAlignDelta + iRunX, iLineTop} +
+                        oGlyphPos.pos) >>
+                       6),
+                thdf_nearest, 0, animation_effect::none, scale_factor);
           }
           iRunX += oRun.x_advance;
         }
@@ -200,11 +196,10 @@ text_layout bitmap_font::draw_text_wrapped(render_target* pCanvas,
     }
 
     oDrawArea.width = iWidestLine >> 6;
-    oDrawArea.end_x = (iLineWidth + iAlignDelta) >> 6;
-    oDrawArea.end_y = iLineTop >> 6;
+    oDrawArea.end.x = (iLineWidth + iAlignDelta) >> 6;
+    oDrawArea.end.y = iLineTop >> 6;
   }
-  oDrawArea.end_x = iX + oDrawArea.end_x;
-  oDrawArea.end_y = iY + oDrawArea.end_y;
+  oDrawArea.end = static_cast<vec2<int>>(pos) + oDrawArea.end;
   return oDrawArea;
 }
 
@@ -310,10 +305,9 @@ FT_Error freetype_font::match_bitmap_font(sprite_sheet* font_spritesheet,
   int iHeightSum = 0;
   int iAverageNum = 0;
   for (size_t i = 0; i < font_spritesheet->get_sprite_count(); ++i) {
-    int iWidth;
-    int iHeight;
-    font_spritesheet->get_sprite_size_unchecked(i, &iWidth, &iHeight);
-    if (iWidth <= 1 || iHeight <= 1) continue;
+    vec2<int> size;
+    font_spritesheet->get_sprite_size_unchecked(i, &size);
+    if (size.x <= 1 || size.y <= 1) continue;
     if (!font_spritesheet->get_sprite_average_colour(i, color)) continue;
     iWidthSum += *width;
     iHeightSum += *height;
@@ -437,10 +431,10 @@ glyph_metrics freetype_font::get_glyph_metrics(unsigned int cp) const {
           static_cast<int>(metrics.horiAdvance)};
 }
 
-std::pair<int, int> freetype_font::get_glyph_kerning(uint32_t left,
-                                                     uint32_t right) const {
+vec2<int> freetype_font::get_glyph_kerning(uint32_t left,
+                                           uint32_t right) const {
   if (!FT_HAS_KERNING(font_face)) {
-    return {0, 0};
+    return {};
   }
 
   FT_Vector kerning;
@@ -451,13 +445,13 @@ std::pair<int, int> freetype_font::get_glyph_kerning(uint32_t left,
 text_layout freetype_font::get_text_dimensions(const char* sMessage,
                                                size_t iMessageLength,
                                                int iMaxWidth) const {
-  return draw_text_wrapped(nullptr, sMessage, iMessageLength, 0, 0, iMaxWidth,
+  return draw_text_wrapped(nullptr, sMessage, iMessageLength, {}, iMaxWidth,
                            INT_MAX, 0);
 }
 
 void freetype_font::draw_text(render_target* pCanvas, const char* sMessage,
-                              size_t iMessageLength, float iX, float iY) const {
-  draw_text_wrapped(pCanvas, sMessage, iMessageLength, iX, iY, INT_MAX);
+                              size_t iMessageLength, vec2<float> pos) const {
+  draw_text_wrapped(pCanvas, sMessage, iMessageLength, pos, INT_MAX);
 }
 
 namespace {
@@ -468,9 +462,9 @@ FT_Pos pixel_align(FT_Pos position) { return ((position + 63) >> 6) << 6; }
 
 text_layout freetype_font::draw_text_wrapped(render_target* pCanvas,
                                              const char* sMessage,
-                                             size_t iMessageLength, float iX,
-                                             float iY, int iWidth, int iMaxRows,
-                                             int iSkipRows,
+                                             size_t iMessageLength,
+                                             vec2<float> pos, int iWidth,
+                                             int iMaxRows, int iSkipRows,
                                              text_alignment eAlign) const {
   text_layout oDrawArea = {};
   int iNumRows = 0;
@@ -481,8 +475,7 @@ text_layout freetype_font::draw_text_wrapped(render_target* pCanvas,
   }
 
   // Keep text pixel aligned for readability
-  iX = std::round(iX);
-  iY = std::round(iY);
+  pos = round(pos);
 
   // Calculate an index into the cache to use for this piece of text.
   size_t iHash = iMessageLength +
@@ -511,7 +504,7 @@ text_layout freetype_font::draw_text_wrapped(render_target* pCanvas,
 
     int width_before_shadow = iWidth;
     if (iWidth < INT_MAX && shadow_opts.enabled) {
-      width_before_shadow -= abs(shadow_opts.offset_x) << 6;
+      width_before_shadow -= abs(shadow_opts.offset.x) << 6;
     }
 
     // Set the entry metadata to that of the new message.
@@ -546,7 +539,7 @@ text_layout freetype_font::draw_text_wrapped(render_target* pCanvas,
 
     iNormalLineHeight = pixel_align(iNormalLineHeight);
 
-    std::vector<std::pair<int, int>> vOffsets;
+    std::vector<vec2<int>> vOffsets;
     vOffsets.reserve(oLines.size());
 
     for (int i = iSkipRows; i < oLines.size() && i < iSkipRows + iMaxRows;
@@ -585,7 +578,8 @@ text_layout freetype_font::draw_text_wrapped(render_target* pCanvas,
       iNormalLineHeight = std::max(iNormalLineHeight, iLineHeight);
 
       // Save the character position changes.
-      vOffsets.push_back({iAlignDelta, iPriorLinesHeight + iBaselinePos});
+      vOffsets.push_back(
+          vec2<FT_Pos>{iAlignDelta, iPriorLinesHeight + iBaselinePos});
       // Empty lines is a special case
       if (oLine.empty()) {
         iPriorLinesHeight += iNormalLineHeight;
@@ -598,8 +592,8 @@ text_layout freetype_font::draw_text_wrapped(render_target* pCanvas,
     pEntry->height = static_cast<int>(1 + (iPriorLinesHeight >> 6));
     pEntry->widest_line_width = static_cast<int>(1 + (iWidestLine >> 6));
     if (shadow_opts.enabled) {
-      pEntry->widest_line_width += std::abs(shadow_opts.offset_x);
-      pEntry->height += std::abs(shadow_opts.offset_y);
+      pEntry->widest_line_width += std::abs(shadow_opts.offset.x);
+      pEntry->height += std::abs(shadow_opts.offset.y);
     }
     if (iWidth == INT_MAX) pEntry->width = pEntry->widest_line_width;
     pEntry->row_count = iNumRows;
@@ -618,17 +612,17 @@ text_layout freetype_font::draw_text_wrapped(render_target* pCanvas,
           const auto& oGlyphData = get_glyph(oGlyphPos.index);
           FT_BitmapGlyph pGlyph =
               reinterpret_cast<FT_BitmapGlyph>(oGlyphData.glyph);
-          FT_Pos x =
-              pGlyph->left + ((oOffset.first + iRunX + oGlyphPos.x) >> 6);
-          FT_Pos y = ((oOffset.second + oGlyphPos.y) >> 6) - pGlyph->top;
+          vec2<FT_Pos> topleft = {
+              pGlyph->left + ((oOffset.x + iRunX + oGlyphPos.pos.x) >> 6),
+              ((oOffset.y + oGlyphPos.pos.y) >> 6) - pGlyph->top};
           // We may have asked for grayscale but been given monochrome,
           // hence use the bitmap's pixel_mode to pick a renderer.
           switch (pGlyph->bitmap.pixel_mode) {
             case FT_PIXEL_MODE_GRAY:
-              render_gray(pEntry, &pGlyph->bitmap, x, y);
+              render_gray(pEntry, &pGlyph->bitmap, topleft);
               break;
             case FT_PIXEL_MODE_MONO:
-              render_mono(pEntry, &pGlyph->bitmap, x, y);
+              render_mono(pEntry, &pGlyph->bitmap, topleft);
               break;
           }
         }
@@ -643,11 +637,10 @@ text_layout freetype_font::draw_text_wrapped(render_target* pCanvas,
     if (pEntry->texture == nullptr) {
       make_texture(pCanvas, pEntry);
     }
-    draw_texture(pCanvas, pEntry, iX, iY);
+    draw_texture(pCanvas, pEntry, pos);
   }
   oDrawArea.width = pEntry->widest_line_width;
-  oDrawArea.end_x = static_cast<int>(iX) + pEntry->last_x;
-  oDrawArea.end_y = static_cast<int>(iY) + pEntry->height;
+  oDrawArea.end = pos + vec2<int>{pEntry->last_x, pEntry->height};
   oDrawArea.row_count = pEntry->row_count;
   return oDrawArea;
 }
@@ -658,23 +651,23 @@ text_layout freetype_font::draw_text_wrapped(render_target* pCanvas,
 // #define TRUST_RENDER_COORDS
 
 void freetype_font::render_mono(cached_text* pCacheEntry, FT_Bitmap* pBitmap,
-                                FT_Pos x, FT_Pos y) const {
-  uint8_t* pOutRow = pCacheEntry->data + y * pCacheEntry->width + x;
+                                vec2<FT_Pos> pos) const {
+  uint8_t* pOutRow = pCacheEntry->data + pos.y * pCacheEntry->width + pos.x;
   uint8_t* pInRow = pBitmap->buffer;
   int rows = static_cast<int>(pBitmap->rows);
   int width = static_cast<int>(pBitmap->width);
   for (int iY = 0; iY < rows;
        ++iY, pOutRow += pCacheEntry->width, pInRow += pBitmap->pitch) {
 #ifndef TRUST_RENDER_COORDS
-    if (y + iY < 0) continue;
-    if (y + iY >= pCacheEntry->height) break;
+    if (pos.y + iY < 0) continue;
+    if (pos.y + iY >= pCacheEntry->height) break;
 #endif
     uint8_t *pIn = pInRow, *pOut = pOutRow;
     uint8_t iMask = 0x80;
     for (int iX = 0; iX < width; ++iX, ++pOut) {
 #ifndef TRUST_RENDER_COORDS
-      if (x + iX < 0) continue;
-      if (x + iX >= pCacheEntry->width) break;
+      if (pos.x + iX < 0) continue;
+      if (pos.x + iX >= pCacheEntry->width) break;
 #endif
       if (*pIn & iMask) *pOut = 0xFF;
       iMask = static_cast<uint8_t>(iMask / 2);
@@ -687,22 +680,22 @@ void freetype_font::render_mono(cached_text* pCacheEntry, FT_Bitmap* pBitmap,
 }
 
 void freetype_font::render_gray(cached_text* pCacheEntry, FT_Bitmap* pBitmap,
-                                FT_Pos x, FT_Pos y) const {
-  uint8_t* pOutRow = pCacheEntry->data + y * pCacheEntry->width + x;
+                                vec2<FT_Pos> pos) const {
+  uint8_t* pOutRow = pCacheEntry->data + pos.y * pCacheEntry->width + pos.x;
   uint8_t* pInRow = pBitmap->buffer;
   int rows = static_cast<int>(pBitmap->rows);
   int width = static_cast<int>(pBitmap->width);
   for (int iY = 0; iY < rows;
        ++iY, pOutRow += pCacheEntry->width, pInRow += pBitmap->pitch) {
 #ifndef TRUST_RENDER_COORDS
-    if (y + iY < 0) continue;
-    if (y + iY >= pCacheEntry->height) break;
+    if (pos.y + iY < 0) continue;
+    if (pos.y + iY >= pCacheEntry->height) break;
 #endif
     uint8_t *pIn = pInRow, *pOut = pOutRow;
     for (int iX = 0; iX < width; ++iX, ++pIn, ++pOut) {
 #ifndef TRUST_RENDER_COORDS
-      if (x + iX < 0) continue;
-      if (x + iX >= pCacheEntry->width) break;
+      if (pos.x + iX < 0) continue;
+      if (pos.x + iX >= pCacheEntry->width) break;
 #endif
       unsigned int iIn = *pIn;
       unsigned int iOut = *pOut;

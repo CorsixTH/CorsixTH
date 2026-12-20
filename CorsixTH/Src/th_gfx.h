@@ -310,8 +310,7 @@ class animation_manager {
           Play with the AnimView tool for a better understanding of layers,
           though note that while it can draw more than one option on each
           layer, this class can only draw a single option for each layer.
-      @param iX The screen position to use as the animation X origin.
-      @param iY The screen position to use as the animation Y origin.
+      @param pos The screen position to use as the animation origin.
       @param iFlags Zero or more THDrawFlags flags.
       @param patient_effect The animation effect to apply to the patient.
       @param patient_effect_offset The number of ticks to offset the effect
@@ -319,22 +318,21 @@ class animation_manager {
       @param scale_factor
   */
   void draw_frame(render_target* pCanvas, size_t iFrame,
-                  const ::layers& oLayers, float iX, float iY, uint32_t iFlags,
+                  const ::layers& oLayers, vec2<float> pos, uint32_t iFlags,
                   animation_effect patient_effect = animation_effect::none,
                   size_t patient_effect_offset = 0, int scale_factor = 1) const;
 
-  void get_frame_extent(size_t iFrame, const ::layers& oLayers, int* pMinX,
-                        int* pMaxX, int* pMinY, int* pMaxY,
-                        uint32_t iFlags) const;
+  void get_frame_extent(size_t iFrame, const ::layers& oLayers, vec2<int>* pMin,
+                        vec2<int>* pMax, uint32_t iFlags) const;
   size_t get_frame_sound(size_t iFrame);
 
-  bool hit_test(size_t iFrame, const ::layers& oLayers, int iX, int iY,
-                uint32_t iFlags, int iTestX, int iTestY) const;
+  bool hit_test(size_t iFrame, const ::layers& oLayers, vec2<int> pos,
+                uint32_t iFlags, vec2<int> test_pos) const;
 
-  bool set_frame_primary_marker(size_t iFrame, int iX, int iY);
-  bool set_frame_secondary_marker(size_t iFrame, int iX, int iY);
-  bool get_frame_primary_marker(size_t iFrame, int* pX, int* pY);
-  bool get_frame_secondary_marker(size_t iFrame, int* pX, int* pY);
+  bool set_frame_primary_marker(size_t iFrame, vec2<int> pos);
+  bool set_frame_secondary_marker(size_t iFrame, vec2<int> pos);
+  bool get_frame_primary_marker(size_t iFrame, vec2<int>* pPos);
+  bool get_frame_secondary_marker(size_t iFrame, vec2<int>* pPos);
 
   //! Retrieve a custom animation by name and tile size.
   /*!
@@ -358,26 +356,18 @@ class animation_manager {
 
     // Bounding rectangle is with all layers / options enabled - used as a
     // quick test prior to a full pixel perfect test.
-    int bounding_left;    ///< Left edge of the bounding rectangle of this
-                          ///< frame.
-    int bounding_right;   ///< Right edge of the bounding rectangle of this
-                          ///< frame.
-    int bounding_top;     ///< Top edge of the bounding rectangle of this
-                          ///< frame.
-    int bounding_bottom;  ///< Bottom edge of the bounding rectangle of this
-                          ///< frame.
+    vec2<int> bounding_min;  ///< Smallest x and y of the bounding rectangle of
+                             ///< this frame.
+    vec2<int> bounding_max;  ///< Largest x and y of the bounding rectangle of
+                             ///< this frame.
 
     // Markers are used to know where humanoids are on an frame. The
     // positions are pixels offsets from the centre of the frame's base
     // tile to the centre of the humanoid's feet.
-    int primary_marker_x;    ///< X position of the first center of a humanoids
-                             ///< feet.
-    int primary_marker_y;    ///< Y position of the first center of a humanoids
-                             ///< feet.
-    int secondary_marker_x;  ///< X position of the second center of a
-                             ///< humanoids feet.
-    int secondary_marker_y;  ///< Y position of the second center of a
-                             ///< humanoids feet.
+    vec2<int> primary_marker;    ///< Position of the first center of a
+                                 ///< humanoids feet.
+    vec2<int> secondary_marker;  ///< Position of the second center of a
+                                 ///< humanoids feet.
   };
 
   struct element {
@@ -385,8 +375,7 @@ class animation_manager {
     uint32_t flags;    ///< Flags of the sprite.
                        ///< bit 0=flip vertically, bit 1=flip horizontally,
                        ///< bit 2=draw 50% alpha, bit 3=draw 75% alpha.
-    int x;             ///< X offset of the sprite.
-    int y;             ///< Y offset of the sprite.
+    vec2<int> offset;  ///< Offset of the sprite within the frame.
     uint8_t layer;     ///< Layer class [0..max_number_of_layers).
     uint8_t layer_id;  ///< Value of the layer class to match.
 
@@ -501,10 +490,7 @@ class animation_base : public drawable {
 
   void set_flags(uint32_t iFlags) { flags = iFlags; }
   void set_tile(const vec2<int>& tile_pos) { tile = tile_pos; }
-  void set_pixel_offset(int x, int y) {
-    pixel_offset.x = x;
-    pixel_offset.y = y;
-  }
+  void set_pixel_offset(vec2<int> pos) { pixel_offset = pos; }
   void set_layer(int iLayer, int iId);
   void set_layers_from(const animation_base* pSrc) { layers = pSrc->layers; }
   void set_scale_factor(int s) { scale_factor = s; }
@@ -592,8 +578,8 @@ class animation : public animation_base {
 
   link_list* get_previous() { return prev; }
   size_t get_animation() const { return animation_index; }
-  bool get_primary_marker(int* pX, int* pY);
-  bool get_secondary_marker(int* pX, int* pY);
+  bool get_primary_marker(vec2<int>* pPos);
+  bool get_secondary_marker(vec2<int>* pPos);
   size_t get_frame() const { return frame_index; }
   int get_crop_column() const { return crop_column; }
 
@@ -601,10 +587,7 @@ class animation : public animation_base {
   void set_morph_target(animation* target, int duration = 1);
   void set_frame(size_t new_frame);
 
-  void set_speed(int x, int y) {
-    speed.x = x;
-    speed.y = y;
-  }
+  void set_speed(vec2<int> speed_) { speed = speed_; }
   void set_crop_column(int column) { crop_column = column; }
 
   void persist(lua_persist_writer* writer) const;
@@ -643,13 +626,10 @@ class sprite_render_list : public animation_base {
   void tick();
 
   void set_sheet(sprite_sheet* new_sheet) { sheet = new_sheet; }
-  void set_speed(int x_speed, int y_speed) {
-    dx_per_tick = x_speed;
-    dy_per_tick = y_speed;
-  }
+  void set_speed(vec2<int> speed_) { speed = speed_; }
   void set_lifetime(int life_time);
   void set_use_intermediate_buffer();
-  void append_sprite(size_t spr_num, int xpos, int ypos);
+  void append_sprite(size_t spr_num, vec2<int> pos);
   bool is_dead() const { return lifetime == 0; }
 
   void persist(lua_persist_writer* writer) const;
@@ -673,17 +653,14 @@ class sprite_render_list : public animation_base {
  private:
   struct sprite {
     size_t index;
-    int x;
-    int y;
+    vec2<int> pos;
   };
 
   sprite_sheet* sheet{nullptr};
   std::vector<sprite> sprites{};
 
-  //! Amount to change x per tick
-  int dx_per_tick{0};
-  //! Amount to change y per tick
-  int dy_per_tick{0};
+  //! Amount to change the position per tick
+  vec2<int> speed{};
   //! Number of ticks until reports as dead (-1 = never dies)
   int lifetime{-1};
   //! Whether to draw to an intermediate buffer. This is used to preserve text
