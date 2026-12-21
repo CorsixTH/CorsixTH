@@ -86,6 +86,28 @@ describe("Bank manager insurance graphs:", function()
     assert.same({10, 20, 30}, {points[10], points[11], points[12]})
   end)
 
+  it("shows the months owed only with the blue banknote option", function()
+    local h = hospital({{90, 80, 70}, {}, {}})
+    h.insurance_balance[1] = {3000, 20, 10}
+    local function graph(blue)
+      local window = setmetatable({
+        chosen_insurance = 1,
+        ui = {hospital = h, app = {config = {enable_insurance_blue_banknote = blue}}},
+      }, {__index = UIBankManager})
+      return window:graphPoints()
+    end
+    local points, step, now = graph(true)
+    assert.equal(10, now)
+    assert.same({10, 20, 3000}, {points[10], points[11], points[12]})
+    assert.equal(500, step)
+    points, step, now = graph(false)
+    assert.equal(10, now)
+    assert.same({70, 80, 90}, {points[7], points[8], points[9]})
+    for i = 10, 12 do assert.is_nil(points[i]) end
+    -- The rows fit the months paid only
+    assert.equal(100, step)
+  end)
+
   it("rounds a row of the graph to an amount easy to read", function()
     assert.equal(100, UIBankManager.graphStep(0))
     assert.equal(100, UIBankManager.graphStep(1000))

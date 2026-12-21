@@ -467,6 +467,12 @@ end
 ---@return integer now The index of this month among the points
 function UIBankManager:graphPoints()
   local points, now = self.ui.hospital:insuranceGraph(self.chosen_insurance)
+  -- The months still owed are extra information, drawn in blue like the
+  -- insurance banknotes, so the same option shows them. Without it only the
+  -- months paid are drawn and the last ticks stay empty.
+  if not self.ui.app.config.enable_insurance_blue_banknote then
+    for i = now, GRAPH_MONTHS do points[i] = nil end
+  end
   local top = 0
   for i = 1, GRAPH_MONTHS do top = math.max(top, points[i] or 0) end
   return points, UIBankManager.graphStep(top), now
