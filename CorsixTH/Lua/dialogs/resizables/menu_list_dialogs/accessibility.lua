@@ -65,9 +65,9 @@ function UIZoomSpeed:UIZoomSpeed(ui, callback)
     :makeTextbox():allowedInput("numbers"):characterLimit(4):setText( tostring(self.ui.app.config.zoom_speed) )
 
   --Apply and cancel.
-  self:addBevelPanel(100, 90, 80, 40, col.button):setLabel(_S.options_window.apply)
+  self:addBevelPanel(100, 90, 80, 40, col.button):setIcon("confirm"):setLabel(_S.options_window.apply)
     :makeButton(0, 0, 80, 40, nil, self.ok):setTooltip(_S.tooltip.accessibility_window.apply_zoomspeed)
-  self:addBevelPanel(20, 90, 80, 40, col.button):setLabel(_S.options_window.cancel)
+  self:addBevelPanel(20, 90, 80, 40, col.button):setIcon("cancel"):setLabel(_S.options_window.cancel)
     :makeButton(0, 0, 80, 40, nil, self.cancel):setTooltip(_S.tooltip.accessibility_window.cancel_zoomspeed)
 end
 
@@ -138,9 +138,9 @@ function UIScrollSpeed:UIScrollSpeed(ui, callback)
     :makeTextbox():allowedInput("numbers"):characterLimit(4):setText(tostring(self.ui.app.config.scroll_speed))
 
   -- Apply and cancel.
-  self:addBevelPanel(100, 90, 80, 40, col.button):setLabel(_S.options_window.apply)
+  self:addBevelPanel(100, 90, 80, 40, col.button):setIcon("confirm"):setLabel(_S.options_window.apply)
     :makeButton(0, 0, 80, 40, nil, self.ok):setTooltip(_S.tooltip.accessibility_window.apply_scrollspeed)
-  self:addBevelPanel(20, 90, 80, 40, col.button):setLabel(_S.options_window.cancel)
+  self:addBevelPanel(20, 90, 80, 40, col.button):setIcon("cancel"):setLabel(_S.options_window.cancel)
     :makeButton(0, 0, 80, 40, nil, self.cancel):setTooltip(_S.tooltip.accessibility_window.cancel_scrollspeed)
 end
 
@@ -211,9 +211,9 @@ function UIShiftScrollSpeed:UIShiftScrollSpeed(ui, callback)
     :makeTextbox():allowedInput("numbers"):characterLimit(4):setText(tostring(self.ui.app.config.shift_scroll_speed))
 
   --Apply and cancel.
-  self:addBevelPanel(100, 90, 80, 40, col.button):setLabel(_S.options_window.apply)
+  self:addBevelPanel(100, 90, 80, 40, col.button):setIcon("confirm"):setLabel(_S.options_window.apply)
     :makeButton(0, 0, 80, 40, nil, self.ok):setTooltip(_S.tooltip.accessibility_window.apply_shift_scrollspeed)
-  self:addBevelPanel(20, 90, 80, 40, col.button):setLabel(_S.options_window.cancel)
+  self:addBevelPanel(20, 90, 80, 40, col.button):setIcon("cancel"):setLabel(_S.options_window.cancel)
     :makeButton(0, 0, 80, 40, nil, self.cancel):setTooltip(_S.tooltip.accessibility_window.cancel_shift_scrollspeed)
 end
 

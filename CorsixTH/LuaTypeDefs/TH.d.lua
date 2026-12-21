@@ -52,6 +52,11 @@ function THRawBitmap:load(file, width, canvas, options) end
 ---@return THRawBitmap # self
 function THRawBitmap:setPalette(palette) end
 
+--- Get the size of the bitmap
+---@return integer width
+---@return integer height
+function THRawBitmap:size() end
+
 ---@param canvas THRenderTarget
 ---@param x number?
 ---@param y number?
@@ -65,8 +70,9 @@ function THRawBitmap:draw(canvas, x, y) end
 ---@param srcY integer
 ---@param width integer
 ---@param height integer
+---@param scaleFactor number?
 ---@return THRawBitmap # self
-function THRawBitmap:draw(canvas, x, y, srcX, srcY, width, height) end
+function THRawBitmap:draw(canvas, x, y, srcX, srcY, width, height, scaleFactor) end
 
 ---@class THSpriteSheet
 ---@overload fun(): THSpriteSheet

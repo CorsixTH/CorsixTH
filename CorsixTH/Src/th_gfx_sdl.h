@@ -515,6 +515,12 @@ class raw_bitmap {
   raw_bitmap() = default;
   ~raw_bitmap();
 
+  //! Get the size of the stored image.
+  /*!
+      @return Width and height of the image, in pixels.
+  */
+  render_size get_size() const;
+
   //! Set the palette of the image.
   /*!
       @param pPalette Palette to set for this image.
@@ -564,9 +570,11 @@ class raw_bitmap {
       @param iSrcY Y position of the part to display.
       @param iWidth Width of the part to display.
       @param iHeight Height of the part to display.
+      @param fScaleFactor Factor to scale the drawn part by, or 0 to use the
+     global scaling setting.
   */
   void draw(render_target* pCanvas, float iX, float iY, int iSrcX, int iSrcY,
-            int iWidth, int iHeight);
+            int iWidth, int iHeight, double fScaleFactor = 0);
 
  private:
   //! Image stored in SDL format for quick rendering.

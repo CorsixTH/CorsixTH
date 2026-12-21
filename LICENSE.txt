@@ -1521,6 +1521,12 @@ DAMAGES.
 
 -------------------------------------------------------------------------------
 
+Uses icons from Google's Material Design icon library available from
+https://github.com/google/material-design-icons under the
+Apache License 2.0, a copy of which is included above
+
+-------------------------------------------------------------------------------
+
 Uses the GoNoto font available from https://github.com/satbyy/go-noto-universal
 under the following terms
 Copyright 2018 The Noto Project Authors (github.com/googlei18n/noto-fonts)
