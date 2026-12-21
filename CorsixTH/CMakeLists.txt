@@ -181,7 +181,7 @@ target_link_libraries(
 
 # Find FluidSynth
 # FluidSynth upstream provides a CMake config but not all distros seem to carry it.
-find_package(FluidSynth CONFIG)
+find_package(FluidSynth CONFIG QUIET)
 if(NOT FluidSynth_FOUND AND PkgConfig_FOUND)
   pkg_search_module(FLUIDSYNTH REQUIRED fluidsynth)
   if(FLUIDSYNTH_FOUND)
