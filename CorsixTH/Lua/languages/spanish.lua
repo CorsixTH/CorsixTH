@@ -32,7 +32,7 @@ Font("cp437")
 Language("Español", "Spanish", "es", "spa", "esp", "sp")
 Inherit("english")
 Inherit("original_strings", 4)
-IsArabicNumerals(true)
+
 
 -------------------------------  OVERRIDE  ----------------------------------
 adviser.warnings.money_low = "¡Tu dinero se está agotando!"

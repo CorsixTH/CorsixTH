@@ -84,7 +84,7 @@ because the letters ø and Ø is not included in the original ingame-font.
 Font("cp437")
 Language("Dansk", "Danish", "da", "dk")
 Inherit("english")
-IsArabicNumerals(true)
+
 
 date_format = {
   daymonth = "%1% %2:months%",
