@@ -1718,8 +1718,9 @@ function App:findSoundFont()
     data_dir .. "FluidR3_GM.sf2",
     data_dir .. "FluidR3.sf3",
     "/usr/share/soundfonts/default.sf2", -- default linux
-    "/usr/share/sounds/sf2/FluidR3_GM.sf2", -- debian based
-    "/usr/share/soundfonts/FluidR3_GM.sf2" -- archlinux and others
+    "/usr/share/soundfonts/FluidR3_GM.sf2", -- archlinux and others
+    "/usr/share/sounds/sf2/default-GM.sf2", -- debian alternatives system
+    "/usr/share/sounds/sf2/FluidR3_GM.sf2", -- gentoo
   }
 
   for _, sf_path in ipairs(possible_locations) do
