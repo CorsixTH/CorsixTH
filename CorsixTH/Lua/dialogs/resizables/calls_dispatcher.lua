@@ -139,7 +139,7 @@ function UICallsDispatcher:update()
   )
 
   self.summary_panel:setLabel(_S.calls_dispatcher.summary:format(#self.call_list, assigned), nil, "left")
-  self.scrollbar:setRange(1, math.max(1, #self.call_list), self.rows_shown, self.scrollbar.value)
+  self.scrollbar:setRange(1, #self.call_list, self.rows_shown, self.scrollbar.value)
   self:scrollbarChange()
 end
 

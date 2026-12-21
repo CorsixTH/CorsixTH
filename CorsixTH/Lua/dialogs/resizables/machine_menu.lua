@@ -332,7 +332,7 @@ function UIMachineMenu:update()
 
   self:sortMachines(self.sort_method)
 
-  self.scrollbar:setRange(1, math.max(1, #self.machine_list), self.rows_shown, self.scrollbar.value)
+  self.scrollbar:setRange(1, #self.machine_list, self.rows_shown, self.scrollbar.value)
   self:scrollbarMoved()
 end
 

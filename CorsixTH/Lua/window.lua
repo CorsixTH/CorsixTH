@@ -945,15 +945,18 @@ function Scrollbar:Scrollbar()
   self.visible = nil
 end
 
---- Set the range of items to be scrolled by the scrollbar
+--- Set the range of items to be scrolled by the scrollbar, clamping values
+--- outside the range and page sizes larger than the range.
 ---@param min_value (number)
 ---@param max_value (number)
 ---@param page_size (number)
 ---@param value (number)
 ---@return Scrollbar
 function Scrollbar:setRange(min_value, max_value, page_size, value)
+  max_value = math.max(max_value, min_value) -- an empty list has max_value < min_value
   page_size = math.min(page_size, max_value - min_value + 1) -- page size must be number of elements at most
-  value = math.min(value or min_value, math.max(min_value, max_value - page_size + 1))
+  value = math.min(value or min_value, max_value - page_size + 1)
+  value = math.max(value, min_value)
 
   self.min_value = min_value
   self.max_value = max_value

@@ -156,7 +156,7 @@ function UIAdviserHistory:update()
   self.last_seen_history_top = adviser_messages[1]
   self.last_history_count = #adviser_messages
 
-  self.scrollbar:setRange(1, math.max(1, #adviser_messages), self.rows_shown, self.scrollbar.value)
+  self.scrollbar:setRange(1, #adviser_messages, self.rows_shown, self.scrollbar.value)
   self:scrollbarMoved()
 end
 
