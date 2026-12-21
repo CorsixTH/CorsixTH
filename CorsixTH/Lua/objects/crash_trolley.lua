@@ -18,84 +18,87 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE. --]]
 
-local object = {}
-object.id = "crash_trolley"
-object.thob = 20
-object.research_category = "diagnosis"
-object.name = _S.object.crash_trolley
-object.tooltip = _S.tooltip.objects.crash_trolley
-object.ticks = false
-object.build_preview_animation = 916
-object.show_in_town_map = true
 local function copy_north_to_south(t)
   t.south = t.north
   return t
 end
-object.idle_animations = copy_north_to_south {
-  north = 3838 --1134, there's also a back view (1132), but animation is missing for that
-}
-object.multi_usage_animations = {
-  ["Stripped Male Patient - Doctor"] = copy_north_to_south {
-    north = {
-      begin_use   = {3740, 3736, 3818},
-      -- Also possibly 548, 556 and 560 for a more smooth animation?
-      in_use      = {540, 544, 552},
-      finish_use  = {3802, 3806, 3826},
+
+---@type ObjectProperties
+local object = {
+  id = "crash_trolley",
+  thob = 20,
+  research_category = "diagnosis",
+  name = _S.object.crash_trolley,
+  tooltip = _S.tooltip.objects.crash_trolley,
+  ticks = false,
+  build_preview_animation = 916,
+  show_in_town_map = true,
+  idle_animations = copy_north_to_south {
+    north = 3838 --1134, there's also a back view (1132), but animation is missing for that
+  },
+  multi_usage_animations = {
+    ["Stripped Male Patient - Doctor"] = copy_north_to_south {
+      north = {
+        begin_use   = {3740, 3736, 3818},
+        -- Also possibly 548, 556 and 560 for a more smooth animation?
+        in_use      = {540, 544, 552},
+        finish_use  = {3802, 3806, 3826},
+      },
+    },
+    ["Stripped Female Patient - Doctor"] = copy_north_to_south {
+      north = {
+        begin_use   = {3732, 3728, 3822}, -- 532
+        in_use      = {524, 528, 536},
+        finish_use  = {3810, 3814, 3830},
+      },
+    },
+    ["Stripped Male Patient 2 - Doctor"] = copy_north_to_south {
+      north = {
+        begin_use   = {3740, 3736, 3818},
+        -- Also possibly 548, 556 and 560 for a more smooth animation?
+        in_use      = {540, 544, 552},
+        finish_use  = {3802, 3806, 3826},
+      },
+    },
+    ["Stripped Female Patient 2 - Doctor"] = copy_north_to_south {
+      north = {
+        begin_use   = {3732, 3728, 3822}, -- 532
+        in_use      = {524, 528, 536},
+        finish_use  = {3810, 3814, 3830},
+      },
+    },
+    ["Stripped Male Patient 3 - Doctor"] = copy_north_to_south {
+      north = {
+        begin_use   = {3740, 3736, 3818},
+        -- Also possibly 548, 556 and 560 for a more smooth animation?
+        in_use      = {540, 544, 552},
+        finish_use  = {3802, 3806, 3826},
+      },
+    },
+    ["Stripped Female Patient 3 - Doctor"] = copy_north_to_south {
+      north = {
+        begin_use   = {3732, 3728, 3822}, -- 532
+        in_use      = {524, 528, 536},
+        finish_use  = {3810, 3814, 3830},
+      },
     },
   },
-  ["Stripped Female Patient - Doctor"] = copy_north_to_south {
+  orientations = {
     north = {
-      begin_use   = {3732, 3728, 3822}, -- 532
-      in_use      = {524, 528, 536},
-      finish_use  = {3810, 3814, 3830},
+      render_attach_position = { {0, 0}, {-1, 1} },
+      footprint = { {-1, 0, complete_cell = true}, {-1, 1, only_passable = true},
+        {0, 0, only_passable = true}, {0, 1, only_passable = true} },
+      use_position = {-1, 1},
+      use_position_secondary = {0, 0},
     },
-  },
-  ["Stripped Male Patient 2 - Doctor"] = copy_north_to_south {
-    north = {
-      begin_use   = {3740, 3736, 3818},
-      -- Also possibly 548, 556 and 560 for a more smooth animation?
-      in_use      = {540, 544, 552},
-      finish_use  = {3802, 3806, 3826},
+    east = {
+      render_attach_position = { {0, 0}, {1, -1} },
+      footprint = { {0, -1, complete_cell = true}, {0, 0, only_passable = true},
+        {1, -1, only_passable = true}, {1, 0, only_passable = true} },
+      use_position = {1, -1},
+      use_position_secondary = {0, 0},
     },
-  },
-  ["Stripped Female Patient 2 - Doctor"] = copy_north_to_south {
-    north = {
-      begin_use   = {3732, 3728, 3822}, -- 532
-      in_use      = {524, 528, 536},
-      finish_use  = {3810, 3814, 3830},
-    },
-  },
-  ["Stripped Male Patient 3 - Doctor"] = copy_north_to_south {
-    north = {
-      begin_use   = {3740, 3736, 3818},
-      -- Also possibly 548, 556 and 560 for a more smooth animation?
-      in_use      = {540, 544, 552},
-      finish_use  = {3802, 3806, 3826},
-    },
-  },
-  ["Stripped Female Patient 3 - Doctor"] = copy_north_to_south {
-    north = {
-      begin_use   = {3732, 3728, 3822}, -- 532
-      in_use      = {524, 528, 536},
-      finish_use  = {3810, 3814, 3830},
-    },
-  },
-}
-object.orientations = {
-  north = {
-    render_attach_position = { {0, 0}, {-1, 1} },
-    footprint = { {-1, 0, complete_cell = true}, {-1, 1, only_passable = true},
-      {0, 0, only_passable = true}, {0, 1, only_passable = true} },
-    use_position = {-1, 1},
-    use_position_secondary = {0, 0},
-  },
-  east = {
-    render_attach_position = { {0, 0}, {1, -1} },
-    footprint = { {0, -1, complete_cell = true}, {0, 0, only_passable = true},
-      {1, -1, only_passable = true}, {1, 0, only_passable = true} },
-    use_position = {1, -1},
-    use_position_secondary = {0, 0},
-  },
+  }
 }
 
 local anim_mgr = TheApp.animation_manager

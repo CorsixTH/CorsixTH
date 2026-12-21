@@ -18,66 +18,68 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE. --]]
 
-local object = {}
-object.id = "shower"
-object.thob = 54
-object.research_category = "cure"
-object.research_fallback = 6
-object.name = _S.object.shower
-object.tooltip = _S.tooltip.objects.shower
-object.ticks = false
-object.build_preview_animation = 5100
-object.default_strength = 10
-object.crashed_animation = 3380
-object.show_in_town_map = true
-object.smoke_animation = 3448
 local function copy_north_to_south(t)
   t.south = t.north
   return t
 end
-object.idle_animations = copy_north_to_south {
-  north = 2014,
-}
 
-object.usage_animations = copy_north_to_south {
-  north = {
-    begin_use  = {
-      ["Standard Male Patient"] = 2018,
-      ["Standard Female Patient"] = 2852,
-      ["Handyman"] = 3534,
-    },
-    in_use  = {
-      ["Standard Male Patient"] = 2150,
-      ["Standard Female Patient"] = 2856,
-      ["Handyman"] = 3538,
-    },
-    finish_use  = {
-      ["Standard Male Patient"] = 2026,
-      ["Standard Female Patient"] = 2860,
-      ["Handyman"] = 3542,
+---@type MachineProperties
+local object = {
+  id = "shower",
+  thob = 54,
+  research_category = "cure",
+  research_fallback = 6,
+  name = _S.object.shower,
+  tooltip = _S.tooltip.objects.shower,
+  ticks = false,
+  build_preview_animation = 5100,
+  default_strength = 10,
+  crashed_animation = 3380,
+  show_in_town_map = true,
+  smoke_animation = 3448,
+  idle_animations = copy_north_to_south {
+    north = 2014,
+  },
+
+  usage_animations = copy_north_to_south {
+    north = {
+      begin_use  = {
+        ["Standard Male Patient"] = 2018,
+        ["Standard Female Patient"] = 2852,
+        ["Handyman"] = 3534,
+      },
+      in_use  = {
+        ["Standard Male Patient"] = 2150,
+        ["Standard Female Patient"] = 2856,
+        ["Handyman"] = 3538,
+      },
+      finish_use  = {
+        ["Standard Male Patient"] = 2026,
+        ["Standard Female Patient"] = 2860,
+        ["Handyman"] = 3542,
+      },
     },
   },
-}
 
-
-object.orientations = {
-  north = {
-    use_position = {-1, 1},
-    footprint = { {-2, -2, complete_cell = true}, {-1, -2, complete_cell = true}, {0, -2},
-                  {-2, -1, complete_cell = true}, {-1, -1, complete_cell = true}, {0, -1, complete_cell = true},
-                  {-2,  0, complete_cell = true}, {-1,  0, complete_cell = true}, {0,  0, complete_cell = true},
-                  {-1,  1, only_passable = true}, },
-    render_attach_position = {-1, 0},
-    smoke_position = {0, 0},
-  },
-  east = {
-    use_position = {1, -1},
-    footprint = { {-2, -2, complete_cell = true}, {-1, -2, complete_cell = true}, {0, -2, complete_cell = true},
-                  {-2, -1, complete_cell = true}, {-1, -1, complete_cell = true},
-                  {0, -1, complete_cell = true}, {1, -1, only_passable = true},
-                  {-2,  0}, {-1,  0, complete_cell = true}, {0,  0, complete_cell = true}, },
-    render_attach_position = {-1, 0},
-    smoke_position = {0, 0},
+  orientations = {
+    north = {
+      use_position = {-1, 1},
+      footprint = { {-2, -2, complete_cell = true}, {-1, -2, complete_cell = true}, {0, -2},
+                    {-2, -1, complete_cell = true}, {-1, -1, complete_cell = true}, {0, -1, complete_cell = true},
+                    {-2,  0, complete_cell = true}, {-1,  0, complete_cell = true}, {0,  0, complete_cell = true},
+                    {-1,  1, only_passable = true}, },
+      render_attach_position = {-1, 0},
+      smoke_position = {0, 0},
+    },
+    east = {
+      use_position = {1, -1},
+      footprint = { {-2, -2, complete_cell = true}, {-1, -2, complete_cell = true}, {0, -2, complete_cell = true},
+                    {-2, -1, complete_cell = true}, {-1, -1, complete_cell = true},
+                    {0, -1, complete_cell = true}, {1, -1, only_passable = true},
+                    {-2,  0}, {-1,  0, complete_cell = true}, {0,  0, complete_cell = true}, },
+      render_attach_position = {-1, 0},
+      smoke_position = {0, 0},
+    },
   },
 }
 

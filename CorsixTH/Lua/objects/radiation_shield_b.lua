@@ -19,34 +19,36 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE. --]]
 
-local object = {}
-object.id = "radiation_shield_b"
-object.class = "RadiationShield"
-object.thob = 28
-object.name = _S.object.radiation_shield
-object.tooltip = _S.tooltip.objects.radiation_shield
-object.show_in_town_map = true
-object.ticks = false
-
 local function copy_east_to_west(t)
   t.west = t.east
   return t
 end
 
-object.idle_animations = copy_east_to_west {
-  east = 1968,
-}
+---@type ObjectProperties
+local object = {
+  id = "radiation_shield_b",
+  class = "RadiationShield",
+  thob = 28,
+  name = _S.object.radiation_shield,
+  tooltip = _S.tooltip.objects.radiation_shield,
+  show_in_town_map = true,
+  ticks = false,
 
-object.orientations = {
-  north = {
-    render_attach_position = {0, 2},
-    use_position = {0, 0},
-    footprint = {},
+  idle_animations = copy_east_to_west {
+    east = 1968,
   },
-  east = {
-    render_attach_position = {1, 1},
-    use_position = {0, 0},
-    footprint = {},
+
+  orientations = {
+    north = {
+      render_attach_position = {0, 2},
+      use_position = {0, 0},
+      footprint = {},
+    },
+    east = {
+      render_attach_position = {1, 1},
+      use_position = {0, 0},
+      footprint = {},
+    },
   },
 }
 

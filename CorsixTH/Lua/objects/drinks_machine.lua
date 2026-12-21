@@ -18,91 +18,93 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE. --]]
 
-local object = {}
-object.id = "drinks_machine"
-object.thob = 7
-object.name = _S.object.drinks_machine
-object.tooltip = _S.tooltip.objects.drinks_machine
-object.ticks = false
-object.corridor_object = 3
-object.build_preview_animation = 906
-object.multiple_users_allowed = true
-object.dynamic_info = true
-object.idle_animations = {
-  south = 170,
-  west  = 172,
-  north = 174,
-  east  = 176,
-}
-object.usage_animations = {
-  south = {
-    in_use = {
-      ["Standard Male Patient"     ] =  190,
-      ["Standard Female Patient"   ] =  250,
-      ["Slack Female Patient"      ] =  250,
-      ["Transparent Male Patient"  ] = 1112,
-      ["Slack Male Patient"        ] = 1532,
-      ["Invisible Patient"         ] = 1804,
-      ["Alternate Male Patient"    ] = 2756,
-      ["Transparent Female Patient"] = 3060, -- is 426 an initial try at this?
-      ["Chewbacca Patient"         ] = 3768,
-      ["Elvis Patient"             ] =  198,
-      ["Alien Male Patient"        ] = 190,
-      ["Alien Female Patient"      ] = 250,
+---@type ObjectProperties
+local object = {
+  id = "drinks_machine",
+  thob = 7,
+  name = _S.object.drinks_machine,
+  tooltip = _S.tooltip.objects.drinks_machine,
+  ticks = false,
+  corridor_object = 3,
+  build_preview_animation = 906,
+  multiple_users_allowed = true,
+  dynamic_info = true,
+  idle_animations = {
+    south = 170,
+    west  = 172,
+    north = 174,
+    east  = 176,
+  },
+  usage_animations = {
+    south = {
+      in_use = {
+        ["Standard Male Patient"     ] =  190,
+        ["Standard Female Patient"   ] =  250,
+        ["Slack Female Patient"      ] =  250,
+        ["Transparent Male Patient"  ] = 1112,
+        ["Slack Male Patient"        ] = 1532,
+        ["Invisible Patient"         ] = 1804,
+        ["Alternate Male Patient"    ] = 2756,
+        ["Transparent Female Patient"] = 3060, -- is 426 an initial try at this?
+        ["Chewbacca Patient"         ] = 3768,
+        ["Elvis Patient"             ] =  198,
+        ["Alien Male Patient"        ] = 190,
+        ["Alien Female Patient"      ] = 250,
+      },
+    },
+    east = {
+      in_use = {
+        ["Standard Male Patient"     ] =  196,
+        ["Standard Female Patient"   ] =  256,
+        ["Slack Female Patient"      ] =  256,
+        ["Transparent Male Patient"  ] = 1118,
+        ["Slack Male Patient"        ] = 1538,
+        ["Invisible Patient"         ] = 1810,
+        ["Alternate Male Patient"    ] = 2762,
+        ["Transparent Female Patient"] = 3066,
+        ["Chewbacca Patient"         ] = 3774,
+        ["Elvis Patient"             ] =  204,
+        ["Alien Male Patient"        ] = 196,
+        ["Alien Female Patient"      ] = 256,
+      },
+    },
+    west = {
+      in_use = {
+        ["Standard Male Patient"     ] =  192,
+        ["Standard Female Patient"   ] =  252,
+        ["Slack Female Patient"      ] =  252,
+        ["Transparent Male Patient"  ] = 1114,
+        ["Slack Male Patient"        ] = 1534,
+        ["Invisible Patient"         ] = 1806,
+        ["Alternate Male Patient"    ] = 2758,
+        ["Transparent Female Patient"] = 3062,
+        ["Chewbacca Patient"         ] = 3770,
+        ["Elvis Patient"             ] =  200,
+        ["Alien Male Patient"        ] = 192,
+        ["Alien Female Patient"      ] = 252,
+      },
     },
   },
-  east = {
-    in_use = {
-      ["Standard Male Patient"     ] =  196,
-      ["Standard Female Patient"   ] =  256,
-      ["Slack Female Patient"      ] =  256,
-      ["Transparent Male Patient"  ] = 1118,
-      ["Slack Male Patient"        ] = 1538,
-      ["Invisible Patient"         ] = 1810,
-      ["Alternate Male Patient"    ] = 2762,
-      ["Transparent Female Patient"] = 3066,
-      ["Chewbacca Patient"         ] = 3774,
-      ["Elvis Patient"             ] =  204,
-      ["Alien Male Patient"        ] = 196,
-      ["Alien Female Patient"      ] = 256,
+  orientations = {
+    north = {
+      footprint = { {0, 0, complete_cell = true}, {0, -1, only_passable = true} },
+      use_position = "passable",
+      added_animation_offset_while_in_use = {-1, 0},
     },
-  },
-  west = {
-    in_use = {
-      ["Standard Male Patient"     ] =  192,
-      ["Standard Female Patient"   ] =  252,
-      ["Slack Female Patient"      ] =  252,
-      ["Transparent Male Patient"  ] = 1114,
-      ["Slack Male Patient"        ] = 1534,
-      ["Invisible Patient"         ] = 1806,
-      ["Alternate Male Patient"    ] = 2758,
-      ["Transparent Female Patient"] = 3062,
-      ["Chewbacca Patient"         ] = 3770,
-      ["Elvis Patient"             ] =  200,
-      ["Alien Male Patient"        ] = 192,
-      ["Alien Female Patient"      ] = 252,
+    east = {
+      footprint = { {0, 0, complete_cell = true}, {1, 0, only_passable = true} },
+      use_position = "passable",
+      use_animate_from_use_position = true,
     },
-  },
-}
-object.orientations = {
-  north = {
-    footprint = { {0, 0, complete_cell = true}, {0, -1, only_passable = true} },
-    use_position = "passable",
-    added_animation_offset_while_in_use = {-1, 0},
-  },
-  east = {
-    footprint = { {0, 0, complete_cell = true}, {1, 0, only_passable = true} },
-    use_position = "passable",
-    use_animate_from_use_position = true,
-  },
-  south = {
-    footprint = { {0, 0, complete_cell = true}, {0, 1, only_passable = true} },
-    use_position = "passable",
-    use_animate_from_use_position = true,
-  },
-  west = {
-    footprint = { {0, 0, complete_cell = true}, {-1, 0, only_passable = true} },
-    use_position = "passable",
+    south = {
+      footprint = { {0, 0, complete_cell = true}, {0, 1, only_passable = true} },
+      use_position = "passable",
+      use_animate_from_use_position = true,
+    },
+    west = {
+      footprint = { {0, 0, complete_cell = true}, {-1, 0, only_passable = true} },
+      use_position = "passable",
+    },
   },
 }
 

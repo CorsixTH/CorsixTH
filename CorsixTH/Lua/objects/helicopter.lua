@@ -20,21 +20,25 @@ SOFTWARE. --]]
 
 cth_require("announcer")
 local AnnouncementPriority = _G["AnnouncementPriority"] --[[@as AnnouncementPriority]]
-local Object = _G['Object'] ---@type Object
+local Object = cth_require("entities.object")
+local SpawnAction = cth_require("humanoid_actions.spawn")
+local SeekRoomAction = cth_require("humanoid_actions.seek_room")
 
-local object = {}
-object.id = "helicopter"
-object.thob = 63
-object.name = "helicopter" -- Not seen anywhere
-object.class = "Helicopter"
-object.ticks = true
-object.idle_animations = {
-  north = 2456,
-}
-object.orientations = {
-  north = {
-    -- Helicopter is outside the hospital, so does not need a footprint
-    footprint = {}
+---@type ObjectProperties
+local object = {
+  id = "helicopter",
+  thob = 63,
+  name = "helicopter", -- Not seen anywhere
+  class = "Helicopter",
+  ticks = true,
+  idle_animations = {
+    north = 2456,
+  },
+  orientations = {
+    north = {
+      -- Helicopter is outside the hospital, so does not need a footprint
+      footprint = {}
+    },
   },
 }
 

@@ -18,35 +18,66 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE. --]]
 
-local object = {}
-object.id = "autopsy"
-object.thob = 55
-object.research_category = "cure"
-object.name = _S.object.auto_autopsy
-object.tooltip = _S.tooltip.objects.auto_autopsy
-object.ticks = true
-object.build_preview_animation = 5102
-object.crashed_animation = 3304
-object.show_in_town_map = true
+local Humanoid = cth_require("entities.humanoid")
 
 local function copy_north_to_south(t)
   t.south = t.north
   return t
 end
 
-object.idle_animations = copy_north_to_south {
-  north = 2146,
-}
+---@type ObjectProperties
+local object = {
+  id = "autopsy",
+  thob = 55,
+  research_category = "cure",
+  name = _S.object.auto_autopsy,
+  tooltip = _S.tooltip.objects.auto_autopsy,
+  ticks = true,
+  build_preview_animation = 5102,
+  crashed_animation = 3304,
+  show_in_town_map = true,
 
-object.usage_animations = copy_north_to_south {
-  north = {
-    in_use = {
-      Handyman = 3566,
+  idle_animations = copy_north_to_south {
+    north = 2146,
+  },
+
+  usage_animations = copy_north_to_south {
+    north = {
+      in_use = {
+        Handyman = 3566,
+      },
+    },
+  },
+
+  multi_usage_animations = {},
+
+  orientations = {
+    north = {
+      use_position_secondary = {-2, 1},
+      use_position = {0, 1},
+      handyman_position = {0, 1},
+      footprint = {
+        {-2, -1, complete_cell = true}, {-2, 0, complete_cell = true}, {-2, 1, only_passable = true},
+        {-1, -1, complete_cell = true},  {-1, 0, complete_cell = true}, {-1, 1, only_passable = true},
+        {0, -1, complete_cell = true}, {0, 0, complete_cell = true}, {0, 1, only_passable = true},
+      },
+      early_list = true,
+    },
+    east = {
+      render_attach_position = {-1, 0},
+      use_position_secondary = {1, -2},
+      use_position = {1, 0},
+      handyman_position = {1, 0},
+      footprint = {
+        {-1, -2, complete_cell = true}, {-1, -1, complete_cell = true}, {-1, 0, complete_cell = true},
+        {0, -2, complete_cell = true}, {0, -1, complete_cell = true}, {0, 0, complete_cell = true},
+        {1, -2, only_passable = true}, {1, -1, only_passable = true},
+          {1, -0, only_passable = true},
+      },
     },
   },
 }
 
-object.multi_usage_animations = {}
 local function anim_set(patient_type, invite_in, configure, taken_in, closing)
   local anims = {
     -- Machine door opens and bed comes out
@@ -70,6 +101,7 @@ local function anim_set(patient_type, invite_in, configure, taken_in, closing)
     south = anims,
   }
 end
+
 anim_set("Standard Male Patient"     , 2166, 3334, 4548, 4552)
 anim_set("Standard Female Patient"   , 3196, 3200, 3188, 3192)
 anim_set("Alien Male Patient"     , 2166, 3334, 4548, 4552)
@@ -83,31 +115,6 @@ anim_set("Transparent Male Patient"  , 4460, 4856, 4456, 4626)
 anim_set("Transparent Female Patient", 4860, 4804, 4796, 4800)
 anim_set("Invisible Patient"         , 4212, 4224, 4216, 4220)
 
-object.orientations = {
-  north = {
-    use_position_secondary = {-2, 1},
-    use_position = {0, 1},
-    handyman_position = {0, 1},
-    footprint = {
-      {-2, -1, complete_cell = true}, {-2, 0, complete_cell = true}, {-2, 1, only_passable = true},
-      {-1, -1, complete_cell = true},  {-1, 0, complete_cell = true}, {-1, 1, only_passable = true},
-      {0, -1, complete_cell = true}, {0, 0, complete_cell = true}, {0, 1, only_passable = true},
-    },
-    early_list = true,
-  },
-  east = {
-    render_attach_position = {-1, 0},
-    use_position_secondary = {1, -2},
-    use_position = {1, 0},
-    handyman_position = {1, 0},
-    footprint = {
-      {-1, -2, complete_cell = true}, {-1, -1, complete_cell = true}, {-1, 0, complete_cell = true},
-      {0, -2, complete_cell = true}, {0, -1, complete_cell = true}, {0, 0, complete_cell = true},
-      {1, -2, only_passable = true}, {1, -1, only_passable = true},
-        {1, -0, only_passable = true},
-    },
-  },
-}
 local anim_mgr = TheApp.animation_manager
 anim_mgr:setPatientMarker(object.idle_animations.north, {0.0 , 0.0})
 

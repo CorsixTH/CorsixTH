@@ -19,15 +19,17 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE. --]]
 
 local TH = require("TH")
-local Entity = _G['Entity'] ---@type Entity
+local Entity = cth_require("entity")
 
-local object = {}
-object.id = "litter"
-object.thob = 62 -- previously unused
-object.name = _S.object.litter -- currently not shown anywhere
-object.tooltip = _S.tooltip.objects.litter -- currently not shown anywhere
-object.ticks = false
-object.class = "Litter"
+---@type ObjectProperties
+local object = {
+  id = "litter",
+  thob = 62, -- previously unused
+  name = _S.object.litter, -- currently not shown anywhere
+  tooltip = _S.tooltip.objects.litter, -- currently not shown anywhere
+  ticks = false,
+  class = "Litter",
+}
 
 local litter_types = {}
 

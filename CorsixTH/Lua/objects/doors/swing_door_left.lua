@@ -18,16 +18,18 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE. --]]
 
-local object = {}
-object.id = "swing_door_left"
-object.thob = 52
-object.name = _S.object.swing_door1
-object.tooltip = _S.tooltip.objects.swing_door1
-object.class = "SwingDoor"
-object.ticks = false
-object.idle_animations = {
-  north = 1996,
-  west = 1998,
+---@type ObjectProperties
+local object = {
+  id = "swing_door_left",
+  thob = 52,
+  name = _S.object.swing_door1,
+  tooltip = _S.tooltip.objects.swing_door1,
+  class = "SwingDoor",
+  ticks = false,
+  idle_animations = {
+    north = 1996,
+    west = 1998,
+  },
 }
 
 return object

@@ -18,39 +18,41 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE. --]]
 
-local object = {}
-object.id = "screen"
-object.thob = 16
-object.name = _S.object.screen
-object.tooltip = _S.tooltip.objects.screen
-object.ticks = false
-object.build_preview_animation = 926
-object.show_in_town_map = true
--- More than one idle animation exists, but we can only set one to the object
-object.idle_animations = {
-  north = 1022,
-}
-object.orientations = {
-  north = {
-    footprint = { {-1, -1, only_passable = true}, {-1, 0}, {0, -1}, {0, 0} },
-    render_attach_position = {-1, 0},
-    use_position = "passable",
+---@type ObjectProperties
+local object = {
+  id = "screen",
+  thob = 16,
+  name = _S.object.screen,
+  tooltip = _S.tooltip.objects.screen,
+  ticks = false,
+  build_preview_animation = 926,
+  show_in_town_map = true,
+  -- More than one idle animation exists, but we can only set one to the object
+  idle_animations = {
+    north = 1022,
   },
-}
+  orientations = {
+    north = {
+      footprint = { {-1, -1, only_passable = true}, {-1, 0}, {0, -1}, {0, 0} },
+      render_attach_position = {-1, 0},
+      use_position = "passable",
+    },
+  },
 
--- Animation numbers below correspond to non-operating theatre uses only
--- See surgeon_screen.lua for that room
-object.usage_animations = {
-  north = {
-    in_use = {
-      ["Elvis Patient"] = 946, -- specifically, transformation
-      ["Standard Male Patient"] = {
-        undress = 1048,
-        dress   = 1052,
-      },
-      ["Standard Female Patient"] = {
-        undress = 2848,
-        dress   = 2844,
+  -- Animation numbers below correspond to non-operating theatre uses only
+  -- See surgeon_screen.lua for that room
+  usage_animations = {
+    north = {
+      in_use = {
+        ["Elvis Patient"] = 946, -- specifically, transformation
+        ["Standard Male Patient"] = {
+          undress = 1048,
+          dress   = 1052,
+        },
+        ["Standard Female Patient"] = {
+          undress = 2848,
+          dress   = 2844,
+        },
       },
     },
   },

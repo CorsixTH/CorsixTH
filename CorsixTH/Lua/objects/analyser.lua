@@ -18,44 +18,46 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE. --]]
 
-local Object = _G['Object'] ---@type Object
+local Object = cth_require("entities.object")
 
-local object = {}
-object.id = "analyser"
-object.thob = 41
-object.research_category = "cure"
-object.research_fallback = 45
-object.name = _S.object.atom_analyser
-object.tooltip = _S.tooltip.objects.atom_analyser
-object.ticks = true
-object.class = "AtomAnalyser"
-object.build_preview_animation = 5092
-object.show_in_town_map = true
-object.idle_animations = {
-  north = 2134,
-  south = 2134,
-}
 local function copy_north_to_south(t)
   t.south = t.north
   return t
 end
 
-object.usage_animations = copy_north_to_south {
-  north = {
-    in_use = {
-      Doctor =  {4878, object_visible = true}
+---@type ObjectProperties
+local object = {
+  id = "analyser",
+  thob = 41,
+  research_category = "cure",
+  research_fallback = 45,
+  name = _S.object.atom_analyser,
+  tooltip = _S.tooltip.objects.atom_analyser,
+  ticks = true,
+  class = "AtomAnalyser",
+  build_preview_animation = 5092,
+  show_in_town_map = true,
+  idle_animations = {
+    north = 2134,
+    south = 2134,
+  },
+  usage_animations = copy_north_to_south {
+    north = {
+      in_use = {
+        Doctor =  {4878, object_visible = true}
+      },
     },
   },
-}
-object.orientations = {
-  north = {
-    footprint = { {-1, -1}, {0, -1}, {1, -1}, {-1, 0}, {0, 0, only_passable = true}, {1, 0} },
-    use_position = {0, 0},
-  },
-  east = {
-    footprint = { {-1, -1}, {0, -1}, {-1, 0}, {0, 0, only_passable = true}, {-1, 1}, {0, 1} },
-    use_position = {0, 0},
-  },
+  orientations = {
+    north = {
+      footprint = { {-1, -1}, {0, -1}, {1, -1}, {-1, 0}, {0, 0, only_passable = true}, {1, 0} },
+      use_position = {0, 0},
+    },
+    east = {
+      footprint = { {-1, -1}, {0, -1}, {-1, 0}, {0, 0, only_passable = true}, {-1, 1}, {0, 1} },
+      use_position = {0, 0},
+    },
+  }
 }
 
 class "AtomAnalyser" (Object)

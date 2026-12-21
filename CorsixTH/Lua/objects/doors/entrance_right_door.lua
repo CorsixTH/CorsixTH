@@ -18,20 +18,22 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE. --]]
 
-local Object = _G['Object'] ---@type Object
+local Object = cth_require("entities.object")
 
-local object = {}
-object.id = "entrance_right_door"
-object.thob = 59
-object.name = _S.object.entrance_right
-object.tooltip = _S.tooltip.objects.entrance_right
-object.class = "EntranceDoor"
-object.ticks = false
-object.idle_animations = {
-  north = 308,
-  west = 312,
+---@type ObjectProperties
+local object = {
+  id = "entrance_right_door",
+  thob = 59,
+  name = _S.object.entrance_right,
+  tooltip = _S.tooltip.objects.entrance_right,
+  class = "EntranceDoor",
+  ticks = false,
+  idle_animations = {
+    north = 308,
+    west = 312,
+  },
+  supports_creation_for_map = true
 }
-object.supports_creation_for_map = true
 
 class "EntranceDoor" (Object)
 

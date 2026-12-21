@@ -569,3 +569,5 @@ end
 function CallsDispatcher.sendStaffToWatering(plant, handyman)
   plant:createHandymanActions(handyman)
 end
+
+return CallsDispatcher

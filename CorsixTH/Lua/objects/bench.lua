@@ -18,131 +18,133 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE. --]]
 
-local Object = _G['Object'] ---@type Object
+local Object = cth_require("entities.object")
 
-local object = {}
-object.id = "bench"
-object.class = "Bench"
-object.thob = 4
-object.name = _S.object.bench
-object.tooltip = _S.tooltip.objects.bench
-object.ticks = false
-object.corridor_object = 2
-object.build_preview_animation = 902
-object.dynamic_info = true
-object.idle_animations = {
-  north = 112,
-  east  = 114,
-}
-object.walk_in_to_use = true
-object.usage_animations = {
-  north = {
-    begin_use = {
-      ["Standard Male Patient"     ] =   96,
-      ["Standard Female Patient"   ] =  232,
-      ["Slack Female Patient"      ] =  232,
-      ["Transparent Male Patient"  ] = 1080,
-      ["Slack Male Patient"        ] = 1500,
-      ["Invisible Patient"         ] = 1812,
-      ["Alternate Male Patient"    ] = 2732,
-      ["Transparent Female Patient"] = 3028,
-      ["Elvis Patient"             ] = 3642,
-      ["Chewbacca Patient"         ] = 3744,
-      ["Alien Male Patient"        ] =   96, -- TEMP
-      ["Alien Female Patient"      ] =  232, -- TEMP
+---@type ObjectProperties
+local object = {
+  id = "bench",
+  class = "Bench",
+  thob = 4,
+  name = _S.object.bench,
+  tooltip = _S.tooltip.objects.bench,
+  ticks = false,
+  corridor_object = 2,
+  build_preview_animation = 902,
+  dynamic_info = true,
+  idle_animations = {
+    north = 112,
+    east  = 114,
+  },
+  walk_in_to_use = true,
+  usage_animations = {
+    north = {
+      begin_use = {
+        ["Standard Male Patient"     ] =   96,
+        ["Standard Female Patient"   ] =  232,
+        ["Slack Female Patient"      ] =  232,
+        ["Transparent Male Patient"  ] = 1080,
+        ["Slack Male Patient"        ] = 1500,
+        ["Invisible Patient"         ] = 1812,
+        ["Alternate Male Patient"    ] = 2732,
+        ["Transparent Female Patient"] = 3028,
+        ["Elvis Patient"             ] = 3642,
+        ["Chewbacca Patient"         ] = 3744,
+        ["Alien Male Patient"        ] =   96, -- TEMP
+        ["Alien Female Patient"      ] =  232, -- TEMP
+      },
+      in_use = {
+        ["Standard Male Patient"     ] =  146,
+        ["Standard Female Patient"   ] =  224,
+        ["Slack Female Patient"      ] =  224,
+        ["Transparent Male Patient"  ] = 1088,
+        ["Slack Male Patient"        ] = 1508,
+        ["Invisible Patient"         ] = 1820,
+        ["Alternate Male Patient"    ] = 2724,
+        ["Transparent Female Patient"] = 3036,
+        ["Chewbacca Patient"         ] = 3760,
+        ["Elvis Patient"             ] = 4110,
+        ["Alien Male Patient"        ] =  146, -- TEMP
+        ["Alien Female Patient"      ] =  224, -- TEMP
+      },
+      finish_use = {
+        ["Standard Male Patient"     ] =  216,
+        ["Standard Female Patient"   ] =  240,
+        ["Slack Female Patient"      ] =  240,
+        ["Transparent Male Patient"  ] = 1096,
+        ["Slack Male Patient"        ] = 1516,
+        ["Invisible Patient"         ] = 1828,
+        ["Alternate Male Patient"    ] = 2740,
+        ["Transparent Female Patient"] = 3044,
+        ["Chewbacca Patient"         ] = 3752,
+        ["Elvis Patient"             ] = 4102,
+        ["Alien Male Patient"        ] =  216, -- TEMP
+        ["Alien Female Patient"      ] =  240, -- TEMP
+      },
     },
-    in_use = {
-      ["Standard Male Patient"     ] =  146,
-      ["Standard Female Patient"   ] =  224,
-      ["Slack Female Patient"      ] =  224,
-      ["Transparent Male Patient"  ] = 1088,
-      ["Slack Male Patient"        ] = 1508,
-      ["Invisible Patient"         ] = 1820,
-      ["Alternate Male Patient"    ] = 2724,
-      ["Transparent Female Patient"] = 3036,
-      ["Chewbacca Patient"         ] = 3760,
-      ["Elvis Patient"             ] = 4110,
-      ["Alien Male Patient"        ] =  146, -- TEMP
-      ["Alien Female Patient"      ] =  224, -- TEMP
-    },
-    finish_use = {
-      ["Standard Male Patient"     ] =  216,
-      ["Standard Female Patient"   ] =  240,
-      ["Slack Female Patient"      ] =  240,
-      ["Transparent Male Patient"  ] = 1096,
-      ["Slack Male Patient"        ] = 1516,
-      ["Invisible Patient"         ] = 1828,
-      ["Alternate Male Patient"    ] = 2740,
-      ["Transparent Female Patient"] = 3044,
-      ["Chewbacca Patient"         ] = 3752,
-      ["Elvis Patient"             ] = 4102,
-      ["Alien Male Patient"        ] =  216, -- TEMP
-      ["Alien Female Patient"      ] =  240, -- TEMP
+    east = {
+      begin_use = {
+        ["Standard Male Patient"     ] =   98,
+        ["Standard Female Patient"   ] =  234,
+        ["Transparent Male Patient"  ] = 1082,
+        ["Slack Female Patient"      ] =  234,
+        ["Slack Male Patient"        ] = 1502,
+        ["Invisible Patient"         ] = 1814,
+        ["Alternate Male Patient"    ] = 2734,
+        ["Transparent Female Patient"] = 3030,
+        ["Elvis Patient"             ] = 3644,
+        ["Chewbacca Patient"         ] = 3746,
+        ["Alien Male Patient"        ] =   98, -- TEMP
+        ["Alien Female Patient"      ] =  234, -- TEMP
+      },
+      in_use = {
+        ["Standard Male Patient"     ] =  148,
+        ["Standard Female Patient"   ] =  226,
+        ["Slack Female Patient"      ] =  226,
+        ["Transparent Male Patient"  ] = 1090,
+        ["Slack Male Patient"        ] = 1510,
+        ["Invisible Patient"         ] = 1822,
+        ["Alternate Male Patient"    ] = 2726,
+        ["Transparent Female Patient"] = 3038,
+        ["Chewbacca Patient"         ] = 3762,
+        ["Elvis Patient"             ] = 4112,
+        ["Alien Male Patient"        ] =  148, -- TEMP
+        ["Alien Female Patient"      ] =  226, -- TEMP
+      },
+      finish_use = {
+        ["Standard Male Patient"     ] =  218,
+        ["Standard Female Patient"   ] =  242,
+        ["Slack Female Patient"      ] =  242,
+        ["Transparent Male Patient"  ] = 1098,
+        ["Slack Male Patient"        ] = 1518,
+        ["Invisible Patient"         ] = 1830,
+        ["Alternate Male Patient"    ] = 2742,
+        ["Transparent Female Patient"] = 3046,
+        ["Chewbacca Patient"         ] = 3754,
+        ["Elvis Patient"             ] = 4104,
+        ["Alien Male Patient"        ] =  218, -- TEMP
+        ["Alien Female Patient"      ] =  242, -- TEMP
+      },
     },
   },
-  east = {
-    begin_use = {
-      ["Standard Male Patient"     ] =   98,
-      ["Standard Female Patient"   ] =  234,
-      ["Transparent Male Patient"  ] = 1082,
-      ["Slack Female Patient"      ] =  234,
-      ["Slack Male Patient"        ] = 1502,
-      ["Invisible Patient"         ] = 1814,
-      ["Alternate Male Patient"    ] = 2734,
-      ["Transparent Female Patient"] = 3030,
-      ["Elvis Patient"             ] = 3644,
-      ["Chewbacca Patient"         ] = 3746,
-      ["Alien Male Patient"        ] =   98, -- TEMP
-      ["Alien Female Patient"      ] =  234, -- TEMP
+  orientations = {
+    north = {
+      render_attach_position = { {0, 0}, {-1, 0}, {0, -1} },
+      footprint = { {0, 0, complete_cell = true}, {0, -1, only_passable = true, invisible = true, shareable = true} },
+      use_position = "passable",
     },
-    in_use = {
-      ["Standard Male Patient"     ] =  148,
-      ["Standard Female Patient"   ] =  226,
-      ["Slack Female Patient"      ] =  226,
-      ["Transparent Male Patient"  ] = 1090,
-      ["Slack Male Patient"        ] = 1510,
-      ["Invisible Patient"         ] = 1822,
-      ["Alternate Male Patient"    ] = 2726,
-      ["Transparent Female Patient"] = 3038,
-      ["Chewbacca Patient"         ] = 3762,
-      ["Elvis Patient"             ] = 4112,
-      ["Alien Male Patient"        ] =  148, -- TEMP
-      ["Alien Female Patient"      ] =  226, -- TEMP
+    east = {
+      footprint = { {0, 0, complete_cell = true}, {1, 0, only_passable = true, invisible = true, shareable = true} },
+      use_position = "passable",
     },
-    finish_use = {
-      ["Standard Male Patient"     ] =  218,
-      ["Standard Female Patient"   ] =  242,
-      ["Slack Female Patient"      ] =  242,
-      ["Transparent Male Patient"  ] = 1098,
-      ["Slack Male Patient"        ] = 1518,
-      ["Invisible Patient"         ] = 1830,
-      ["Alternate Male Patient"    ] = 2742,
-      ["Transparent Female Patient"] = 3046,
-      ["Chewbacca Patient"         ] = 3754,
-      ["Elvis Patient"             ] = 4104,
-      ["Alien Male Patient"        ] =  218, -- TEMP
-      ["Alien Female Patient"      ] =  242, -- TEMP
+    south = {
+      footprint = { {0, 0, complete_cell = true}, {0, 1, only_passable = true, invisible = true, shareable = true} },
+      use_position = "passable",
     },
-  },
-}
-object.orientations = {
-  north = {
-    render_attach_position = { {0, 0}, {-1, 0}, {0, -1} },
-    footprint = { {0, 0, complete_cell = true}, {0, -1, only_passable = true, invisible = true, shareable = true} },
-    use_position = "passable",
-  },
-  east = {
-    footprint = { {0, 0, complete_cell = true}, {1, 0, only_passable = true, invisible = true, shareable = true} },
-    use_position = "passable",
-  },
-  south = {
-    footprint = { {0, 0, complete_cell = true}, {0, 1, only_passable = true, invisible = true, shareable = true} },
-    use_position = "passable",
-  },
-  west = {
-    footprint = { {0, 0, complete_cell = true}, {-1, 0, only_passable = true, invisible = true, shareable = true} },
-    use_position = "passable",
-  },
+    west = {
+      footprint = { {0, 0, complete_cell = true}, {-1, 0, only_passable = true, invisible = true, shareable = true} },
+      use_position = "passable",
+    },
+  }
 }
 
 class "Bench" (Object)

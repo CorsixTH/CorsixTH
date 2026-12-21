@@ -18,58 +18,92 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE. --]]
 
-local object = {}
-object.id = "cast_remover"
-object.thob = 24
-object.research_category = "cure"
-object.research_fallback = 9
-object.name = _S.object.cast_remover
-object.tooltip = _S.tooltip.objects.cast_remover
-object.ticks = false
-object.build_preview_animation = 5072
-object.default_strength = 10
-object.crashed_animation = 3388
-object.show_in_town_map = true
-object.smoke_animation = 3468
 local function copy_north_to_south(t)
   t.south = t.north
   return t
 end
-object.idle_animations = copy_north_to_south {
-  north = 2492,
-}
-object.walk_in_to_use = true -- This is only considered by use_object, not multi_use_object.
-object.usage_animations = copy_north_to_south {
-  north = {
-    in_use  = {["Handyman"] = 3514},
+
+---@type MachineProperties
+local object = {
+  id = "cast_remover",
+  thob = 24,
+  research_category = "cure",
+  research_fallback = 9,
+  name = _S.object.cast_remover,
+  tooltip = _S.tooltip.objects.cast_remover,
+  ticks = false,
+  build_preview_animation = 5072,
+  default_strength = 10,
+  crashed_animation = 3388,
+  show_in_town_map = true,
+  smoke_animation = 3468,
+  idle_animations = copy_north_to_south {
+    north = 2492,
+  },
+  walk_in_to_use = true, -- This is only considered by use_object, not multi_use_object.
+  usage_animations = copy_north_to_south {
+    north = {
+      in_use  = {["Handyman"] = 3514},
+    },
+  },
+
+  multi_usage_animations = {
+    ["Alternate Male Patient - Nurse"] = copy_north_to_south {
+      north = {
+        begin_use    = 2720, -- Patient invited onto machine
+        begin_use_2  = 2696, -- Machine closes
+        begin_use_3  = 2692, -- Nurse introduces the almighty black bucket
+        in_use       = 2688, -- The machine spits in the bucket
+        finish_use   = 3662, -- Nurse takes the bucket again (different tile than 3658!)
+        finish_use_2 = 3658, -- The machine opens and the patient stands up
+      },
+    },
+    ["Standard Female Patient - Nurse"] = copy_north_to_south {
+      north = {
+        begin_use    = 4658, -- Patient invited onto machine
+        begin_use_2  = 4666, -- Machine closes
+        begin_use_3  = 4670, -- Nurse introduces the almighty black bucket
+        in_use       = 4674, -- The machine spits in the bucket
+        finish_use   = 5112, -- Nurse takes the bucket again
+        finish_use_2 = 4682, -- The machine opens up and patient leaves
+      },
+    },
+  },
+
+  orientations = {
+    north = {
+      use_position = {0, 0},
+      handyman_position = {{0, -2}, {-1, -1}},
+      walk_in_tile = {0, -1},
+      use_position_secondary = {0, -1},
+      finish_use_position_secondary = {1, -1},
+      footprint = { {-1, -1, complete_cell = true}, {0, -1, only_passable = true}, {1, -1, only_passable = true},
+                    {-1, 0, complete_cell = true}, {0, 0, only_passable = true, complete_cell = true},
+                    {-1, 1, only_passable = true, need_west_side = true},
+                    {-1, -2, only_passable = true, invisible = true, optional = true},
+                    {-2, -1, only_passable = true, invisible = true, optional = true} },
+      render_attach_position = {-1, 1},
+      smoke_position = {0, 0},
+    },
+    east = {
+      use_position = {0, 0},
+      handyman_position = {{-1, -1}, {-2, 0}},
+      walk_in_tile = {-1, 0},
+      use_position_secondary = {-1, 0},
+      finish_use_position_secondary = {-1, 1},
+      footprint = { {-1, -1}, {0, -1, complete_cell = true}, {1, -1, only_passable = true, need_north_side = true},
+                    {-1, 0, only_passable = true}, {0, 0, only_passable = true, complete_cell = true},
+                    {-1, 1, only_passable = true},
+                    {-2, -1, only_passable = true, invisible = true, optional = true},
+                    {-1, -2, only_passable = true, invisible = true, optional = true} },
+      early_list = true,
+      smoke_position = {0, 0},
+    },
   },
 }
 
 local anim_mgr = TheApp.animation_manager
 anim_mgr:setStaffMarker(object.usage_animations.north.in_use.Handyman, {-1, -38, "px"})
-
-object.multi_usage_animations = {
-  ["Alternate Male Patient - Nurse"] = copy_north_to_south {
-    north = {
-      begin_use    = 2720, -- Patient invited onto machine
-      begin_use_2  = 2696, -- Machine closes
-      begin_use_3  = 2692, -- Nurse introduces the almighty black bucket
-      in_use       = 2688, -- The machine spits in the bucket
-      finish_use   = 3662, -- Nurse takes the bucket again (different tile than 3658!)
-      finish_use_2 = 3658, -- The machine opens and the patient stands up
-    },
-  },
-  ["Standard Female Patient - Nurse"] = copy_north_to_south {
-    north = {
-      begin_use    = 4658, -- Patient invited onto machine
-      begin_use_2  = 4666, -- Machine closes
-      begin_use_3  = 4670, -- Nurse introduces the almighty black bucket
-      in_use       = 4674, -- The machine spits in the bucket
-      finish_use   = 5112, -- Nurse takes the bucket again
-      finish_use_2 = 4682, -- The machine opens up and patient leaves
-    },
-  },
-}
 
 local kf1, kf2, kf3 = {-10, -5, "px"}, {-11, -7, "px"}, {-15, -12, "px"}
 local kf4, kf5, kf6 = {-20, -14, "px"}, {-26, -18, "px"}, {-31, -17, "px"}
@@ -116,37 +150,6 @@ anim_mgr:setPatientMarker({3658, 4682}, 0, kf7, 11, kf7, 12, kf2, 13, kf3,
 kf6 = {62, 1, "px"}
 anim_mgr:setStaffMarker({3658, 4682}, kf6)
 
-
-object.orientations = {
-  north = {
-    use_position = {0, 0},
-    handyman_position = {{0, -2}, {-1, -1}},
-    walk_in_tile = {0, -1},
-    use_position_secondary = {0, -1},
-    finish_use_position_secondary = {1, -1},
-    footprint = { {-1, -1, complete_cell = true}, {0, -1, only_passable = true}, {1, -1, only_passable = true},
-                  {-1, 0, complete_cell = true}, {0, 0, only_passable = true, complete_cell = true},
-                  {-1, 1, only_passable = true, need_west_side = true},
-                  {-1, -2, only_passable = true, invisible = true, optional = true},
-                  {-2, -1, only_passable = true, invisible = true, optional = true} },
-    render_attach_position = {-1, 1},
-    smoke_position = {0, 0},
-  },
-  east = {
-    use_position = {0, 0},
-    handyman_position = {{-1, -1}, {-2, 0}},
-    walk_in_tile = {-1, 0},
-    use_position_secondary = {-1, 0},
-    finish_use_position_secondary = {-1, 1},
-    footprint = { {-1, -1}, {0, -1, complete_cell = true}, {1, -1, only_passable = true, need_north_side = true},
-                  {-1, 0, only_passable = true}, {0, 0, only_passable = true, complete_cell = true},
-                  {-1, 1, only_passable = true},
-                  {-2, -1, only_passable = true, invisible = true, optional = true},
-                  {-1, -2, only_passable = true, invisible = true, optional = true} },
-    early_list = true,
-    smoke_position = {0, 0},
-  },
-}
 anim_mgr:setPatientMarker(object.idle_animations.north, {-1.6, -0.8})
 
 return object

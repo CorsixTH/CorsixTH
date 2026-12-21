@@ -1,3 +1,4 @@
+---@type MachineProperties[]
 local m = {
   cth_require('objects.machines.blood_machine'),
   cth_require('objects.machines.cardio'),

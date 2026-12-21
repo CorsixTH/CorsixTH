@@ -4,6 +4,11 @@
   "runtime.special": {
     "cth_require": "require"
   },
+  "runtime.path": [
+    "CorsixTH/CorsixTH/Lua/?.lua",
+    "CorsixTH/CorsixTH/Lua/?/init.lua"
+  ],
+  "runtime.pathStrict": true,
   "diagnostics": {
     "unusedLocalExclude": ["_*"]
   }

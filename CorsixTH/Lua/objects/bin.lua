@@ -18,25 +18,27 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE. --]]
 
-local object = {}
-object.id = "bin"
-object.thob = 50
-object.name = _S.object.bin
-object.tooltip = _S.tooltip.objects.bin
-object.ticks = false
-object.corridor_object = 6
-object.class = "SideObject"
-object.build_preview_animation = 5096
-object.idle_animations = {
-  north = 1752,
-  south = 1752,
-}
-object.orientations = {
-  north = {
-    footprint = { {0, 0, only_side = true} }
+---@type ObjectProperties
+local object = {
+  id = "bin",
+  thob = 50,
+  name = _S.object.bin,
+  tooltip = _S.tooltip.objects.bin,
+  ticks = false,
+  corridor_object = 6,
+  class = "SideObject",
+  build_preview_animation = 5096,
+  idle_animations = {
+    north = 1752,
+    south = 1752,
   },
-  east = {
-    footprint = { {0, 0, only_side = true} }
+  orientations = {
+    north = {
+      footprint = { {0, 0, only_side = true} }
+    },
+    east = {
+      footprint = { {0, 0, only_side = true} }
+    },
   },
 }
 

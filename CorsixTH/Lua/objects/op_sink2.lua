@@ -18,28 +18,31 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE. --]]
 
-local object = {}
-object.id = "op_sink2"
-object.class = "OperatingSink"
-object.thob = 34
-object.name = _S.object.op_sink2
-object.tooltip = _S.tooltip.objects.op_sink2
-object.ticks = false
-object.show_in_town_map = true
 local function copy_north_to_south(t)
   t.south = t.north
   return t
 end
-object.idle_animations = copy_north_to_south {
-  north = 2358,
-}
 
-object.orientations = {
-  north = {
-    footprint = {},
+---@type ObjectProperties
+local object = {
+  id = "op_sink2",
+  class = "OperatingSink",
+  thob = 34,
+  name = _S.object.op_sink2,
+  tooltip = _S.tooltip.objects.op_sink2,
+  ticks = false,
+  show_in_town_map = true,
+  idle_animations = copy_north_to_south {
+    north = 2358,
   },
-  east = {
-    footprint = {},
+
+  orientations = {
+    north = {
+      footprint = {},
+    },
+    east = {
+      footprint = {},
+    },
   },
 }
 

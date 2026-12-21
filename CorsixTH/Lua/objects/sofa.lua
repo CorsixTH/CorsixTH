@@ -18,64 +18,87 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE. --]]
 
-local object = {}
-object.id = "sofa"
-object.thob = 19
-object.name = _S.object.sofa
-object.tooltip = _S.tooltip.objects.sofa
-object.ticks = false
-object.build_preview_animation = 5066
-object.show_in_town_map = true
-object.idle_animations = {
-  north = 2122,
-  east = 2124,
-}
-object.usage_animations = {
-  north = {
-    begin_use = {
-      Doctor   = 2178,
-      Nurse    = 3878,
-      Handyman = 3570,
+---@type ObjectProperties
+local object = {
+  id = "sofa",
+  thob = 19,
+  name = _S.object.sofa,
+  tooltip = _S.tooltip.objects.sofa,
+  ticks = false,
+  build_preview_animation = 5066,
+  show_in_town_map = true,
+  idle_animations = {
+    north = 2122,
+    east = 2124,
+  },
+  usage_animations = {
+    north = {
+      begin_use = {
+        Doctor   = 2178,
+        Nurse    = 3878,
+        Handyman = 3570,
+      },
+      begin_use_2 = {
+        Doctor   = 2186,
+        Nurse    = 3886,
+        Handyman = 3578,
+      },
+      in_use = {
+        Doctor   = 2208,
+        Nurse    = 4780, -- also 4786, duplicate?
+        Handyman = 4772,
+      },
+      finish_use = {
+        Doctor   = 2194,
+        Nurse    = 3894,
+        Handyman = 3586,
+      },
     },
-    begin_use_2 = {
-      Doctor   = 2186,
-      Nurse    = 3886,
-      Handyman = 3578,
-    },
-    in_use = {
-      Doctor   = 2208,
-      Nurse    = 4780, -- also 4786, duplicate?
-      Handyman = 4772,
-    },
-    finish_use = {
-      Doctor   = 2194,
-      Nurse    = 3894,
-      Handyman = 3586,
+    east = {
+      begin_use = {
+        Doctor   = 2180,
+        Nurse    = 3880,
+        Handyman = 3572,
+      },
+      begin_use_2 = {
+        Doctor   = 2188,
+        Nurse    = 3888,
+        Handyman = 3580,
+      },
+      in_use = {
+        Doctor   = 2210,
+        Nurse    = 4782, -- also 4784, duplicate?
+        Handyman = 4774, -- also 4776, duplicate?
+      },
+      finish_use = {
+        Doctor   = 2196,
+        Nurse    = 3896,
+        Handyman = 3588,
+      },
     },
   },
-  east = {
-    begin_use = {
-      Doctor   = 2180,
-      Nurse    = 3880,
-      Handyman = 3572,
+  orientations = {
+    north = {
+      footprint = { {-1, 0, complete_cell = true}, {0, 0, complete_cell = true}, {-1, -1, only_passable = true} },
+      render_attach_position = {-1, 0},
+      use_position = "passable",
     },
-    begin_use_2 = {
-      Doctor   = 2188,
-      Nurse    = 3888,
-      Handyman = 3580,
+    east = {
+      footprint = { {0, -1, complete_cell = true}, {0, 0, complete_cell = true}, {1, -1, only_passable = true} },
+      use_position = "passable",
     },
-    in_use = {
-      Doctor   = 2210,
-      Nurse    = 4782, -- also 4784, duplicate?
-      Handyman = 4774, -- also 4776, duplicate?
+    south = {
+      render_attach_position = { {0, 0}, {-1, 1} },
+      footprint = { {-1, 0, complete_cell = true}, {0, 0, complete_cell = true}, {-1, 1, only_passable = true} },
+      use_position = "passable",
     },
-    finish_use = {
-      Doctor   = 2196,
-      Nurse    = 3896,
-      Handyman = 3588,
+    west = {
+      footprint = { {0, -1, complete_cell = true}, {0, 0, complete_cell = true}, {-1, -1, only_passable = true} },
+      use_position = "passable",
     },
-  },
+  }
 }
+
 local anim_mgr = TheApp.animation_manager
 local kf1, kf2 = {-1, -1}, {-1, -0.6}
 anim_mgr:setStaffMarker(object.usage_animations.north.begin_use, 0, kf1, 2, kf2)
@@ -93,26 +116,5 @@ anim_mgr:setStaffMarker(object.usage_animations.east.in_use, kf1)
 kf2 = {0.6, -1}
 kf3 = {1, -1}
 anim_mgr:setStaffMarker(object.usage_animations.east.finish_use, 0, kf1, 1, kf1, 3, kf2, 5, kf3)
-
-object.orientations = {
-  north = {
-    footprint = { {-1, 0, complete_cell = true}, {0, 0, complete_cell = true}, {-1, -1, only_passable = true} },
-    render_attach_position = {-1, 0},
-    use_position = "passable",
-  },
-  east = {
-    footprint = { {0, -1, complete_cell = true}, {0, 0, complete_cell = true}, {1, -1, only_passable = true} },
-    use_position = "passable",
-  },
-  south = {
-    render_attach_position = { {0, 0}, {-1, 1} },
-    footprint = { {-1, 0, complete_cell = true}, {0, 0, complete_cell = true}, {-1, 1, only_passable = true} },
-    use_position = "passable",
-  },
-  west = {
-    footprint = { {0, -1, complete_cell = true}, {0, 0, complete_cell = true}, {-1, -1, only_passable = true} },
-    use_position = "passable",
-  },
-}
 
 return object

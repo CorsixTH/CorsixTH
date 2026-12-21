@@ -18,38 +18,40 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE. --]]
 
-local object = {}
-object.id = "x_ray_viewer"
-object.thob = 29
-object.name = _S.object.x_ray_viewer
-object.tooltip = _S.tooltip.objects.x_ray_viewer
-object.ticks = false
-object.build_preview_animation = 5078
-object.show_in_town_map = true
-object.locked_to_wall = {
-  -- permittable wall -> orientation
-  north = "east",
-  west = "north",
-}
 local function copy_north_to_south(t)
   t.south = t.north
   return t
 end
-object.idle_animations = copy_north_to_south {
-  north = 2390,
-}
 
-object.orientations = {
-  north = {
-    footprint = {
-      {0, 0, need_west_side = true },
-    },
+---@type ObjectProperties
+local object = {
+  id = "x_ray_viewer",
+  thob = 29,
+  name = _S.object.x_ray_viewer,
+  tooltip = _S.tooltip.objects.x_ray_viewer,
+  ticks = false,
+  build_preview_animation = 5078,
+  show_in_town_map = true,
+  locked_to_wall = {
+    -- permittable wall -> orientation
+    north = "east",
+    west = "north",
   },
-  east = {
-    footprint = {
-      {0, 0, need_north_side = true},
+  idle_animations = copy_north_to_south {
+    north = 2390,
+  },
+  orientations = {
+    north = {
+      footprint = {
+        {0, 0, need_west_side = true },
+      },
     },
-    early_list = true,
+    east = {
+      footprint = {
+        {0, 0, need_north_side = true},
+      },
+      early_list = true,
+    },
   },
 }
 

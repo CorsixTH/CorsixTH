@@ -18,28 +18,43 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE. --]]
 
-local object = {}
-object.id = "comfortable_chair"
-object.thob = 61
-object.name = _S.object.comfortable_chair
-object.tooltip = _S.tooltip.objects.comfortable_chair
-object.ticks = false
-object.build_preview_animation = 5110
-object.show_in_town_map = true
 local function copy_north_to_south(t)
   t.south = t.north
   return t
 end
-object.idle_animations = copy_north_to_south {
-  north = 2524,
-}
-object.usage_animations = copy_north_to_south {
-  north = {
-    begin_use   = {Doctor = 2516},
-    begin_use_2 = {Doctor = 2512},
-    in_use      = {Doctor = 2544},
-    finish_use  = {Doctor = 2520},
+
+---@type ObjectProperties
+local object = {
+  id = "comfortable_chair",
+  thob = 61,
+  name = _S.object.comfortable_chair,
+  tooltip = _S.tooltip.objects.comfortable_chair,
+  ticks = false,
+  build_preview_animation = 5110,
+  show_in_town_map = true,
+  idle_animations = copy_north_to_south {
+    north = 2524,
   },
+  usage_animations = copy_north_to_south {
+    north = {
+      begin_use   = {Doctor = 2516},
+      begin_use_2 = {Doctor = 2512},
+      in_use      = {Doctor = 2544},
+      finish_use  = {Doctor = 2520},
+    },
+  },
+  orientations = {
+    north = {
+      footprint = { {0, 0, complete_cell = true}, {0, 1, only_passable = true} },
+      use_position = "passable",
+      use_animate_from_use_position = true,
+    },
+    east = {
+      footprint = { {0, 0, complete_cell = true}, {1, 0, only_passable = true} },
+      use_position = "passable",
+      use_animate_from_use_position = true,
+    },
+  }
 }
 
 local anim_mgr = TheApp.animation_manager
@@ -51,18 +66,5 @@ anim_mgr:setStaffMarker(2512, 0, kf5, 1, kf1, 2, kf2, 3, kf3)
 anim_mgr:setStaffMarker(2544, kf3)
 kf4, kf5, kf1, kf2 = {28, -12, "px"}, {15, -11, "px"}, {11, -7, "px"}, {7, -4, "px"}
 anim_mgr:setStaffMarker(2520, 0, kf3, 1, kf4, 2, kf5, 3, kf1, 4, kf2)
-
-object.orientations = {
-  north = {
-    footprint = { {0, 0, complete_cell = true}, {0, 1, only_passable = true} },
-    use_position = "passable",
-    use_animate_from_use_position = true,
-  },
-  east = {
-    footprint = { {0, 0, complete_cell = true}, {1, 0, only_passable = true} },
-    use_position = "passable",
-    use_animate_from_use_position = true,
-  },
-}
 
 return object

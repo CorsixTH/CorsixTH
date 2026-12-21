@@ -20,7 +20,7 @@ SOFTWARE. --]]
 
 local TH = require("TH")
 
-local Object = _G['Object'] ---@type Object
+local Object = cth_require("entities.object")
 
 --! An `Object` which needs occasional repair (to prevent explosion).
 class "Machine" (Object)

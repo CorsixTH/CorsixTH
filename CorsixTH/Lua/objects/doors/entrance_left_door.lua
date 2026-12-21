@@ -18,17 +18,19 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE. --]]
 
-local object = {}
-object.id = "entrance_left_door"
-object.thob = 58
-object.name = _S.object.entrance_left
-object.tooltip = _S.tooltip.objects.entrance_left
-object.class = "EntranceDoor"
-object.ticks = false
-object.idle_animations = {
-  north = 316,
-  west = 318,
+---@type ObjectProperties
+local object = {
+  id = "entrance_left_door",
+  thob = 58,
+  name = _S.object.entrance_left,
+  tooltip = _S.tooltip.objects.entrance_left,
+  class = "EntranceDoor",
+  ticks = false,
+  idle_animations = {
+    north = 316,
+    west = 318,
+  },
+  supports_creation_for_map = true
 }
-object.supports_creation_for_map = true
 
 return object

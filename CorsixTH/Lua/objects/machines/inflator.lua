@@ -18,65 +18,69 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE. --]]
 
-local object = {}
-object.id = "inflator"
-object.thob = 9
-object.research_category = "cure"
-object.research_fallback = 2
-object.name = _S.object.inflator
-object.tooltip = _S.tooltip.objects.inflator
-object.ticks = false
-object.build_preview_animation = 908
-object.default_strength = 10
-object.crashed_animation = 3362
-object.show_in_town_map = true
-object.smoke_animation = 3424
 local function copy_north_to_south(t)
   t.south = t.north
   return t
 end
-object.idle_animations = copy_north_to_south {
-  north = 572,
-}
-object.multi_usage_animations = {
-  ["Standard Male Patient - Doctor"] = copy_north_to_south {
+
+---@type MachineProperties
+local object = {
+  id = "inflator",
+  thob = 9,
+  research_category = "cure",
+  research_fallback = 2,
+  name = _S.object.inflator,
+  tooltip = _S.tooltip.objects.inflator,
+  ticks = false,
+  build_preview_animation = 908,
+  default_strength = 10,
+  crashed_animation = 3362,
+  show_in_town_map = true,
+  smoke_animation = 3424,
+  idle_animations = copy_north_to_south {
+    north = 572,
+  },
+  multi_usage_animations = {
+    ["Standard Male Patient - Doctor"] = copy_north_to_south {
+      north = {
+        begin_use   = 464, -- Patient invited onto machine
+        begin_use_2 = 478, -- Doctor pops patient's head
+        begin_use_3 = 482, -- Doctor moves to other side of machine
+        in_use      = 496, -- Doctor re-inflates head (do not loop)
+        finish_use  = 576, -- Patients walks off machine
+      },
+    },
+  },
+  usage_animations = copy_north_to_south {
+    north = {in_use = {["Handyman"] = 3480}}
+  },
+
+  orientations = {
     north = {
-      begin_use   = 464, -- Patient invited onto machine
-      begin_use_2 = 478, -- Doctor pops patient's head
-      begin_use_3 = 482, -- Doctor moves to other side of machine
-      in_use      = 496, -- Doctor re-inflates head (do not loop)
-      finish_use  = 576, -- Patients walks off machine
+      handyman_position = {1, -1},
+      use_position = {0, 1},
+      use_position_secondary = {-1, 1},
+      finish_use_position = {1, 0},
+      finish_use_position_secondary = {1, -1},
+      footprint = { {-1, -1}, {0, -1, need_north_side = true}, {1, -1, only_passable = true},
+                    {-1, 0}, {0, 0}, {1, 0, only_passable = true},
+                    {-1, 1, only_passable = true}, {0, 1, only_passable = true}, {1, 1, only_passable = true} },
+      smoke_position = {0, 0},
+    },
+    east = {
+      handyman_position = {-1, 1},
+      use_position = {1, 0},
+      use_position_secondary = {1, -1},
+      finish_use_position = {0, 1},
+      finish_use_position_secondary = {-1, 1},
+      footprint = { {-1, -1}, {0, -1}, {1, -1, only_passable = true},
+                    {-1, 0, need_west_side = true}, {0, 0}, {1, 0, only_passable = true},
+                    {-1, 1, only_passable = true}, {0, 1, only_passable = true}, {1, 1, only_passable = true} },
+      smoke_position = {0, 0},
     },
   },
 }
-object.usage_animations = copy_north_to_south {
-  north = {in_use = {["Handyman"] = 3480}}
-}
 
-object.orientations = {
-  north = {
-    handyman_position = {1, -1},
-    use_position = {0, 1},
-    use_position_secondary = {-1, 1},
-    finish_use_position = {1, 0},
-    finish_use_position_secondary = {1, -1},
-    footprint = { {-1, -1}, {0, -1, need_north_side = true}, {1, -1, only_passable = true},
-                  {-1, 0}, {0, 0}, {1, 0, only_passable = true},
-                  {-1, 1, only_passable = true}, {0, 1, only_passable = true}, {1, 1, only_passable = true} },
-    smoke_position = {0, 0},
-  },
-  east = {
-    handyman_position = {-1, 1},
-    use_position = {1, 0},
-    use_position_secondary = {1, -1},
-    finish_use_position = {0, 1},
-    finish_use_position_secondary = {-1, 1},
-    footprint = { {-1, -1}, {0, -1}, {1, -1, only_passable = true},
-                  {-1, 0, need_west_side = true}, {0, 0}, {1, 0, only_passable = true},
-                  {-1, 1, only_passable = true}, {0, 1, only_passable = true}, {1, 1, only_passable = true} },
-    smoke_position = {0, 0},
-  },
-}
 local anim_mgr = TheApp.animation_manager
 local kf1, kf2 = {0, 1}, {0, 0}
 anim_mgr:setPatientMarker(object.multi_usage_animations["Standard Male Patient - Doctor"].north.begin_use, 0, kf1, 5, kf2)

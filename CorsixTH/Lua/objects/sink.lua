@@ -18,53 +18,56 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE. --]]
 
-local object = {}
-object.id = "sink"
-object.thob = 32
-object.name = _S.object.toilet_sink
-object.tooltip = _S.tooltip.objects.toilet_sink
-object.ticks = false
-object.build_preview_animation = 5082
 local function copy_north_to_south(t)
   t.south = t.north
   return t
 end
-object.idle_animations = copy_north_to_south {
-  north = 1748,
-}
-object.usage_animations = copy_north_to_south {
-  north = {
-    begin_use = {
-      ["Standard Male Patient"] = 1776,
-      ["Standard Female Patient"] = 3160,
+
+---@type ObjectProperties
+local object = {
+  id = "sink",
+  thob = 32,
+  name = _S.object.toilet_sink,
+  tooltip = _S.tooltip.objects.toilet_sink,
+  ticks = false,
+  build_preview_animation = 5082,
+  idle_animations = copy_north_to_south {
+    north = 1748,
+  },
+  usage_animations = copy_north_to_south {
+    north = {
+      begin_use = {
+        ["Standard Male Patient"] = 1776,
+        ["Standard Female Patient"] = 3160,
+      },
+      in_use = {
+        ["Standard Male Patient"] = 1780,
+        ["Standard Female Patient"] = 3164,
+      },
+      finish_use = {
+        ["Standard Male Patient"] = 1784,
+        ["Standard Female Patient"] = 3168,
+      },
     },
-    in_use = {
-      ["Standard Male Patient"] = 1780,
-      ["Standard Female Patient"] = 3164,
+  },
+  orientations = {
+    north = {
+      footprint = { {0, 0, complete_cell = true}, {0, 1, only_passable = true} },
+      use_position = "passable",
+      use_animate_from_use_position = true,
     },
-    finish_use = {
-      ["Standard Male Patient"] = 1784,
-      ["Standard Female Patient"] = 3168,
+    east = {
+      footprint = { {0, 0, complete_cell = true}, {1, 0, only_passable = true} },
+      use_position = "passable",
+      use_animate_from_use_position = true,
     },
   },
 }
+
 local anim_mgr = TheApp.animation_manager
 local kf1, kf2 = {0, 0}, {0, -0.7}
 anim_mgr:setPatientMarker(object.usage_animations.north.begin_use, 0, kf1, 4, kf2)
 anim_mgr:setPatientMarker(object.usage_animations.north.in_use, kf2)
 anim_mgr:setPatientMarker(object.usage_animations.north.finish_use, 0, kf2, 34, kf2, 39, kf1)
-
-object.orientations = {
-  north = {
-    footprint = { {0, 0, complete_cell = true}, {0, 1, only_passable = true} },
-    use_position = "passable",
-    use_animate_from_use_position = true,
-  },
-  east = {
-    footprint = { {0, 0, complete_cell = true}, {1, 0, only_passable = true} },
-    use_position = "passable",
-    use_animate_from_use_position = true,
-  },
-}
 
 return object

@@ -18,30 +18,43 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE. --]]
 
-local object = {}
-object.id = "operating_table_b"
-object.class = "OperatingTable"
-object.thob = 12
-object.name = _S.object.operating_table
-object.tooltip = _S.tooltip.objects.operating_table
-object.ticks = false
-object.crashed_animation = 0
-object.show_in_town_map = true
 local function copy_north_to_south(t)
   t.south = t.north
   return t
 end
-object.idle_animations = copy_north_to_south {
-  north = 2310,
-}
-object.usage_animations = copy_north_to_south {
-  north = {
-    begin_use = { Surgeon = 2306 },
-    begin_use_2 = { Surgeon = 2330 },
-    in_use = { Surgeon = {4890, 2326} },
-    finish_use = { Surgeon = 2334 },
-    finish_use_2 = { Surgeon = 2342 },
-  }
+
+local object = {
+  id = "operating_table_b",
+  class = "OperatingTable",
+  thob = 12,
+  name = _S.object.operating_table,
+  tooltip = _S.tooltip.objects.operating_table,
+  ticks = false,
+  crashed_animation = 0,
+  show_in_town_map = true,
+  idle_animations = copy_north_to_south {
+    north = 2310,
+  },
+  usage_animations = copy_north_to_south {
+    north = {
+      begin_use = { Surgeon = 2306 },
+      begin_use_2 = { Surgeon = 2330 },
+      in_use = { Surgeon = {4890, 2326} },
+      finish_use = { Surgeon = 2334 },
+      finish_use_2 = { Surgeon = 2342 },
+    }
+  },
+
+  orientations = {
+    north = {
+      use_position = {0, 0},
+      footprint = {},
+    },
+    east = {
+      use_position = {0, 0},
+      footprint = {},
+    },
+  },
 }
 
 local anim_mgr = TheApp.animation_manager
@@ -50,17 +63,5 @@ anim_mgr:setStaffMarker({2306, 2342}, kf1)
 anim_mgr:setStaffMarker(2330, kf1, kf2)
 anim_mgr:setStaffMarker({4890, 2326}, kf2)
 anim_mgr:setStaffMarker(2334, kf2, kf1)
-
-
-object.orientations = {
-  north = {
-    use_position = {0, 0},
-    footprint = {},
-  },
-  east = {
-    use_position = {0, 0},
-    footprint = {},
-  },
-}
 
 return object

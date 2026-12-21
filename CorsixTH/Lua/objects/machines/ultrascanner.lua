@@ -18,78 +18,79 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE. --]]
 
-local object = {}
-object.id = "ultrascanner"
-object.thob = 22
-object.research_category = "diagnosis"
-object.research_fallback = 40
-object.name = _S.object.ultrascanner
-object.tooltip = _S.tooltip.objects.ultrascanner
-object.ticks = false
-object.build_preview_animation = 5068
-object.default_strength = 12
-object.crashed_animation = 3396
-object.show_in_town_map = true
-object.smoke_animation = 3436
 local function copy_north_to_south(t)
   t.south = t.north
   return t
 end
 
-object.idle_animations = copy_north_to_south {
-  north = 1556, --1556 or 3844?
+---@type MachineProperties
+local object = {
+  id = "ultrascanner",
+  thob = 22,
+  research_category = "diagnosis",
+  research_fallback = 40,
+  name = _S.object.ultrascanner,
+  tooltip = _S.tooltip.objects.ultrascanner,
+  ticks = false,
+  build_preview_animation = 5068,
+  default_strength = 12,
+  crashed_animation = 3396,
+  show_in_town_map = true,
+  smoke_animation = 3436,
+  idle_animations = copy_north_to_south {
+    north = 1556, --1556 or 3844?
+  },
+  usage_animations = copy_north_to_south {
+    north = {
+      in_use = {
+        ["Handyman"] = 664,
+      },
+    },
+  },
+  multi_usage_animations = {
+    ["Standard Male Patient - Doctor"] = copy_north_to_south {
+      north = {
+        begin_use     = 1560, -- Patient climbs to the bed
+        begin_use_2   = 1568, -- Doctor takes the instrument
+        in_use        = 1614, -- Doctor examines the patient
+        finish_use    = 1574, -- Doctor puts away the instrument
+        finish_use_2  = 1610, -- Patient climbs out of the bed
+      },
+    },
+    ["Standard Female Patient - Doctor"] = copy_north_to_south {
+      north = {
+        begin_use     = 3084, -- Patient climbs to the bed
+        begin_use_2   = 3092, -- Doctor takes the instrument
+        in_use        = 3096, -- Doctor examines the patient
+        finish_use    = 3100, -- Doctor puts away the instrument
+        finish_use_2  = 1618, -- Patient climbs out of the bed
+      },
+    },
+  },
+  orientations = {
+    north = {
+      footprint = { {-1, -1, need_west_side = true}, {0, -1, complete_cell = true}, {1, -1, only_passable = true, complete_cell = true},
+                    {-1, 0, only_passable =true, need_west_side = true}, {0, 0}, {1, 0, only_passable = true},
+                    {-1, 1, need_west_side = true}, {0, 1} },
+      use_position = {-1, 0, need_west_side = true},
+      use_position_secondary = {1, -1},
+      handyman_position = {2, 0},
+      smoke_position = {0, 0},
+    },
+    east = {
+      render_attach_position = { {0, 0}, {1, 0}, {-1, 1} },
+      footprint = { {-1, -1, complete_cell = true}, {0, -1, only_passable = true, need_north_side = true},
+                    {1, -1, need_north_side = true},
+                    {-1, 0, complete_cell = true}, {0, 0}, {1, 0},
+                    {-1, 1, only_passable = true, complete_cell = true}, {0, 1, only_passable = true} },
+      use_position = {0, -1},
+      use_position_secondary = {-1, 1},
+      handyman_position = {0, 2},
+      smoke_position = {0, 0},
+    },
+  },
 }
 
-object.usage_animations = copy_north_to_south {
-  north = {
-    in_use = {
-      ["Handyman"] = 664,
-    },
-  },
-}
-object.multi_usage_animations = {
-  ["Standard Male Patient - Doctor"] = copy_north_to_south {
-    north = {
-      begin_use     = 1560, -- Patient climbs to the bed
-      begin_use_2   = 1568, -- Doctor takes the instrument
-      in_use        = 1614, -- Doctor examines the patient
-      finish_use    = 1574, -- Doctor puts away the instrument
-      finish_use_2  = 1610, -- Patient climbs out of the bed
-    },
-  },
-  ["Standard Female Patient - Doctor"] = copy_north_to_south {
-    north = {
-      begin_use     = 3084, -- Patient climbs to the bed
-      begin_use_2   = 3092, -- Doctor takes the instrument
-      in_use        = 3096, -- Doctor examines the patient
-      finish_use    = 3100, -- Doctor puts away the instrument
-      finish_use_2  = 1618, -- Patient climbs out of the bed
-    },
-  },
-}
-
-object.orientations = {
-  north = {
-    footprint = { {-1, -1, need_west_side = true}, {0, -1, complete_cell = true}, {1, -1, only_passable = true, complete_cell = true},
-                  {-1, 0, only_passable =true, need_west_side = true}, {0, 0}, {1, 0, only_passable = true},
-                  {-1, 1, need_west_side = true}, {0, 1} },
-    use_position = {-1, 0, need_west_side = true},
-    use_position_secondary = {1, -1},
-    handyman_position = {2, 0},
-    smoke_position = {0, 0},
-  },
-  east = {
-    render_attach_position = { {0, 0}, {1, 0}, {-1, 1} },
-    footprint = { {-1, -1, complete_cell = true}, {0, -1, only_passable = true, need_north_side = true},
-                  {1, -1, need_north_side = true},
-                  {-1, 0, complete_cell = true}, {0, 0}, {1, 0},
-                  {-1, 1, only_passable = true, complete_cell = true}, {0, 1, only_passable = true} },
-    use_position = {0, -1},
-    use_position_secondary = {-1, 1},
-    handyman_position = {0, 2},
-    smoke_position = {0, 0},
-  },
-}
 local anim_mgr = TheApp.animation_manager
 anim_mgr:setPatientMarker(object.idle_animations.north, {-0.9, -0.9})
 

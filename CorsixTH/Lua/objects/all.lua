@@ -1,3 +1,4 @@
+---@type ObjectProperties[]
 local m = {
   cth_require('objects.analyser'),
   cth_require('objects.autopsy'),
