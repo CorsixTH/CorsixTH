@@ -640,6 +640,18 @@ function UI:changeWindow(width, height)
   return true
 end
 
+--- Called when a change to something will not apply without a reset of the application.
+---@param no_prompt? (boolean) When true, do not ask for confirmation.
+function UI:promptForAppReset(no_prompt)
+  if no_prompt then
+    TheApp:reset()
+    return
+  end
+  local reset_string = _S.confirmation.prompt_for_reset
+  self:addWindow(UIConfirmDialog(self, false, reset_string,
+      --[[persistable:app_confirm_reset]] function() TheApp:reset() end))
+end
+
 function UI:setMouseReleased(released)
   if released == self.mouse_released then
     return

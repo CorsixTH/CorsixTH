@@ -351,8 +351,7 @@ function UIGraphicSettings:buttonHidpi()
   self.buttons.hidpi:toggle()
   self.app:saveConfig()
   self.buttons.hidpi:setLabel(TheApp.config.hidpi and _S.graphics_window.option_on or _S.graphics_window.option_off)
-  local msg = {_S.graphics_window.restart_required}
-  self.ui:addWindow(UIInformation(self.ui, msg))
+  self.ui:promptForAppReset()
 end
 
 function UIGraphicSettings:dropdownWindowSize(activate)
