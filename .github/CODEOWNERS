@@ -1,0 +1,5 @@
+# GitHub Actions workflows
+/.github/workflows/ @CorsixTH/core
+
+# Protect ownership rules
+/.github/CODEOWNERS @CorsixTH/core
