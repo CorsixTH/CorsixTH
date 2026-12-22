@@ -29,21 +29,21 @@ local WinLetter = _G["WinLetter"] ---@type WinLetter
 class "MoviePlayer"
 
 ---@class MoviePlayer
----@operator call: MoviePlayer
+---@overload fun(app: App, audio: Audio, video: THMoviePlayer): MoviePlayer
 local MoviePlayer = _G["MoviePlayer"] ---@type MoviePlayer
 
---! Calculate the position and size for a movie
---!
---! Returns x and y position, width and height, and the scale factor of the
---! movie to be displayed based on the native size of the movie and the current
---! screen dimensions.
---!
---! Theme Hospital movies were 320x240 but played in game at 640x480 so when
---! scaling other assets to match the movies they should be scaled by half
---! the returned scaling factor. Some movies were 320x200 and those should
---! be aspect corrected to 4:3 during scaling.
---!
---!param me The MoviePlayer object
+---Calculate the position and size for a movie
+---
+--- Theme Hospital movies were 320x240 but played in game at 640x480 so when
+--- scaling other assets to match the movies they should be scaled by half
+--- the returned scaling factor. Some movies were 320x200 and those should
+--- be aspect corrected to 4:3 during scaling.
+---@param me MoviePlayer The MoviePlayer object
+---@return integer x X position
+---@return integer x Y position
+---@return integer w w Width
+---@return integer h Height
+---@return number scale Scale factor of the movie to be displayed based on the native size of the movie and the current screen dimensions.
 local calculateSize = function(me)
   -- calculate target dimensions
   local x, y, w, h, scale
@@ -162,6 +162,10 @@ end
 -- many milliseconds before the end of the movie.
 local LETTER_SHOWS_MS = 250
 
+---Movie player constructor
+---@param app App
+---@param audio Audio
+---@param video THMoviePlayer
 function MoviePlayer:MoviePlayer(app, audio, video)
   self.app = app
   self.audio = audio

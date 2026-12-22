@@ -29,7 +29,7 @@ local pathsep = package.config:sub(1, 1)
 class "Graphics"
 
 ---@class Graphics
----@operator call: Graphics
+---@overload fun(app: App, gfx_set: any, charset: string): Graphics
 local Graphics = _G["Graphics"] ---@type Graphics
 
 local cursor_data = {
@@ -73,6 +73,9 @@ local BitmapType = {
   png = 1
 }
 
+---@param app App
+---@param gfx_set any
+---@param charset string? Name of the characters codepage.
 function Graphics:Graphics(app, gfx_set, charset)
   self.app = app
   self.target = self.app.video
@@ -944,9 +947,10 @@ end
 class "AnimationManager"
 
 ---@class AnimationManager
----@operator call: AnimationManager
+---@overload fun(anims: THAnimationManager): AnimationManager
 local AnimationManager = _G["AnimationManager"] ---@type AnimationManager
 
+---@param anims THAnimationManager
 function AnimationManager:AnimationManager(anims)
   self.anim_length_cache = {}
   self.anims = anims

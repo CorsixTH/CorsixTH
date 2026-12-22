@@ -61,11 +61,17 @@ object.orientations = {
 class "AtomAnalyser" (Object)
 
 ---@class AtomAnalyser: Object
----@operator call: AtomAnalyser
+---@overload fun(hospital: Hospital, object_type: any, x:integer, y:integer, direction: CompassDirection | integer, etc: string?): AtomAnalyser
 local AtomAnalyser = _G["AtomAnalyser"] ---@type AtomAnalyser
 
-function AtomAnalyser:AtomAnalyser(...)
-  self:Object(...)
+---@param hospital Hospital The hospital owning the object.
+---@param object_type any
+---@param x integer X position of the object.
+---@param y integer Y position of the object.
+---@param direction (CompassDirection | integer) Direction of the object.
+---@param etc (string?)
+function AtomAnalyser:AtomAnalyser(hospital, object_type, x, y, direction, etc)
+  self:Object(hospital, object_type, x, y, direction, etc)
 end
 
 function AtomAnalyser:getDrawingLayer()

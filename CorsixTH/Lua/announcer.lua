@@ -41,11 +41,11 @@ local default_announcement_decay_hours = {
   [AnnouncementPriority.Low] = 3 * hoursPerDay
 }
 
---! An announcement queue based on priority
+-- An announcement queue based on priority
 class "AnnouncementQueue"
 
 ---@class AnnouncementQueue
----@operator call: AnnouncementQueue
+---@overload fun(): AnnouncementQueue
 local AnnouncementQueue = _G["AnnouncementQueue"] ---@type AnnouncementQueue
 
 --! Creates an announcement queue: a collection of announcements with queue semantics.
@@ -61,16 +61,16 @@ function AnnouncementQueue:AnnouncementQueue()
   self.count = 0
 end
 
---! Adds the announcement entry to the queue.
---!param priority (int) the priority of the announcement
---!param entry (AnnouncementEntry) the announcement entry
+---Adds the announcement entry to the queue.
+---@param priority (integer) the priority of the announcement
+---@param entry (AnnouncementEntry) the announcement entry
 function AnnouncementQueue:push(priority, entry)
   local entries = self.priorities[priority]
   table.insert(entries, entry)
   self.count = self.count + 1
 end
 
---! Dequeues the announcement with the highest priority, nil if the queue is empty.
+---Dequeues the announcement with the highest priority, nil if the queue is empty.
 function AnnouncementQueue:pop()
   for _, entries in ipairs(self.priorities) do
     if entries[1] ~= nil then
@@ -83,14 +83,14 @@ function AnnouncementQueue:pop()
   return nil
 end
 
---! Returns true if the queue is empty, false otherwise.
+---@return boolean # Returns true if the queue is empty, false otherwise.
 function AnnouncementQueue:isEmpty()
   return self.count == 0
 end
 
---! Checks for duplicates in the announcement queue and refreshes the announcement's created_date
---!param sound the announcement to check
---!param date the date to use, usually the current date
+---Checks for duplicates in the announcement queue and refreshes the announcement's created_date
+---@param sound THSoundFx The announcement to check
+---@param date Date the date to use, usually the current date
 function AnnouncementQueue:checkForDuplicates(sound, date)
   for _, entries in ipairs(self.priorities) do
     for _, entry in ipairs(entries) do
@@ -108,10 +108,10 @@ end
 class "AnnouncementEntry"
 
 ---@class AnnouncementEntry
----@operator call: AnnouncementEntry
+---@overload fun(): AnnouncementEntry
 local AnnouncementEntry = _G["AnnouncementEntry"] ---@type AnnouncementEntry
 
---! Creates an announcement
+---Creates an announcement
 function AnnouncementEntry:AnnouncementEntry()
   self.name = nil -- filename to play
   self.priority = default_announcement_priority
@@ -121,19 +121,19 @@ function AnnouncementEntry:AnnouncementEntry()
   self.played_callback_delay = nil -- but not until delay has passed
 end
 
---! Announces audible messages to the player.
---! The announcer plays announcements based on their priority. If the caller requests an
+-- Announces audible messages to the player.
+-- The announcer plays announcements based on their priority. If the caller requests an
 -- announcement to be played, it will be played directly if there are no announcements
 -- currently being announced. Note that announcements are only played if there is
 -- a worker at the reception desk and announcements are enabled in the settings.
 class "Announcer"
 
 ---@class Announcer
----@operator call: Announcer
+---@overload fun(app: App): Announcer
 local Announcer = _G["Announcer"] ---@type Announcer
 
---! Constructor.
---!param app (App) The CorsixTH app
+--- Constructor.
+---@param app (App) The CorsixTH app
 function Announcer:Announcer(app)
   self.app = app
   self.entries = AnnouncementQueue()
@@ -143,13 +143,12 @@ function Announcer:Announcer(app)
   self:_setRandomAnnouncementTarget()
 end
 
---! Requests the announcer to play an announcement.
---!param name (string) The filename to play.
---!param priority (int | nil) The priority of the announcement. See AnnouncementPriority.
---!param decay_hours (float | nil) After this amount of hours the announcement should be considered irrelevant.
--- Provide nil for a decay time based on the provided priority.
---!param played_callback (function | nil) The callback to trigger when the announcement was successfully played.
---!param played_callback_delay (int | nil) Delay the callback with this amount of milliseconds.
+---Requests the announcer to play an announcement.
+---@param name (string) The filename to play.
+---@param priority (integer?) The priority of the announcement. See AnnouncementPriority.
+---@param decay_hours (number?) After this amount of hours the announcement should be considered irrelevant. Provide nil for a decay time based on the provided priority.
+---@param played_callback (function?) The callback to trigger when the announcement was successfully played.
+---@param played_callback_delay (integer?) Delay the callback with this amount of milliseconds.
 function Announcer:playAnnouncement(name, priority, decay_hours, played_callback, played_callback_delay)
   -- Announcements use the in-game time instead of ticks.
   -- For example, if an employee is sacked, the announcement should
@@ -183,9 +182,9 @@ function Announcer:playAnnouncement(name, priority, decay_hours, played_callback
   end
 end
 
---! The announcer's (game) tick handler.
--- Plays the actual sound of the announcements, if available.
--- Also queues random announcements if no announcements have been played for a while.
+---The announcer's (game) tick handler.
+---Plays the actual sound of the announcements, if available.
+---Also queues random announcements if no announcements have been played for a while.
 function Announcer:onTick()
   local staffedDesk = self.app.world:getLocalPlayerHospital():hasReceptionDesk(true)
   local criticalAnnounces = #self.entries.priorities[AnnouncementPriority.Critical]
@@ -224,7 +223,8 @@ function Announcer:onTick()
   end
 end
 
---! Private function. Sets the new time (in ticks) when a random announcement should be played.
+--- Private function. Sets the new time (in ticks) when a random announcement should be played.
+---@private
 function Announcer:_setRandomAnnouncementTarget()
   -- Note that random announcement period is measured in SDL ticks (18ms).
   -- This makes them gamespeed independent.
@@ -233,8 +233,9 @@ function Announcer:_setRandomAnnouncementTarget()
   self.random_announcement_ticks_target = math.cosmetic_random(tick_chunk_lower, tick_chunk_upper)
 end
 
---! Private function. Plays the actual sound of an announcement.
---!param entry (AnnouncementEntry) The announcement to play.
+---Private function. Plays the actual sound of an announcement.
+---@param entry (AnnouncementEntry) The announcement to play.
+---@private
 function Announcer:_play(entry)
   self.playing = true
   local name = self.app.audio:resolveFilenameWildcard(entry.name)
@@ -243,8 +244,9 @@ function Announcer:_play(entry)
   self.ticks_since_last_announcement = 0
 end
 
---! Private function. Handles the playSound completed event. Also calls the callback of the announcement.
---!param entry (AnnouncementEntry) The announcement that has been played.
+---Private function. Handles the playSound completed event. Also calls the callback of the announcement.
+---@param entry (AnnouncementEntry) The announcement that has been played.
+---@private
 function Announcer:_onPlayed(entry)
   self.playing = false
 
