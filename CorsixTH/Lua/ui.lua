@@ -463,7 +463,8 @@ function UI:removeKeyHandler(keys, window)
 end
 
 --- Choose a menu background.
---- Background images use the name format mainmenu_option_width_height.png.
+--- Background images use the name formats mainmenu_option_width_height.png
+--- in Bitmap and background_option_width_height.png in User Backgrounds.
 --- A background option is chosen at random. The largest image no taller than
 --- the current render height is selected. If all images are taller, the
 --- smallest image for that option is selected.
@@ -471,34 +472,38 @@ end
 function UI:_chooseMenuBackground()
   local _, screen_h = self.app.video:getRenderSize()
   local bitmap_dir = self.app:getFullPath("Bitmap", true)
+  local user_dir = self.app.user_background_dir
 
   local backgrounds = {} -- Usable backgrounds
   local option_lookup = {} -- Helps group background sizes by option
 
-  local function findBackgrounds()
-    for filename in lfs.dir(bitmap_dir) do
+  local function findBackgrounds(directory, prefix, is_user)
+    for filename in lfs.dir(directory) do
       local option, width, height =
-          filename:match("^mainmenu_(%d+)_(%d+)_(%d+)%.png$")
+          filename:match("^" .. prefix .. "_(%d+)_(%d+)_(%d+)%.png$")
 
       if option and width and height then
         option = tonumber(option)
         width = tonumber(width)
         height = tonumber(height)
 
-        local background = option_lookup[option]
+        local key = prefix .. "_" .. option
+        local background = option_lookup[key]
 
         if not background then
           background = {
             option = option,
+            prefix = prefix,
             images = {},
           }
 
-          option_lookup[option] = background
+          option_lookup[key] = background
           backgrounds[#backgrounds + 1] = background
         end
 
         background.images[#background.images + 1] = {
           filename = filename:sub(1, -5),
+          user_dir = is_user and directory or nil,
           width = width,
           height = height,
         }
@@ -506,11 +511,18 @@ function UI:_chooseMenuBackground()
     end
   end
 
-  local success, err = pcall(findBackgrounds)
+  local success, err = pcall(findBackgrounds, bitmap_dir, "mainmenu", false)
 
   if not success then
     print("Warning: Unable to retrieve contents of Bitmap directory: " .. err)
-    return nil
+  end
+
+  if user_dir then
+    success, err = pcall(findBackgrounds, user_dir, "background", true)
+
+    if not success then
+      print("Warning: Unable to retrieve contents of User Backgrounds directory: " .. err)
+    end
   end
 
   if #backgrounds == 0 then
@@ -520,6 +532,10 @@ function UI:_chooseMenuBackground()
 
   -- Keep result deterministic
   table.sort(backgrounds, function(a, b)
+    if a.option == b.option then
+      return a.prefix < b.prefix
+    end
+
     return a.option < b.option
   end)
 
@@ -561,7 +577,8 @@ function UI:setMenuBackground()
   self.background_width = background.width
   self.background_height = background.height
   self.background = self.app.gfx:loadPNG(
-      background.filename, background.width, background.height
+      background.filename, background.width, background.height,
+      background.user_dir
   )
 end
 

@@ -538,6 +538,34 @@ function App:initUserDirectories()
   self.user_log_dir = self.config.logs or
       conf_path:match("^(.-)[^" .. pathsep .. "]*$") .. "Logs"
   self.user_log_dir = setUserDir(self.user_log_dir, "Gamelogs")
+  self.user_background_dir = self.config.backgrounds or
+      conf_path:match("^(.-)[^" .. pathsep .. "]*$") .. "Backgrounds"
+  self.user_background_dir = setUserDir(self.user_background_dir, "User Backgrounds")
+  self:initBackgroundsDirHelperFile()
+end
+
+--- Add the helper file to the user Backgrounds directory if one does not exist
+function App:initBackgroundsDirHelperFile()
+  if not self.user_background_dir then return end
+  local readme_path = self.user_background_dir .. "readme.txt"
+  local readme = io.open(readme_path, "r")
+  local readme_text = [[
+To add your own main menu backgrounds (in png format only) to CorsixTH name them in the format background_x_width_height where:
+  -- 'x' is the background number (e.g. 1)
+  -- 'width' is the image width (e.g. 1920)
+  -- 'height' is the image height (e.g. 1080)
+
+You can use this to add your background in multiple sizes, and CorsixTH will choose the best size for your window.
+]]
+  if readme then
+    readme:close()
+  else
+    readme = io.open(readme_path, "w")
+    if readme then
+      readme:write(readme_text)
+      readme:close()
+    end
+  end
 end
 
 --- Tries to initialize the savegame directory, returns true on success and
@@ -1733,16 +1761,18 @@ function App:findSoundFont()
 end
 
 --- Get the directory containing the bitmap files.
---- @return (string) # Name of the directory containing the bitmap files, ending with a directory path separator.
+---@return (string) # Name of the directory containing the bitmap files, ending with a directory path separator.
 function App:getBitmapDir()
   return (self.command_line["bitmap-dir"] or "Bitmap") .. pathsep
 end
 
---- Load bitmap data into memory.
---- @param filename (string) Name of the file to load.
---- @return (string) # The loaded data.
-function App:readBitmapDataFile(filename)
-  filename = self:getBitmapDir() .. filename
+--- Load bitmap data into memory. This also loads user backgrounds
+--- in PNG format.
+---@param filename (string) Name of the file to load.
+---@param dir (string) "Bitmap" or the user backgrounds directory.
+---@return string data # The loaded data.
+function App:readBitmapDataFile(filename, dir)
+  filename = dir == "Bitmap" and self:getBitmapDir() .. filename or dir .. filename
   local file = assert(io.open(filename, "rb"))
   local data = file:read("*a")
   file:close()
@@ -1753,11 +1783,12 @@ function App:readBitmapDataFile(filename)
 end
 
 --- Read a data file of the application into memory (possibly with decompression).
---- @param dir (string) Directory to read from. "Bitmap" and "Levels" are meta-directories, and get resolved to real directories in the function.
---- @param filename (string) The file to load.
+---@param dir (string) Directory to read from. "Bitmap" and "Levels" are meta-directories, and get resolved to real directories in the function.
+---@param filename (string) The file to load.
+---@return string data # The loaded data
 function App:readDataFile(dir, filename)
-  if dir == "Bitmap" then
-    return self:readBitmapDataFile(filename)
+  if dir == "Bitmap" or dir == self.user_background_dir then
+    return self:readBitmapDataFile(filename, dir)
   elseif dir == "Levels" then
     return self:readMapDataFile(filename)
   end
