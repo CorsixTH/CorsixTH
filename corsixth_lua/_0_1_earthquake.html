@@ -45,7 +45,7 @@
  <a href="_0_1_earthquake.html#_0_1_earthquake_1on_end_day">onEndDay</a>()
  </li>
  <li class="self">
- <a href="_0_1_earthquake.html#_0_1_earthquake_1tick">tick</a>()
+ <a href="_0_1_earthquake.html#_0_1_earthquake_1tick">tick</a>(<span class="p">play_sound</span>)
  </li>
  </ul>
 </div>
@@ -126,41 +126,55 @@
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/earthquake.lua#L214">line 214 of Lua/earthquake.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/earthquake.lua#L217">line 217 of Lua/earthquake.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_earthquake_1create_earthquake">function Earthquake:createEarthquake()</a></h5>
  <p>
  Create a small or medium quake now for the "Create Earthquake" cheat<br/><br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/earthquake.lua#L192">line 192 of Lua/earthquake.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/earthquake.lua#L195">line 195 of Lua/earthquake.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_earthquake_1is_active">function Earthquake:isActive()</a></h5>
  <p>
  Check if there is a current earthquake<br/><br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/earthquake.lua#L208">line 208 of Lua/earthquake.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/earthquake.lua#L211">line 211 of Lua/earthquake.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_earthquake_1next_earthquake">function Earthquake:nextEarthquake()</a></h5>
  <p>
  Called when it is time to have another earthquake<br/><br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/earthquake.lua#L165">line 165 of Lua/earthquake.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/earthquake.lua#L168">line 168 of Lua/earthquake.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_earthquake_1on_end_day">function Earthquake:onEndDay()</a></h5>
  <p>
  Check if it's time for an earthquake<br/><br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/earthquake.lua#L155">line 155 of Lua/earthquake.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/earthquake.lua#L158">line 158 of Lua/earthquake.lua</a>.
  </p>
  </div>
  <div class="method">
- <h5><a name="_0_1_earthquake_1tick">function Earthquake:tick()</a></h5>
+ <h5><a name="_0_1_earthquake_1tick">function Earthquake:tick(<span class="p">play_sound</span>)</a></h5>
  <p>
- Perform actions to simulate an active earthquake.<br/><br/>
+ Perform actions to simulate an active earthquake for one game hour.<br/><br/>
+ <strong>Parameters:</strong>
+ <table class="params">
+ <tr>
+ <th class="n">Name</th>
+ <th class="t">Type</th>
+ <th>Description</th>
+ </tr>
+ <tr>
+ <td class="n">play_sound</td>
+ <td class="t">boolean</td>
+ <td class="d">Whether to play the earthquake sound in this hour.</td>
+ </tr>
+ </table>
+ </p><p>
  <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/earthquake.lua#L69">line 69 of Lua/earthquake.lua</a>.
  </p>
  </div>
