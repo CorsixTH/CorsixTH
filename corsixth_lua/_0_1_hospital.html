@@ -75,6 +75,9 @@
  <a href="_0_1_hospital.html#_0_1_hospital_1add_to_epidemic">addToEpidemic</a>(<span class="p">patient</span>)
  </li>
  <li class="self">
+ <a href="_0_1_hospital.html#_0_1_hospital_1advice_epidemic_cover_up">adviceEpidemicCoverUp</a>()
+ </li>
+ <li class="self">
  <a href="_0_1_hospital.html#_0_1_hospital_1advise_boiler_breakdown">adviseBoilerBreakdown</a>(<span class="p">broken_heat</span>)
  </li>
  <li class="self">
@@ -94,6 +97,9 @@
  </li>
  <li class="self">
  <a href="_0_1_hospital.html#_0_1_hospital_1advise_price_level_impact">advisePriceLevelImpact</a>(<span class="p">judgment</span>, <span class="p">name</span>)
+ </li>
+ <li class="self">
+ <a href="_0_1_hospital.html#_0_1_hospital_1advise_start_of_epidemic">adviseStartOfEpidemic</a>()
  </li>
  <li class="self">
  <a href="_0_1_hospital.html#_0_1_hospital_1after_load">afterLoad</a>(<span class="p">old</span>, <span class="p">new</span>)
@@ -1105,6 +1111,14 @@ point using Manhattan distance or all wall tiles if no distance is specified<br/
  </p>
  </div>
  <div class="method">
+ <h5><a name="_0_1_hospital_1advice_epidemic_cover_up">function Hospital:adviceEpidemicCoverUp()</a></h5>
+ <p>
+ Give advice if the player ignores the initial epidemic fax and the coverup
+automatically starts when the fax times out.<br/><br/>
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L2795">line 2795 of Lua/hospital.lua</a>.
+ </p>
+ </div>
+ <div class="method">
  <h5><a name="_0_1_hospital_1advise_boiler_breakdown">function Hospital:adviseBoilerBreakdown(<span class="p">broken_heat</span>)</a></h5>
  <p>
  Select a relevant message to be displayed to the user<br/><br/>
@@ -1211,6 +1225,13 @@ point using Manhattan distance or all wall tiles if no distance is specified<br/
  </table>
  </p><p>
  <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L2713">line 2713 of Lua/hospital.lua</a>.
+ </p>
+ </div>
+ <div class="method">
+ <h5><a name="_0_1_hospital_1advise_start_of_epidemic">function Hospital:adviseStartOfEpidemic()</a></h5>
+ <p>
+ Give advice at the start of an epidemic<br/><br/>
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/hospital.lua#L2791">line 2791 of Lua/hospital.lua</a>.
  </p>
  </div>
  <div class="method">

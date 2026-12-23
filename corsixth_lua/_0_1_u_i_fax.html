@@ -70,7 +70,7 @@
  <a href="_0_1_u_i_fax.html#_0_1_u_i_fax_1cancel">cancel</a>()
  </li>
  <li class="self">
- <a href="_0_1_u_i_fax.html#_0_1_u_i_fax_1choice">choice</a>(<span class="p">choice_number</span>)
+ <a href="_0_1_u_i_fax.html#_0_1_u_i_fax_1choice">choice</a>(<span class="p">choice_number</span>, <span class="p">passive</span>)
  </li>
  <li class="self">
  <a href="_0_1_u_i_fax.html#_0_1_u_i_fax_1close">close</a>()
@@ -415,7 +415,7 @@
  </table>
  </p><p>
  <strong>Overrides:</strong> <a href="_0_1_u_i_fullscreen.html#_0_1_u_i_fullscreen_1after_load">UIFullscreen:afterLoad</a>.<br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/fullscreen/fax.lua#L309">line 309 of Lua/dialogs/fullscreen/fax.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/fullscreen/fax.lua#L310">line 310 of Lua/dialogs/fullscreen/fax.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -435,17 +435,17 @@
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/fullscreen/fax.lua#L299">line 299 of Lua/dialogs/fullscreen/fax.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/fullscreen/fax.lua#L300">line 300 of Lua/dialogs/fullscreen/fax.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_u_i_fax_1cancel">function UIFax:cancel()</a></h5>
  <p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/fullscreen/fax.lua#L253">line 253 of Lua/dialogs/fullscreen/fax.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/fullscreen/fax.lua#L254">line 254 of Lua/dialogs/fullscreen/fax.lua</a>.
  </p>
  </div>
  <div class="method">
- <h5><a name="_0_1_u_i_fax_1choice">function UIFax:choice(<span class="p">choice_number</span>)</a></h5>
+ <h5><a name="_0_1_u_i_fax_1choice">function UIFax:choice(<span class="p">choice_number</span>, <span class="p">passive</span>)</a></h5>
  <p>
  A choice was made for the fax.<br/><br/>
  <strong>Parameters:</strong>
@@ -460,6 +460,11 @@
  <td class="t">integer</td>
  <td class="d">Number of the choice</td>
  </tr>
+ <tr>
+ <td class="n">passive</td>
+ <td class="t">boolean</td>
+ <td class="d">True if the fax timed out and this is the default choice</td>
+ </tr>
  </table>
  </p><p>
  <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/fullscreen/fax.lua#L137">line 137 of Lua/dialogs/fullscreen/fax.lua</a>.
@@ -469,13 +474,13 @@
  <h5><a name="_0_1_u_i_fax_1close">function UIFax:close()</a></h5>
  <p>
  <strong>Overrides:</strong> <a href="_0_1_window.html#_0_1_window_1close">Window:close</a>.<br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/fullscreen/fax.lua#L303">line 303 of Lua/dialogs/fullscreen/fax.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/fullscreen/fax.lua#L304">line 304 of Lua/dialogs/fullscreen/fax.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_u_i_fax_1correct">function UIFax:correct()</a></h5>
  <p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/fullscreen/fax.lua#L257">line 257 of Lua/dialogs/fullscreen/fax.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/fullscreen/fax.lua#L258">line 258 of Lua/dialogs/fullscreen/fax.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -526,7 +531,7 @@
  <div class="method">
  <h5><a name="_0_1_u_i_fax_1validate">function UIFax:validate()</a></h5>
  <p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/fullscreen/fax.lua#L263">line 263 of Lua/dialogs/fullscreen/fax.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/fullscreen/fax.lua#L264">line 264 of Lua/dialogs/fullscreen/fax.lua</a>.
  </p>
  </div>
 </div>
