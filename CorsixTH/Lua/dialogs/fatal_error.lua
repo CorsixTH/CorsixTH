@@ -25,7 +25,7 @@ local Window = cth_require("window")
 class "UIFatalError" (Window)
 
 ---@class UIFatalError: Window
----@operator call: UIFatalError
+---@overload fun(ui: UI, gamelog_dir: string, can_reset: boolean): UIFatalError
 local UIFatalError = _G["UIFatalError"] ---@type UIFatalError
 
 local col = { bg = Colours.FatalError }

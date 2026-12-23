@@ -25,9 +25,10 @@ local TH = require("TH")
 class "Strings"
 
 ---@class Strings
----@operator call: Strings
+---@overload fun(app: App): Strings
 local Strings = _G["Strings"] ---@type Strings
 
+---@param app App
 function Strings:Strings(app)
   self.app = app
 end

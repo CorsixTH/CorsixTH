@@ -30,7 +30,7 @@ class "UI" (Window)
 ---@class UI: Window
 ---@field app App
 ---@field hospital Hospital The hospital of the user.
----@operator call: UI
+---@overload fun(app: App, minimal: boolean): UI
 local UI = _G["UI"] ---@type UI
 
 local TH = require("TH")

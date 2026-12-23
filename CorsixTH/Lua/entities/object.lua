@@ -1109,11 +1109,17 @@ end
 class "SideObject" (Object)
 
 ---@class SideObject: Object
----@operator call: SideObject
+---@overload fun(hospital: Hospital, object_type: any, x:integer, y:integer, direction: CompassDirection | integer, etc: string?): SideObject
 local SideObject = _G["SideObject"] ---@type SideObject
 
-function SideObject:SideObject(...)
-  self:Object(...)
+---@param hospital Hospital The hospital owning the object.
+---@param object_type any
+---@param x integer X position of the object.
+---@param y integer Y position of the object.
+---@param direction (CompassDirection | integer) Direction of the object.
+---@param etc (string?)
+function SideObject:SideObject(hospital, object_type, x, y, direction, etc)
+  self:Object(hospital, object_type, x, y, direction, etc)
 end
 
 function SideObject:getDrawingLayer()

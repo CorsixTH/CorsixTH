@@ -24,7 +24,7 @@ SOFTWARE. --]]
 class "ReputationAccount"
 
 ---@class ReputationAccount
----@operator call: ReputationAccount
+---@overload fun(): ReputationAccount
 local ReputationAccount = _G["ReputationAccount"] ---@type ReputationAccount
 
 -- The original never adjusts the reputation a player sees. It keeps an

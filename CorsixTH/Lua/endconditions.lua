@@ -346,7 +346,7 @@ local format_map = {
   -- measure = list_to_set({""})
 }
 
--- Generate advice for this hospital on achieving the world goals
+---Generate advice for this hospital on achieving the world goals
 ---@param hospital Hospital The player's hospital
 ---@return table # All relevant advice
 ---@return table # All high priority and relevant advice

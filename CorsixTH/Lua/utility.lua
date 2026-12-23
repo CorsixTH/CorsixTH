@@ -264,6 +264,7 @@ AnimationEffect.Jelly = 2
 --- @field AdviserPanelHighlight THRgba
 --- @field AdviserPanelShadow THRgba
 --- @field AdviserPanelDeleteButton THRgba
+--- @field FatalError THRgba
 --- @field White THRgba
 --- @field Black THRgba
 --- @field Red THRgba
