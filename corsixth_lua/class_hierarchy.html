@@ -33,7 +33,11 @@
  <span><a href="_0_1_announcement_queue.html" class="class">AnnouncementQueue</a> - An announcement queue based on priority</span>
 </li>
  <li>
- <span><a href="_0_1_announcer.html" class="class">Announcer</a> - Announces audible messages to the player.</span>
+ <span><a href="_0_1_announcer.html" class="class">Announcer</a> - Announces audible messages to the player.
+The announcer plays announcements based on their priority. If the caller requests an
+announcement to be played, it will be played directly if there are no announcements
+currently being announced. Note that announcements are only played if there is
+a worker at the reception desk and announcements are enabled in the settings.</span>
 </li>
  <li>
  <span><a href="_0_1_app.html" class="class">App</a> - Controls the main CorsixTH application</span>
