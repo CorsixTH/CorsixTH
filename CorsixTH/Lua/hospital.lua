@@ -2787,3 +2787,12 @@ end
 --! Give advice on an incoming helicopter
 function Hospital:adviseHelicopter()
 end
+
+--! Give advice at the start of an epidemic
+function Hospital:adviseStartOfEpidemic()
+end
+
+--! Give advice if the player ignores the initial epidemic fax and the coverup
+-- automatically starts when the fax times out.
+function Hospital:adviceEpidemicCoverUp()
+end
