@@ -58,15 +58,16 @@ works, please consult the project maintainers before continuing.
 
 ## Pull Requests (PRs) ##
 
-When submitting a pull request submit only a description of the major changes
-of your contribution.\
-Do not include unnecessasry information in your description, such as build or
+When submitting a pull request submit only information related to the major
+changes of your contribution.\
+Do not include unnecessasry information in your submission, such as build or
 test results.
 
 If the pull request relates to any existing issues,
 link those issues to the description by referencing them with a `Fixes #` followed
 by the issue number (one `Fixes #` per line per issue).\
-The pull request form provides a default layout to help you fill out this information.
+You must use the provided pull request template provided during submission.
+Your pull request will be placed into draft status or closed if this is incomplete.
 
 ### Pull Requests and Reviews ###
   
