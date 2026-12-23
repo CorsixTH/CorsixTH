@@ -819,8 +819,14 @@ size_t movie_player::decode_audio_frame(size_t requested_size) {
   current_sync_pts = dClockPts;
   current_sync_pts_system_time = SDL_GetTicks();
 
+#if LIBSWRESAMPLE_VERSION_INT >= AV_VERSION_INT(4, 14, 100)
+  const uint8_t* const* in_data = audio_frame->extended_data;
+#else
+  const uint8_t** in_data =
+      const_cast<const uint8_t**>(audio_frame->extended_data);
+#endif
   actual_samples = swr_convert(audio_resample_context, &out, iOutSamples,
-                               &audio_frame->data[0], audio_frame->nb_samples);
+                               in_data, audio_frame->nb_samples);
   if (actual_samples < 0) {
     std::cerr << "WARN: Unexpected error " << actual_samples
               << " while converting audio\n";
