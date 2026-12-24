@@ -71,7 +71,7 @@ var searchData=
   ['get_5fsection_5fcount_68',['get_section_count',['../classth__string__list.html#a6dc5fbb53699338a28480c2c968f6ec0',1,'th_string_list']]],
   ['get_5fsection_5fsize_69',['get_section_size',['../classth__string__list.html#a2aef368e0ef4940e924df063cbd1ee16',1,'th_string_list']]],
   ['get_5fsingleton_70',['get_singleton',['../classsound__player.html#a1f94bcc35debe2279dffe5521c84aca4',1,'sound_player']]],
-  ['get_5fsize_71',['get_size',['../classrender__target.html#a4c2f14e315c131eae08fe0f85a2eca49',1,'render_target']]],
+  ['get_5fsize_71',['get_size',['../classrender__target.html#a4c2f14e315c131eae08fe0f85a2eca49',1,'render_target::get_size()'],['../classraw__bitmap.html#a32c28b18fafc30e530d41438aa7444da',1,'raw_bitmap::get_size()']]],
   ['get_5fsound_5fduration_72',['get_sound_duration',['../classsound__archive.html#a5f8f86315602dc3422cdf3b3f50e92e5',1,'sound_archive']]],
   ['get_5fsound_5fname_73',['get_sound_name',['../classsound__archive.html#ac28933d985fe3fd52300aae83d57e33f',1,'sound_archive']]],
   ['get_5fsprite_5faverage_5fcolour_74',['get_sprite_average_colour',['../classsprite__sheet.html#a5187a26c9e86bfeff430b4f6e788c2db',1,'sprite_sheet']]],

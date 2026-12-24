@@ -1,5 +1,6 @@
 var NAVTREEINDEX3 =
 {
+"globals_func.html":[2,1,1],
 "globals_g.html":[2,1,0,6],
 "globals_h.html":[2,1,0,7],
 "globals_i.html":[2,1,0,8],
@@ -248,6 +249,5 @@ var NAVTREEINDEX3 =
 "structmap__tile__flags.html#a80d7e9fcb06556b1329462a6abdfed85":[1,0,74,5],
 "structmap__tile__flags.html#a89714e66a283ddf6c8d8a1dbb92a9e91":[1,0,74,21],
 "structmap__tile__flags.html#a8ae1d2c872092769d0a5e91a5a62de18":[1,0,74,7],
-"structmap__tile__flags.html#a8d684984ccc207e7a2fa0458b18c6317":[1,0,74,26],
-"structmap__tile__flags.html#a8e6bec2ccd7a91f30bf3f22df14c5395":[1,0,74,1]
+"structmap__tile__flags.html#a8d684984ccc207e7a2fa0458b18c6317":[1,0,74,26]
 };

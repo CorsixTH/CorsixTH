@@ -66,6 +66,9 @@
  <a href="_0_1_panel.html#_0_1_panel_1set_dynamic_tooltip">setDynamicTooltip</a>(<span class="p">callback</span>, <span class="p">x?</span>, <span class="p">y?</span>)
  </li>
  <li class="self">
+ <a href="_0_1_panel.html#_0_1_panel_1set_icon">setIcon</a>(<span class="p">bitmap</span>, <span class="p">size</span>)
+ </li>
+ <li class="self">
  <a href="_0_1_panel.html#_0_1_panel_1set_label">setLabel</a>(<span class="p">label</span>, <span class="p">font?</span>, <span class="p">align?</span>)
  </li>
  <li class="self">
@@ -103,6 +106,8 @@
  <li><span class="p">h</span>
  </li>
  <li><span class="p">highlight_colour</span>
+ </li>
+ <li><span class="p">icon</span>
  </li>
  <li><span class="p">label</span>
  </li>
@@ -164,7 +169,7 @@ thus reducing the amount of work that each individual dialog has to do.<br/><br/
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L2312">line 2312 of Lua/window.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L2375">line 2375 of Lua/window.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -490,6 +495,45 @@ current mouse position.<br/><br/>
  </p>
  </div>
  <div class="method">
+ <h5><a name="_0_1_panel_1set_icon">function Panel:setIcon(<span class="p">bitmap</span>, <span class="p">size</span>)</a></h5>
+ <p>
+ Set a icon for the panel.<br/><br/>
+ <strong>Parameters:</strong>
+ <table class="params">
+ <tr>
+ <th class="n">Name</th>
+ <th class="t">Type</th>
+ <th>Description</th>
+ </tr>
+ <tr>
+ <td class="n">bitmap</td>
+ <td class="t">THbitmap|string</td>
+ <td class="d">The icon bitmap, or the icon name.</td>
+ </tr>
+ <tr>
+ <td class="n">size</td>
+ <td class="t">number?</td>
+ <td class="d">The icon size. Default 32.</td>
+ </tr>
+ </table>
+ <strong>&nbsp;Returns:</strong>
+ <table class="return">
+ <tr>
+ <th class="n"></th>
+ <th class="t">Type</th>
+ <th>Description</th>
+ </tr>
+ <tr>
+ <td class="n"></td>
+ <td class="t">Panel</td>
+ <td class="d"></td>
+ </tr>
+ </table>
+ </p><p>
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L465">line 465 of Lua/window.lua</a>.
+ </p>
+ </div>
+ <div class="method">
  <h5><a name="_0_1_panel_1set_label">function Panel:setLabel(<span class="p">label</span>, <span class="p">font?</span>, <span class="p">align?</span>)</a></h5>
  <p>
  Specify a label to be drawn on top of the panel.
@@ -559,7 +603,7 @@ Defaults to "left"<br/><br/>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L425">line 425 of Lua/window.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L428">line 428 of Lua/window.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -585,7 +629,7 @@ Defaults to "left"<br/><br/>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L433">line 433 of Lua/window.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L436">line 436 of Lua/window.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -619,7 +663,7 @@ Defaults to "left"<br/><br/>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L449">line 449 of Lua/window.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L452">line 452 of Lua/window.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -699,7 +743,7 @@ current mouse position.<br/><br/>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L441">line 441 of Lua/window.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/window.lua#L444">line 444 of Lua/window.lua</a>.
  </p>
  </div>
 </div>

@@ -102,6 +102,8 @@ $(function(){initNavTree('classraw__bitmap.html','','classraw__bitmap-members');
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a59ac11ae02197720f0c8d2c0eadc58ef" id="r_a59ac11ae02197720f0c8d2c0eadc58ef"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a59ac11ae02197720f0c8d2c0eadc58ef">raw_bitmap</a> ()=default</td></tr>
 <tr class="memitem:a4e92090c473c7841f90e915eeee42000" id="r_a4e92090c473c7841f90e915eeee42000"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4e92090c473c7841f90e915eeee42000">~raw_bitmap</a> ()</td></tr>
+<tr class="memitem:a32c28b18fafc30e530d41438aa7444da" id="r_a32c28b18fafc30e530d41438aa7444da"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structrender__size.html">render_size</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a32c28b18fafc30e530d41438aa7444da">get_size</a> () const</td></tr>
+<tr class="memdesc:a32c28b18fafc30e530d41438aa7444da"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the size of the stored image.  <br /></td></tr>
 <tr class="memitem:af8a16d6aa082c17e690366dd9187c54f" id="r_af8a16d6aa082c17e690366dd9187c54f"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af8a16d6aa082c17e690366dd9187c54f">set_palette</a> (const <a class="el" href="classpalette.html">::palette</a> *pPalette)</td></tr>
 <tr class="memdesc:af8a16d6aa082c17e690366dd9187c54f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the palette of the image.  <br /></td></tr>
 <tr class="memitem:a43f4b8a009df37e785561638376895b1" id="r_a43f4b8a009df37e785561638376895b1"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a43f4b8a009df37e785561638376895b1">load_from_th_file</a> (const uint8_t *pPixelData, size_t iPixelDataLength, int iWidth, <a class="el" href="classrender__target.html">render_target</a> *pEventualCanvas, uint32_t spriteFlags)</td></tr>
@@ -110,8 +112,8 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:ac5de9e839ba6b2c24d508b9aa7d61acc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Load the image from the supplied png file data.  <br /></td></tr>
 <tr class="memitem:a1b96a16b7266e4c6707c5058e9229aa6" id="r_a1b96a16b7266e4c6707c5058e9229aa6"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1b96a16b7266e4c6707c5058e9229aa6">draw</a> (<a class="el" href="classrender__target.html">render_target</a> *pCanvas, float iX, float iY)</td></tr>
 <tr class="memdesc:a1b96a16b7266e4c6707c5058e9229aa6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Draw the image at a given position at the given canvas.  <br /></td></tr>
-<tr class="memitem:acc495254851f4d6ac76ae6cae376a186" id="r_acc495254851f4d6ac76ae6cae376a186"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#acc495254851f4d6ac76ae6cae376a186">draw</a> (<a class="el" href="classrender__target.html">render_target</a> *pCanvas, float iX, float iY, int iSrcX, int iSrcY, int iWidth, int iHeight)</td></tr>
-<tr class="memdesc:acc495254851f4d6ac76ae6cae376a186"><td class="mdescLeft">&#160;</td><td class="mdescRight">Draw part of the image at a given position at the given canvas.  <br /></td></tr>
+<tr class="memitem:a32c7edfca79db7b883b13469e27f9836" id="r_a32c7edfca79db7b883b13469e27f9836"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a32c7edfca79db7b883b13469e27f9836">draw</a> (<a class="el" href="classrender__target.html">render_target</a> *pCanvas, float iX, float iY, int iSrcX, int iSrcY, int iWidth, int iHeight, double fScaleFactor=0)</td></tr>
+<tr class="memdesc:a32c7edfca79db7b883b13469e27f9836"><td class="mdescLeft">&#160;</td><td class="mdescRight">Draw part of the image at a given position at the given canvas.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Stored image. </p>
@@ -195,8 +197,8 @@ Public Member Functions</h2></td></tr>
 
 </div>
 </div>
-<a id="acc495254851f4d6ac76ae6cae376a186" name="acc495254851f4d6ac76ae6cae376a186"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#acc495254851f4d6ac76ae6cae376a186">&#9670;&#160;</a></span>draw() <span class="overload">[2/2]</span></h2>
+<a id="a32c7edfca79db7b883b13469e27f9836" name="a32c7edfca79db7b883b13469e27f9836"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a32c7edfca79db7b883b13469e27f9836">&#9670;&#160;</a></span>draw() <span class="overload">[2/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -234,7 +236,12 @@ Public Member Functions</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>iHeight</em></span>&#160;)</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>iHeight</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>fScaleFactor</em></span><span class="paramdefsep"> = </span><span class="paramdefval">0</span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -249,9 +256,30 @@ Public Member Functions</h2></td></tr>
     <tr><td class="paramname">iSrcY</td><td>Y position of the part to display. </td></tr>
     <tr><td class="paramname">iWidth</td><td>Width of the part to display. </td></tr>
     <tr><td class="paramname">iHeight</td><td>Height of the part to display. </td></tr>
+    <tr><td class="paramname">fScaleFactor</td><td>Factor to scale the drawn part by, or 0 to use the global scaling setting. </td></tr>
   </table>
   </dd>
 </dl>
+
+</div>
+</div>
+<a id="a32c28b18fafc30e530d41438aa7444da" name="a32c28b18fafc30e530d41438aa7444da"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a32c28b18fafc30e530d41438aa7444da">&#9670;&#160;</a></span>get_size()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structrender__size.html">render_size</a> raw_bitmap::get_size </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Get the size of the stored image. </p>
+<dl class="section return"><dt>Returns</dt><dd>Width and height of the image, in pixels. </dd></dl>
 
 </div>
 </div>
