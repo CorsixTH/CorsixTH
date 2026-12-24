@@ -368,7 +368,7 @@ letter = {
   return_to_main_menu = "Would you like to return to the main menu or continue playing?",
   campaign_level_completed = "Good job! You beat the level. But it's not over yet!\n Would you like a position at %s Hospital?",
   campaign_completed = "Incredible! You managed to finish all the levels. You can now relax and enjoy filling forums across the Internet of your achievements. Good luck!",
-  campaign_level_missing = "Sorry, but the next level of this campaign seems to be missing. (Name: %s)",
+  campaign_level_missing = "Sorry, but the next level or map of this campaign seems to be missing. (Name: %s)",
 }
 
 install = {
