@@ -262,12 +262,11 @@ end
 
 function UIMenuBar:onMouseMove(x, y, dx, dy)
   local s = TheApp.gfx:getUIScale()
-  local padding = 6
-  local visible = y < self.height * s + padding * s
+  local visible = y < self.height * s
   local newactive = false
   if not self.active_menu then
     for i = #self.open_menus, 1, -1 do
-      if self.open_menus[i]:hitTest(x, y, padding) then
+      if self.open_menus[i]:hitTest(x, y, 0) then
         self.active_menu = self.open_menus[i]
         newactive = true
         break
@@ -277,7 +276,7 @@ function UIMenuBar:onMouseMove(x, y, dx, dy)
   if self.active_menu then
     local menu = self.active_menu
     while true do
-      local hit = menu:hitTest(x, y, padding)
+      local hit = menu:hitTest(x, y, 0)
       local toparent = true
       if hit then
         toparent = false
