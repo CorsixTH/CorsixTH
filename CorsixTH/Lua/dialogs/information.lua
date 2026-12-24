@@ -119,6 +119,10 @@ function UIInformation:onChangeLanguage()
     end
 end
 
+function UIInformation:onChangeResolution()
+  self:onChangeLanguage()
+end
+
 function UIInformation:draw(canvas, x, y)
   local s = TheApp.gfx:getUIScale()
   local dx, dy = x + self.x * s, y + self.y * s
