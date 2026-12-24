@@ -115,7 +115,7 @@ function UICallsDispatcher:createControls()
     self.scrollbar = self:addColourPanel(self.width - window_margin - 20, window_margin, 20, row_height * rows,
                                          col_shadow.red, col_shadow.green, col_shadow.blue)
                          :makeScrollbar(col_bg, callback, 1, 1, 10, 1)
-    self.close_button = self:addBevelPanel(window_margin, y + 20 + window_margin, self.width - 2 * window_margin, 40, col_bg):setLabel(_S.calls_dispatcher.close)
+    self.close_button = self:addBevelPanel(window_margin, y + 20 + window_margin, self.width - 2 * window_margin, 40, col_bg):setIcon("close"):setLabel(_S.calls_dispatcher.close)
       :makeButton(0, 0, self.width - 2 * window_margin, 40, nil, self.close):setTooltip(_S.tooltip.calls_dispatcher.close)
   end
 end
