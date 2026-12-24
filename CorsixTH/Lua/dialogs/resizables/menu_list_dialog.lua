@@ -90,7 +90,7 @@ function UIMenuList:UIMenuList(ui, mode, title, items, num_rows, extra_beside_li
     self.item_buttons[num] = self.item_panels[num]:makeButton(0, 0, 220, 17, nil, button_clicked(num))
   end
 
-  self:addBevelPanel(20, 220, 240, 40, self.col_bg):setIcon("cancel"):setLabel(_S.menu_list_window.back)
+  self:addBevelPanel(20, 220, 240, 40, self.col_bg):setIcon("close"):setLabel(_S.menu_list_window.back)
     :makeButton(0, 0, 240, 40, nil, self.buttonBack):setTooltip(_S.tooltip.menu_list_window.back)
 
   self:updateButtons()

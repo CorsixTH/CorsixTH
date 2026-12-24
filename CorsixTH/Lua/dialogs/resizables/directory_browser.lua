@@ -161,7 +161,7 @@ function UIDirectoryBrowser:UIDirectoryBrowser(ui, mode, instruction, treenode_c
   self.modal_class = mode == "menu" and "main menu" or "dir browser"
   self.resizable = false
   self.exit_button = self:addBevelPanel(130, 400, 100, 18, self.col_bg)
-    :setIcon("cancel")
+    :setIcon("close")
 
   if mode ~= nil then
     self.font = TheApp.gfx:loadFontAndSpriteTable("QData", "Font01V", nil, nil, { apply_ui_scale = true })
@@ -206,7 +206,7 @@ function UIDirectoryBrowser:UIDirectoryBrowser(ui, mode, instruction, treenode_c
     end
   end
   self.ok_button = self:addBevelPanel(260, 400, 100, 18, self.col_bg)
-    :setIcon("confirm")
+    :setIcon("check")
     :setLabel(_S.install.ok, self.font):makeButton(0, 0, 100, 18, nil, ok_function)
 
   self:addWindow(control)

@@ -523,7 +523,7 @@ function UIHotkeyAssign:UIHotkeyAssign(ui, mode)
 
   -- "Cancel" button
   self:addBevelPanel(self.panel_pos_table_x[1], 430, 200, 40, col_bg)
-      :setIcon("cancel")
+      :setIcon("close")
       :setLabel(_S.hotkey_window.button_cancel)
       :makeButton(0, 0, 180, 40, nil, self.buttonCancel)
       :setTooltip(_S.tooltip.hotkey_window.button_cancel)
@@ -534,7 +534,7 @@ function UIHotkeyAssign:UIHotkeyAssign(ui, mode)
       :setTooltip(_S.tooltip.hotkey_window.button_defaults)
   -- "Accept" button
   self:addBevelPanel(self.panel_pos_table_x[3], 430, 200, 40, col_bg)
-      :setIcon("confirm")
+      :setIcon("check")
       :setLabel(_S.hotkey_window.button_accept)
       :makeButton(0, 0, 180, 40, nil, self.buttonAccept)
       :setTooltip(_S.tooltip.hotkey_window.button_accept)
