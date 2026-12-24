@@ -1986,6 +1986,14 @@ function Window:onMouseWheel(x, y)
   return repaint
 end
 
+--- Choose a useful setPosition representation for the position of a window,
+--- either in absolute offset if near the screen edge, or as the ratio to the
+--- screen width (height).
+---@param pos (number) Screen position of the window's left (top) edge.
+---@param scale (number) UI scale.
+---@param size (number) Unscaled width (height) of the window.
+---@param dim_size (number) Width (height) of the render area in screen pixels.
+---@return number # Position in Window:setPosition representation.
 local --[[persistable:window_drag_position_representation]] function getNicestPositionRepresentation(pos, scale, size, dim_size)
   if size == dim_size then
     return 0.5
@@ -2003,10 +2011,11 @@ local --[[persistable:window_drag_position_representation]] function getNicestPo
   if right_rel >= 0 then
     return -0.1
   end
+  -- Avoid Window:setPosition special representations for [0, 1)
   if left_rel <= -right_rel then
-    return left_rel / scale
+    return math.floor(left_rel / scale)
   else
-    return right_rel / scale
+    return math.floor(right_rel / scale)
   end
 end
 
