@@ -399,19 +399,13 @@ end
 
 function UICasebook:onMouseWheel(x, y)
   if not UIFullscreen.onMouseWheel(self, x, y) then
-    if self:hitTest(self.cursor_x, self.cursor_y) then
-      if y > 0 then
-        self:scrollUp()
-        return true
-      else
-        self:scrollDown()
-        return true
-      end
+    if y > 0 then
+      self:scrollUp()
+    else
+      self:scrollDown()
     end
-    return false
-  else
-    return true
   end
+  return true
 end
 
 function UICasebook:onTick()

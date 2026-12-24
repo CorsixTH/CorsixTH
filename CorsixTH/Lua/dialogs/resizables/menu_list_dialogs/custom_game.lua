@@ -118,7 +118,7 @@ function UICustomGame:buttonClicked(num)
     local _, y, rows = self.label_font:sizeOf(self.chosen_level_description, details_width * TheApp.gfx:getUIScale())
     local row_height = y / rows / TheApp.gfx:getUIScale()
     self.max_rows_shown = math.floor(self.num_rows * 17 / row_height)
-    self.details_scrollbar:setRange(1, rows, math.min(rows, self.max_rows_shown), 1)
+    self.details_scrollbar:setRange(1, rows, self.max_rows_shown, 1)
   else
     self.details_scrollbar:setRange(1, 1, 1, 1)
   end

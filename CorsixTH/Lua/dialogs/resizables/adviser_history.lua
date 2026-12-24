@@ -70,6 +70,7 @@ function UIAdviserHistory:UIAdviserHistory(ui)
   self:UIResizable(ui, total_width, total_height, col_bg)
   self:setDefaultPosition(0.05, 0.05)
   self:createControls()
+  self:registerKeyHandlers()
   self:update()
 end
 
@@ -151,15 +152,6 @@ function UIAdviserHistory:createControls()
   end
 end
 
-function UIAdviserHistory:update()
-  local adviser_messages = self.ui.adviser.message_history
-  self.last_seen_history_top = adviser_messages[1]
-  self.last_history_count = #adviser_messages
-
-  self.scrollbar:setRange(1, math.max(1, #adviser_messages), self.rows_shown, self.scrollbar.value)
-  self:scrollbarMoved()
-end
-
 function UIAdviserHistory:scrollbarMoved()
   local scroll_pos = self.scrollbar.value
   local adviser_messages = self.ui.adviser.message_history
@@ -179,6 +171,71 @@ function UIAdviserHistory:scrollbarMoved()
   end
 end
 
+function UIAdviserHistory:scrollTo(value)
+  local adviser_messages = self.ui.adviser.message_history
+
+  self.scrollbar:setRange(1, #adviser_messages, self.rows_shown, value)
+  self:scrollbarMoved()
+end
+
+function UIAdviserHistory:update()
+  local adviser_messages = self.ui.adviser.message_history
+  self.last_seen_history_top = adviser_messages[1]
+  self.last_history_count = #adviser_messages
+
+  self:scrollTo(self.scrollbar.value)
+end
+
+function UIAdviserHistory:scrollMove(value)
+  self:scrollTo(self.scrollbar.value + value)
+end
+
+function UIAdviserHistory:scrollUp()
+  self:scrollMove(- 1)
+end
+
+function UIAdviserHistory:scrollDown()
+  self:scrollMove(1)
+end
+
+function UIAdviserHistory:scrollPageUp()
+  self:scrollMove(-self.rows_shown)
+end
+
+function UIAdviserHistory:scrollPageDown()
+  self:scrollMove(self.rows_shown)
+end
+
+function UIAdviserHistory:scrollHome()
+  self:scrollTo(1)
+end
+
+function UIAdviserHistory:scrollEnd()
+  local adviser_messages = self.ui.adviser.message_history
+
+  self:scrollTo(#adviser_messages)
+end
+
+function UIAdviserHistory:registerKeyHandlers()
+  self:addKeyHandler("ingame_scroll_up", self.scrollUp)
+  self:addKeyHandler("ingame_scroll_down", self.scrollDown)
+  self:addKeyHandler("ingame_scroll_page_up", self.scrollPageUp)
+  self:addKeyHandler("ingame_scroll_page_down", self.scrollPageDown)
+  self:addKeyHandler("ingame_scroll_home", self.scrollHome)
+  self:addKeyHandler("ingame_scroll_end", self.scrollEnd)
+end
+
+function UIAdviserHistory:onMouseWheel(x, y)
+  if not UIResizable.onMouseWheel(self, x, y) then
+    if y > 0 then
+      self:scrollUp()
+    else
+      self:scrollDown()
+    end
+  end
+  return true
+end
+
 function UIAdviserHistory:onTick()
   -- The adviser.message_history has a cap of 20 messages by default
   -- New messages only get added to the top (it's a stack) or, if duplicate, a message
@@ -196,6 +253,8 @@ function UIAdviserHistory:onTick()
 end
 
 function UIAdviserHistory:afterLoad(old, new)
+  self:registerKeyHandlers()
+
   if old < 249 then
     self:close()
   end

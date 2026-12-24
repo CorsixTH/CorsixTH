@@ -72,6 +72,7 @@ function UIMachineMenu:UIMachineMenu(ui)
   self.sort_method = "sortByRatio"
   self.rows_shown = 0
   self:createControls()
+  self:registerKeyHandlers()
 
   self:update()
 end
@@ -332,7 +333,7 @@ function UIMachineMenu:update()
 
   self:sortMachines(self.sort_method)
 
-  self.scrollbar:setRange(1, math.max(1, #self.machine_list), self.rows_shown, self.scrollbar.value)
+  self.scrollbar:setRange(1, #self.machine_list, self.rows_shown, self.scrollbar.value)
   self:scrollbarMoved()
 end
 
@@ -396,6 +397,59 @@ function UIMachineMenu:scrollbarMoved()
   end
 end
 
+function UIMachineMenu:scrollTo(value)
+  self.scrollbar:setRange(1, #self.machine_list, self.rows_shown, value)
+  self:scrollbarMoved()
+end
+
+function UIMachineMenu:scrollMove(value)
+  self:scrollTo(self.scrollbar.value + value)
+end
+
+function UIMachineMenu:scrollUp()
+  self:scrollMove(-1)
+end
+
+function UIMachineMenu:scrollDown()
+  self:scrollMove(1)
+end
+
+function UIMachineMenu:scrollPageUp()
+  self:scrollMove(-self.rows_shown)
+end
+
+function UIMachineMenu:scrollPageDown()
+  self:scrollMove(self.rows_shown)
+end
+
+function UIMachineMenu:scrollHome()
+  self:scrollTo(1)
+end
+
+function UIMachineMenu:scrollEnd()
+  self:scrollTo(#self.machine_list)
+end
+
+function UIMachineMenu:registerKeyHandlers()
+  self:addKeyHandler("ingame_scroll_up", self.scrollUp)
+  self:addKeyHandler("ingame_scroll_down", self.scrollDown)
+  self:addKeyHandler("ingame_scroll_page_up", self.scrollPageUp)
+  self:addKeyHandler("ingame_scroll_page_down", self.scrollPageDown)
+  self:addKeyHandler("ingame_scroll_home", self.scrollHome)
+  self:addKeyHandler("ingame_scroll_end", self.scrollEnd)
+end
+
+function UIMachineMenu:onMouseWheel(x, y)
+  if not UIResizable.onMouseWheel(self, x, y) then
+    if y > 0 then
+      self:scrollUp()
+    else
+      self:scrollDown()
+    end
+  end
+  return true
+end
+
 function UIMachineMenu:onTick()
   -- menu updates not every tick
   tick_timer = tick_timer - 1
@@ -410,6 +464,8 @@ function UIMachineMenu:close()
 end
 
 function UIMachineMenu:afterLoad(old, new)
+  self:registerKeyHandlers()
+
   if old < 236 then
     self.white_font = TheApp.gfx:loadFontAndSpriteTable("QData", "Font01V", nil, nil, { apply_ui_scale = true })
   end

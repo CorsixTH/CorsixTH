@@ -965,7 +965,17 @@ end
 ---@param _flipped boolean x and y are reversed
 ---@return boolean? do_frame If true request a draw call
 function UI:onMouseWheel(x, y, _touch, _flipped)
-  Window.onMouseWheel(self, x, y)
+  -- Give the scroll to the topmost window only, otherwise windows below may
+  -- react despite being covered by another window.
+  if self.windows then
+    for _, window in ipairs(self.windows) do
+      local wx, wy = window:getRealXY()
+      if window:hitTest(self.cursor_x - wx, self.cursor_y - wy) then
+        return window:onMouseWheel(x, y)
+      end
+    end
+  end
+  return false
 end
 
 --- Determines if a cursor entity can be clicked
