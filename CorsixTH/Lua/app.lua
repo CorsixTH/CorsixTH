@@ -80,6 +80,7 @@ function App:App()
   self.savegame_version = SAVEGAME_VERSION
   self.check_for_updates = TH.GetCompileOptions().update_check
   self.idle_tick = 0
+  self.mainloop_started = false
   self.window_active_status = false -- whether window is in focus, set after App:init
   self.last_save_name = nil
 end
@@ -416,7 +417,7 @@ function App:init()
 
 
   -- Load main menu (which creates UI)
-  local function callback_after_movie()
+  self.callback_after_movie = function ()
     self:loadMainMenu()
     self.audio:playRandomBackgroundTrack()
 
@@ -464,9 +465,7 @@ function App:init()
   TheApp:saveHotkeys()
 
   if self.config.play_intro then
-    self.moviePlayer:playIntro(callback_after_movie)
-  else
-    callback_after_movie()
+    self.moviePlayer:playIntro(self.callback_after_movie)
   end
   return true
 end
@@ -1340,6 +1339,12 @@ end
 
 ---@return boolean? do_frame If true request a draw call
 function App:onTick()
+  if not self.mainloop_started then
+    self.mainloop_started = true
+    if not self.config.play_intro then
+      self.callback_after_movie()
+    end
+  end
   if (not self.moviePlayer.playing) then
     if self.world then
       self.world:onTick()
