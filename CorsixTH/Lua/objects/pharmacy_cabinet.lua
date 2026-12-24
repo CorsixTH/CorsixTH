@@ -18,23 +18,6 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE. --]]
 
-local object = {}
-object.id = "pharmacy_cabinet"
-object.thob = 39
-object.research_category = "cure"
-object.research_fallback = 13 -- Sleeping illness
-object.name = _S.object.pharmacy_cabinet
-object.tooltip = _S.tooltip.objects.pharmacy_cabinet
-object.ticks = false
-object.build_preview_animation = 5088
-object.show_in_town_map = true
-local function copy_north_to_south(t)
-  t.south = t.north
-  return t
-end
-object.idle_animations = copy_north_to_south {
-  north = 1578,
-}
 local function anim_set(begin,finish,idle,in_use,idle2)
   return {
     begin_use    = 1590, -- Nurse-only
@@ -51,35 +34,56 @@ local function anim_set(begin,finish,idle,in_use,idle2)
     },
   }
 end
-object.multi_usage_animations = {
-  ["Nurse - Standard Male Patient"] = copy_north_to_south {
-    north = anim_set(1630, 1638, 26, 1662),
+
+local function copy_north_to_south(t)
+  t.south = t.north
+  return t
+end
+
+---@type ObjectProperties
+local object = {
+  id = "pharmacy_cabinet",
+  thob = 39,
+  research_category = "cure",
+  research_fallback = 13, -- Sleeping illness
+  name = _S.object.pharmacy_cabinet,
+  tooltip = _S.tooltip.objects.pharmacy_cabinet,
+  ticks = false,
+  build_preview_animation = 5088,
+  show_in_town_map = true,
+  idle_animations = copy_north_to_south {
+    north = 1578,
   },
-  ["Nurse - Standard Female Patient"] = copy_north_to_south {
-    north = anim_set(3104, 3112, 10, 3108),
+  multi_usage_animations = {
+    ["Nurse - Standard Male Patient"] = copy_north_to_south {
+      north = anim_set(1630, 1638, 26, 1662),
+    },
+    ["Nurse - Standard Female Patient"] = copy_north_to_south {
+      north = anim_set(3104, 3112, 10, 3108),
+    },
+    ["Nurse - Invisible Patient"] = copy_north_to_south {
+      north = anim_set(1704, 1638, 1842, {"morph", 1700, 1662, layers = "cured_layers"}, 26),
+    },
+    ["Nurse - Transparent Male Patient"] = copy_north_to_south {
+      north = anim_set(1686, 1638, 1074, {"morph", 1694, 1662}, 26),
+    },
+    ["Nurse - Transparent Female Patient"] = copy_north_to_south {
+      north = anim_set(3120, 3112, 3022, {"morph", 3124, 3108}, 10),
+    },
   },
-  ["Nurse - Invisible Patient"] = copy_north_to_south {
-    north = anim_set(1704, 1638, 1842, {"morph", 1700, 1662, layers = "cured_layers"}, 26),
-  },
-  ["Nurse - Transparent Male Patient"] = copy_north_to_south {
-    north = anim_set(1686, 1638, 1074, {"morph", 1694, 1662}, 26),
-  },
-  ["Nurse - Transparent Female Patient"] = copy_north_to_south {
-    north = anim_set(3120, 3112, 3022, {"morph", 3124, 3108}, 10),
-  },
-}
-object.orientations = {
-  north = {
-    footprint = { {0, 0, complete_cell = true}, {0, 1, only_passable = true}, {0, 2, only_passable = true}, {-1, 1, only_passable = true} },
-    use_position = {0, 1},
-    use_position_secondary = {-1, 1},
-    use_animate_from_use_position = true,
-  },
-  east = {
-    footprint = { {0, 0, complete_cell = true}, {1, 0, only_passable = true}, {2, 0, only_passable = true}, {1, -1, only_passable = true} },
-    use_position = {1, 0},
-    use_position_secondary = {1, -1},
-    use_animate_from_use_position = true,
+  orientations = {
+    north = {
+      footprint = { {0, 0, complete_cell = true}, {0, 1, only_passable = true}, {0, 2, only_passable = true}, {-1, 1, only_passable = true} },
+      use_position = {0, 1},
+      use_position_secondary = {-1, 1},
+      use_animate_from_use_position = true,
+    },
+    east = {
+      footprint = { {0, 0, complete_cell = true}, {1, 0, only_passable = true}, {2, 0, only_passable = true}, {1, -1, only_passable = true} },
+      use_position = {1, 0},
+      use_position_secondary = {1, -1},
+      use_animate_from_use_position = true,
+    },
   },
 }
 

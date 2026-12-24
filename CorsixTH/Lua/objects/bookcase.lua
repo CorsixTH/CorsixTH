@@ -18,36 +18,39 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE. --]]
 
-local object = {}
-object.id = "bookcase"
-object.thob = 56
-object.name = _S.object.bookcase
-object.tooltip = _S.tooltip.objects.bookcase
-object.ticks = false
-object.build_preview_animation = 5104
-object.show_in_town_map = true
 local function copy_north_to_south(t)
   t.south = t.north
   return t
 end
-object.idle_animations = copy_north_to_south {
-  north = 2406,
-}
-object.usage_animations = copy_north_to_south {
-  north = {
-    in_use = {Doctor = 2414},
+
+---@type ObjectProperties
+local object = {
+  id = "bookcase",
+  thob = 56,
+  name = _S.object.bookcase,
+  tooltip = _S.tooltip.objects.bookcase,
+  ticks = false,
+  build_preview_animation = 5104,
+  show_in_town_map = true,
+  idle_animations = copy_north_to_south {
+    north = 2406,
   },
-}
-object.orientations = {
-  north = {
-    footprint = { {0, 0, complete_cell = true}, {1, 0, only_passable = true} },
-    use_position = "passable",
-    use_animate_from_use_position = true,
+  usage_animations = copy_north_to_south {
+    north = {
+      in_use = {Doctor = 2414},
+    },
   },
-  east = {
-    footprint = { {0, 0, complete_cell = true}, {0, 1, only_passable = true} },
-    use_position = "passable",
-    use_animate_from_use_position = true,
+  orientations = {
+    north = {
+      footprint = { {0, 0, complete_cell = true}, {1, 0, only_passable = true} },
+      use_position = "passable",
+      use_animate_from_use_position = true,
+    },
+    east = {
+      footprint = { {0, 0, complete_cell = true}, {0, 1, only_passable = true} },
+      use_position = "passable",
+      use_animate_from_use_position = true,
+    },
   },
 }
 

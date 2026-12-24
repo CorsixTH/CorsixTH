@@ -383,3 +383,5 @@ function Queue:rerouteAllPatients(room_id)
     self:unexpect(humanoid)
   end
 end
+
+return Queue

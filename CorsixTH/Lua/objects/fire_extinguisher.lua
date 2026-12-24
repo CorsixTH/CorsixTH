@@ -18,32 +18,34 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE. --]]
 
-local object = {}
-object.id = "extinguisher"
-object.thob = 43
-object.name = _S.object.fire_extinguisher
-object.tooltip = _S.tooltip.objects.fire_extinguisher
-object.ticks = false
-object.corridor_object = 4
-object.class = "SideObject"
-object.build_preview_animation = 912
-object.idle_animations = {
-  north = 178,
-  east = 468,
-  south = 470,
-}
-object.orientations = {
-  north = {
-    footprint = { {0, 0, only_side = true} }
+---@type ObjectProperties
+local object = {
+  id = "extinguisher",
+  thob = 43,
+  name = _S.object.fire_extinguisher,
+  tooltip = _S.tooltip.objects.fire_extinguisher,
+  ticks = false,
+  corridor_object = 4,
+  class = "SideObject",
+  build_preview_animation = 912,
+  idle_animations = {
+    north = 178,
+    east = 468,
+    south = 470,
   },
-  east = {
-    footprint = { {0, 0, only_side = true} }
-  },
-  south = {
-    footprint = { {0, 0, only_side = true} }
-  },
-  west = {
-    footprint = { {0, 0, only_side = true} }
+  orientations = {
+    north = {
+      footprint = { {0, 0, only_side = true} }
+    },
+    east = {
+      footprint = { {0, 0, only_side = true} }
+    },
+    south = {
+      footprint = { {0, 0, only_side = true} }
+    },
+    west = {
+      footprint = { {0, 0, only_side = true} }
+    },
   },
 }
 

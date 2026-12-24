@@ -18,24 +18,25 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE. --]]
 
-local Object = _G['Object'] ---@type Object
+local Object = cth_require("entities.object")
 
-local object = {}
-object.id = "rathole"
-object.thob = 64
-object.name = _S.object.rathole
-object.class = "Rathole"
-object.tooltip = _S.tooltip.objects.rathole
-object.ticks = false
-object.idle_animations = {
-  north = 1904,
-}
-object.orientations = {
-  -- Empty footprint, so you can build any other object on top of it.
-  north = { footprint = {} },
-  south = { footprint = {} },
-  west  = { footprint = {} },
-  east  = { footprint = {} },
+local object = {
+  id = "rathole",
+  thob = 64,
+  name = _S.object.rathole,
+  class = "Rathole",
+  tooltip = _S.tooltip.objects.rathole,
+  ticks = false,
+  idle_animations = {
+    north = 1904,
+  },
+  orientations = {
+    -- Empty footprint, so you can build any other object on top of it.
+    north = { footprint = {} },
+    south = { footprint = {} },
+    west  = { footprint = {} },
+    east  = { footprint = {} },
+  }
 }
 
 -- For ratholes:

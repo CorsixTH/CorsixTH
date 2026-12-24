@@ -18,18 +18,21 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE. --]]
 
+-- From objects.door
 local Door = _G['Door'] ---@type Door
 
-local object = {}
-object.id = "swing_door_right"
-object.thob = 53
-object.name = _S.object.swing_door2
-object.tooltip = _S.tooltip.objects.swing_door2
-object.class = "SwingDoor"
-object.ticks = false
-object.idle_animations = {
-  north = 2006,
-  --west = 2050,--1998
+---@type ObjectProperties
+local object = {
+  id = "swing_door_right",
+  thob = 53,
+  name = _S.object.swing_door2,
+  tooltip = _S.tooltip.objects.swing_door2,
+  class = "SwingDoor",
+  ticks = false,
+  idle_animations = {
+    north = 2006,
+    --west = 2050,--1998
+  },
 }
 
 class "SwingDoor" (Door)

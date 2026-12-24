@@ -18,29 +18,31 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE. --]]
 
-local object = {}
-object.id = "tv"
-object.thob = 21
-object.name = _S.object.tv
-object.tooltip = _S.tooltip.objects.tv
-object.ticks = false
-object.build_preview_animation = 5052
-object.idle_animations = {
-  north = 396,
-  east = 398,
-}
-object.orientations = {
-  north = {
-    footprint = { {0, 0, complete_cell = true}, {0, -1, only_passable = true} }
+---@type ObjectProperties
+local object = {
+  id = "tv",
+  thob = 21,
+  name = _S.object.tv,
+  tooltip = _S.tooltip.objects.tv,
+  ticks = false,
+  build_preview_animation = 5052,
+  idle_animations = {
+    north = 396,
+    east = 398,
   },
-  east = {
-    footprint = { {0, 0, complete_cell = true}, {1, 0, only_passable = true} }
-  },
-  south = {
-    footprint = { {0, 0, complete_cell = true}, {0, 1, only_passable = true} }
-  },
-  west = {
-    footprint = { {0, 0, complete_cell = true}, {-1, 0, only_passable = true} }
+  orientations = {
+    north = {
+      footprint = { {0, 0, complete_cell = true}, {0, -1, only_passable = true} }
+    },
+    east = {
+      footprint = { {0, 0, complete_cell = true}, {1, 0, only_passable = true} }
+    },
+    south = {
+      footprint = { {0, 0, complete_cell = true}, {0, 1, only_passable = true} }
+    },
+    west = {
+      footprint = { {0, 0, complete_cell = true}, {-1, 0, only_passable = true} }
+    },
   },
 }
 

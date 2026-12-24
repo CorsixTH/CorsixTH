@@ -18,31 +18,33 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE. --]]
 
-local object = {}
-object.id = "radiator"
-object.thob = 44
-object.name = _S.object.radiator
-object.tooltip = _S.tooltip.objects.radiator
-object.ticks = false
-object.class = "SideObject"
-object.corridor_object = 5
-object.build_preview_animation = 914
-object.idle_animations = {
-  north = 750,
-  east = 752,
-}
-object.orientations = {
-  north = {
-    footprint = { {0, 0, only_side = true} }
+---@type ObjectProperties
+local object = {
+  id = "radiator",
+  thob = 44,
+  name = _S.object.radiator,
+  tooltip = _S.tooltip.objects.radiator,
+  ticks = false,
+  class = "SideObject",
+  corridor_object = 5,
+  build_preview_animation = 914,
+  idle_animations = {
+    north = 750,
+    east = 752,
   },
-  east = {
-    footprint = { {0, 0, only_side = true} }
-  },
-  south = {
-    footprint = { {0, 0, only_side = true} }
-  },
-  west = {
-    footprint = { {0, 0, only_side = true} }
+  orientations = {
+    north = {
+      footprint = { {0, 0, only_side = true} }
+    },
+    east = {
+      footprint = { {0, 0, only_side = true} }
+    },
+    south = {
+      footprint = { {0, 0, only_side = true} }
+    },
+    west = {
+      footprint = { {0, 0, only_side = true} }
+    },
   },
 }
 

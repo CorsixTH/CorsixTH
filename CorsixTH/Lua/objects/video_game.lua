@@ -18,48 +18,50 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE. --]]
 
-local object = {}
-object.id = "video_game"
-object.thob = 57
-object.name = _S.object.video_game
-object.tooltip = _S.tooltip.objects.video_game
-object.ticks = false
-object.build_preview_animation = 5106
-object.idle_animations = {
-  north = 3696,
-  south = 3696,
-}
--- There are only animations for the doctor and the nurse.
--- It seems the handyman doesn't play video games.
---
--- For the Doctor, there's an additional animation standing still.
--- Don't know how to use that one...
+---@type ObjectProperties
+local object = {
+  id = "video_game",
+  thob = 57,
+  name = _S.object.video_game,
+  tooltip = _S.tooltip.objects.video_game,
+  ticks = false,
+  build_preview_animation = 5106,
+  idle_animations = {
+    north = 3696,
+    south = 3696,
+  },
+  -- There are only animations for the doctor and the nurse.
+  -- It seems the handyman doesn't play video games.
+  --
+  -- For the Doctor, there's an additional animation standing still.
+  -- Don't know how to use that one...
 
-object.usage_animations = {
-  north = {
-    in_use = {
-      Doctor   = 3700, -- also 3692, standing still in front of the game
-      Nurse    = 4764,
+  usage_animations = {
+    north = {
+      in_use = {
+        Doctor   = 3700, -- also 3692, standing still in front of the game
+        Nurse    = 4764,
+      },
+    },
+    south = { -- duplicate of north
+      in_use = {
+        Doctor   = 3700,
+        Nurse    = 4764,
+      },
     },
   },
-  south = { -- duplicate of north
-    in_use = {
-      Doctor   = 3700,
-      Nurse    = 4764,
-    },
-  },
-}
 
-object.orientations = {
-  north = {
-    footprint = { {0, 0, complete_cell = true}, {0, 1, only_passable = true} },
-    use_position = "passable",
-    use_animate_from_use_position = true,
-  },
-  east = {
-    footprint = { {0, 0, complete_cell = true}, {1, 0, only_passable = true} },
-    use_position = "passable",
-    use_animate_from_use_position = true,
+  orientations = {
+    north = {
+      footprint = { {0, 0, complete_cell = true}, {0, 1, only_passable = true} },
+      use_position = "passable",
+      use_animate_from_use_position = true,
+    },
+    east = {
+      footprint = { {0, 0, complete_cell = true}, {1, 0, only_passable = true} },
+      use_position = "passable",
+      use_animate_from_use_position = true,
+    },
   },
 }
 

@@ -18,50 +18,53 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE. --]]
 
-local Object = _G['Object'] ---@type Object
+local Object = cth_require("entities.object")
+local CallsDispatcher = cth_require("calls_dispatcher")
 
-local object = {}
-object.id = "plant"
-object.thob = 45
-object.name = _S.object.plant
-object.class = "Plant"
-object.tooltip = _S.tooltip.objects.plant
-object.ticks = false
-object.corridor_object = 7
-object.build_preview_animation = 934
+---@type ObjectProperties
+local object = {
+  id = "plant",
+  thob = 45,
+  name = _S.object.plant,
+  class = "Plant",
+  tooltip = _S.tooltip.objects.plant,
+  ticks = false,
+  corridor_object = 7,
+  build_preview_animation = 934,
 
-object.idle_animations = {
-  north = 1950,
-  south = 1950,
-  east = 1950,
-  west = 1950,
-}
-object.usage_animations = {
-  north = {
-    begin_use = { ["Handyman"] = {1972, object_visible = true} },
-    in_use = { ["Handyman"] = {1980, object_visible = true} },
+  idle_animations = {
+    north = 1950,
+    south = 1950,
+    east = 1950,
+    west = 1950,
   },
-  east = {
-    begin_use = { ["Handyman"] = {1974, object_visible = true} },
-    in_use = { ["Handyman"] = {1982, object_visible = true} },
+  usage_animations = {
+    north = {
+      begin_use = { ["Handyman"] = {1972, object_visible = true} },
+      in_use = { ["Handyman"] = {1980, object_visible = true} },
+    },
+    east = {
+      begin_use = { ["Handyman"] = {1974, object_visible = true} },
+      in_use = { ["Handyman"] = {1982, object_visible = true} },
+    },
   },
-}
-object.orientations = {
-  north = {
-    footprint = { {0, 0, complete_cell = true} },
-    use_animate_from_use_position = true
-  },
-  east = {
-    footprint = { {0, 0, complete_cell = true} },
-    use_animate_from_use_position = true
-  },
-  south = {
-    footprint = { {0, 0, complete_cell = true} },
-    use_animate_from_use_position = true
-  },
-  west = {
-    footprint = { {0, 0, complete_cell = true} },
-    use_animate_from_use_position = true
+  orientations = {
+    north = {
+      footprint = { {0, 0, complete_cell = true} },
+      use_animate_from_use_position = true
+    },
+    east = {
+      footprint = { {0, 0, complete_cell = true} },
+      use_animate_from_use_position = true
+    },
+    south = {
+      footprint = { {0, 0, complete_cell = true} },
+      use_animate_from_use_position = true
+    },
+    west = {
+      footprint = { {0, 0, complete_cell = true} },
+      use_animate_from_use_position = true
+    },
   },
 }
 
@@ -334,6 +337,5 @@ function Plant:afterLoad(old, new)
 
   Object.afterLoad(self, old, new)
 end
-
 
 return object

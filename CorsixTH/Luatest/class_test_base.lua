@@ -25,6 +25,7 @@ require("busted")
 
 require("non_strict")
 require("class")
+cth_require = require
 local say = require("say")
 local assert = require("luassert")
 

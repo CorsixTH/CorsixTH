@@ -18,6 +18,28 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE. --]]
 
+---@alias PatientType
+---| "Standard Male Patient"
+---| "Gowned Male Patient"
+---| "Stripped Male Patient"
+---| "Stripped Male Patient 2"
+---| "Stripped Male Patient 3"
+---| "Alternate Male Patient"
+---| "Slack Male Patient"
+---| "Slack Female Patient"
+---| "Transparent Male Patient"
+---| "Standard Female Patient"
+---| "Gowned Female Patient"
+---| "Stripped Female Patient"
+---| "Stripped Female Patient 2"
+---| "Stripped Female Patient 3"
+---| "Transparent Female Patient"
+---| "Chewbacca Patient"
+---| "Elvis Patient"
+---| "Invisible Patient"
+---| "Alien Male Patient"
+---| "Alien Female Patient"
+
 local Entity = _G['Entity'] ---@type Entity
 
 --! An `Entity` which occupies a single tile and is capable of moving around the map.

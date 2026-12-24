@@ -18,57 +18,58 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE. --]]
 
-local Object = _G['Object'] ---@type Object
+local Object = cth_require("entities.object")
 
-local object = {}
-object.id = "reception_desk"
-object.thob = 11
-object.class = "ReceptionDesk"
-object.name = _S.object.reception_desk
-object.tooltip = _S.tooltip.objects.reception_desk
-object.ticks = true
-object.corridor_object = 1
-object.build_preview_animation = 5060
-object.idle_animations = {
-  north = 2062,
-  east = 2064,
-}
-object.orientations = {
-  north = {
-    footprint = { {0, 0}, {0, -1, only_passable = true},
-                  {0, 1, only_passable = true}, {1, 0, need_north_side = true, need_south_side = true},
-                  {-1, 0, need_north_side = true, need_south_side = true}
-                },
-    use_position = {0, -1},
-    use_position_secondary = {0, 1},
+local object = {
+  id = "reception_desk",
+  thob = 11,
+  class = "ReceptionDesk",
+  name = _S.object.reception_desk,
+  tooltip = _S.tooltip.objects.reception_desk,
+  ticks = true,
+  corridor_object = 1,
+  build_preview_animation = 5060,
+  idle_animations = {
+    north = 2062,
+    east = 2064,
   },
-  east = {
-    footprint = { {0, 0}, {0, -1, need_west_side = true, need_east_side = true},
-                  {0, 1, need_west_side = true, need_east_side = true}, {1, 0, only_passable = true},
-                  {-1, 0, only_passable = true}
-                },
-    use_position = {1, 0},
-    use_position_secondary = {-1, 0},
-  },
-  south = {
-    footprint = { {0, 0}, {0, -1, only_passable = true}, {0, 1, only_passable = true},
-                  {1, 0, need_north_side = true, need_south_side = true},
-                  {-1, 0, need_north_side = true, need_south_side = true}
-                },
-    use_position = {0, 1},
-    use_position_secondary = {0, -1},
-  },
-  west = {
-    footprint = { {0, 0}, {0, -1, need_west_side = true, need_east_side = true},
-                   {0, 1, need_west_side = true, need_east_side = true},
-                  {1, 0, only_passable = true}, {-1, 0, only_passable = true}
-                },
-    use_position = {-1, 0},
-    use_position_secondary = {1, 0},
+  orientations = {
+    north = {
+      footprint = { {0, 0}, {0, -1, only_passable = true},
+                    {0, 1, only_passable = true}, {1, 0, need_north_side = true, need_south_side = true},
+                    {-1, 0, need_north_side = true, need_south_side = true}
+                  },
+      use_position = {0, -1},
+      use_position_secondary = {0, 1},
+    },
+    east = {
+      footprint = { {0, 0}, {0, -1, need_west_side = true, need_east_side = true},
+                    {0, 1, need_west_side = true, need_east_side = true}, {1, 0, only_passable = true},
+                    {-1, 0, only_passable = true}
+                  },
+      use_position = {1, 0},
+      use_position_secondary = {-1, 0},
+    },
+    south = {
+      footprint = { {0, 0}, {0, -1, only_passable = true}, {0, 1, only_passable = true},
+                    {1, 0, need_north_side = true, need_south_side = true},
+                    {-1, 0, need_north_side = true, need_south_side = true}
+                  },
+      use_position = {0, 1},
+      use_position_secondary = {0, -1},
+    },
+    west = {
+      footprint = { {0, 0}, {0, -1, need_west_side = true, need_east_side = true},
+                     {0, 1, need_west_side = true, need_east_side = true},
+                    {1, 0, only_passable = true}, {-1, 0, only_passable = true}
+                  },
+      use_position = {-1, 0},
+      use_position_secondary = {1, 0},
+    },
   },
 }
 
-cth_require("queue")
+local Queue = cth_require("queue")
 
 class "ReceptionDesk" (Object)
 

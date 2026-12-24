@@ -120,6 +120,39 @@ function App:_initDiseases()
   self.diseases = res
 end
 
+function App:_initObjects()
+  local Object = _G["Object"] ---@type Object
+
+  local objects = cth_require("objects.all")
+  local machines = cth_require("objects.machines.all")
+  local doors = cth_require("objects.doors.all")
+
+  local res = {}
+  for _, v in ipairs(objects) do
+    res[#res + 1] = v
+  end
+  for _, v in ipairs(machines) do
+    res[#res + 1] = v
+  end
+  for _, v in ipairs(doors) do
+    res[#res + 1] = v
+  end
+
+  for _, v in ipairs(res) do
+    res[v.id] = v
+  end
+
+  for _, v in ipairs(res) do
+    if v.slave_id then
+      v.slave_type = res[v.slave_id]
+      v.slave_type.master_type = v
+    end
+    Object.processTypeDefinition(v)
+  end
+
+  self.objects = res
+end
+
 function App:_initRooms()
   local res = {}
   local rooms = cth_require("rooms.all")
@@ -373,21 +406,7 @@ function App:init()
     cth_require("entities.object")
     cth_require("entities.machine")
 
-    local Object = _G["Object"] ---@type Object
-
-    local objects = self:loadLuaFolder("objects")
-    self.objects = self:loadLuaFolder("objects" .. pathsep .. "machines", nil, objects)
-    -- Doors are in their own folder to ensure that the swing doors (which
-    -- depend on the door) are loaded after the door object.
-    self.objects = self:loadLuaFolder("objects" .. pathsep .. "doors", nil, objects)
-    for _, v in ipairs(self.objects) do
-      if v.slave_id then
-        v.slave_type = self.objects[v.slave_id]
-        v.slave_type.master_type = v
-      end
-      Object.processTypeDefinition(v)
-    end
-
+    self:_initObjects()
     self:_initRooms()
     self.humanoid_actions = cth_require("humanoid_actions.all")
     self:_initDiseases()

@@ -18,56 +18,58 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE. --]]
 
-local Object = _G['Object'] ---@type Object
+local Object = cth_require("entities.object")
 
-local object = {}
-object.id = "surgeon_screen"
-object.class = "SurgeonScreen"
-object.thob = 35
-object.name = _S.object.surgeon_screen
-object.tooltip = _S.tooltip.objects.surgeon_screen
-object.ticks = false
-object.build_preview_animation = 926
-object.show_in_town_map = true
--- More than one idle animation exists, but we can only set one to the object
-object.idle_animations = {
-  north = 2772,
-}
-object.orientations = {
-  north = {
-    footprint = { {-1, -1, only_passable = true}, {-1, 0}, {0, -1}, {0, 0} },
-    render_attach_position = {-1, 0},
-    use_position = "passable",
+---@type ObjectProperties
+local object = {
+  id = "surgeon_screen",
+  class = "SurgeonScreen",
+  thob = 35,
+  name = _S.object.surgeon_screen,
+  tooltip = _S.tooltip.objects.surgeon_screen,
+  ticks = false,
+  build_preview_animation = 926,
+  show_in_town_map = true,
+  -- More than one idle animation exists, but we can only set one to the object
+  idle_animations = {
+    north = 2772,
   },
-}
-
--- Animation numbers below correspond to operating theatre uses only.
--- See screen.lua for everything else.
-object.usage_animations = {
-  north = {
-    --[[ unused
-    begin_use = {
-      scrubs_on  = 2786,
-      scrubs_off = 2788
+  orientations = {
+    north = {
+      footprint = { {-1, -1, only_passable = true}, {-1, 0}, {0, -1}, {0, 0} },
+      render_attach_position = {-1, 0},
+      use_position = "passable",
     },
-    ]]--
-    in_use = {
-      Surgeon = {
-        scrubs_on_t1 =  2780,
-        scrubs_on_t2 =  2782,
-        scrubs_on_t3 =  2784,
-        scrubs_off_t1 = 2790,
-        scrubs_off_t2 = 2792,
-        scrubs_off_t3 = 2794,
-        scrubs_off_t4 = 2796,
+  },
+
+  -- Animation numbers below correspond to operating theatre uses only.
+  -- See screen.lua for everything else.
+  usage_animations = {
+    north = {
+      --[[ unused
+      begin_use = {
+        scrubs_on  = 2786,
+        scrubs_off = 2788
       },
-      ["Standard Male Patient"] = {
-        gown_on  = 4760,
-        gown_off = 4768,
-      },
-      ["Standard Female Patient"] = {
-        gown_on  = 4762,
-        gown_off = 4770,
+      ]]--
+      in_use = {
+        Surgeon = {
+          scrubs_on_t1 =  2780,
+          scrubs_on_t2 =  2782,
+          scrubs_on_t3 =  2784,
+          scrubs_off_t1 = 2790,
+          scrubs_off_t2 = 2792,
+          scrubs_off_t3 = 2794,
+          scrubs_off_t4 = 2796,
+        },
+        ["Standard Male Patient"] = {
+          gown_on  = 4760,
+          gown_off = 4768,
+        },
+        ["Standard Female Patient"] = {
+          gown_on  = 4762,
+          gown_off = 4770,
+        },
       },
     },
   },

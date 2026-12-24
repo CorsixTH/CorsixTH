@@ -18,50 +18,51 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE. --]]
 
-local object = {}
+---@type ObjectProperties
+local object = {
+  id = "gates_to_hell",
+  name = "Gates to Hell",
+  thob = 48,
+  ticks = true,
+  walk_in_to_use = true,
 
-object.id = "gates_to_hell"
-object.name = "Gates to Hell"
-object.thob = 48
-object.ticks = true
-object.walk_in_to_use = true
-
-object.idle_animations = {
-  south = 1602,
-  east = 1602
-}
-
-object.usage_animations = {
-  south = {
-    in_use = {
-      ["Standard Male Patient"] = 4560,
-    },
+  idle_animations = {
+    south = 1602,
+    east = 1602
   },
-  east = {
-    in_use = {
-      ["Standard Male Patient"] = 4560,
+
+  usage_animations = {
+    south = {
+      in_use = {
+        ["Standard Male Patient"] = 4560,
+      },
     },
-  }
+    east = {
+      in_use = {
+        ["Standard Male Patient"] = 4560,
+      },
+    }
+  },
+  -- Orientation directions are relative to the patient's death location:
+  orientations = {
+    south = {
+      use_position = {0, 0},
+      footprint = { {1, 0, only_passable = true},
+                    {0, 0, complete_cell = true},
+                    {-1, 0, only_passable = true} },
+      use_animate_from_use_position = false
+    },
+    east = {
+      use_position = {0, 0},
+      footprint = { {0, -1, only_passable = true}, {0, 0, complete_cell = true}, {0, 1, only_passable = true} },
+      use_animate_from_use_position = false
+    }
+  },
 }
 
 local anim_mgr = TheApp.animation_manager
 anim_mgr:setPatientMarker(object.usage_animations.south.in_use, 0, {0,0})
 anim_mgr:setPatientMarker(object.usage_animations.east.in_use,  0, {0,0})
 
--- Orientation directions are relative to the patient's death location:
-object.orientations = {
-  south = {
-    use_position = {0, 0},
-    footprint = { {1, 0, only_passable = true},
-                  {0, 0, complete_cell = true},
-                  {-1, 0, only_passable = true} },
-    use_animate_from_use_position = false
-  },
-  east = {
-    use_position = {0, 0},
-    footprint = { {0, -1, only_passable = true}, {0, 0, complete_cell = true}, {0, 1, only_passable = true} },
-    use_animate_from_use_position = false
-  }
-}
 
 return object

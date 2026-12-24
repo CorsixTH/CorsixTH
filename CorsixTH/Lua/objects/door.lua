@@ -18,21 +18,22 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE. --]]
 
-local Object = _G['Object'] ---@type Object
-
-local object = {}
-object.id = "door"
-object.thob = 3
-object.name = _S.object.door
-object.tooltip = _S.tooltip.objects.door
-object.class = "Door"
-object.ticks = false
-object.idle_animations = {
-  north = 104,
-  west = 106,
-}
-
+local Object = cth_require("entities.object")
 cth_require("queue")
+
+---@type ObjectProperties
+local object = {
+  id = "door",
+  thob = 3,
+  name = _S.object.door,
+  tooltip = _S.tooltip.objects.door,
+  class = "Door",
+  ticks = false,
+  idle_animations = {
+    north = 104,
+    west = 106,
+  }
+}
 
 class "Door" (Object)
 
@@ -215,4 +216,5 @@ function Door:afterLoad(old, new)
   self:updateDynamicInfo()
   Object.afterLoad(self, old, new)
 end
+
 return object

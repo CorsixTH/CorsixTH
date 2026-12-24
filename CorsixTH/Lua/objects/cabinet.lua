@@ -18,52 +18,55 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE. --]]
 
-local object = {}
-object.id = "cabinet"
-object.thob = 2
-object.name = _S.object.cabinet
-object.tooltip = _S.tooltip.objects.cabinet
-object.ticks = false
-object.build_preview_animation = 5054
-object.idle_animations = {
-  north = 80,
-  east = 82,
-}
-object.usage_animations = {
-  north = {
-    in_use = {
-      Doctor = 88,
+---@type ObjectProperties
+local object = {
+  id = "cabinet",
+  thob = 2,
+  name = _S.object.cabinet,
+  tooltip = _S.tooltip.objects.cabinet,
+  ticks = false,
+  build_preview_animation = 5054,
+  idle_animations = {
+    north = 80,
+    east = 82,
+  },
+  usage_animations = {
+    north = {
+      in_use = {
+        Doctor = 88,
+      },
+    },
+    east = {
+      in_use = {
+        Doctor = 90,
+      },
     },
   },
-  east = {
-    in_use = {
-      Doctor = 90,
+
+  orientations = {
+    north = {
+      footprint = { {0, 0, complete_cell = true}, {0, 1, only_passable = true} },
+      use_position = "passable",
+      use_animate_from_use_position = true,
+    },
+    east = {
+      footprint = { {0, 0, complete_cell = true}, {-1, 0, only_passable = true} },
+      use_position = "passable",
+    },
+    south = {
+      footprint = { {0, 0, complete_cell = true}, {0, -1, only_passable = true} },
+      use_position = "passable",
+    },
+    west = {
+      footprint = { {0, 0, complete_cell = true}, {1, 0, only_passable = true} },
+      use_position = "passable",
+      use_animate_from_use_position = true,
     },
   },
 }
+
 local anim_mgr = TheApp.animation_manager
 anim_mgr:setStaffMarker(object.usage_animations.east.in_use, {0, 0})
 anim_mgr:setStaffMarker(object.usage_animations.north.in_use, {0, 0})
-
-object.orientations = {
-  north = {
-    footprint = { {0, 0, complete_cell = true}, {0, 1, only_passable = true} },
-    use_position = "passable",
-    use_animate_from_use_position = true,
-  },
-  east = {
-    footprint = { {0, 0, complete_cell = true}, {-1, 0, only_passable = true} },
-    use_position = "passable",
-  },
-  south = {
-    footprint = { {0, 0, complete_cell = true}, {0, -1, only_passable = true} },
-    use_position = "passable",
-  },
-  west = {
-    footprint = { {0, 0, complete_cell = true}, {1, 0, only_passable = true} },
-    use_position = "passable",
-    use_animate_from_use_position = true,
-  },
-}
 
 return object
