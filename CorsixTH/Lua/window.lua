@@ -459,7 +459,7 @@ end
 
 --- Set a icon for the panel.
 ---@param bitmap (THbitmap|string) The icon bitmap, or the icon name.
----@param size (number?) The icon size. Default 32.
+---@param size (number?) The icon size. Default 24.
 ---@return Panel
 function Panel:setIcon(bitmap, size)
   if type(bitmap) == "string" then
@@ -476,7 +476,7 @@ function Panel:setIcon(bitmap, size)
 
   local w, h = bitmap:size()
 
-  size = size or 32
+  size = size or 24
   local scale = math.min(
       math.min(self.w - 2, size) / w, math.min(self.h - 2, size) / h)
 
@@ -757,7 +757,7 @@ end
 --- Set a bitmap icon to be drawn on the button face, before its label text.
 --- See Panel:setIcon for the details of the placement.
 ---@param bitmap (THbitmap|string) The icon bitmap, or the icon name.
----@param size (number?) The icon size. Default 32.
+---@param size (number?) The icon size. Default 24.
 ---@return Button
 function Button:setIcon(bitmap, size)
   self.panel_for_sprite:setIcon(bitmap, size)

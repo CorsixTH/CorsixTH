@@ -95,11 +95,11 @@ function UIUpdate:UIUpdate(ui, this_version, new_version, brief_description, dow
     .lowered = true
 
   -- Download button
-  self:addBevelPanel(20, 225, 280, 40, col_bg):setLabel(_S.update_window.download)
+  self:addBevelPanel(20, 225, 280, 40, col_bg):setIcon("download"):setLabel(_S.update_window.download)
     :makeButton(0, 0, 280, 40, nil, self.buttonDownload):setTooltip(_S.tooltip.update_window.download)
 
   -- Ignore button
-  self:addBevelPanel(20, 270, 280, 40, col_bg):setLabel(_S.update_window.ignore)
+  self:addBevelPanel(20, 270, 280, 40, col_bg):setIcon("close"):setLabel(_S.update_window.ignore)
     :makeButton(0, 0, 280, 40, nil, self.buttonIgnore):setTooltip(_S.tooltip.update_window.ignore)
 end
 

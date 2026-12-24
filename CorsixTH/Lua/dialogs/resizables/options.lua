@@ -119,13 +119,13 @@ function UIOptions:UIOptions(ui, mode)
   local big_button_padding = 5
   local element_spacing = 10
   local nav_buttons = {
-    { name = "graphics", func = self.buttonGraphics },
-    { name = "customise", func = self.buttonCustomise },
-    { name = "folder", func = self.buttonFolder },
-    { name = "hotkey", func = self.buttonHotkey },
-    { name = "sound", func = self.buttonSound },
-    { name = "accessibility", func = self.buttonAccessibility },
-    { name = "back", func = self.buttonBack },
+    { name = "graphics", func = self.buttonGraphics, icon = "display_settings" },
+    { name = "customise", func = self.buttonCustomise, icon = "tune" },
+    { name = "folder", func = self.buttonFolder, icon = "folder_open" },
+    { name = "hotkey", func = self.buttonHotkey, icon = "keyboard" },
+    { name = "sound", func = self.buttonSound, icon = "volume_up" },
+    { name = "accessibility", func = self.buttonAccessibility, icon = "settings_accessibility" },
+    { name = "back", func = self.buttonBack, icon = "arrow_back" },
   }
 
   local btn_width = self.btn_width
@@ -145,6 +145,7 @@ function UIOptions:UIOptions(ui, mode)
       end
     end
     self:addBevelPanel(x_pos, nav_y_pos, btn_width, self.big_button_height, col.button)
+      :setIcon(entry.icon)
       :setLabel(_S[self.strings_ref][name])
       :makeButton(0, 0, btn_width, self.big_button_height, nil, func)
       :setTooltip(_S.tooltip[self.strings_ref][name])
