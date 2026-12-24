@@ -138,6 +138,16 @@ int l_rawbitmap_load(lua_State* L) {
   return 1;
 }
 
+int l_rawbitmap_size(lua_State* L) {
+  ZoneScoped;
+
+  raw_bitmap* pBitmap = luaT_testuserdata<raw_bitmap>(L);
+  auto [width, height] = pBitmap->get_size();
+  lua_pushinteger(L, width);
+  lua_pushinteger(L, height);
+  return 2;
+}
+
 int l_rawbitmap_draw(lua_State* L) {
   ZoneScoped;
 
@@ -150,7 +160,8 @@ int l_rawbitmap_draw(lua_State* L) {
                   static_cast<int>(luaL_checkinteger(L, 5)),
                   static_cast<int>(luaL_checkinteger(L, 6)),
                   static_cast<int>(luaL_checkinteger(L, 7)),
-                  static_cast<int>(luaL_checkinteger(L, 8)));
+                  static_cast<int>(luaL_checkinteger(L, 8)),
+                  luaL_optnumber(L, 9, 0));
   } else
     pBitmap->draw(pCanvas, static_cast<float>(luaL_optnumber(L, 3, 0)),
                   static_cast<float>(luaL_optnumber(L, 4, 0)));
@@ -1202,6 +1213,7 @@ void lua_register_gfx(const lua_register_state* pState) {
                                       lua_metatable::bitmap);
     lcb.add_function(l_rawbitmap_load, "load", lua_metatable::surface);
     lcb.add_function(l_rawbitmap_set_pal, "setPalette", lua_metatable::palette);
+    lcb.add_function(l_rawbitmap_size, "size");
     lcb.add_function(l_rawbitmap_draw, "draw", lua_metatable::surface);
   }
 

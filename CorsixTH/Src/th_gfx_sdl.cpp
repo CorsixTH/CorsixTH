@@ -1300,6 +1300,8 @@ raw_bitmap::~raw_bitmap() {
   }
 }
 
+render_size raw_bitmap::get_size() const { return {width, height}; }
+
 void raw_bitmap::set_palette(const palette* pPalette) {
   bitmap_palette = pPalette;
 }
@@ -1412,11 +1414,10 @@ void raw_bitmap::draw(render_target* pCanvas, float iX, float iY) {
 }
 
 void raw_bitmap::draw(render_target* pCanvas, float iX, float iY, int iSrcX,
-                      int iSrcY, int iWidth, int iHeight) {
-  double fScaleFactor;
+                      int iSrcY, int iWidth, int iHeight, double fScaleFactor) {
   if (texture == nullptr) return;
 
-  if (!pCanvas->should_scale_bitmaps(&fScaleFactor)) {
+  if (fScaleFactor <= 0 && !pCanvas->should_scale_bitmaps(&fScaleFactor)) {
     fScaleFactor = 1;
   }
 

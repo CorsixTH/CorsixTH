@@ -98,6 +98,7 @@ function UICustomGame:UICustomGame(ui)
 
   -- Finally the load button
   self:addBevelPanel(480, 220, 100, 40, self.col_bg)
+    :setIcon("confirm")
     :setLabel(_S.custom_game_window.load_selected_level)
     :makeButton(0, 0, 100, 40, 11, self.buttonLoadLevel)
     :setTooltip(_S.tooltip.custom_game_window.load_selected_level)

@@ -395,6 +395,9 @@ function Panel:drawLabel(canvas, x, y, limit)
   end
 
   local s = self.apply_ui_scale and TheApp.gfx:getUIScale() or 1
+  local label_offset = self.icon and self.icon.label_offset or 0
+  local text_x = math.floor(x + self.x * s + (2 + label_offset) * s)
+  local text_w = math.floor(self.w * s - (4 + label_offset) * s)
   local next_y = y + self.y * s + s
   local last_x = x + self.x * s + 2 * s
   for i, line in ipairs(text) do
@@ -403,17 +406,17 @@ function Panel:drawLabel(canvas, x, y, limit)
       line = line:sub(1, limit[2])
     end
     if self.auto_clip then
-      line = self:clipLine(line, self.w * s - 4 * s)
+      line = self:clipLine(line, text_w)
     end
 
     if wrapped then
-      next_y, last_x = self.label_font:drawWrapped(canvas, line, x + self.x * s + 2 * s, old_y, self.w * s - 4 * s, self.align)
+      next_y, last_x = self.label_font:drawWrapped(canvas, line, text_x, old_y, text_w, self.align)
     else
-      next_y, last_x = self.label_font:draw(canvas, line, x + self.x * s + 2 * s, old_y, (self.w * s - 4 * s), (center_y and self.h * s or 0), self.align)
+      next_y, last_x = self.label_font:draw(canvas, line, text_x, old_y, text_w, (center_y and self.h * s or 0), self.align)
     end
     if not line:find("%S") then
       -- Special handling for empty lines or lines with only space
-      next_y = self.label_font:draw(nil, "A", (x + self.x * s + 2 * s), old_y, (self.w * s - 4 * s), (center_y and self.h * s or 0), self.align)
+      next_y = self.label_font:draw(nil, "A", text_x, old_y, text_w, (center_y and self.h * s or 0), self.align)
     end
     if limit and limit[1] == i then
       break
@@ -451,6 +454,51 @@ end
 ---@return Panel
 function Panel:setTextWrap(enabled)
   self.wrap_text = enabled
+  return self
+end
+
+local icon_styles = {
+  confirm = "icons/baseline_check_black_48dp",
+  cancel = "icons/baseline_close_black_48dp",
+}
+
+--- Set a icon for the panel.
+---@param bitmap (THbitmap|string) The icon bitmap, or the icon name.
+---@param size (number?) The icon size. Default 32.
+---@return Panel
+function Panel:setIcon(bitmap, size)
+  if type(bitmap) == "string" then
+    local png = icon_styles[bitmap]
+    if not png then
+      error("Unknown icon name: " .. bitmap)
+    end
+    -- The icon files may not be available; continue without the icon.
+    local ok, icon = pcall(TheApp.gfx.loadPNG, TheApp.gfx, png)
+    if not ok then
+      return self
+    end
+    bitmap = icon
+  end
+  if not bitmap then
+    return self
+  end
+
+  local w, h = bitmap:size()
+
+  size = size or 32
+  local scale = math.min(
+      math.min(self.w - 2, size) / w, math.min(self.h - 2, size) / h)
+
+  local icon = {
+    bitmap = bitmap,
+    x = math.max((self.h - w * scale) / 2, 1), -- avoid the border
+    y = math.max((self.h - h * scale) / 2, 1),
+    src_w = w,
+    src_h = h,
+    scale = scale,
+  }
+  icon.label_offset = icon.x + w * scale
+  self.icon = icon
   return self
 end
 
@@ -537,6 +585,11 @@ local --[[persistable: window_panel_bevel_draw]] function panel_bevel_draw(panel
     canvas:drawRect(panel.shadow_colour, x + panel.x * s + s, y + panel.y * s + s, panel.w * s - s, panel.h * s - s)
     canvas:drawRect(panel.highlight_colour, x + panel.x * s, y + panel.y * s, panel.w * s - s, panel.h * s - s)
     canvas:drawRect(panel.colour, x + panel.x * s + s, y + panel.y * s + s, panel.w * s - 2 * s, panel.h * s - 2 * s)
+  end
+  if panel.icon then
+    panel.icon.bitmap:draw(canvas,
+        x + (panel.x + panel.icon.x) * s, y + (panel.y + panel.icon.y) * s,
+        0, 0, panel.icon.src_w, panel.icon.src_h, s * panel.icon.scale)
   end
   if panel.label then
     panel:drawLabel(canvas, x, y)
@@ -707,6 +760,16 @@ local button_mt = permanent("Window.<button_mt>", getmetatable(Button()))
 ---@return Button
 function Button:setDisabledSprite(index)
   self.sprite_index_disabled = index
+  return self
+end
+
+--- Set a bitmap icon to be drawn on the button face, before its label text.
+--- See Panel:setIcon for the details of the placement.
+---@param bitmap (THbitmap|string) The icon bitmap, or the icon name.
+---@param size (number?) The icon size. Default 32.
+---@return Button
+function Button:setIcon(bitmap, size)
+  self.panel_for_sprite:setIcon(bitmap, size)
   return self
 end
 

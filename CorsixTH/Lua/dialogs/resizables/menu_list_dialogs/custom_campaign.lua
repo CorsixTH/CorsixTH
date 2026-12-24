@@ -66,6 +66,7 @@ function UICustomCampaign:UICustomCampaign(ui)
 
   -- Finally the load button
   self:addBevelPanel(420, 220, 160, 40, self.col_bg)
+    :setIcon("confirm")
     :setLabel(_S.custom_campaign_window.start_selected_campaign)
     :makeButton(0, 0, 160, 40, 11, self.buttonStartCampaign)
     :setTooltip(_S.tooltip.custom_campaign_window.start_selected_campaign)
