@@ -687,6 +687,14 @@ param(config_values, 'new_graphics_folder', '[[X:\\ThemeHospital\\Graphics]]') .
 param(config_values, 'screenshots', '[[X:\\ThemeHospital\\Screenshots]]') .. [=[
 
 -------------------------------------------------------------------------------
+-- Custom Backgrounds. By default, the "Backgrounds" directory alongside this config
+-- file will be used for adding custom main menu backgrounds in png format.
+-- Should this not be suitable, then uncomment the following line, and point
+-- it to a directory which exists and is more suitable.
+--]=] .. '\n' ..
+param(config_values, 'backgrounds', '[[X:\\ThemeHospital\\Backgrounds]]') .. [=[
+
+-------------------------------------------------------------------------------
 -- Custom music. If you want to listen to your own music, then follow the steps
 -- below:
 --
