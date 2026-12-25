@@ -36,6 +36,7 @@ SOFTWARE.
 #include <vector>
 
 #include "th_gfx_common.h"
+#include "vec2.h"
 
 class cursor;
 class line_sequence;
@@ -326,7 +327,7 @@ class render_target {
   void set_blue_filter_active(bool bActivate);
 
   //! Fill a rectangle of the render target with a solid colour
-  bool fill_rect(uint32_t iColour, float iX, float iY, float iW, float iH);
+  bool fill_rect(uint32_t iColour, vec2<float> pos, float iW, float iH);
 
   class scoped_clip {
    public:
@@ -375,7 +376,7 @@ class render_target {
   void set_cursor(cursor* pCursor);
 
   //! Update the cursor position (if the cursor is being simulated)
-  void set_cursor_position(int iX, int iY);
+  void set_cursor_position(vec2<int> pos);
 
   //! Take a screenshot and save it as a PNG file.
   bool take_screenshot(const char* file_path) const;
@@ -409,8 +410,8 @@ class render_target {
 
   class scoped_target_texture final : public scoped_buffer {
    public:
-    scoped_target_texture(render_target* pTarget, float iX, float iY,
-                          int iWidth, int iHeight, bool bScale);
+    scoped_target_texture(render_target* pTarget, vec2<float> pos, int iWidth,
+                          int iHeight, bool bScale);
     scoped_target_texture(scoped_target_texture&) = delete;
     scoped_target_texture& operator=(scoped_target_texture&) = delete;
     ~scoped_target_texture() override;
@@ -448,18 +449,17 @@ class render_target {
                               uint32_t sprite_flags) const;
   void draw(SDL_Texture* pTexture, const SDL_Rect* prcSrcRect,
             const SDL_FRect* prcDstRect, int iFlags);
-  void draw_line(line_sequence* pLine, float iX, float iY);
+  void draw_line(line_sequence* pLine, vec2<float> pos);
 
   //! Begin drawing to an intermediate unscaled texture targeting the given
   //! location and size. The intermediate drawing will be committed once
   //! the returned scoped_buffer is destroyed.
   /*!
-      @param iX X-coordinate of left side of drawing rectangle.
-      @param iY Y-coordinate of top side of drawing rectangle.
+      @param pos Coordinates of the top-left side of drawing rectangle.
       @param iWidth Width of drawing rectangle.
       @param iHeight Height of drawing rectangle.
    */
-  std::unique_ptr<scoped_buffer> begin_intermediate_drawing(int iX, int iY,
+  std::unique_ptr<scoped_buffer> begin_intermediate_drawing(vec2<int> pos,
                                                             int iWidth,
                                                             int iHeight);
 
@@ -490,8 +490,7 @@ class render_target {
   cursor* game_cursor{nullptr};
   double bitmap_scale_factor{1.0};  ///< Bitmap scale factor.
   double global_scale_factor{1.0};  ///< Global scale factor.
-  int cursor_x{};
-  int cursor_y{};
+  vec2<int> cursor_pos{};
 
   std::stack<SDL_Rect> clip_rects;  ///< Stack of requested clip rects.
 
@@ -556,25 +555,22 @@ class raw_bitmap {
   //! Draw the image at a given position at the given canvas.
   /*!
       @param pCanvas Canvas to draw at.
-      @param iX Destination x position.
-      @param iY Destination y position.
+      @param pos Destination position.
   */
-  void draw(render_target* pCanvas, float iX, float iY);
+  void draw(render_target* pCanvas, vec2<float> pos);
 
   //! Draw part of the image at a given position at the given canvas.
   /*!
       @param pCanvas Canvas to draw at.
-      @param iX Destination x position.
-      @param iY Destination y position.
-      @param iSrcX X position of the part to display.
-      @param iSrcY Y position of the part to display.
+      @param pos Destination position.
+      @param src Position of the part to display.
       @param iWidth Width of the part to display.
       @param iHeight Height of the part to display.
       @param fScaleFactor Factor to scale the drawn part by, or 0 to use the
      global scaling setting.
   */
-  void draw(render_target* pCanvas, float iX, float iY, int iSrcX, int iSrcY,
-            int iWidth, int iHeight, double fScaleFactor = 0);
+  void draw(render_target* pCanvas, vec2<float> pos, vec2<int> src, int iWidth,
+            int iHeight, double fScaleFactor = 0);
 
  private:
   //! Image stored in SDL format for quick rendering.
@@ -672,11 +668,9 @@ class sprite_sheet {
   //! Get size of a sprite, assuming all input is correctly supplied.
   /*!
       @param iSprite Sprite to get info from.
-      @param pWidth [out] The sprite width is stored in the destination.
-      @param pHeight [out] The sprite height is stored in the destination.
+      @param pSize [out] The sprite size is stored in the destination.
   */
-  void get_sprite_size_unchecked(size_t iSprite, int* pWidth,
-                                 int* pHeight) const;
+  void get_sprite_size_unchecked(size_t iSprite, vec2<int>* pSize) const;
 
   //! Get the best colour to represent the sprite.
   /*!
@@ -697,14 +691,13 @@ class sprite_sheet {
   /*!
       @param pCanvas Canvas to draw on.
       @param iSprite Sprite to draw.
-      @param iX X position to draw the sprite.
-      @param iY Y position to draw the sprite.
+      @param pos Position to draw the sprite.
       @param iFlags Flags to apply for drawing.
       @param effect_ticks The number of ticks into the effect animation.
       @param effect The animation effect to apply to the sprite.
       @param scale_factor How much to scale the sprite when drawing.
   */
-  void draw_sprite(render_target* pCanvas, size_t iSprite, float iX, float iY,
+  void draw_sprite(render_target* pCanvas, size_t iSprite, vec2<float> pos,
                    uint32_t iFlags, size_t effect_ticks = 0u,
                    animation_effect effect = animation_effect::none,
                    int scale_factor = 1);
@@ -712,14 +705,12 @@ class sprite_sheet {
   //! Test whether a sprite was hit.
   /*!
       @param iSprite Sprite being tested.
-      @param iX X position of the point to test relative to the origin of the
-     sprite.
-      @param iY Y position of the point to test relative to the origin of the
-     sprite.
+      @param pos Coordinates of the point to test relative to the origin of
+          the sprite.
       @param iFlags Draw flags to apply to the sprite before testing.
       @return Whether the sprite covers the give point.
   */
-  bool hit_test_sprite(size_t iSprite, int iX, int iY, uint32_t iFlags) const;
+  bool hit_test_sprite(size_t iSprite, vec2<int> pos, uint32_t iFlags) const;
 
  public:  // Internal (this rendering engine only) API
   //! Draw a sprite into wxImage data arrays (for the Map Editor)
@@ -790,32 +781,31 @@ class cursor {
   ~cursor();
 
   bool create_from_sprite(sprite_sheet* pSheet, size_t iSprite,
-                          int iHotspotX = 0, int iHotspotY = 0);
+                          vec2<int> hotspot = {});
 
   void use(render_target* pTarget);
 
-  static bool set_position(render_target* pTarget, float iX, float iY);
+  static bool set_position(render_target* pTarget, vec2<float> pos);
 
-  void draw(render_target* pCanvas, int iX, int iY);
+  void draw(render_target* pCanvas, vec2<int> pos);
 
  private:
   SDL_Surface* bitmap{nullptr};
   SDL_Cursor* hidden_cursor{nullptr};
-  int hotspot_x{};
-  int hotspot_y{};
+  vec2<int> hotspot{};
 };
 
 class line_sequence {
  public:
   line_sequence();
 
-  void move_to(double fX, double fY);
+  void move_to(vec2<double> pos);
 
-  void line_to(double fX, double fY);
+  void line_to(vec2<double> pos);
 
   void set_width(double lineWidth);
 
-  void draw(render_target* pCanvas, float iX, float iY);
+  void draw(render_target* pCanvas, vec2<float> pos);
 
   void set_colour(uint8_t iR, uint8_t iG, uint8_t iB, uint8_t iA = 255);
 
@@ -830,9 +820,8 @@ class line_sequence {
   class line_element {
    public:
     line_command type;
-    double x, y;
-    line_element(line_command type, double x, double y)
-        : type(type), x(x), y(y) {}
+    vec2<double> pos;
+    line_element(line_command type, vec2<double> pos) : type(type), pos(pos) {}
   };
 
   std::vector<line_element> line_elements;

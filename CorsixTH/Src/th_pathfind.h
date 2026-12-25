@@ -29,6 +29,7 @@ SOFTWARE.
 #include <vector>
 
 #include "lua.hpp"
+#include "vec2.h"
 
 class level_map;
 class lua_persist_reader;
@@ -54,11 +55,8 @@ struct path_node {
   */
   const path_node* prev;
 
-  //! X-position of this cell (constant)
-  int x;
-
-  //! Y-position of this cell (constant)
-  int y;
+  //! Position of this cell (constant)
+  vec2<int> pos;
 
   //! Current lowest cost to this cell.
   int cost;
@@ -103,11 +101,10 @@ class abstract_pathfinder {
   //! Initialize the path finder.
   /*!
       @param pMap Map to search on.
-      @param iStartX X coordinate of the start position.
-      @param iStarty Y coordinate of the start position.
+      @param start Coordinates of the start position.
       @return The initial node to expand.
    */
-  path_node* init(const level_map* pMap, int iStartX, int iStarty);
+  path_node* init(const level_map* pMap, vec2<int> start);
 
   //! Expand the \a pNode to its neighbours.
   /*!
@@ -153,17 +150,15 @@ class abstract_pathfinder {
 class basic_pathfinder : public abstract_pathfinder {
  public:
   explicit basic_pathfinder(pathfinder* pf)
-      : abstract_pathfinder(pf), destination_x(0), destination_y(0) {}
+      : abstract_pathfinder(pf), destination{} {}
 
   int guess_distance(path_node* pNode) override;
   bool try_node(path_node* pNode, map_tile_flags flags, path_node* pNeighbour,
                 travel_direction direction) override;
 
-  bool find_path(const level_map* pMap, int iStartX, int iStartY, int iEndX,
-                 int iEndY);
+  bool find_path(const level_map* pMap, vec2<int> start, vec2<int> end);
 
-  int destination_x;  ///< X coordinate of the destination of the path.
-  int destination_y;  ///< Y coordinate of the destination of the path.
+  vec2<int> destination;  ///< Coordinates of the destination of the path.
 };
 
 class hospital_finder : public abstract_pathfinder {
@@ -174,7 +169,7 @@ class hospital_finder : public abstract_pathfinder {
   bool try_node(path_node* pNode, map_tile_flags flags, path_node* pNeighbour,
                 travel_direction direction) override;
 
-  bool find_path_to_hospital(const level_map* pMap, int iStartX, int iStartY);
+  bool find_path_to_hospital(const level_map* pMap, vec2<int> start);
 };
 
 class idle_tile_finder : public abstract_pathfinder {
@@ -183,8 +178,7 @@ class idle_tile_finder : public abstract_pathfinder {
       : abstract_pathfinder(pf),
         best_next_node(nullptr),
         best_distance(0),
-        start_x(0),
-        start_y(0) {}
+        start{} {}
 
   int guess_distance(path_node* pNode) override;
   bool try_node(path_node* pNode, map_tile_flags flags, path_node* pNeighbour,
@@ -193,20 +187,18 @@ class idle_tile_finder : public abstract_pathfinder {
   //| Find a tile for idling.
   /*!
       @param pMap Map to search.
-      @param iStartX X coordinate of the start position.
-      @param iStartY Y coordinate of the start position.
+      @param start Coordinates of the start position.
       @param iN Return the Nth idle tile. Used for queueing and randomizing idle
      tiles.
       @param parcelId Id of the parcel with valid destinations, use \c 0 for
      any parcel.
    */
-  bool find_idle_tile(const level_map* pMap, int iStartX, int iStartY, int iN,
+  bool find_idle_tile(const level_map* pMap, vec2<int> start, int iN,
                       int parcelId);
 
   path_node* best_next_node;
   double best_distance;
-  int start_x;  ///< X coordinate of the start position.
-  int start_y;  ///< Y coordinate of the start position.
+  vec2<int> start;  ///< Coordinates of the start position.
 };
 
 class object_visitor : public abstract_pathfinder {
@@ -223,9 +215,9 @@ class object_visitor : public abstract_pathfinder {
   bool try_node(path_node* pNode, map_tile_flags flags, path_node* pNeighbour,
                 travel_direction direction) override;
 
-  bool visit_objects(const level_map* pMap, int iStartX, int iStartY,
-                     object_type eTHOB, int iMaxDistance, lua_State* L,
-                     int iVisitFunction, bool anyObjectType);
+  bool visit_objects(const level_map* pMap, vec2<int> start, object_type eTHOB,
+                     int iMaxDistance, lua_State* L, int iVisitFunction,
+                     bool anyObjectType);
 
   lua_State* L;
   int visit_function_index;
@@ -256,32 +248,28 @@ class pathfinder {
 
   void set_default_map(const level_map* pMap);
 
-  inline bool find_path(const level_map* pMap, int iStartX, int iStartY,
-                        int iEndX, int iEndY) {
-    return basic_pathfinder.find_path(pMap, iStartX, iStartY, iEndX, iEndY);
+  inline bool find_path(const level_map* pMap, vec2<int> start, vec2<int> end) {
+    return basic_pathfinder.find_path(pMap, start, end);
   }
 
-  inline bool find_idle_tile(const level_map* pMap, int iStartX, int iStartY,
-                             int iN, int parcelId) {
-    return idle_tile_finder.find_idle_tile(pMap, iStartX, iStartY, iN,
-                                           parcelId);
+  inline bool find_idle_tile(const level_map* pMap, vec2<int> start, int iN,
+                             int parcelId) {
+    return idle_tile_finder.find_idle_tile(pMap, start, iN, parcelId);
   }
 
-  inline bool find_path_to_hospital(const level_map* pMap, int iStartX,
-                                    int iStartY) {
-    return hospital_finder.find_path_to_hospital(pMap, iStartX, iStartY);
+  inline bool find_path_to_hospital(const level_map* pMap, vec2<int> start) {
+    return hospital_finder.find_path_to_hospital(pMap, start);
   }
 
-  inline bool visit_objects(const level_map* pMap, int iStartX, int iStartY,
+  inline bool visit_objects(const level_map* pMap, vec2<int> start,
                             object_type eTHOB, int iMaxDistance, lua_State* L,
                             int iVisitFunction, bool anyObjectType) {
-    return object_visitor.visit_objects(pMap, iStartX, iStartY, eTHOB,
-                                        iMaxDistance, L, iVisitFunction,
-                                        anyObjectType);
+    return object_visitor.visit_objects(pMap, start, eTHOB, iMaxDistance, L,
+                                        iVisitFunction, anyObjectType);
   }
 
   int get_path_length() const;
-  bool get_path_end(int* pX, int* pY) const;
+  bool get_path_end(vec2<int>* pPos) const;
   void push_result(lua_State* L) const;
 
   void persist(lua_persist_writer* pWriter) const;
