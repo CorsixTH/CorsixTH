@@ -28,6 +28,9 @@ SOFTWARE.
 // IWYU pragma: no_include "freetype/config/ftheader.h"
 
 #include <hb-ft.h>
+#ifdef WITH_HARFBUZZ_ICU
+#include <hb-icu.h>
+#endif
 #include <hb.h>
 
 #include FT_FREETYPE_H
@@ -272,6 +275,10 @@ std::pair<UniqueHbFont, UniqueHbBuffer> shape_text(const freetype_font& font,
                                                    std::string_view sv) {
   UniqueHbFont hb_font{hb_ft_font_create_referenced(font.get_face())};
   UniqueHbBuffer hb_buf{hb_buffer_create()};
+
+#ifdef WITH_HARFBUZZ_ICU
+  hb_buffer_set_unicode_funcs(hb_buf.get(), hb_icu_get_unicode_funcs());
+#endif
 
   hb_ft_font_set_load_flags(hb_font.get(), font.is_monochrome()
                                                ? FT_LOAD_TARGET_MONO
