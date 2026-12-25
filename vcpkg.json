@@ -81,7 +81,13 @@
     "icu": {
       "description": "Use ICU for line breaking",
       "dependencies": [
-        "icu"
+        "icu",
+        {
+          "name": "harfbuzz",
+          "features": [
+            "icu"
+          ]
+        }
       ]
     },
     "catch2": {
