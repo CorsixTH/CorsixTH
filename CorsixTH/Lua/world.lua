@@ -3065,7 +3065,7 @@ function World:afterLoad(old, new)
   end
   -- If the original save game version is considerably lower than the current, ask
   -- the player if they want to restart the level.
-  if self.app:compareVersions(new, old, "release") > 2 then
+  if not self.app.config.debug and self.app:compareVersions(new, old, "release") > 2 then
     self.app:restart(_S.confirmation.very_old_save)
   end
   self.savegame_version = new
