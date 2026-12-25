@@ -577,12 +577,27 @@ int l_font_draw(lua_State* L) {
     }
   }
 
+  // While drawing into a UI buffer the caller works in unscaled coordinates;
+  // scale the draw to native scale and queue it for replay when the buffer is
+  // composited. The returned layout is divided back down to keep the caller's
+  // coordinate space consistent.
+  float exit_scale = 1.0f;
+  if (pCanvas != nullptr && pCanvas->in_ui_buffer()) {
+    exit_scale = pCanvas->ui_buffer_exit_scale();
+  } else if (pCanvas == nullptr) {
+    exit_scale = render_target::active_ui_buffer_exit_scale();
+  }
+  if (exit_scale != 1.0f) {
+    iX *= exit_scale;
+    iY *= exit_scale;
+  }
+
   text_layout oDrawArea = pFont->get_text_dimensions(sMsg, iMsgLen);
   float area_endx = static_cast<float>(oDrawArea.end_x);
   float area_endy = static_cast<float>(oDrawArea.end_y);
   if (!lua_isnoneornil(L, 7)) {
-    int iW = static_cast<int>(luaL_checkinteger(L, 6));
-    int iH = static_cast<int>(luaL_checkinteger(L, 7));
+    int iW = static_cast<int>(luaL_checkinteger(L, 6) * exit_scale);
+    int iH = static_cast<int>(luaL_checkinteger(L, 7) * exit_scale);
     if (iW > oDrawArea.end_x && eAlign != text_alignment::left) {
       iX += std::ceil((static_cast<float>(iW) - area_endx) /
                       ((eAlign == text_alignment::center) ? 2.0f : 1.0f));
@@ -592,10 +607,15 @@ int l_font_draw(lua_State* L) {
     }
   }
   if (pCanvas != nullptr) {
-    pFont->draw_text(pCanvas, sMsg, iMsgLen, iX, iY);
+    if (exit_scale != 1.0f) {
+      pCanvas->queue_ui_buffer_text(pFont, sMsg, iMsgLen, iX, iY, 0.0f, 0, 0,
+                                    static_cast<int>(eAlign), false);
+    } else {
+      pFont->draw_text(pCanvas, sMsg, iMsgLen, iX, iY);
+    }
   }
-  lua_pushnumber(L, iY + area_endy);
-  lua_pushnumber(L, iX + area_endx);
+  lua_pushnumber(L, (iY + area_endy) / exit_scale);
+  lua_pushnumber(L, (iX + area_endx) / exit_scale);
 
   return 2;
 }
@@ -640,10 +660,35 @@ int l_font_draw_wrapped(lua_State* L) {
     iSkipRows = static_cast<int>(luaL_checkinteger(L, 9));
   }
 
-  text_layout oDrawArea = pFont->draw_text_wrapped(
-      pCanvas, sMsg, iMsgLen, iX, iY, iW, iMaxRows, iSkipRows, eAlign);
-  lua_pushinteger(L, oDrawArea.end_y);
-  lua_pushinteger(L, oDrawArea.end_x);
+  // See l_font_draw for the UI buffer coordinate handling.
+  float exit_scale = 1.0f;
+  int iScaledW = iW;
+  if (pCanvas != nullptr && pCanvas->in_ui_buffer()) {
+    exit_scale = pCanvas->ui_buffer_exit_scale();
+  } else if (pCanvas == nullptr) {
+    exit_scale = render_target::active_ui_buffer_exit_scale();
+  }
+  if (exit_scale != 1.0f) {
+    iX *= exit_scale;
+    iY *= exit_scale;
+    iScaledW = static_cast<int>(iW * exit_scale);
+  }
+
+  text_layout oDrawArea;
+  if (exit_scale != 1.0f) {
+    // Compute the layout at native scale without drawing, and queue the draw
+    // for replay when the UI buffer is composited.
+    oDrawArea = pFont->draw_text_wrapped(nullptr, sMsg, iMsgLen, iX, iY,
+                                         iScaledW, iMaxRows, iSkipRows, eAlign);
+    pCanvas->queue_ui_buffer_text(pFont, sMsg, iMsgLen, iX, iY,
+                                  static_cast<float>(iScaledW), iMaxRows,
+                                  iSkipRows, static_cast<int>(eAlign), true);
+  } else {
+    oDrawArea = pFont->draw_text_wrapped(pCanvas, sMsg, iMsgLen, iX, iY, iW,
+                                         iMaxRows, iSkipRows, eAlign);
+  }
+  lua_pushinteger(L, static_cast<int>((oDrawArea.end_y) / exit_scale));
+  lua_pushinteger(L, static_cast<int>((oDrawArea.end_x) / exit_scale));
   lua_pushinteger(L, oDrawArea.row_count);
 
   return 3;
@@ -1031,6 +1076,28 @@ int l_surface_pop_clip(lua_State* L) {
   return 1;
 }
 
+int l_surface_begin_window_buffer(lua_State* L) {
+  ZoneScoped;
+
+  render_target* pCanvas = luaT_testuserdata<render_target>(L);
+  float iX = static_cast<float>(luaL_checknumber(L, 2));
+  float iY = static_cast<float>(luaL_checknumber(L, 3));
+  int iWidth = static_cast<int>(luaL_checkinteger(L, 4));
+  int iHeight = static_cast<int>(luaL_checkinteger(L, 5));
+  float iExitScale = static_cast<float>(luaL_checknumber(L, 6));
+  lua_pushboolean(
+      L, pCanvas->begin_ui_buffer(iX, iY, iWidth, iHeight, iExitScale) ? 1 : 0);
+  return 1;
+}
+
+int l_surface_end_window_buffer(lua_State* L) {
+  ZoneScoped;
+
+  render_target* pCanvas = luaT_testuserdata<render_target>(L);
+  pCanvas->end_ui_buffer();
+  return 0;
+}
+
 int l_surface_get_render_size(lua_State* L) {
   ZoneScoped;
 
@@ -1315,6 +1382,8 @@ void lua_register_gfx(const lua_register_state* pState) {
     lcb.add_function(l_surface_rect, "drawRect");
     lcb.add_function(l_surface_push_clip, "pushClip");
     lcb.add_function(l_surface_pop_clip, "popClip");
+    lcb.add_function(l_surface_begin_window_buffer, "beginWindowBuffer");
+    lcb.add_function(l_surface_end_window_buffer, "endWindowBuffer");
     lcb.add_function(l_surface_get_render_size, "getRenderSize");
     lcb.add_function(l_surface_get_display_render_size, "getDisplayRenderSize");
     lcb.add_function(l_surface_get_window_size, "getWindowSize");

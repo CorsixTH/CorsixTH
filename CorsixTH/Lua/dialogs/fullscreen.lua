@@ -38,6 +38,10 @@ function UIFullscreen:UIFullscreen(ui)
   self.width = 640
   self.height = 480
 
+  -- The border strips reach outside the window rectangle by 9px, so the
+  -- render buffer (see Window:draw) must cover them too.
+  self.buffer_margins = {left = 9, upper = 9, right = 9, lower = 9}
+
   self:onChangeResolution()
 end
 
@@ -82,29 +86,41 @@ function UIFullscreen:onChangeResolution()
   end
 end
 
-function UIFullscreen:draw(canvas, x, y)
-  local sprites = self.border_sprites
-  if sprites then
-    local s = TheApp.gfx:getUIScale()
-    local draw = sprites.draw
-    local scr_x = self.x * s + x
-    local scr_y = self.y * s + y
-    canvas:nonOverlapping(true)
-    draw(sprites, canvas, 10, scr_x - 9 * s, scr_y - 9 * s, { scaleFactor = s })
-    draw(sprites, canvas, 12, scr_x + 600 * s, scr_y - 9 * s, { scaleFactor = s })
-    draw(sprites, canvas, 15, scr_x - 9 * s, scr_y + 440 * s, { scaleFactor = s })
-    draw(sprites, canvas, 17, scr_x + 600 * s, scr_y + 440 * s, { scaleFactor = s })
-    for loop_x = scr_x + 40 * s, scr_x + 560 * s, 40 * s do
-      draw(sprites, canvas, 11, loop_x, scr_y - 9 * s, { scaleFactor = s })
-      draw(sprites, canvas, 16, loop_x, scr_y + 480 * s, { scaleFactor = s })
-    end
-    for loop_y = scr_y + 40 * s, scr_y + 400 * s, 40 * s do
-      draw(sprites, canvas, 13, scr_x - 9 * s, loop_y, { scaleFactor = s })
-      draw(sprites, canvas, 14, scr_x + 640 * s, loop_y, { scaleFactor = s })
-    end
-    canvas:nonOverlapping(false)
+--! Draw the border strips of the fullscreen window. Called from
+--! Window:drawOwnContent with the window origin and scale already adapted
+--! for buffered rendering when one is active.
+--!param canvas (THRenderTarget) The canvas to draw on
+--!param ox (number) Window origin x coordinate
+--!param oy (number) Window origin y coordinate
+--!param s (number) Scale factor
+function UIFullscreen:drawBorders(canvas, ox, oy, s)
+  if self.background then
+    -- The window background (a raw bitmap) must be drawn into the same
+    -- buffer as the border strips so that it covers the strips' inner
+    -- transparent texels before the stretch.
+    canvas:scale(s, "bitmap")
+    self.background:draw(canvas, ox, oy)
+    canvas:scale(1, "bitmap")
   end
-  return Window.draw(self, canvas, x, y)
+  local sprites = self.border_sprites
+  if not sprites then
+    return
+  end
+  local draw = sprites.draw
+  canvas:nonOverlapping(true)
+  draw(sprites, canvas, 10, ox - 9 * s, oy - 9 * s, { scaleFactor = s })
+  draw(sprites, canvas, 12, ox + 600 * s, oy - 9 * s, { scaleFactor = s })
+  draw(sprites, canvas, 15, ox - 9 * s, oy + 440 * s, { scaleFactor = s })
+  draw(sprites, canvas, 17, ox + 600 * s, oy + 440 * s, { scaleFactor = s })
+  for loop_x = ox + 40 * s, ox + 560 * s, 40 * s do
+    draw(sprites, canvas, 11, loop_x, oy - 9 * s, { scaleFactor = s })
+    draw(sprites, canvas, 16, loop_x, oy + 480 * s, { scaleFactor = s })
+  end
+  for loop_y = oy + 40 * s, oy + 400 * s, 40 * s do
+    draw(sprites, canvas, 13, ox - 9 * s, loop_y, { scaleFactor = s })
+    draw(sprites, canvas, 14, ox + 640 * s, loop_y, { scaleFactor = s })
+  end
+  canvas:nonOverlapping(false)
 end
 
 function UIFullscreen:onMouseDown(button, x, y)

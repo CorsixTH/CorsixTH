@@ -33,11 +33,13 @@ SOFTWARE.
 #include <memory>
 #include <stack>
 #include <stdexcept>
+#include <string>
 #include <vector>
 
 #include "th_gfx_common.h"
 
 class cursor;
+class font;
 class line_sequence;
 class lua_persist_reader;
 class lua_persist_writer;
@@ -411,6 +413,15 @@ class render_target {
    public:
     scoped_target_texture(render_target* pTarget, float iX, float iY,
                           int iWidth, int iHeight, bool bScale);
+    //! Create a texture targeting the given rectangle, composited at
+    //! (iCompositeX, iCompositeY) with a factor of iExitScale when
+    //! destroyed. The backing is cleared to transparent black and contained
+    //! draws accumulate premultiplied, so the composite is exactly
+    //! equivalent to drawing contained content directly at the exit size.
+    scoped_target_texture(render_target* pTarget, float iX, float iY,
+                          int iWidth, int iHeight, bool bScale,
+                          float iExitScale, float iCompositeX,
+                          float iCompositeY);
     scoped_target_texture(scoped_target_texture&) = delete;
     scoped_target_texture& operator=(scoped_target_texture&) = delete;
     ~scoped_target_texture() override;
@@ -423,6 +434,9 @@ class render_target {
     scoped_target_texture* previous_target;
     SDL_FRect rect;
     bool scale;
+    float exit_scale{0.0f};
+    float composite_x{0.0f};
+    float composite_y{0.0f};
     SDL_Texture* texture{nullptr};
   };
 
@@ -463,6 +477,47 @@ class render_target {
                                                             int iWidth,
                                                             int iHeight);
 
+  //! Begin drawing a UI window into an offscreen buffer covering the given
+  //! rectangle. Contained drawing lands in buffer-local coordinates at scale
+  //! one and accumulates premultiplied; when end_ui_buffer() is called, the
+  //! buffer is composited at (iX, iY) with a factor of iExitScale and a
+  //! linear upscale. The premultiplied pipeline keeps opaque and translucent
+  //! content pixel-faithful while moving all scaling interpolation to the
+  //! single composite step.
+  /*!
+      @param iX X-coordinate of the buffer position at exit (screen space).
+      @param iY Y-coordinate of the buffer position at exit (screen space).
+      @param iWidth Width of the buffer, in unscaled pixels.
+      @param iHeight Height of the buffer, in unscaled pixels.
+      @param iExitScale Factor by which the buffer is scaled at exit.
+      @return Whether drawing to the buffer is active.
+   */
+  bool begin_ui_buffer(float iX, float iY, int iWidth, int iHeight,
+                       float iExitScale);
+
+  //! Composite the active UI buffer and replay text queued while it was
+  //! active. Does nothing if no buffer is active.
+  void end_ui_buffer();
+
+  //! Whether drawing is currently going into a UI buffer, in which case
+  //! fonts should queue their draw instead of drawing into the buffer.
+  bool in_ui_buffer() const { return ui_buffer != nullptr; }
+
+  //! Scale factor the active UI buffer will be multiplied by at exit.
+  float ui_buffer_exit_scale() const { return ui_buffer_exit_scale_value; }
+
+  //! Exit scale of the UI buffer currently active on any render target, or
+  //! 1.0 when none is. Render targets are unique per application, so callers
+  //! without a canvas handle can consult this instead.
+  static float active_ui_buffer_exit_scale();
+
+  //! Queue a text draw to be replayed at native scale when the UI buffer
+  //! ends.
+  void queue_ui_buffer_text(const font* pFont, const char* sMessage,
+                            size_t iMessageLength, float iX, float iY,
+                            float iWidth, int iMaxRows, int iSkipRows,
+                            int iAlign, bool bWrapped);
+
  private:
   friend class scoped_target_texture;
 
@@ -485,6 +540,28 @@ class render_target {
   SDL_Renderer* renderer{nullptr};
   scoped_target_texture* current_target{nullptr};
   std::unique_ptr<scoped_target_texture> zoom_buffer;
+
+  //! Active UI window buffer, see begin_ui_buffer().
+  std::unique_ptr<scoped_target_texture> ui_buffer;
+  float ui_buffer_exit_scale_value{1.0f};
+  //! Screen-space position of the active UI buffer, added back to queued
+  //! window-local text positions at replay time.
+  float ui_buffer_pos_x{0.0f};
+  float ui_buffer_pos_y{0.0f};
+
+  //! Text drawn while a UI buffer was active, queued for native-scale replay.
+  struct ui_buffer_text {
+    const font* font_ptr;
+    std::string message;
+    float x;
+    float y;
+    float width;
+    int max_rows;
+    int skip_rows;
+    int align;
+    bool wrapped;
+  };
+  std::vector<ui_buffer_text> ui_buffer_text_queue;
   const SDL_PixelFormatDetails* pixel_format{nullptr};
   bool blue_filter_active{false};
   cursor* game_cursor{nullptr};

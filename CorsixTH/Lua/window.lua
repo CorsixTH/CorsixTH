@@ -517,6 +517,7 @@ end
 ---@param draw_flags (integer?) Draw flags to apply to the sprite
 ---@return Panel
 function Window:addPanel(sprite_index, x, y, w, h, apply_ui_scale, draw_flags)
+
   local panel = setmetatable({
     window = self,
     apply_ui_scale = apply_ui_scale ~= nil and apply_ui_scale or self.apply_ui_scale,
@@ -1702,31 +1703,88 @@ function Window:getRealXY()
   return self.x * s, self.y * s
 end
 
-function Window:draw(canvas, x, y)
-  local s = self.apply_ui_scale and TheApp.gfx:getUIScale() or 1
-  x, y = x + self.x * s, y + self.y * s
-  if self.panels[1] then
+--- Draw a single panel. ox/oy is the window origin, s the scale to draw
+--- with.
+---@param canvas (THRenderTarget) The canvas to draw on
+---@param panel (Panel) The panel to draw
+---@param ox (number) Window origin x coordinate
+---@param oy (number) Window origin y coordinate
+---@param s (number) Scale factor for panel positions and sprites
+function Window:drawSinglePanel(canvas, panel, ox, oy, s)
+  if not panel.visible then
+    return
+  end
+  if panel.custom_draw then
+    panel:custom_draw(canvas, ox, oy)
+  else
     local panel_sprites = self.panel_sprites
     local panel_sprites_draw = panel_sprites and panel_sprites.draw
-    for _, panel in ipairs(self.panels) do
-      if panel.visible then
-        if panel.custom_draw then
-          panel:custom_draw(canvas, x, y)
-        else
-          panel_sprites_draw(
-              panel_sprites,
-              canvas,
-              panel.sprite_index,
-              x + panel.x * s,
-              y + panel.y * s,
-              { flags = panel.draw_flags, scaleFactor = s })
-        end
+    if panel_sprites_draw then
+      panel_sprites_draw(
+          panel_sprites,
+          canvas,
+          panel.sprite_index,
+          ox + panel.x * s,
+          oy + panel.y * s,
+          { flags = panel.draw_flags, scaleFactor = s })
+    end
+  end
+end
+
+--- Draw the window panels. ox/oy is the window origin, s the scale to draw
+--- with; when called while a UI buffer is open the origin is buffer-local
+--- and the scale is one. NB: deliberately not named drawPanels to avoid
+--- clashing with subclass methods of the same name.
+---@param canvas (THRenderTarget) The canvas to draw on
+---@param ox (number) Window origin x coordinate
+---@param oy (number) Window origin y coordinate
+---@param s (number) Scale factor for panel positions and sprites
+---@param skip_panel (Panel?) Panel to leave out, or nil
+function Window:drawPanelSprites(canvas, ox, oy, s, skip_panel)
+  local panel_sprites = self.panel_sprites
+  local panel_sprites_draw = panel_sprites and panel_sprites.draw
+  for _, panel in ipairs(self.panels) do
+    if panel.visible and panel ~= skip_panel then
+      if panel.custom_draw then
+        panel:custom_draw(canvas, ox, oy)
+      else
+        panel_sprites_draw(
+            panel_sprites,
+            canvas,
+            panel.sprite_index,
+            ox + panel.x * s,
+            oy + panel.y * s,
+            { flags = panel.draw_flags, scaleFactor = s })
       end
     end
   end
+end
+
+--- Draw everything belonging to the window itself: border strips (via the
+--- optional drawBorders hook), panels, and textbox cursors. ox/oy is the
+--- window origin as expected by custom draw functions, s the scale to draw
+--- with.
+---@param canvas (THRenderTarget) The canvas to draw on
+---@param ox (number) Window origin x coordinate
+---@param oy (number) Window origin y coordinate
+---@param s (number) Scale factor
+function Window:drawOwnContent(canvas, ox, oy, s)
+  local bg = self.background_panel
+  local bg_underlay = bg ~= nil and self.drawBorders ~= nil
+  if bg_underlay and bg.visible then
+    -- The background underlays the border strips so that the strips' inner
+    -- transparent texels read the background before the stretch.
+    self:drawSinglePanel(canvas, bg, ox, oy, s)
+  end
+  if self.drawBorders then
+    self:drawBorders(canvas, ox, oy, s)
+  end
+  if self.panels[1] then
+    self:drawPanelSprites(canvas, ox, oy, s, bg_underlay and bg or nil)
+  end
   if not class.is(self, UI) then -- prevent UI (sub)class from handling the textboxes too
     for _, box in ipairs(self.textboxes) do
-      box:drawCursor(canvas, x, y)
+      box:drawCursor(canvas, ox, oy)
     end
   end
   if not class.is(self, UI) then -- prevent UI (sub)class from handling the hotkeyboxes too
@@ -1734,6 +1792,13 @@ function Window:draw(canvas, x, y)
       -- Empty right now. Don't know if I need it. -- LEIGET
     end
   end
+end
+
+--- Draw the child windows of this window, from top to bottom.
+---@param canvas (THRenderTarget) The canvas to draw on
+---@param x (number) Window origin x coordinate
+---@param y (number) Window origin y coordinate
+function Window:drawChildren(canvas, x, y)
   if self.windows then
     local windows = self.windows
     for i = #windows, 1, -1 do
@@ -1742,6 +1807,45 @@ function Window:draw(canvas, x, y)
       end
     end
   end
+end
+
+function Window:draw(canvas, x, y)
+  local s = self.apply_ui_scale and TheApp.gfx:getUIScale() or 1
+  x, y = x + self.x * s, y + self.y * s
+  local m = self.buffer_margins
+  local ml, mu, mr, md = 0, 0, 0, 0
+  if m then
+    ml, mu = m.left or 0, m.upper or 0
+    mr, md = m.right or 0, m.lower or 0
+  end
+  local has_content = self.panels[1] ~= nil or self.drawBorders ~= nil
+  local opened = false
+  if s > 1 and has_content and self.width and self.height and
+      not self.no_render_buffer then
+    -- Draw the window content at scale one into an offscreen buffer large
+    -- enough for the border strips, which is composited with a single
+    -- upscale when the buffer ends. Content drawn into the buffer covers
+    -- earlier buffer content, so e.g. the window background hides the
+    -- border strips' transparent texels before the stretch.
+    opened = canvas:beginWindowBuffer(x - ml * s, y - mu * s,
+        self.width + (ml + mr), self.height + (mu + md), s)
+  end
+  if opened then
+    local gfx = TheApp.gfx
+    local old_override = gfx.ui_scale_override
+    gfx.ui_scale_override = true
+    local ok, result = pcall(self.drawOwnContent, self, canvas, ml, mu, 1)
+    gfx.ui_scale_override = old_override
+    -- The buffer must always be closed before child windows are drawn, so
+    -- that they composite on top of it.
+    canvas:endWindowBuffer()
+    if not ok then
+      error(result, 0)
+    end
+  else
+    self:drawOwnContent(canvas, x, y, s)
+  end
+  self:drawChildren(canvas, x, y)
 end
 
 --- Handle language change for window
