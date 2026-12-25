@@ -24,5 +24,6 @@ var searchData=
   ['render_5ftarget_21',['render_target',['../classrender__target.html#a19afee709b38a69362ef506d87425419',1,'render_target::render_target(const render_target_creation_params &amp;params)'],['../classrender__target.html#a18d7dcbde3479f2784421de3a9affe92',1,'render_target::render_target(const render_target &amp;other)=delete']]],
   ['reserve_5fchannel_22',['reserve_channel',['../classsound__player.html#a161c2136e5ef64a9d40e7703b0958863',1,'sound_player']]],
   ['resume_23',['resume',['../classfluid__player.html#a885dcfca4730f2e23af02d1f0f909172',1,'fluid_player::resume()'],['../classth__lua__midi__player.html#a0a318e824a6a597cec5b900363706c99',1,'th_lua_midi_player::resume()']]],
-  ['run_5fvideo_24',['run_video',['../classmovie__player.html#a3e76aa43db63f7792efefa3b316fd269',1,'movie_player']]]
+  ['rstrip_24',['rstrip',['../th__strings_8h.html#ab402fb81b7f49f76cc068d39f368455d',1,'rstrip(std::string &amp;s, std::string_view chars=&quot; \\t\\n\\r\\f\\v&quot;):&#160;th_strings.h'],['../th__strings_8h.html#ad30e9d48f9cb5b9a635e96838208be43',1,'rstrip(std::string_view sv, std::string_view chars=&quot; \\t\\n\\r\\f\\v&quot;):&#160;th_strings.h']]],
+  ['run_5fvideo_25',['run_video',['../classmovie__player.html#a3e76aa43db63f7792efefa3b316fd269',1,'movie_player']]]
 ];

@@ -13,9 +13,8 @@ var searchData=
   ['populate_5ffrom_10',['populate_from',['../classsound__player.html#ae142d80dc6029651ed3bd1655c89350a',1,'sound_player']]],
   ['port_5flist_11',['port_list',['../classth__lua__midi__player.html#a5201f96b192d66d0160143c8f0d7958f',1,'th_lua_midi_player']]],
   ['preload_5flua_5fpackage_12',['preload_lua_package',['../th__lua_8cpp.html#ab2565c16adca319babdc00fe5353e7bf',1,'preload_lua_package(lua_State *L, const char *name, lua_CFunction fn):&#160;th_lua.cpp'],['../th__lua_8h.html#ab2565c16adca319babdc00fe5353e7bf',1,'preload_lua_package(lua_State *L, const char *name, lua_CFunction fn):&#160;th_lua.cpp']]],
-  ['previous_5futf8_5fcodepoint_13',['previous_utf8_codepoint',['../th__strings_8cpp.html#a482df9d0fbde5f2a855770811d0f5472',1,'previous_utf8_codepoint(const char *sString):&#160;th_strings.cpp'],['../th__strings_8h.html#a482df9d0fbde5f2a855770811d0f5472',1,'previous_utf8_codepoint(const char *sString):&#160;th_strings.cpp']]],
-  ['pump_5foutput_14',['pump_output',['../classinteger__run__length__encoder.html#ae2d03b3d0ae17b437e1a1f09f0f1e135',1,'integer_run_length_encoder']]],
-  ['push_5fclip_5frect_15',['push_clip_rect',['../classrender__target.html#a8f1f72e862826960014e72db8c38250b',1,'render_target']]],
-  ['push_5fresult_16',['push_result',['../classpathfinder.html#a5d33960795c82663e78bb20ec703fce1',1,'pathfinder']]],
-  ['push_5fto_5fopen_5fheap_17',['push_to_open_heap',['../classpathfinder.html#af383189808176c5d0a434b21c9b35d03',1,'pathfinder']]]
+  ['pump_5foutput_13',['pump_output',['../classinteger__run__length__encoder.html#ae2d03b3d0ae17b437e1a1f09f0f1e135',1,'integer_run_length_encoder']]],
+  ['push_5fclip_5frect_14',['push_clip_rect',['../classrender__target.html#a8f1f72e862826960014e72db8c38250b',1,'render_target']]],
+  ['push_5fresult_15',['push_result',['../classpathfinder.html#a5d33960795c82663e78bb20ec703fce1',1,'pathfinder']]],
+  ['push_5fto_5fopen_5fheap_16',['push_to_open_heap',['../classpathfinder.html#af383189808176c5d0a434b21c9b35d03',1,'pathfinder']]]
 ];

@@ -93,118 +93,142 @@ $(function(){initNavTree('th__strings_8h.html','',''); });
 </div><!--header-->
 <div class="contents">
 <div class="textblock"><code>#include &quot;<a class="el" href="config_8h_source.html">config.h</a>&quot;</code><br />
+<code>#include &lt;string&gt;</code><br />
+<code>#include &lt;string_view&gt;</code><br />
+<code>#include &lt;utility&gt;</code><br />
 </div>
 <p><a href="th__strings_8h_source.html">Go to the source code of this file.</a></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
-<tr class="memitem:a5d730665a4b3192da968fb6bbbe0fdc5" id="r_a5d730665a4b3192da968fb6bbbe0fdc5"><td class="memItemLeft" align="right" valign="top">size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5d730665a4b3192da968fb6bbbe0fdc5">discard_leading_set_bits</a> (uint8_t &amp;byte)</td></tr>
-<tr class="memitem:a07fd15c1e581cdbfc5f88204e4efe578" id="r_a07fd15c1e581cdbfc5f88204e4efe578"><td class="memItemLeft" align="right" valign="top">unsigned int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a07fd15c1e581cdbfc5f88204e4efe578">next_utf8_codepoint</a> (const char *&amp;sString, const char *end)</td></tr>
-<tr class="memitem:a443cccf0cc0524fda61cf93b00b3479c" id="r_a443cccf0cc0524fda61cf93b00b3479c"><td class="memItemLeft" align="right" valign="top">unsigned int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a443cccf0cc0524fda61cf93b00b3479c">decode_utf8</a> (const char *sString, const char *end)</td></tr>
-<tr class="memitem:a482df9d0fbde5f2a855770811d0f5472" id="r_a482df9d0fbde5f2a855770811d0f5472"><td class="memItemLeft" align="right" valign="top">const char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a482df9d0fbde5f2a855770811d0f5472">previous_utf8_codepoint</a> (const char *sString)</td></tr>
-<tr class="memitem:a4af1659821787a84d0ebe1b25e852137" id="r_a4af1659821787a84d0ebe1b25e852137"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4af1659821787a84d0ebe1b25e852137">skip_utf8_whitespace</a> (const char *&amp;sString, const char *end)</td></tr>
+<tr class="memitem:aa3c7fa5e9a7d7f9afba3bc098cf7759e" id="r_aa3c7fa5e9a7d7f9afba3bc098cf7759e"><td class="memItemLeft" align="right" valign="top">constexpr bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa3c7fa5e9a7d7f9afba3bc098cf7759e">is_ascii_space</a> (unsigned char c) noexcept</td></tr>
+<tr class="memitem:ab402fb81b7f49f76cc068d39f368455d" id="r_ab402fb81b7f49f76cc068d39f368455d"><td class="memItemLeft" align="right" valign="top">std::string &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab402fb81b7f49f76cc068d39f368455d">rstrip</a> (std::string &amp;s, std::string_view chars=&quot; \t\n\r\f\v&quot;)</td></tr>
+<tr class="memitem:ad30e9d48f9cb5b9a635e96838208be43" id="r_ad30e9d48f9cb5b9a635e96838208be43"><td class="memItemLeft" align="right" valign="top">std::string_view&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad30e9d48f9cb5b9a635e96838208be43">rstrip</a> (std::string_view sv, std::string_view chars=&quot; \t\n\r\f\v&quot;)</td></tr>
+<tr class="memitem:aca40d4daa509c7db1792d0fec4d7fbff" id="r_aca40d4daa509c7db1792d0fec4d7fbff"><td class="memItemLeft" align="right" valign="top">std::pair&lt; unsigned int, size_t &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aca40d4daa509c7db1792d0fec4d7fbff">next_utf8_codepoint</a> (std::string_view sv)</td></tr>
+<tr class="memdesc:aca40d4daa509c7db1792d0fec4d7fbff"><td class="mdescLeft">&#160;</td><td class="mdescRight">Decode the first UTF-8 codepoint of a string.  <br /></td></tr>
 <tr class="memitem:a6445f694f5f64de06742f1294697c861" id="r_a6445f694f5f64de06742f1294697c861"><td class="memItemLeft" align="right" valign="top">unsigned int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6445f694f5f64de06742f1294697c861">unicode_to_codepage_437</a> (unsigned int iCodePoint)</td></tr>
 <tr class="memitem:a0534eaabe6c514715dd48ba78300deb7" id="r_a0534eaabe6c514715dd48ba78300deb7"><td class="memItemLeft" align="right" valign="top">unsigned int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0534eaabe6c514715dd48ba78300deb7">unicode_to_codepage_mik</a> (unsigned int iCodePoint)</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
 Variables</h2></td></tr>
 <tr class="memitem:a019d6f1113e97fc735e770bf69cd8981" id="r_a019d6f1113e97fc735e770bf69cd8981"><td class="memItemLeft" align="right" valign="top">constexpr unsigned int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a019d6f1113e97fc735e770bf69cd8981">invalid_char_codepoint</a> = 0xFFFD</td></tr>
-<tr class="memitem:a124f0a44fda3a25f47c10431898cc426" id="r_a124f0a44fda3a25f47c10431898cc426"><td class="memItemLeft" align="right" valign="top">constexpr unsigned int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a124f0a44fda3a25f47c10431898cc426">ideographic_space_codepoint</a> = 0x3000</td></tr>
 </table>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
-<a id="a443cccf0cc0524fda61cf93b00b3479c" name="a443cccf0cc0524fda61cf93b00b3479c"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a443cccf0cc0524fda61cf93b00b3479c">&#9670;&#160;</a></span>decode_utf8()</h2>
+<a id="aa3c7fa5e9a7d7f9afba3bc098cf7759e" name="aa3c7fa5e9a7d7f9afba3bc098cf7759e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa3c7fa5e9a7d7f9afba3bc098cf7759e">&#9670;&#160;</a></span>is_ascii_space()</h2>
 
 <div class="memitem">
 <div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">unsigned int decode_utf8 </td>
+          <td class="memname">bool is_ascii_space </td>
           <td>(</td>
-          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>sString</em></span>, </td>
+          <td class="paramtype">unsigned char</td>          <td class="paramname"><span class="paramname"><em>c</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel constexpr">constexpr</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aca40d4daa509c7db1792d0fec4d7fbff" name="aca40d4daa509c7db1792d0fec4d7fbff"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aca40d4daa509c7db1792d0fec4d7fbff">&#9670;&#160;</a></span>next_utf8_codepoint()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::pair&lt; unsigned int, size_t &gt; next_utf8_codepoint </td>
+          <td>(</td>
+          <td class="paramtype">std::string_view</td>          <td class="paramname"><span class="paramname"><em>sv</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Decode the first UTF-8 codepoint of a string. </p>
+<p>If failed to decode, <span class="tt"><a class="el" href="#a019d6f1113e97fc735e770bf69cd8981">invalid_char_codepoint</a></span> is returned.</p>
+<p>Non-zero sequence length is guaranteed for non-empty <span class="tt">sv</span>, even for invalid codepoints.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">sv</td><td>String view starting at the codepoint to decode. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The decoded codepoint and the length of its byte sequence. </dd></dl>
+
+</div>
+</div>
+<a id="ab402fb81b7f49f76cc068d39f368455d" name="ab402fb81b7f49f76cc068d39f368455d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab402fb81b7f49f76cc068d39f368455d">&#9670;&#160;</a></span>rstrip() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string &amp; rstrip </td>
+          <td>(</td>
+          <td class="paramtype">std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>s</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>end</em></span>&#160;)</td>
+          <td class="paramtype">std::string_view</td>          <td class="paramname"><span class="paramname"><em>chars</em></span><span class="paramdefsep"> = </span><span class="paramdefval">&quot;&#160;\t\n\r\f\v&quot;</span>&#160;)</td>
         </tr>
       </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
 </div><div class="memdoc">
 
 </div>
 </div>
-<a id="a5d730665a4b3192da968fb6bbbe0fdc5" name="a5d730665a4b3192da968fb6bbbe0fdc5"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a5d730665a4b3192da968fb6bbbe0fdc5">&#9670;&#160;</a></span>discard_leading_set_bits()</h2>
+<a id="ad30e9d48f9cb5b9a635e96838208be43" name="ad30e9d48f9cb5b9a635e96838208be43"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad30e9d48f9cb5b9a635e96838208be43">&#9670;&#160;</a></span>rstrip() <span class="overload">[2/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">size_t discard_leading_set_bits </td>
+          <td class="memname">std::string_view rstrip </td>
           <td>(</td>
-          <td class="paramtype">uint8_t &amp;</td>          <td class="paramname"><span class="paramname"><em>byte</em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<a id="a07fd15c1e581cdbfc5f88204e4efe578" name="a07fd15c1e581cdbfc5f88204e4efe578"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a07fd15c1e581cdbfc5f88204e4efe578">&#9670;&#160;</a></span>next_utf8_codepoint()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">unsigned int next_utf8_codepoint </td>
-          <td>(</td>
-          <td class="paramtype">const char *&amp;</td>          <td class="paramname"><span class="paramname"><em>sString</em></span>, </td>
+          <td class="paramtype">std::string_view</td>          <td class="paramname"><span class="paramname"><em>sv</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>end</em></span>&#160;)</td>
+          <td class="paramtype">std::string_view</td>          <td class="paramname"><span class="paramname"><em>chars</em></span><span class="paramdefsep"> = </span><span class="paramdefval">&quot;&#160;\t\n\r\f\v&quot;</span>&#160;)</td>
         </tr>
       </table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<a id="a482df9d0fbde5f2a855770811d0f5472" name="a482df9d0fbde5f2a855770811d0f5472"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a482df9d0fbde5f2a855770811d0f5472">&#9670;&#160;</a></span>previous_utf8_codepoint()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">const char * previous_utf8_codepoint </td>
-          <td>(</td>
-          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>sString</em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<a id="a4af1659821787a84d0ebe1b25e852137" name="a4af1659821787a84d0ebe1b25e852137"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a4af1659821787a84d0ebe1b25e852137">&#9670;&#160;</a></span>skip_utf8_whitespace()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">void skip_utf8_whitespace </td>
-          <td>(</td>
-          <td class="paramtype">const char *&amp;</td>          <td class="paramname"><span class="paramname"><em>sString</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>end</em></span>&#160;)</td>
-        </tr>
-      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
 </div><div class="memdoc">
 
 </div>
@@ -244,28 +268,6 @@ Variables</h2></td></tr>
 </div>
 </div>
 <a name="doc-var-members" id="doc-var-members"></a><h2 id="header-doc-var-members" class="groupheader">Variable Documentation</h2>
-<a id="a124f0a44fda3a25f47c10431898cc426" name="a124f0a44fda3a25f47c10431898cc426"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a124f0a44fda3a25f47c10431898cc426">&#9670;&#160;</a></span>ideographic_space_codepoint</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">unsigned int ideographic_space_codepoint = 0x3000</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel constexpr">constexpr</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-</div>
-</div>
 <a id="a019d6f1113e97fc735e770bf69cd8981" name="a019d6f1113e97fc735e770bf69cd8981"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a019d6f1113e97fc735e770bf69cd8981">&#9670;&#160;</a></span>invalid_char_codepoint</h2>
 

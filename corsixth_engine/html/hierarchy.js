@@ -24,6 +24,7 @@ var hierarchy =
     ] ],
     [ "glyph_metrics", "structglyph__metrics.html", null ],
     [ "glyph_pos", "structglyph__pos.html", null ],
+    [ "glyph_run", "structglyph__run.html", null ],
     [ "integer_run_length_decoder", "classinteger__run__length__decoder.html", null ],
     [ "integer_run_length_encoder", "classinteger__run__length__encoder.html", null ],
     [ "iso_filesystem", "classiso__filesystem.html", null ],

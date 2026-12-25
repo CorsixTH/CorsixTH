@@ -33,11 +33,10 @@ var searchData=
   ['preload_5flua_5fpackage_30',['preload_lua_package',['../th__lua_8cpp.html#ab2565c16adca319babdc00fe5353e7bf',1,'preload_lua_package(lua_State *L, const char *name, lua_CFunction fn):&#160;th_lua.cpp'],['../th__lua_8h.html#ab2565c16adca319babdc00fe5353e7bf',1,'preload_lua_package(lua_State *L, const char *name, lua_CFunction fn):&#160;th_lua.cpp']]],
   ['present_5fimmediate_31',['present_immediate',['../structrender__target__creation__params.html#aab53a7369291f16c8501f714ba2c8703',1,'render_target_creation_params']]],
   ['prev_32',['prev',['../classlink__list.html#aecf4e1b1052f5650e59b12e29602a120',1,'link_list::prev'],['../structpath__node.html#a8965214c4063fe5f73f80db5427743b1',1,'path_node::prev']]],
-  ['previous_5futf8_5fcodepoint_33',['previous_utf8_codepoint',['../th__strings_8cpp.html#a482df9d0fbde5f2a855770811d0f5472',1,'previous_utf8_codepoint(const char *sString):&#160;th_strings.cpp'],['../th__strings_8h.html#a482df9d0fbde5f2a855770811d0f5472',1,'previous_utf8_codepoint(const char *sString):&#160;th_strings.cpp']]],
-  ['primary_5fchild_34',['primary_child',['../th__gfx_8h.html#a762973ebb25ec988b09557fc414c01abaf814b1e7ff896a86face3a0fe60979c4',1,'th_gfx.h']]],
-  ['projector_35',['projector',['../th__map_8h.html#a7551c65dbbbe1253742f3ee62a0e82aba6d361b76b20af1a3ebbf75a00b501766',1,'th_map.h']]],
-  ['pump_5foutput_36',['pump_output',['../classinteger__run__length__encoder.html#ae2d03b3d0ae17b437e1a1f09f0f1e135',1,'integer_run_length_encoder']]],
-  ['push_5fclip_5frect_37',['push_clip_rect',['../classrender__target.html#a8f1f72e862826960014e72db8c38250b',1,'render_target']]],
-  ['push_5fresult_38',['push_result',['../classpathfinder.html#a5d33960795c82663e78bb20ec703fce1',1,'pathfinder']]],
-  ['push_5fto_5fopen_5fheap_39',['push_to_open_heap',['../classpathfinder.html#af383189808176c5d0a434b21c9b35d03',1,'pathfinder']]]
+  ['primary_5fchild_33',['primary_child',['../th__gfx_8h.html#a762973ebb25ec988b09557fc414c01abaf814b1e7ff896a86face3a0fe60979c4',1,'th_gfx.h']]],
+  ['projector_34',['projector',['../th__map_8h.html#a7551c65dbbbe1253742f3ee62a0e82aba6d361b76b20af1a3ebbf75a00b501766',1,'th_map.h']]],
+  ['pump_5foutput_35',['pump_output',['../classinteger__run__length__encoder.html#ae2d03b3d0ae17b437e1a1f09f0f1e135',1,'integer_run_length_encoder']]],
+  ['push_5fclip_5frect_36',['push_clip_rect',['../classrender__target.html#a8f1f72e862826960014e72db8c38250b',1,'render_target']]],
+  ['push_5fresult_37',['push_result',['../classpathfinder.html#a5d33960795c82663e78bb20ec703fce1',1,'pathfinder']]],
+  ['push_5fto_5fopen_5fheap_38',['push_to_open_heap',['../classpathfinder.html#af383189808176c5d0a434b21c9b35d03',1,'pathfinder']]]
 ];

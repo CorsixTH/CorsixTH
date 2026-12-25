@@ -1,7 +1,7 @@
 var searchData=
 [
   ['l_5fload_5fmusic_5fasync_5fcallback_0',['l_load_music_async_callback',['../lua__sdl_8h.html#a1e6f2bb459ec544a0bf889fedb861617',1,'l_load_music_async_callback(lua_State *L):&#160;sdl_audio.cpp'],['../sdl__audio_8cpp.html#a1e6f2bb459ec544a0bf889fedb861617',1,'l_load_music_async_callback(lua_State *L):&#160;sdl_audio.cpp']]],
-  ['layout_5ftext_1',['layout_text',['../th__gfx__textlayout_8cpp.html#a886c9cf34dd614300c4a2e298e9b8ba0',1,'layout_text(const font &amp;font, const char *str, size_t len, int width):&#160;th_gfx_textlayout.cpp'],['../th__gfx__textlayout_8h.html#a3caf5f1b532507773f4ad4a75998e03a',1,'layout_text(const font &amp;font, const char *str, size_t len, int width=INT_MAX):&#160;th_gfx_textlayout.cpp']]],
+  ['layout_5ftext_1',['layout_text',['../th__gfx__textlayout_8cpp.html#a6e9c093ac3077ce07a575153f96ef830',1,'layout_text(const font &amp;font, std::string_view sv, int width):&#160;th_gfx_textlayout.cpp'],['../th__gfx__textlayout_8h.html#a51c8dabfc2f6fe02135b91555e9f1d8f',1,'layout_text(const font &amp;font, std::string_view sv, int width=INT_MAX):&#160;th_gfx_textlayout.cpp']]],
   ['level_5fmap_2',['level_map',['../classlevel__map.html#a2997b131838d93dcec49065353ad9b10',1,'level_map']]],
   ['line_5fsequence_3',['line_sequence',['../classline__sequence.html#a17bb984985ba1693425acf4700b56c4e',1,'line_sequence']]],
   ['line_5fto_4',['line_to',['../classline__sequence.html#a5fc9e4197bd45191d767736113926fd1',1,'line_sequence']]],

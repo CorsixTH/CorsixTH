@@ -26,6 +26,7 @@ var annotated_dup =
     [ "full_colour_storing", "classfull__colour__storing.html", "classfull__colour__storing" ],
     [ "glyph_metrics", "structglyph__metrics.html", "structglyph__metrics" ],
     [ "glyph_pos", "structglyph__pos.html", "structglyph__pos" ],
+    [ "glyph_run", "structglyph__run.html", "structglyph__run" ],
     [ "hospital_finder", "classhospital__finder.html", "classhospital__finder" ],
     [ "idle_tile_finder", "classidle__tile__finder.html", "classidle__tile__finder" ],
     [ "integer_run_length_decoder", "classinteger__run__length__decoder.html", "classinteger__run__length__decoder" ],

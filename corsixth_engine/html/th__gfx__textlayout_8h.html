@@ -95,6 +95,7 @@ $(function(){initNavTree('th__gfx__textlayout_8h.html','',''); });
 <div class="textblock"><code>#include &lt;climits&gt;</code><br />
 <code>#include &lt;cstddef&gt;</code><br />
 <code>#include &lt;cstdint&gt;</code><br />
+<code>#include &lt;string_view&gt;</code><br />
 <code>#include &lt;utility&gt;</code><br />
 <code>#include &lt;vector&gt;</code><br />
 </div>
@@ -104,25 +105,27 @@ $(function(){initNavTree('th__gfx__textlayout_8h.html','',''); });
 Classes</h2></td></tr>
 <tr class="memitem:glyph_5Fpos" id="r_glyph_5Fpos"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structglyph__pos.html">glyph_pos</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A positioned glyph.  <a href="structglyph__pos.html#details">More...</a><br /></td></tr>
+<tr class="memitem:glyph_5Frun" id="r_glyph_5Frun"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structglyph__run.html">glyph_run</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A run of glyphs, sharing the same direction and font.  <a href="structglyph__run.html#details">More...</a><br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-typedef-members" class="groupheader"><a id="typedef-members" name="typedef-members"></a>
 Typedefs</h2></td></tr>
-<tr class="memitem:a15da276f973f857033fe5dbc8ee83761" id="r_a15da276f973f857033fe5dbc8ee83761"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a15da276f973f857033fe5dbc8ee83761">glyph_line</a> = std::vector&lt;<a class="el" href="structglyph__pos.html">glyph_pos</a>&gt;</td></tr>
-<tr class="memitem:aeec111a1926b2013642f438f1045f60c" id="r_aeec111a1926b2013642f438f1045f60c"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aeec111a1926b2013642f438f1045f60c">glyph_text</a> = std::vector&lt;<a class="el" href="#a15da276f973f857033fe5dbc8ee83761">glyph_line</a>&gt;</td></tr>
+<tr class="memitem:a8729dc120a8869c60ba1dee58b7b3abb" id="r_a8729dc120a8869c60ba1dee58b7b3abb"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8729dc120a8869c60ba1dee58b7b3abb">glyph_line</a> = std::vector&lt;<a class="el" href="structglyph__run.html">glyph_run</a>&gt;</td></tr>
+<tr class="memitem:aeec111a1926b2013642f438f1045f60c" id="r_aeec111a1926b2013642f438f1045f60c"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aeec111a1926b2013642f438f1045f60c">glyph_text</a> = std::vector&lt;<a class="el" href="#a8729dc120a8869c60ba1dee58b7b3abb">glyph_line</a>&gt;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
-<tr class="memitem:a3caf5f1b532507773f4ad4a75998e03a" id="r_a3caf5f1b532507773f4ad4a75998e03a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#aeec111a1926b2013642f438f1045f60c">glyph_text</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3caf5f1b532507773f4ad4a75998e03a">layout_text</a> (const <a class="el" href="classfont.html">font</a> &amp;<a class="el" href="classfont.html">font</a>, const char *str, size_t len, int width=INT_MAX)</td></tr>
+<tr class="memitem:a51c8dabfc2f6fe02135b91555e9f1d8f" id="r_a51c8dabfc2f6fe02135b91555e9f1d8f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#aeec111a1926b2013642f438f1045f60c">glyph_text</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a51c8dabfc2f6fe02135b91555e9f1d8f">layout_text</a> (const <a class="el" href="classfont.html">font</a> &amp;<a class="el" href="classfont.html">font</a>, std::string_view sv, int width=INT_MAX)</td></tr>
 </table>
 <a name="doc-typedef-members" id="doc-typedef-members"></a><h2 id="header-doc-typedef-members" class="groupheader">Typedef Documentation</h2>
-<a id="a15da276f973f857033fe5dbc8ee83761" name="a15da276f973f857033fe5dbc8ee83761"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a15da276f973f857033fe5dbc8ee83761">&#9670;&#160;</a></span>glyph_line</h2>
+<a id="a8729dc120a8869c60ba1dee58b7b3abb" name="a8729dc120a8869c60ba1dee58b7b3abb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8729dc120a8869c60ba1dee58b7b3abb">&#9670;&#160;</a></span>glyph_line</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">using <a class="el" href="#a15da276f973f857033fe5dbc8ee83761">glyph_line</a> = std::vector&lt;<a class="el" href="structglyph__pos.html">glyph_pos</a>&gt;</td>
+          <td class="memname">using <a class="el" href="#a8729dc120a8869c60ba1dee58b7b3abb">glyph_line</a> = std::vector&lt;<a class="el" href="structglyph__run.html">glyph_run</a>&gt;</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -136,7 +139,7 @@ Functions</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">using <a class="el" href="#aeec111a1926b2013642f438f1045f60c">glyph_text</a> = std::vector&lt;<a class="el" href="#a15da276f973f857033fe5dbc8ee83761">glyph_line</a>&gt;</td>
+          <td class="memname">using <a class="el" href="#aeec111a1926b2013642f438f1045f60c">glyph_text</a> = std::vector&lt;<a class="el" href="#a8729dc120a8869c60ba1dee58b7b3abb">glyph_line</a>&gt;</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -144,8 +147,8 @@ Functions</h2></td></tr>
 </div>
 </div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
-<a id="a3caf5f1b532507773f4ad4a75998e03a" name="a3caf5f1b532507773f4ad4a75998e03a"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a3caf5f1b532507773f4ad4a75998e03a">&#9670;&#160;</a></span>layout_text()</h2>
+<a id="a51c8dabfc2f6fe02135b91555e9f1d8f" name="a51c8dabfc2f6fe02135b91555e9f1d8f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a51c8dabfc2f6fe02135b91555e9f1d8f">&#9670;&#160;</a></span>layout_text()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -158,12 +161,7 @@ Functions</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>str</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>len</em></span>, </td>
+          <td class="paramtype">std::string_view</td>          <td class="paramname"><span class="paramname"><em>sv</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -178,8 +176,7 @@ Functions</h2></td></tr>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">font</td><td>The font to look up glyphs (and kerning) with. </td></tr>
-    <tr><td class="paramname">str</td><td>The message to lay out, encoded in UTF-8. </td></tr>
-    <tr><td class="paramname">len</td><td>The length (in bytes) of str. </td></tr>
+    <tr><td class="paramname">sv</td><td>The message to lay out, encoded in UTF-8. </td></tr>
     <tr><td class="paramname">width</td><td>The maximum width of each line of text, in FreeType metrics (1/64 pixel). </td></tr>
   </table>
   </dd>

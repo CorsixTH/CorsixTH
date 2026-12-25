@@ -108,6 +108,10 @@ Inheritance diagram for font:</div>
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a6d3697a8101681ed7963dd23baac19a3" id="r_a6d3697a8101681ed7963dd23baac19a3"><td class="memItemLeft" align="right" valign="top">virtual&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6d3697a8101681ed7963dd23baac19a3">~font</a> ()=default</td></tr>
+<tr class="memitem:aea7d467dfbf869f8f7bb49c3758f77f3" id="r_aea7d467dfbf869f8f7bb49c3758f77f3"><td class="memItemLeft" align="right" valign="top">const std::string &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aea7d467dfbf869f8f7bb49c3758f77f3">get_language</a> () const</td></tr>
+<tr class="memdesc:aea7d467dfbf869f8f7bb49c3758f77f3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the language of the text drawn with this font.  <br /></td></tr>
+<tr class="memitem:a1b58a3ce358f858a8b9276e77363d782" id="r_a1b58a3ce358f858a8b9276e77363d782"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1b58a3ce358f858a8b9276e77363d782">set_language</a> (const char *lang)</td></tr>
+<tr class="memdesc:a1b58a3ce358f858a8b9276e77363d782"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the language of the text drawn with this font.  <br /></td></tr>
 <tr class="memitem:a3237505ae6ce8bdf666410544ba1e4b2" id="r_a3237505ae6ce8bdf666410544ba1e4b2"><td class="memItemLeft" align="right" valign="top">virtual <a class="el" href="structglyph__metrics.html">glyph_metrics</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3237505ae6ce8bdf666410544ba1e4b2">get_glyph_metrics</a> (unsigned int cp) const =0</td></tr>
 <tr class="memdesc:a3237505ae6ce8bdf666410544ba1e4b2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the data of the glyph of a codepoint.  <br /></td></tr>
 <tr class="memitem:ad46d0c68dbe62e13f236e8594f40f7fe" id="r_ad46d0c68dbe62e13f236e8594f40f7fe"><td class="memItemLeft" align="right" valign="top">virtual std::pair&lt; int, int &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad46d0c68dbe62e13f236e8594f40f7fe">get_glyph_kerning</a> (uint32_t left, uint32_t right) const</td></tr>
@@ -118,6 +122,10 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:a0ac88d4ffa2c7a0e303726ae74009725"><td class="mdescLeft">&#160;</td><td class="mdescRight">Draw a single line of text.  <br /></td></tr>
 <tr class="memitem:a4ccecce8e4d26e4c21bde3a3af3ffb66" id="r_a4ccecce8e4d26e4c21bde3a3af3ffb66"><td class="memItemLeft" align="right" valign="top">virtual <a class="el" href="structtext__layout.html">text_layout</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4ccecce8e4d26e4c21bde3a3af3ffb66">draw_text_wrapped</a> (<a class="el" href="classrender__target.html">render_target</a> *pCanvas, const char *sMessage, size_t iMessageLength, float iX, float iY, int iWidth, int iMaxRows=INT_MAX, int iSkipRows=0, <a class="el" href="th__gfx__font_8h.html#a414e32cd1b4e18d9fdad6ef657794871">text_alignment</a> eAlign=<a class="el" href="th__gfx__font_8h.html#a414e32cd1b4e18d9fdad6ef657794871a811882fecd5c7618d7099ebbd39ea254">text_alignment::left</a>) const =0</td></tr>
 <tr class="memdesc:a4ccecce8e4d26e4c21bde3a3af3ffb66"><td class="mdescLeft">&#160;</td><td class="mdescRight">Draw a single line of text, splitting it at word boundaries.  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pro-attribs" class="groupheader"><a id="pro-attribs" name="pro-attribs"></a>
+Protected Attributes</h2></td></tr>
+<tr class="memitem:a67ab33c6c4c19c6ad111ef623aa8fa2a" id="r_a67ab33c6c4c19c6ad111ef623aa8fa2a"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a67ab33c6c4c19c6ad111ef623aa8fa2a">language</a> {}</td></tr>
 </table>
 <a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a6d3697a8101681ed7963dd23baac19a3" name="a6d3697a8101681ed7963dd23baac19a3"></a>
@@ -363,6 +371,33 @@ Public Member Functions</h2></td></tr>
 
 </div>
 </div>
+<a id="aea7d467dfbf869f8f7bb49c3758f77f3" name="aea7d467dfbf869f8f7bb49c3758f77f3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aea7d467dfbf869f8f7bb49c3758f77f3">&#9670;&#160;</a></span>get_language()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const std::string &amp; font::get_language </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Get the language of the text drawn with this font. </p>
+
+</div>
+</div>
 <a id="a7bc586e9883321b0b17e453212d8afa4" name="a7bc586e9883321b0b17e453212d8afa4"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a7bc586e9883321b0b17e453212d8afa4">&#9670;&#160;</a></span>get_text_dimensions()</h2>
 
@@ -406,6 +441,64 @@ Public Member Functions</h2></td></tr>
 </dl>
 
 <p>Implemented in <a class="el" href="classbitmap__font.html#a6f736048af39e94d9dae8a08ae20b019">bitmap_font</a>, and <a class="el" href="classfreetype__font.html#ae8b12a2c1aceb8c450af3a63e1c2caab">freetype_font</a>.</p>
+
+</div>
+</div>
+<a id="a1b58a3ce358f858a8b9276e77363d782" name="a1b58a3ce358f858a8b9276e77363d782"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1b58a3ce358f858a8b9276e77363d782">&#9670;&#160;</a></span>set_language()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual void font::set_language </td>
+          <td>(</td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>lang</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Set the language of the text drawn with this font. </p>
+<p>The language is a BCP-47 language tag, used for selecting locale glyph variants when shaping, and for tailored line breaking. Changing it clears the text cache. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">lang</td><td>The language tag, or an empty string (or nullptr) for no specific language. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p>Reimplemented in <a class="el" href="classfreetype__font.html#a6b87a92f7e57f509e711b41863db8947">freetype_font</a>.</p>
+
+</div>
+</div>
+<a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Member Data Documentation</h2>
+<a id="a67ab33c6c4c19c6ad111ef623aa8fa2a" name="a67ab33c6c4c19c6ad111ef623aa8fa2a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a67ab33c6c4c19c6ad111ef623aa8fa2a">&#9670;&#160;</a></span>language</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string font::language {}</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel protected">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
 
 </div>
 </div>

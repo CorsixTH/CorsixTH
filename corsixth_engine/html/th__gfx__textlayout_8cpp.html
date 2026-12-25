@@ -93,17 +93,24 @@ $(function(){initNavTree('th__gfx__textlayout_8cpp.html','',''); });
 </div><!--header-->
 <div class="contents">
 <div class="textblock"><code>#include &quot;<a class="el" href="th__gfx__textlayout_8h_source.html">th_gfx_textlayout.h</a>&quot;</code><br />
-<code>#include &lt;map&gt;</code><br />
+<code>#include &lt;ft2build.h&gt;</code><br />
+<code>#include &lt;hb-ft.h&gt;</code><br />
+<code>#include &lt;hb.h&gt;</code><br />
+<code>#include &lt;algorithm&gt;</code><br />
+<code>#include &lt;memory&gt;</code><br />
+<code>#include &lt;string&gt;</code><br />
+<code>#include &lt;string_view&gt;</code><br />
+<code>#include &lt;utility&gt;</code><br />
 <code>#include &quot;<a class="el" href="th__gfx__font_8h_source.html">th_gfx_font.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="th__strings_8h_source.html">th_strings.h</a>&quot;</code><br />
 </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
-<tr class="memitem:a886c9cf34dd614300c4a2e298e9b8ba0" id="r_a886c9cf34dd614300c4a2e298e9b8ba0"><td class="memItemLeft" align="right" valign="top"><a class="el" href="th__gfx__textlayout_8h.html#aeec111a1926b2013642f438f1045f60c">glyph_text</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a886c9cf34dd614300c4a2e298e9b8ba0">layout_text</a> (const <a class="el" href="classfont.html">font</a> &amp;<a class="el" href="classfont.html">font</a>, const char *str, size_t len, int width)</td></tr>
+<tr class="memitem:a6e9c093ac3077ce07a575153f96ef830" id="r_a6e9c093ac3077ce07a575153f96ef830"><td class="memItemLeft" align="right" valign="top"><a class="el" href="th__gfx__textlayout_8h.html#aeec111a1926b2013642f438f1045f60c">glyph_text</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6e9c093ac3077ce07a575153f96ef830">layout_text</a> (const <a class="el" href="classfont.html">font</a> &amp;<a class="el" href="classfont.html">font</a>, std::string_view sv, int width)</td></tr>
 </table>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
-<a id="a886c9cf34dd614300c4a2e298e9b8ba0" name="a886c9cf34dd614300c4a2e298e9b8ba0"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a886c9cf34dd614300c4a2e298e9b8ba0">&#9670;&#160;</a></span>layout_text()</h2>
+<a id="a6e9c093ac3077ce07a575153f96ef830" name="a6e9c093ac3077ce07a575153f96ef830"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6e9c093ac3077ce07a575153f96ef830">&#9670;&#160;</a></span>layout_text()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -116,12 +123,7 @@ Functions</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>str</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>len</em></span>, </td>
+          <td class="paramtype">std::string_view</td>          <td class="paramname"><span class="paramname"><em>sv</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -136,8 +138,7 @@ Functions</h2></td></tr>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">font</td><td>The font to look up glyphs (and kerning) with. </td></tr>
-    <tr><td class="paramname">str</td><td>The message to lay out, encoded in UTF-8. </td></tr>
-    <tr><td class="paramname">len</td><td>The length (in bytes) of str. </td></tr>
+    <tr><td class="paramname">sv</td><td>The message to lay out, encoded in UTF-8. </td></tr>
     <tr><td class="paramname">width</td><td>The maximum width of each line of text, in FreeType metrics (1/64 pixel). </td></tr>
   </table>
   </dd>

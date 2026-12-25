@@ -42,7 +42,8 @@ var searchData=
   ['room_39',['room',['../structmap__tile__flags.html#a89714e66a283ddf6c8d8a1dbb92a9e91',1,'map_tile_flags']]],
   ['room_5fmask_40',['room_mask',['../structmap__tile__flags.html#a37d390c893d636fe62bc1e22bb13782fa677e20625cb04d1cb0babb96f14754c0',1,'map_tile_flags']]],
   ['row_5fcount_41',['row_count',['../structtext__layout.html#afdecea2e3787498df7c97d93545a3f22',1,'text_layout']]],
-  ['run_5flength_5fencoder_2ecpp_42',['run_length_encoder.cpp',['../run__length__encoder_8cpp.html',1,'']]],
-  ['run_5flength_5fencoder_2eh_43',['run_length_encoder.h',['../run__length__encoder_8h.html',1,'']]],
-  ['run_5fvideo_44',['run_video',['../classmovie__player.html#a3e76aa43db63f7792efefa3b316fd269',1,'movie_player']]]
+  ['rstrip_42',['rstrip',['../th__strings_8h.html#ab402fb81b7f49f76cc068d39f368455d',1,'rstrip(std::string &amp;s, std::string_view chars=&quot; \\t\\n\\r\\f\\v&quot;):&#160;th_strings.h'],['../th__strings_8h.html#ad30e9d48f9cb5b9a635e96838208be43',1,'rstrip(std::string_view sv, std::string_view chars=&quot; \\t\\n\\r\\f\\v&quot;):&#160;th_strings.h']]],
+  ['run_5flength_5fencoder_2ecpp_43',['run_length_encoder.cpp',['../run__length__encoder_8cpp.html',1,'']]],
+  ['run_5flength_5fencoder_2eh_44',['run_length_encoder.h',['../run__length__encoder_8h.html',1,'']]],
+  ['run_5fvideo_45',['run_video',['../classmovie__player.html#a3e76aa43db63f7792efefa3b316fd269',1,'movie_player']]]
 ];
