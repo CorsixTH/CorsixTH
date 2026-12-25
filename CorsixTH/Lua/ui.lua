@@ -793,8 +793,10 @@ function UI:onKeyDown(rawchar, modifiers, _is_repeat)
     end
   end
 
-  -- Store information about the key
-  self.buttons_down[key] = true
+  -- Store information about the key. A key consumed by a textbox, hotkey
+  -- box or key handler is stored as false: still held, but no longer
+  -- available to consumers like key scrolling.
+  self.buttons_down[key] = not handled
   self.modifiers_down = modifiers
   self.key_press_handled = handled
   return handled
