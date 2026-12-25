@@ -1,0 +1,200 @@
+# Scans pull requests and moves non-compliant ones to draft with reason(s)
+name: PR submission checks
+
+on:
+  pull_request_target:
+    types: [opened, reopened, edited, ready_for_review, synchronize]
+  issue_comment:
+    types: [created, edited, deleted]
+
+# Also uses Actions Policies to allow pull_request_target and issue_comment
+# events. pull_request_target always runs the workflow from the base
+# repository's default branch (master), never the contributor's PR branch.
+permissions:
+  contents: write  # Required for converting PRs to draft
+  issues: write # Manage labels and comments
+  pull-requests: write # Modify PR statuses (along with contents)
+
+concurrency:
+  group: pr-template-${{ github.event.pull_request.number || github.event.issue.number }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    # Only run on non-draft PR events or comments
+    if: >-
+      (github.event_name == 'pull_request_target' && github.event.pull_request.draft == false) ||
+      (github.event_name == 'issue_comment' && github.event.issue.pull_request != null)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Validate PR
+        uses: actions/github-script@v7
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          script: |
+            const owner = context.repo.owner;
+            const repo = context.repo.repo;
+            const number = context.payload.pull_request?.number ?? context.payload.issue?.number;
+            const { data: pr } = await github.rest.pulls.get({ owner, repo, pull_number: number });
+            // Run only on open, non-draft PRs
+            if (pr.state !== 'open' || pr.draft) return;
+
+            // Hold validation for 5 minutes from PR creation (note: workflow is held open)
+            const graceMs = 300000 - (Date.now() - Date.parse(pr.created_at));
+            if (graceMs > 0) await new Promise(resolve => setTimeout(resolve, graceMs));
+            const { data: latest } = await github.rest.pulls.get({ owner, repo, pull_number: number });
+            if (latest.state !== 'open' || latest.draft) return;
+
+            const label = 'PR:Invalid';
+            const marker = '<!-- corsixth-pr-validation -->';
+            const body = latest.body || '';
+            const checkboxes = [...body.matchAll(/^\s*-\s*\[([ xX])\]\s*(.*)$/gm)];
+            const checked = pattern => checkboxes.some(
+              m => m[1].toLowerCase() === 'x' &&
+                pattern.test(m[2].replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')));
+
+            const comments = await github.paginate(github.rest.issues.listComments, {
+              owner, repo, issue_number: number, per_page: 100
+            });
+            const botComments = comments.filter(comment =>
+              comment.user.login === 'github-actions[bot]' &&
+              (comment.body || '').includes(marker));
+
+            async function minimizeOldComments() {
+              for (const comment of botComments) {
+                await github.graphql(`
+                  mutation($id: ID!) {
+                    minimizeComment(input: {subjectId: $id, classifier: RESOLVED}) {
+                      minimizedComment { isMinimized }
+                    }
+                  }
+                `, { id: comment.node_id });
+              }
+            }
+
+            async function clearLabel() {
+              if (latest.labels.some(l => l.name === label)) {
+                await github.rest.issues.removeLabel({ owner, repo, issue_number: number, name: label });
+              }
+            }
+
+            // Translation-only PRs bypass validation.
+            if (checked(/This PR contains translation updates only/i)) {
+              await clearLabel();
+              await minimizeOldComments();
+              return;
+            }
+
+            // Allow overrides from users with write or higher repository access.
+            const permissionCache = new Map();
+            async function isAuthorized(login) {
+              if (permissionCache.has(login)) return permissionCache.get(login);
+              let allowed = false;
+              try {
+                const { data } = await github.rest.repos.getCollaboratorPermissionLevel({
+                  owner, repo, username: login
+                });
+                allowed = ['write', 'maintain', 'admin'].includes(data.permission) ||
+                  data.role_name === 'write' || data.role_name === 'maintain' ||
+                  data.role_name === 'admin';
+              } catch (error) {
+                if (error.status !== 404) throw error;
+              }
+              permissionCache.set(login, allowed);
+              return allowed;
+            }
+
+            // Only PR conversation comments can grant an override.
+            for (const comment of comments) {
+              if (/(^|\s)\/override(?=\s|$)/im.test(comment.body || '') &&
+                  await isAuthorized(comment.user.login)) {
+                await clearLabel();
+                await minimizeOldComments();
+                return;
+              }
+            }
+
+            const errors = [];
+            const heading = '### Describe what the proposed change does';
+            const start = body.indexOf(heading);
+            const remainder = start < 0 ? '' : body.slice(start + heading.length);
+            const end = remainder.search(/<!-- If there are any technical details worth noting|^###?\s/gm);
+            const descriptionText = (end < 0 ? remainder : remainder.slice(0, end))
+              .replace(/<!--[\s\S]*?-->/g, '').trim();
+            if (!descriptionText ||
+                descriptionText.split(/\r?\n/).every(line => /^-\s*$/.test(line))) {
+              errors.push('Your pull request appears to be missing information about what it is doing.');
+            }
+
+            const required = [
+              /I confirm I have read and followed CorsixTH's Contributing Policy/i,
+              /I am present on, or have added myself to the LICENSE\.txt/i,
+              /I confirm this PR contains no AI-generated artwork or visuals/i
+            ];
+            if (!required.every(checked)) {
+              errors.push('You have not completed all compliance requirements.');
+            }
+
+            if (checkboxes.length === 0 || checkboxes.every(m => m[1] === ' ')) {
+              errors.push('Your pull request appears to be incomplete. Please complete the pull request template in full.');
+            }
+
+            // GitHub Copilot declarations are permitted.
+            const aiSignatures = [
+              /🤖\s*Generated with\s*(?:Claude(?:\s+Code)?)/i,
+              /Generated with \[Claude Code\]/i,
+              /Co-Authored-By:\s*Claude\b/i,
+              /Generated by (?:Claude Code|ChatGPT|OpenAI Codex)/i
+            ];
+            if (aiSignatures.some(pattern => pattern.test(body))) {
+              errors.push("Your pull request appears to have been submitted by AI, which is not permitted under CorsixTH's contribution policies.");
+            }
+
+            if (!errors.length) {
+              await clearLabel();
+              await minimizeOldComments();
+              return;
+            }
+
+            // Avoid acting on a PR changed since validation began.
+            const { data: current } = await github.rest.pulls.get({
+              owner, repo, pull_number: number
+            });
+            if (current.state !== 'open' || current.draft ||
+                (current.body || '') !== body) return;
+
+            if (!current.labels.some(l => l.name === label)) {
+              await github.rest.issues.addLabels({ owner, repo, issue_number: number, labels: [label] });
+            }
+            await github.graphql(`
+              mutation($id: ID!) {
+                convertPullRequestToDraft(input: {pullRequestId: $id}) {
+                  pullRequest { id isDraft }
+                }
+              }
+            `, { id: latest.node_id });
+
+            const notice = [
+              '### ⚠️ CorsixTH Pull Request Validation',
+              '',
+              '**Your pull request has been moved to draft.**',
+              '',
+              "Your submission does not currently meet CorsixTH's contribution requirements.",
+              '',
+              '**Issues identified:**',
+              '',
+              ...errors.map(error => `- ${error}`),
+              '',
+              '**What happens next?**',
+              '',
+              'Please update your pull request description and mark it ready for review again.',
+              '',
+              'CorsixTH developers can comment `/override` to bypass these checks.',
+              '',
+              marker
+            ].join('\n');
+            await minimizeOldComments();
+            await github.rest.issues.createComment({
+              owner, repo, issue_number: number, body: notice
+            });
