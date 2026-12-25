@@ -298,19 +298,19 @@ glyph_run shape_run(const bitmap_font& font, std::string_view sv) {
   }
 
   run.x_advance = x;
+  run.ft = &font;
   return run;
 }
 
-std::vector<int> build_prefix_widths(const bitmap_font& font,
-                                     std::string_view sv) {
-  std::vector<int> widths;
-  widths.reserve(sv.size() + 1);
-
-  int x = 0;
+template <typename F>
+void build_prefix_widths(const bitmap_font& font, std::string_view sv,
+                         int offset, F&& yield) {
+  size_t cnt = 0;
+  int x = offset;
   uint32_t glyph_index_prev = 0;
   for (size_t i = 0, next; i < sv.size(); i = next) {
-    while (widths.size() < i + 1) {
-      widths.push_back(x);
+    for (; cnt < i; cnt++) {
+      yield(x);
     }
 
     auto [cp, seq_len] = next_utf8_codepoint(sv.substr(i));
@@ -325,11 +325,9 @@ std::vector<int> build_prefix_widths(const bitmap_font& font,
     glyph_index_prev = glyph.index;
     x += glyph.horiAdvance;
   }
-  while (widths.size() < sv.size() + 1) {
-    widths.push_back(x);
+  for (; cnt < sv.size(); cnt++) {
+    yield(x);
   }
-
-  return widths;
 }
 
 struct HbBlobDeleter {
@@ -395,11 +393,13 @@ glyph_run shape_run(const freetype_font& font, std::string_view sv) {
     run.x_advance += pos[i].x_advance;
   }
 
+  run.ft = &font;
   return run;
 }
 
-std::vector<int> build_prefix_widths(const freetype_font& font,
-                                     std::string_view sv) {
+template <typename F>
+void build_prefix_widths(const freetype_font& font, std::string_view sv,
+                         int offset, F&& yield) {
   auto [hb_font, hb_buf] = shape_text(font, sv);
 
   unsigned int cnt = 0;
@@ -414,26 +414,21 @@ std::vector<int> build_prefix_widths(const freetype_font& font,
   }
   std::sort(runs.begin(), runs.end());
 
-  std::vector<int> widths;
-  widths.reserve(sv.size() + 1);
-
-  int x = 0;
+  size_t filled = 0;
+  int x = offset;
   for (const auto& [cluster, x_advance] : runs) {
-    while (widths.size() < cluster + 1) {
-      widths.push_back(x);
+    for (; filled < cluster; filled++) {
+      yield(x);
     }
     x += x_advance;
   }
-  while (widths.size() < sv.size() + 1) {
-    widths.push_back(x);
+  for (; filled < sv.size(); filled++) {
+    yield(x);
   }
-
-  return widths;
 }
 
 // Fill the glyph data of the run.
 glyph_run shape_run(const font& font, std::string_view sv) {
-  sv = rstrip(sv);
   if (const freetype_font* ttf = dynamic_cast<const freetype_font*>(&font)) {
     return shape_run(*ttf, sv);
   }
@@ -441,26 +436,53 @@ glyph_run shape_run(const font& font, std::string_view sv) {
 }
 
 // Build an array with the width of the text before each byte offset.
-std::vector<int> build_prefix_widths(const font& font, std::string_view sv) {
+template <typename F>
+void build_prefix_widths(const font& font, std::string_view sv, int offset,
+                         F&& yield) {
   if (const freetype_font* ttf = dynamic_cast<const freetype_font*>(&font)) {
-    return build_prefix_widths(*ttf, sv);
+    return build_prefix_widths(*ttf, sv, offset, yield);
   }
-  return build_prefix_widths(*dynamic_cast<const bitmap_font*>(&font), sv);
+  return build_prefix_widths(*dynamic_cast<const bitmap_font*>(&font), sv,
+                             offset, yield);
 }
 
 /******************** main loop ********************/
 
-void layout_paragraph(const font& font, std::string_view sv, int width,
-                      glyph_text& text) {
+void layout_paragraph(const font_selector& selector, std::string_view sv,
+                      int width, glyph_text& text) {
   if (sv.empty()) {
     text.push_back({});
     return;
   }
 
-  std::vector<int> widths = build_prefix_widths(font, sv);
-  std::vector<size_t> breaks = get_break_opportunities(sv, font.get_language());
+  std::vector<size_t> breaks =
+      get_break_opportunities(sv, selector.get_language());
+
+  std::vector<const font*> fonts;
+  std::vector<size_t> fonts_end;
+  for (size_t i = 0; i < breaks.size(); ++i) {
+    size_t pos = i == 0 ? 0 : breaks[i - 1];
+    auto& ft = selector.get_font(sv.substr(pos, breaks[i] - pos));
+    if (!fonts.empty() && &ft == fonts.back()) {
+      fonts_end.back() = breaks[i];
+    } else {
+      fonts.push_back(&ft);
+      fonts_end.push_back(breaks[i]);
+    }
+  }
+
+  std::vector<int> widths;
+  widths.reserve(sv.size() + 1);
+  widths.push_back(0);
+  for (size_t i = 0; i < fonts_end.size(); ++i) {
+    size_t pos = i == 0 ? 0 : fonts_end[i - 1];
+    build_prefix_widths(*fonts[i], sv.substr(pos, fonts_end[i] - pos),
+                        widths.back(),
+                        [&](const auto& w) { widths.push_back(w); });
+  }
 
   auto breaks_it = breaks.begin();
+  auto fonts_end_it = fonts_end.begin();
   for (size_t i = 0, next; i < sv.size(); i = next) {
     auto overflow_it = std::partition_point(
         breaks_it, breaks.end(), [&widths, i, width](const auto& b) {
@@ -480,7 +502,23 @@ void layout_paragraph(const font& font, std::string_view sv, int width,
       }
     }
 
-    text.push_back({shape_run(font, sv.substr(i, next - i))});
+    glyph_line line{};
+    for (size_t pos = i, pos_next; pos < next; pos = pos_next) {
+      fonts_end_it =
+          std::partition_point(fonts_end_it, fonts_end.end(),
+                               [pos](const auto& val) { return val <= pos; });
+      size_t fonts_i = fonts_end_it - fonts_end.begin();
+
+      pos_next = std::min(next, fonts_end[fonts_i]);
+      auto run_text = sv.substr(pos, pos_next - pos);
+      if (pos_next == next) {
+        // rstrip only applied to end of line
+        run_text = rstrip(run_text);
+      }
+
+      line.push_back(shape_run(*fonts[fonts_i], run_text));
+    }
+    text.push_back(std::move(line));
 
     next = sv.find_first_not_of(" \t\n\r\f\v", next);
   }
@@ -488,11 +526,12 @@ void layout_paragraph(const font& font, std::string_view sv, int width,
 
 }  // namespace
 
-glyph_text layout_text(const font& font, std::string_view sv, int width) {
+glyph_text layout_text(const font_selector& selector, std::string_view sv,
+                       int width) {
   glyph_text text{};
   if (!sv.empty() && width > 0) {
     unescape_th_text(sv, [&](const auto& paragraph) {
-      layout_paragraph(font, paragraph, width, text);
+      layout_paragraph(selector, paragraph, width, text);
     });
   }
   return text;
