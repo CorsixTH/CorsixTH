@@ -544,7 +544,6 @@ graphics_window = {
   option_off = "Off",
   apply = "Apply",
   cancel = "Cancel",
-  restart_required = "For this change to take effect a restart is required",
 }
 
 autosave_frequency = {
@@ -966,7 +965,8 @@ warnings = {
 }
 
 confirmation = {
-  needs_restart = "Changing this setting requires CorsixTH to restart. Any unsaved progress will be lost. Are you sure you want to do this?",
+  needs_restart = "Changing this setting requires CorsixTH to restart. Any unsaved progress will be lost. Are you sure you want to do this?", -- currently unused
+  prompt_for_reset = "A setting change requires CorsixTH to restart to take effect. Would you like to do this now?",
   abort_edit_room = "You are currently building or editing a room. If all required objects are placed it will be finished, but otherwise it will be deleted. Continue?",
   maximum_screen_size = "The window size you have entered is greater than 3000 x 2000. Larger window sizes are possible but will require better hardware in order to maintain a playable frame rate. Are you sure you want to continue?",
   remove_destroyed_room = "Would you like to remove the room for $%d?",
