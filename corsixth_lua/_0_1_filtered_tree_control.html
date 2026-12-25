@@ -78,6 +78,10 @@ their last modification dates.</h3>
  (overrides <a href="_0_1_tree_control.html#_0_1_tree_control_1draw_extra_on_row">TreeControl:drawExtraOnRow</a>)
  </li>
  <li class="inherited">
+ <a href="_0_1_tree_control.html#_0_1_tree_control_1expand_to_path">expandToPath</a>(<span class="p">path</span>)
+ (inherited from <a href="_0_1_tree_control.html">TreeControl</a>)
+ </li>
+ <li class="inherited">
  <a href="_0_1_window.html#_0_1_window_1get_real_x_y">getRealXY</a>()
  (inherited from <a href="_0_1_window.html">Window</a>)
  </li>
@@ -204,6 +208,10 @@ their last modification dates.</h3>
  <li class="inherited">
  <a href="_0_1_window.html#_0_1_window_1remove_window">removeWindow</a>(<span class="p">window</span>)
  (inherited from <a href="_0_1_window.html">Window</a>)
+ </li>
+ <li class="inherited">
+ <a href="_0_1_tree_control.html#_0_1_tree_control_1scroll_to_node">scrollToNode</a>(<span class="p">node</span>)
+ (inherited from <a href="_0_1_tree_control.html">TreeControl</a>)
  </li>
  <li class="inherited">
  <a href="_0_1_window.html#_0_1_window_1send_to_bottom">sendToBottom</a>(<span class="p">window</span>)
@@ -397,7 +405,7 @@ their last modification dates.</h3>
 </div>
 <div class="methods">
  <div class="method">
- <h5><a name="_0_1_filtered_tree_control_1_filtered_tree_control">function FilteredTreeControl:FilteredTreeControl(<span class="p">root</span>, <span class="p">x</span>, <span class="p">y</span>, <span class="p">width</span>, <span class="p">height</span>, <span class="p">col_bg</span>, <span class="p">col_fg</span>, <span class="p">has_font</span>, <span class="p">show_dates</span>)</a></h5>
+ <h5><a name="_0_1_filtered_tree_control_1_filtered_tree_control">function FilteredTreeControl:FilteredTreeControl(<span class="p">root</span>, <span class="p">x</span>, <span class="p">y</span>, <span class="p">width</span>, <span class="p">height</span>, <span class="p">col_bg</span>, <span class="p">col_fg</span>, <span class="p">has_font</span>, <span class="p">path</span>, <span class="p">show_dates</span>)</a></h5>
  <p>
  <strong>Parameters:</strong>
  <table class="params">
@@ -447,6 +455,11 @@ their last modification dates.</h3>
  <td class="d"></td>
  </tr>
  <tr>
+ <td class="n">path</td>
+ <td class="t">string?</td>
+ <td class="d">Try to locate this path.</td>
+ </tr>
+ <tr>
  <td class="n">show_dates</td>
  <td class="t">boolean</td>
  <td class="d"></td>
@@ -489,7 +502,7 @@ their last modification dates.</h3>
  </table>
  </p><p>
  <strong>Overrides:</strong> <a href="_0_1_tree_control.html#_0_1_tree_control_1draw_extra_on_row">TreeControl:drawExtraOnRow</a>.<br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/resizables/file_browser.lua#L149">line 149 of Lua/dialogs/resizables/file_browser.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/resizables/file_browser.lua#L150">line 150 of Lua/dialogs/resizables/file_browser.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -515,19 +528,19 @@ their last modification dates.</h3>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/resizables/file_browser.lua#L125">line 125 of Lua/dialogs/resizables/file_browser.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/resizables/file_browser.lua#L126">line 126 of Lua/dialogs/resizables/file_browser.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_filtered_tree_control_1sort_by_date">function FilteredTreeControl:sortByDate()</a></h5>
  <p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/resizables/file_browser.lua#L117">line 117 of Lua/dialogs/resizables/file_browser.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/resizables/file_browser.lua#L118">line 118 of Lua/dialogs/resizables/file_browser.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_filtered_tree_control_1sort_by_name">function FilteredTreeControl:sortByName()</a></h5>
  <p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/resizables/file_browser.lua#L109">line 109 of Lua/dialogs/resizables/file_browser.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/resizables/file_browser.lua#L110">line 110 of Lua/dialogs/resizables/file_browser.lua</a>.
  </p>
  </div>
 </div>

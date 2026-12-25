@@ -76,6 +76,9 @@ tree of items and select one item from it.</h3>
  <li class="self">
  <a href="_0_1_tree_control.html#_0_1_tree_control_1draw_extra_on_row">drawExtraOnRow</a>(<span class="p">canvas</span>, <span class="p">node</span>, <span class="p">x</span>, <span class="p">y</span>)
  </li>
+ <li class="self">
+ <a href="_0_1_tree_control.html#_0_1_tree_control_1expand_to_path">expandToPath</a>(<span class="p">path</span>)
+ </li>
  <li class="inherited">
  <a href="_0_1_window.html#_0_1_window_1get_real_x_y">getRealXY</a>()
  (inherited from <a href="_0_1_window.html">Window</a>)
@@ -200,6 +203,9 @@ tree of items and select one item from it.</h3>
  <li class="inherited">
  <a href="_0_1_window.html#_0_1_window_1remove_window">removeWindow</a>(<span class="p">window</span>)
  (inherited from <a href="_0_1_window.html">Window</a>)
+ </li>
+ <li class="self">
+ <a href="_0_1_tree_control.html#_0_1_tree_control_1scroll_to_node">scrollToNode</a>(<span class="p">node</span>)
  </li>
  <li class="inherited">
  <a href="_0_1_window.html#_0_1_window_1send_to_bottom">sendToBottom</a>(<span class="p">window</span>)
@@ -364,7 +370,7 @@ tree of items and select one item from it.</h3>
 </div>
 <div class="methods">
  <div class="method">
- <h5><a name="_0_1_tree_control_1_tree_control">function TreeControl:TreeControl(<span class="p">root</span>, <span class="p">x</span>, <span class="p">y</span>, <span class="p">width</span>, <span class="p">height</span>, <span class="p">col_bg</span>, <span class="p">col_fg</span>, <span class="p">y_offset</span>, <span class="p">has_font</span>)</a></h5>
+ <h5><a name="_0_1_tree_control_1_tree_control">function TreeControl:TreeControl(<span class="p">root</span>, <span class="p">x</span>, <span class="p">y</span>, <span class="p">width</span>, <span class="p">height</span>, <span class="p">col_bg</span>, <span class="p">col_fg</span>, <span class="p">y_offset</span>, <span class="p">has_font</span>, <span class="p">path</span>)</a></h5>
  <p>
  <strong>Parameters:</strong>
  <table class="params">
@@ -418,6 +424,11 @@ tree of items and select one item from it.</h3>
  <td class="t">boolean</td>
  <td class="d"></td>
  </tr>
+ <tr>
+ <td class="n">path</td>
+ <td class="t">string?</td>
+ <td class="d">Try to locate this path.</td>
+ </tr>
  </table>
  </p><p>
  <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/tree_ctrl.lua#L496">line 496 of Lua/dialogs/tree_ctrl.lua</a>.
@@ -451,7 +462,7 @@ tree of items and select one item from it.</h3>
  </table>
  </p><p>
  <strong>Overrides:</strong> <a href="_0_1_window.html#_0_1_window_1draw">Window:draw</a>.<br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/tree_ctrl.lua#L685">line 685 of Lua/dialogs/tree_ctrl.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/tree_ctrl.lua#L760">line 760 of Lua/dialogs/tree_ctrl.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -488,7 +499,28 @@ or additional flavour to it.<br/><br/>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/tree_ctrl.lua#L680">line 680 of Lua/dialogs/tree_ctrl.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/tree_ctrl.lua#L755">line 755 of Lua/dialogs/tree_ctrl.lua</a>.
+ </p>
+ </div>
+ <div class="method">
+ <h5><a name="_0_1_tree_control_1expand_to_path">function TreeControl:expandToPath(<span class="p">path</span>)</a></h5>
+ <p>
+ Expand the tree along the given file path.<br/><br/>
+ <strong>Parameters:</strong>
+ <table class="params">
+ <tr>
+ <th class="n">Name</th>
+ <th class="t">Type</th>
+ <th>Description</th>
+ </tr>
+ <tr>
+ <td class="n">path</td>
+ <td class="t">string</td>
+ <td class="d">Path of a file or directory within this tree.</td>
+ </tr>
+ </table>
+ </p><p>
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/tree_ctrl.lua#L721">line 721 of Lua/dialogs/tree_ctrl.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -513,7 +545,7 @@ or additional flavour to it.<br/><br/>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/tree_ctrl.lua#L554">line 554 of Lua/dialogs/tree_ctrl.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/tree_ctrl.lua#L558">line 558 of Lua/dialogs/tree_ctrl.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -544,7 +576,7 @@ or additional flavour to it.<br/><br/>
  </table>
  </p><p>
  <strong>Overrides:</strong> <a href="_0_1_window.html#_0_1_window_1on_mouse_down">Window:onMouseDown</a>.<br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/tree_ctrl.lua#L594">line 594 of Lua/dialogs/tree_ctrl.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/tree_ctrl.lua#L598">line 598 of Lua/dialogs/tree_ctrl.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -580,7 +612,7 @@ or additional flavour to it.<br/><br/>
  </table>
  </p><p>
  <strong>Overrides:</strong> <a href="_0_1_window.html#_0_1_window_1on_mouse_move">Window:onMouseMove</a>.<br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/tree_ctrl.lua#L581">line 581 of Lua/dialogs/tree_ctrl.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/tree_ctrl.lua#L585">line 585 of Lua/dialogs/tree_ctrl.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -611,7 +643,7 @@ or additional flavour to it.<br/><br/>
  </table>
  </p><p>
  <strong>Overrides:</strong> <a href="_0_1_window.html#_0_1_window_1on_mouse_up">Window:onMouseUp</a>.<br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/tree_ctrl.lua#L626">line 626 of Lua/dialogs/tree_ctrl.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/tree_ctrl.lua#L630">line 630 of Lua/dialogs/tree_ctrl.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -637,19 +669,40 @@ or additional flavour to it.<br/><br/>
  </table>
  </p><p>
  <strong>Overrides:</strong> <a href="_0_1_window.html#_0_1_window_1on_mouse_wheel">Window:onMouseWheel</a>.<br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/tree_ctrl.lua#L658">line 658 of Lua/dialogs/tree_ctrl.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/tree_ctrl.lua#L662">line 662 of Lua/dialogs/tree_ctrl.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_tree_control_1on_num_visible_nodes_change">function TreeControl:onNumVisibleNodesChange()</a></h5>
  <p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/tree_ctrl.lua#L662">line 662 of Lua/dialogs/tree_ctrl.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/tree_ctrl.lua#L666">line 666 of Lua/dialogs/tree_ctrl.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_tree_control_1on_scroll">function TreeControl:onScroll()</a></h5>
  <p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/tree_ctrl.lua#L667">line 667 of Lua/dialogs/tree_ctrl.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/tree_ctrl.lua#L671">line 671 of Lua/dialogs/tree_ctrl.lua</a>.
+ </p>
+ </div>
+ <div class="method">
+ <h5><a name="_0_1_tree_control_1scroll_to_node">function TreeControl:scrollToNode(<span class="p">node</span>)</a></h5>
+ <p>
+ Scroll the tree so that the given node becomes visible.<br/><br/>
+ <strong>Parameters:</strong>
+ <table class="params">
+ <tr>
+ <th class="n">Name</th>
+ <th class="t">Type</th>
+ <th>Description</th>
+ </tr>
+ <tr>
+ <td class="n">node</td>
+ <td class="t">TreeNode</td>
+ <td class="d">A node of this tree.</td>
+ </tr>
+ </table>
+ </p><p>
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/tree_ctrl.lua#L684">line 684 of Lua/dialogs/tree_ctrl.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -684,7 +737,7 @@ or additional flavour to it.<br/><br/>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/tree_ctrl.lua#L608">line 608 of Lua/dialogs/tree_ctrl.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/tree_ctrl.lua#L612">line 612 of Lua/dialogs/tree_ctrl.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -719,7 +772,7 @@ or additional flavour to it.<br/><br/>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/tree_ctrl.lua#L617">line 617 of Lua/dialogs/tree_ctrl.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/tree_ctrl.lua#L621">line 621 of Lua/dialogs/tree_ctrl.lua</a>.
  </p>
  </div>
 </div>
