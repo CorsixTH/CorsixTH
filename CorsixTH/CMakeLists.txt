@@ -244,20 +244,17 @@ if(CORSIX_TH_USE_FFMPEG)
   endif()
 endif()
 
-# Find Freetype2
+# FreeType and HarfBuzz
+find_package(Freetype REQUIRED)
 if(VCPKG_TARGET_TRIPLET)
-  find_package(Freetype REQUIRED)
   target_link_libraries(CorsixTH_lib PUBLIC Freetype::Freetype)
 else()
-  find_package(Freetype REQUIRED)
-  if(FREETYPE_FOUND)
-    target_link_libraries(CorsixTH_lib PUBLIC ${FREETYPE_LIBRARIES})
-    include_directories(${FREETYPE_INCLUDE_DIRS})
-    message("  FreeType2 found")
-  else()
-    message(FATAL_ERROR "Error: FreeType2 library not found, it is required to build")
-  endif()
+  target_link_libraries(CorsixTH_lib PUBLIC ${FREETYPE_LIBRARIES})
+  include_directories(${FREETYPE_INCLUDE_DIRS})
 endif()
+
+find_package(harfbuzz REQUIRED)
+target_link_libraries(CorsixTH_lib PUBLIC harfbuzz::harfbuzz)
 
 if(WITH_UPDATE_CHECK)
   find_package(CURL REQUIRED COMPONENTS HTTPS SSL)

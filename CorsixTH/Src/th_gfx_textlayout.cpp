@@ -22,19 +22,75 @@ SOFTWARE.
 
 #include "th_gfx_textlayout.h"
 
-#include <map>
+#include <ft2build.h>  // IWYU pragma: keep
+// IWYU pragma: no_include "freetype/config/ftheader.h"
+
+#include <hb-ft.h>
+#include <hb.h>
+
+#include FT_FREETYPE_H
+
+#include <algorithm>
+#include <memory>
+#include <string>
+#include <string_view>
+#include <utility>
 
 #include "th_gfx_font.h"
 #include "th_strings.h"
 
 namespace {
 
+/******************** unescaping ********************/
+
+// sv.replace("//", "\n\n").split("\n\n").map(x => x.replace("\n", " ").strip())
+template <typename F>
+void unescape_th_text(std::string_view sv, F&& yield) {
+  std::string str;
+  bool leading_newline = false;
+
+  for (const char& c : sv) {
+    if (str.empty()) {
+      if (!is_ascii_space(c)) {
+        str.push_back(c);
+      } else if (c != '\n') {
+        leading_newline = false;
+      } else if (!leading_newline) {
+        leading_newline = true;
+      } else {
+        yield(str);
+
+        str.clear();
+        leading_newline = false;
+      }
+    } else if (str.back() == c && (c == '/' || c == '\n')) {
+      str.pop_back();
+
+      rstrip(str);
+      yield(str);
+
+      str.clear();
+      leading_newline = false;
+    } else {
+      if (str.back() == '\n') {
+        str.back() = ' ';
+      }
+      str.push_back(c);
+    }
+  }
+
+  rstrip(str);
+  yield(str);
+}
+
+/******************** line breaking ********************/
+
 enum class CJK_breakable { nonbreakable = 0, break_after, break_before };
 
 // Determine if the character code is a suitable Chinese/Japanese/Korean
 // character for a line break.
 CJK_breakable is_cjk_break_character(unsigned int charcode) {
-  if (charcode == ideographic_space_codepoint ||
+  if (charcode == 0x3000 ||  // Ideographic space
       charcode == 0x3001 ||  // Ideographic comma
       charcode == 0x3002 ||  // Ideographic full stop
       charcode == 0x301e ||  // Double prime quotation mark
@@ -51,37 +107,18 @@ CJK_breakable is_cjk_break_character(unsigned int charcode) {
   return CJK_breakable::nonbreakable;
 }
 
-}  // namespace
+/******************** shaping ********************/
 
-glyph_text layout_text(const font& font, const char* str, size_t len,
-                       int width) {
-  glyph_text text;
-  if (str == nullptr || len == 0 || width <= 0) {
-    return text;
-  }
-
-  glyph_line line;
+glyph_run shape_run(const bitmap_font& font, std::string_view sv) {
+  glyph_run run{};
 
   int x = 0;
   int y = 0;
   uint32_t glyph_index_prev = 0;
 
-  const char* end = str + len;
-  const char* line_start = str;
-  const char* break_pos = line_start;
-  size_t break_glyphs_cnt = 0;
-
-  const char* cur = str;
-  while (cur < end) {
-    const char* prev = cur;
-    unsigned int cp = next_utf8_codepoint(cur, end);
-    unsigned int cp_next = *reinterpret_cast<const unsigned char*>(cur);
-    bool is_newline =
-        (cp == '\n' && cp_next == '\n') || (cp == '/' && cp_next == '/');
-    // Just replace single line breaks with space.
-    if (!is_newline && cp == '\n') {
-      cp = ' ';
-    }
+  for (size_t i = 0, next; i < sv.size(); i = next) {
+    auto [cp, seq_len] = next_utf8_codepoint(sv.substr(i));
+    next = i + seq_len;
 
     glyph_metrics glyph = font.get_glyph_metrics(cp);
 
@@ -93,63 +130,214 @@ glyph_text layout_text(const font& font, const char* str, size_t len,
       y += kerning.second;
     }
 
+    run.glyphs.push_back({glyph.index, x, y});
+
+    glyph_index_prev = glyph.index;
+    x += glyph.horiAdvance;
+  }
+
+  run.x_advance = x;
+  return run;
+}
+
+std::vector<int> build_prefix_widths(const bitmap_font& font,
+                                     std::string_view sv) {
+  std::vector<int> widths;
+  widths.reserve(sv.size() + 1);
+
+  int x = 0;
+  uint32_t glyph_index_prev = 0;
+  for (size_t i = 0, next; i < sv.size(); i = next) {
+    while (widths.size() < i + 1) {
+      widths.push_back(x);
+    }
+
+    auto [cp, seq_len] = next_utf8_codepoint(sv.substr(i));
+    next = i + seq_len;
+
+    glyph_metrics glyph = font.get_glyph_metrics(cp);
+
+    // Apply kerning
+    if (glyph_index_prev != 0) {
+      x += font.get_glyph_kerning(glyph_index_prev, glyph.index).first;
+    }
+    glyph_index_prev = glyph.index;
+    x += glyph.horiAdvance;
+  }
+  while (widths.size() < sv.size() + 1) {
+    widths.push_back(x);
+  }
+
+  return widths;
+}
+
+struct HbBlobDeleter {
+  void operator()(hb_blob_t* p) const { hb_blob_destroy(p); }
+};
+struct HbFaceDeleter {
+  void operator()(hb_face_t* p) const { hb_face_destroy(p); }
+};
+struct HbFontDeleter {
+  void operator()(hb_font_t* p) const { hb_font_destroy(p); }
+};
+struct HbBufferDeleter {
+  void operator()(hb_buffer_t* p) const { hb_buffer_destroy(p); }
+};
+
+using UniqueHbBlob = std::unique_ptr<hb_blob_t, HbBlobDeleter>;
+using UniqueHbFace = std::unique_ptr<hb_face_t, HbFaceDeleter>;
+using UniqueHbFont = std::unique_ptr<hb_font_t, HbFontDeleter>;
+using UniqueHbBuffer = std::unique_ptr<hb_buffer_t, HbBufferDeleter>;
+
+std::pair<UniqueHbFont, UniqueHbBuffer> shape_text(const freetype_font& font,
+                                                   std::string_view sv) {
+  UniqueHbFont hb_font{hb_ft_font_create_referenced(font.get_face())};
+  UniqueHbBuffer hb_buf{hb_buffer_create()};
+
+  hb_ft_font_set_load_flags(hb_font.get(), font.is_monochrome()
+                                               ? FT_LOAD_TARGET_MONO
+                                               : FT_LOAD_TARGET_NORMAL);
+  hb_buffer_add_utf8(hb_buf.get(), sv.data(), static_cast<int>(sv.size()), 0,
+                     static_cast<int>(sv.size()));
+
+  const std::string& lang = font.get_language();
+  if (!lang.empty()) {
+    hb_buffer_set_language(hb_buf.get(),
+                           hb_language_from_string(lang.c_str(), -1));
+  }
+  hb_buffer_guess_segment_properties(hb_buf.get());
+  hb_buffer_set_direction(hb_buf.get(), HB_DIRECTION_LTR);
+  hb_buffer_set_cluster_level(hb_buf.get(),
+                              HB_BUFFER_CLUSTER_LEVEL_MONOTONE_GRAPHEMES);
+  hb_shape(hb_font.get(), hb_buf.get(), nullptr, 0);
+
+  return std::make_pair(std::move(hb_font), std::move(hb_buf));
+}
+
+glyph_run shape_run(const freetype_font& font, std::string_view sv) {
+  auto [hb_font, hb_buf] = shape_text(font, sv);
+
+  unsigned int cnt = 0;
+  const hb_glyph_info_t* info = hb_buffer_get_glyph_infos(hb_buf.get(), &cnt);
+  const hb_glyph_position_t* pos =
+      hb_buffer_get_glyph_positions(hb_buf.get(), &cnt);
+
+  glyph_run run{};
+  run.glyphs.reserve(cnt);
+  for (unsigned int i = 0; i < cnt; ++i) {
+    run.glyphs.push_back({static_cast<uint32_t>(info[i].codepoint),
+                          run.x_advance + pos[i].x_offset, pos[i].y_offset});
+    run.x_advance += pos[i].x_advance;
+  }
+
+  return run;
+}
+
+std::vector<int> build_prefix_widths(const freetype_font& font,
+                                     std::string_view sv) {
+  auto [hb_font, hb_buf] = shape_text(font, sv);
+
+  unsigned int cnt = 0;
+  const hb_glyph_info_t* info = hb_buffer_get_glyph_infos(hb_buf.get(), &cnt);
+  const hb_glyph_position_t* pos =
+      hb_buffer_get_glyph_positions(hb_buf.get(), &cnt);
+
+  std::vector<std::pair<uint32_t, int>> runs;
+  runs.reserve(cnt);
+  for (unsigned int i = 0; i < cnt; ++i) {
+    runs.emplace_back(info[i].cluster, pos[i].x_advance);
+  }
+  std::sort(runs.begin(), runs.end());
+
+  std::vector<int> widths;
+  widths.reserve(sv.size() + 1);
+
+  int x = 0;
+  for (const auto& [cluster, x_advance] : runs) {
+    while (widths.size() < cluster + 1) {
+      widths.push_back(x);
+    }
+    x += x_advance;
+  }
+  while (widths.size() < sv.size() + 1) {
+    widths.push_back(x);
+  }
+
+  return widths;
+}
+
+// Fill the glyph data of the run.
+glyph_run shape_run(const font& font, std::string_view sv) {
+  sv = rstrip(sv);
+  if (const freetype_font* ttf = dynamic_cast<const freetype_font*>(&font)) {
+    return shape_run(*ttf, sv);
+  }
+  return shape_run(*dynamic_cast<const bitmap_font*>(&font), sv);
+}
+
+// Build an array with the width of the text before each byte offset.
+std::vector<int> build_prefix_widths(const font& font, std::string_view sv) {
+  if (const freetype_font* ttf = dynamic_cast<const freetype_font*>(&font)) {
+    return build_prefix_widths(*ttf, sv);
+  }
+  return build_prefix_widths(*dynamic_cast<const bitmap_font*>(&font), sv);
+}
+
+/******************** main loop ********************/
+
+void layout_paragraph(const font& font, std::string_view sv, int width,
+                      glyph_text& text) {
+  if (sv.empty()) {
+    text.push_back({});
+    return;
+  }
+
+  std::vector<int> widths = build_prefix_widths(font, sv);
+
+  size_t start_pos = 0;
+  size_t break_pos = start_pos;
+  for (size_t i = 0, next; i < sv.size(); i = next) {
+    auto [cp, seq_len] = next_utf8_codepoint(sv.substr(i));
+    next = i + seq_len;
+
     // Determine if a line can be broken at the current position.
     CJK_breakable cjk_breakable = is_cjk_break_character(cp);
     if (cp == ' ' || cjk_breakable == CJK_breakable::break_before) {
-      break_pos = prev;
-      break_glyphs_cnt = line.size();
+      break_pos = i;
     }
 
     // Make an automatic line break if one is needed.
-    int line_width_next = x + glyph.horiBearingX + glyph.width;
-    if (is_newline || line_width_next >= width) {
-      if (is_newline) {
-        break_pos = prev;
-        break_glyphs_cnt = line.size();
+    if (widths[next] - widths[start_pos] > width) {
+      if (start_pos == break_pos) {
+        // Advance at least one char.
+        break_pos = next;
       }
-      x = y = 0;
-      glyph_index_prev = 0;
-      if (line_start != break_pos) {
-        line.resize(break_glyphs_cnt);
-        text.push_back(std::move(line));
-        line = glyph_line();
-        if (is_newline) {
-          text.emplace_back();
-          // skip // or \n\n
-          next_utf8_codepoint(break_pos, end);
-          next_utf8_codepoint(break_pos, end);
-        }
-        cur = line_start = break_pos;
-        // Skip leading white space on a line
-        skip_utf8_whitespace(cur, end);
-      } else {
-        text.push_back(std::move(line));
-        line = glyph_line();
-        if (is_newline) {
-          // skip // or \n\n
-          next_utf8_codepoint(cur, end);
-          next_utf8_codepoint(cur, end);
-          line_start = break_pos = cur;
-        } else {
-          cur = line_start = break_pos = prev;
-        }
-      }
+      text.push_back(
+          {shape_run(font, sv.substr(start_pos, break_pos - start_pos))});
+
+      break_pos = sv.find_first_not_of(" \t\n\r\f\v", break_pos);
+      start_pos = break_pos;
+      next = break_pos;
       continue;
     }
 
     if (cjk_breakable == CJK_breakable::break_after) {
-      // break after this codepoint (cjk codepoints are 3 bytes in utf-8)
-      break_pos = prev + 3;
-      break_glyphs_cnt = line.size() + 1;
+      break_pos = next;
     }
-
-    glyph_index_prev = glyph.index;
-    line.push_back({glyph.index, x, y});
-    x += glyph.horiAdvance;
   }
-  if (line_start < end) {
-    text.push_back(std::move(line));
+  if (start_pos < sv.size()) {
+    text.push_back({shape_run(font, sv.substr(start_pos))});
   }
+}
 
+}  // namespace
+
+glyph_text layout_text(const font& font, std::string_view sv, int width) {
+  glyph_text text{};
+  if (!sv.empty() && width > 0) {
+    unescape_th_text(sv, [&](const auto& paragraph) {
+      layout_paragraph(font, paragraph, width, text);
+    });
+  }
   return text;
 }

@@ -35,7 +35,8 @@
         "wavpack"
       ]
     },
-    "freetype"
+    "freetype",
+    "harfbuzz"
   ],
   "features": {
     "animview": {

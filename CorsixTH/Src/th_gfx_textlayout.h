@@ -26,6 +26,7 @@ SOFTWARE.
 #include <climits>
 #include <cstddef>
 #include <cstdint>
+#include <string_view>
 #include <utility>
 #include <vector>
 
@@ -39,14 +40,23 @@ struct glyph_pos {
   //! The glyph's index
   uint32_t index;
 
-  //! Horizontal pen position within the line
+  //! Horizontal pen position within its run
   int x;
 
   //! Vertical offset from the baseline
   int y;
 };
 
-using glyph_line = std::vector<glyph_pos>;
+//! A run of glyphs, sharing the same direction and font.
+struct glyph_run {
+  //! The glyphs, positioned relative to the run origin
+  std::vector<glyph_pos> glyphs;
+
+  //! Horizontal advance of the run
+  int x_advance;
+};
+
+using glyph_line = std::vector<glyph_run>;
 
 using glyph_text = std::vector<glyph_line>;
 
@@ -59,13 +69,12 @@ using glyph_text = std::vector<glyph_line>;
     Leading whitespace is skipped at the start of each line.
 
     @param font The font to look up glyphs (and kerning) with.
-    @param str The message to lay out, encoded in UTF-8.
-    @param len The length (in bytes) of str.
+    @param sv The message to lay out, encoded in UTF-8.
     @param width The maximum width of each line of text, in FreeType metrics
         (1/64 pixel).
     @return Lines of the message as positioned glyphs.
 */
-glyph_text layout_text(const font& font, const char* str, size_t len,
+glyph_text layout_text(const font& font, std::string_view sv,
                        int width = INT_MAX);
 
 #endif  // CORSIX_TH_TH_GFX_TEXTLAYOUT_H_
