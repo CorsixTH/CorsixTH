@@ -334,6 +334,7 @@ function UIResizable:buildDialog()
     local big_button_y_pos = self:_getOptionYPos() + big_button_padding
     local big_button_width = width - self.margin * 2
     self:addBevelPanel(self.margin, big_button_y_pos, big_button_width, self.big_button_height, col.bg)
+      :setIcon("arrow_back")
       :setLabel(_S.options_window.back)
       :makeButton(0, 0, big_button_width, self.big_button_height, nil, self.buttonBack)
       :setTooltip(_S.tooltip.options_window.back)
@@ -379,7 +380,7 @@ function UIResizable:createOptionsElement(option_label, option_tooltip,
     if tooltip then tooltip = _S.tooltip[self.strings_ref].reset_to_default:format(tooltip)
     else tooltip = _S.tooltip[self.strings_ref].clear_directory end
     self:addBevelPanel(setting_x + btn_width, y_pos, self.btn_height, self.btn_height, col.button)
-      :setLabel("X")
+      :setIcon("settings_backup_restore")
       :makeButton(0, 0, self.btn_height, self.btn_height, nil, reset_func)
       :setTooltip(tooltip)
   end

@@ -118,7 +118,7 @@ function UICheats:UICheats(ui)
   end
 
   y = y + 20
-  self:addBevelPanel(100, y, 360, 40, col_bg):setLabel(_S.cheats_window.close)
+  self:addBevelPanel(100, y, 360, 40, col_bg):setIcon("close"):setLabel(_S.cheats_window.close)
     :makeButton(0, 0, 360, 40, nil, self.buttonBack):setTooltip(_S.tooltip.cheats_window.close)
 
   y = y + 60

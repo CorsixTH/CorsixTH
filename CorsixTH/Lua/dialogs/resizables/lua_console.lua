@@ -82,10 +82,10 @@ function UILuaConsole:UILuaConsole(ui)
   self.textbox:setActive(true) -- activated by default
 
   -- "Execute" button
-  self.execute_button = self:addBevelPanel(20, self.height - 60, 130, 40, col_bg):setLabel(_S.lua_console.execute_code)
+  self.execute_button = self:addBevelPanel(170, self.height - 60, 130, 40, col_bg):setIcon("play_arrow"):setLabel(_S.lua_console.execute_code)
     :makeButton(0, 0, 130, 40, nil, self.buttonExecute):setTooltip(_S.tooltip.lua_console.execute_code)
   -- "Close" button
-  self.close_button = self:addBevelPanel(170, self.height - 60, 130, 40, col_bg):setLabel(_S.lua_console.close)
+  self.close_button = self:addBevelPanel(20, self.height - 60, 130, 40, col_bg):setIcon("close"):setLabel(_S.lua_console.close)
     :makeButton(0, 0, 130, 40, nil, self.buttonClose):setTooltip(_S.tooltip.lua_console.close)
 end
 

@@ -457,23 +457,14 @@ function Panel:setTextWrap(enabled)
   return self
 end
 
-local icon_styles = {
-  confirm = "icons/baseline_check_black_48dp",
-  cancel = "icons/baseline_close_black_48dp",
-}
-
 --- Set a icon for the panel.
 ---@param bitmap (THbitmap|string) The icon bitmap, or the icon name.
----@param size (number?) The icon size. Default 32.
+---@param size (number?) The icon size. Default 24.
 ---@return Panel
 function Panel:setIcon(bitmap, size)
   if type(bitmap) == "string" then
-    local png = icon_styles[bitmap]
-    if not png then
-      error("Unknown icon name: " .. bitmap)
-    end
     -- The icon files may not be available; continue without the icon.
-    local ok, icon = pcall(TheApp.gfx.loadPNG, TheApp.gfx, png)
+    local ok, icon = pcall(TheApp.gfx.loadPNG, TheApp.gfx, "icons/" .. bitmap)
     if not ok then
       return self
     end
@@ -485,7 +476,7 @@ function Panel:setIcon(bitmap, size)
 
   local w, h = bitmap:size()
 
-  size = size or 32
+  size = size or 24
   local scale = math.min(
       math.min(self.w - 2, size) / w, math.min(self.h - 2, size) / h)
 
@@ -766,7 +757,7 @@ end
 --- Set a bitmap icon to be drawn on the button face, before its label text.
 --- See Panel:setIcon for the details of the placement.
 ---@param bitmap (THbitmap|string) The icon bitmap, or the icon name.
----@param size (number?) The icon size. Default 32.
+---@param size (number?) The icon size. Default 24.
 ---@return Button
 function Button:setIcon(bitmap, size)
   self.panel_for_sprite:setIcon(bitmap, size)
