@@ -188,6 +188,7 @@ function UIDirectoryBrowser:UIDirectoryBrowser(ui, mode, instruction, treenode_c
 
   local control = TreeControl(root, 5, 55, 490, 340, self.col_bg, self.col_scrollbar, 0, false, path)
     :setSelectCallback(select_function)
+  self.control = control
 
   local ok_function = function()
     if control.selected_node then
@@ -199,6 +200,7 @@ function UIDirectoryBrowser:UIDirectoryBrowser(ui, mode, instruction, treenode_c
     :setLabel(_S.install.ok, self.font):makeButton(0, 0, 100, 18, nil, ok_function)
 
   self:addWindow(control)
+  self:registerKeyHandlers()
 end
 
 function UIDirectoryBrowser:exit()

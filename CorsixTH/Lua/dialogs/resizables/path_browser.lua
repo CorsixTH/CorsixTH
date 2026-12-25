@@ -24,6 +24,7 @@ local UIResizable = cth_require("dialogs.resizable")
 class "UIPathBrowser" (UIResizable)
 
 ---@class UIPathBrowser: UIResizable
+---@field control TreeControl? The tree control showing the file system.
 ---@overload fun(mode: FolderMode, modal_class: string, on_top: boolean, esc_closes: boolean): UIPathBrowser
 local UIPathBrowser = _G["UIPathBrowser"] ---@type UIPathBrowser
 
@@ -50,6 +51,56 @@ function UIPathBrowser:UIPathBrowser(mode, modal_class, on_top, esc_closes)
   self.modal_class = mode == "menu" and "main menu" or modal_class
   self.on_top = on_top
   self.esc_closes = esc_closes
+end
+
+function UIPathBrowser:selectPrevNode()
+  return self.control:selectPrevNode()
+end
+
+function UIPathBrowser:selectNextNode()
+  return self.control:selectNextNode()
+end
+
+function UIPathBrowser:collapseSelectedNode()
+  return self.control:collapseSelectedNode()
+end
+
+function UIPathBrowser:expandSelectedNode()
+  return self.control:expandSelectedNode()
+end
+
+function UIPathBrowser:selectPrevPageNode()
+  return self.control:selectPrevPageNode()
+end
+
+function UIPathBrowser:selectNextPageNode()
+  return self.control:selectNextPageNode()
+end
+
+function UIPathBrowser:selectFirstNode()
+  return self.control:selectFirstNode()
+end
+
+function UIPathBrowser:selectLastNode()
+  return self.control:selectLastNode()
+end
+
+function UIPathBrowser:confirmSelection()
+  return self.control:confirmSelection()
+end
+
+--- Register hotkeys. Derived classes must assign a TreeControl (or a subclass
+--- of it) to self.control before calling self:registerKeyHandlers().
+function UIPathBrowser:registerKeyHandlers()
+  self:addKeyHandler("ingame_scroll_up", self.selectPrevNode)
+  self:addKeyHandler("ingame_scroll_down", self.selectNextNode)
+  self:addKeyHandler("ingame_scroll_left", self.collapseSelectedNode)
+  self:addKeyHandler("ingame_scroll_right", self.expandSelectedNode)
+  self:addKeyHandler("ingame_scroll_page_up", self.selectPrevPageNode)
+  self:addKeyHandler("ingame_scroll_page_down", self.selectNextPageNode)
+  self:addKeyHandler("ingame_scroll_home", self.selectFirstNode)
+  self:addKeyHandler("ingame_scroll_end", self.selectLastNode)
+  self:addKeyHandler("global_confirm", self.confirmSelection)
 end
 
 return UIPathBrowser
