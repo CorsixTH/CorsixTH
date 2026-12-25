@@ -23,6 +23,7 @@ local TH = require("TH")
 local FileSystem = cth_require("filesystem")
 local TreeControl = cth_require("dialogs.tree_ctrl")
 local UIResizable = cth_require("dialogs.resizable")
+local UIPathBrowser = cth_require("dialogs.resizables.path_browser")
 local DummyRootNode = TreeControl.DummyRootNode
 local FileTreeNode = TreeControl.FileTreeNode
 local iso_fs = TH.iso_fs
@@ -124,12 +125,12 @@ function InstallDirTreeNode:getHighlightColour(canvas)
 end
 
 --! Prompter for Theme Hospital install directory
-class "UIDirectoryBrowser" (UIResizable)
+class "UIDirectoryBrowser" (UIPathBrowser)
 
 ---@alias DirectoryBrowserMode "menu" | "dir_browser"
 ---@alias DirectoryBrowserCallback fun(path: string)
 
----@class UIDirectoryBrowser: UIResizable
+---@class UIDirectoryBrowser: UIPathBrowser
 ---@overload fun(ui: UI, mode: DirectoryBrowserMode, instruction: THStringProxy, treenode_class: TreeNode, callback: DirectoryBrowserCallback, path: string?): UIDirectoryBrowser
 local UIDirectoryBrowser = _G["UIDirectoryBrowser"] ---@type UIDirectoryBrowser
 
@@ -141,25 +142,14 @@ local UIDirectoryBrowser = _G["UIDirectoryBrowser"] ---@type UIDirectoryBrowser
 ---@param callback DirectoryBrowserCallback The function that is called when the user has chosen a directory. Gets a path string as argument.
 ---@param path (string?) Try to locate this path.
 function UIDirectoryBrowser:UIDirectoryBrowser(ui, mode, instruction, treenode_class, callback, path)
-  self.col_bg = {
-    red = 154,
-    green = 146,
-    blue = 198,
-  }
-  self.col_scrollbar = {
-    red = 164,
-    green = 156,
-    blue = 208,
-  }
+  self:UIPathBrowser(mode, "dir browser", mode ~= nil, mode ~= nil)
 
   self:UIResizable(ui, 500, 423, self.col_bg, mode == nil and true or false)
   self.ui = ui
-  self.mode = mode
   self.instruction = instruction
   self:setSize(500, 423)
   self:addColourPanel(0, 0, self.width, self.height, self.col_bg.red, self.col_bg.green, self.col_bg.blue)
 
-  self.modal_class = mode == "menu" and "main menu" or "dir browser"
   self.resizable = false
   self.exit_button = self:addBevelPanel(130, 400, 100, 18, self.col_bg)
     :setIcon("cancel")
@@ -167,8 +157,6 @@ function UIDirectoryBrowser:UIDirectoryBrowser(ui, mode, instruction, treenode_c
   if mode ~= nil then
     self.font = TheApp.gfx:loadFontAndSpriteTable("QData", "Font01V", nil, nil, { apply_ui_scale = true })
     self:setDefaultPosition(0.5, 0.25)
-    self.on_top = true
-    self.esc_closes = true
     self.exit_button:setLabel(_S.install.cancel, self.font):makeButton(0, 0, 100, 18, nil, self.close)
   else
     self.font = ui.app.gfx:loadBuiltinFont()
