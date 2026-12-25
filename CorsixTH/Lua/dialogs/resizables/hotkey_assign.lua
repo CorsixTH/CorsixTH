@@ -256,6 +256,11 @@ local function hotkey_input(hotkey, hotkey_buttons_table, app)
 
   noted_keys = normalize_modifiers(noted_keys)
   noted_keys = sort_noted_keys(noted_keys)
+  local main_keys = remove_modifiers(noted_keys)
+  if #main_keys ~= 1 then
+    hotkey_buttons_table[hotkey]:abort()
+    return
+  end
 
   -- If the current hotkey is a scroll key...
   if hotkey == "ingame_scroll_up" or
@@ -263,7 +268,7 @@ local function hotkey_input(hotkey, hotkey_buttons_table, app)
       hotkey == "ingame_scroll_left" or
       hotkey == "ingame_scroll_right" then
     -- Get rid of any modifiers, as they won't work correctly, anyway.
-    noted_keys = remove_modifiers(noted_keys)
+    noted_keys = main_keys
   end
 
   local hotkey_used, hotkey_used_key = is_hotkey_used(noted_keys, app)
