@@ -313,7 +313,7 @@ function Audio:dumpSoundArchive(out_dir)
   print("Sounds dumped to: " .. out_dir)
 end
 
-local wilcard_cache = permanent "audio_wildcard_cache" {}
+local wilcard_cache = {}
 
 
 --- Play a sound from the sound archive.
@@ -424,9 +424,12 @@ end
 --! Resolves sound filename containing wildcard character from its associated variants
 --!param name (string) Filename containing wildcard character to resolve
 function Audio:resolveFilenameWildcard(name)
-  if name:find("*") then
+  if name:find("*", 1, true) then
+    if not self.sound_archive then
+      return
+    end
     local list = self:cacheSoundFilenamesAssociatedWithName(name)
-    name = list[1] and list[math.cosmetic_random(1, #list)] or name
+    name = list[1] and list[math.cosmetic_random(1, #list)]
   end
   return name
 end
