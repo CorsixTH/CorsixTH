@@ -49,12 +49,30 @@ SOFTWARE.
 
 const float frect_overdraw = 0.01f;
 
+
+//! Exit scale of the UI buffer active on any render target (see
+//! render_target::active_ui_buffer_exit_scale()).
+static float s_ui_buffer_exit_scale = 1.0f;
+
+
 full_colour_renderer::full_colour_renderer(int iWidth, int iHeight)
     : width(iWidth), height(iHeight) {}
 
 namespace {
 
 constexpr double pi = 3.14159265358979323846;
+
+//! Blend mode which accumulates straight-alpha sources into a premultiplied
+//! backing: colour is multiplied by the source alpha, alpha accumulates with
+//! a factor of one. Used for draws going into a UI buffer (see
+//! render_target::begin_ui_buffer()).
+SDL_BlendMode premultiplied_accumulate_blend() {
+  static SDL_BlendMode blend = SDL_ComposeCustomBlendMode(
+      SDL_BLENDFACTOR_SRC_ALPHA, SDL_BLENDFACTOR_ONE_MINUS_SRC_ALPHA,
+      SDL_BLENDOPERATION_ADD, SDL_BLENDFACTOR_ONE,
+      SDL_BLENDFACTOR_ONE_MINUS_SRC_ALPHA, SDL_BLENDOPERATION_ADD);
+  return blend;
+}
 
 //! The number of game ticks between jelly the jelly effect activating.
 constexpr int jelly_effect_period = 540;
@@ -517,10 +535,19 @@ void wx_storing::store_argb(uint32_t pixel) {
 render_target::scoped_target_texture::scoped_target_texture(
     render_target* pTarget, float iX, float iY, int iWidth, int iHeight,
     bool bScale)
+    : scoped_target_texture(pTarget, iX, iY, iWidth, iHeight, bScale, 0.0f,
+                            0.0f, 0.0f) {}
+
+render_target::scoped_target_texture::scoped_target_texture(
+    render_target* pTarget, float iX, float iY, int iWidth, int iHeight,
+    bool bScale, float iExitScale, float iCompositeX, float iCompositeY)
     : target(pTarget),
       previous_target(target->current_target),
       rect({iX, iY, static_cast<float>(iWidth), static_cast<float>(iHeight)}),
-      scale(bScale) {
+      scale(bScale),
+      exit_scale(iExitScale),
+      composite_x(iCompositeX),
+      composite_y(iCompositeY) {
   if (!target->supports_target_textures) return;
 
   texture = target->acquire_target_texture(iWidth, iHeight);
@@ -567,7 +594,19 @@ render_target::scoped_target_texture::~scoped_target_texture() {
   }
   SDL_SetTextureBlendMode(texture, SDL_BLENDMODE_BLEND);
   target->current_target = previous_target;
-  if (scale) {
+  if (exit_scale > 0.0f) {
+    // UI buffer: the backing holds premultiplied content, so composite it
+    // with the premultiplied over operator at the buffer position.
+    SDL_SetTextureBlendMode(texture, SDL_BLENDMODE_BLEND_PREMULTIPLIED);
+    SDL_FRect src_rect = {0.0f, 0.0f, rect.w, rect.h};
+    SDL_FRect dst_rect = {composite_x, composite_y, rect.w * exit_scale,
+                          rect.h * exit_scale};
+    if (!SDL_RenderTexture(target->renderer, texture, &src_rect, &dst_rect)) {
+      std::fprintf(stderr,
+                   "scoped_target_texture failed to composite UI buffer: %s",
+                   SDL_GetError());
+    }
+  } else if (scale) {
     // If the target texture is already scaled, skip the global scale factor
     // by drawing directly.
     SDL_FRect src_rect = {0.0f, 0.0f, rect.w, rect.h};
@@ -807,6 +846,9 @@ bool render_target::start_frame() {
 }
 
 bool render_target::end_frame() {
+  // Recover from a UI buffer left open by an error, so the next frame starts
+  // against the window backbuffer.
+  if (ui_buffer) end_ui_buffer();
   zoom_buffer.reset();
 
   // End the frame by adding the cursor and possibly a filter.
@@ -858,7 +900,9 @@ bool render_target::fill_rect(uint32_t iColour, float iX, float iY, float iW,
   Uint8 r, g, b, a;
   SDL_GetRGBA(iColour, pixel_format, nullptr, &r, &g, &b, &a);
 
-  SDL_SetRenderDrawBlendMode(renderer, SDL_BLENDMODE_BLEND);
+  SDL_SetRenderDrawBlendMode(renderer, ui_buffer
+                                           ? premultiplied_accumulate_blend()
+                                           : SDL_BLENDMODE_BLEND);
   SDL_SetRenderDrawColor(renderer, r, g, b, a);
 
   SDL_RenderFillRect(renderer, &rcDest);
@@ -1115,12 +1159,17 @@ void render_target::draw(SDL_Texture* pTexture, const SDL_Rect* prcSrcRect,
   SDL_FRect scaledDstRect;
   get_scale_rect(prcDstRect, draw_scale(), &scaledDstRect);
 
+
   std::unique_ptr<SDL_FRect> fSrcRect;
   if (prcSrcRect != nullptr) {
     fSrcRect = std::make_unique<SDL_FRect>();
     SDL_RectToFRect(prcSrcRect, fSrcRect.get());
   }
   if (current_target) current_target->offset(scaledDstRect);
+  if (ui_buffer) {
+    // Accumulate straight-alpha sources into the premultiplied UI buffer.
+    SDL_SetTextureBlendMode(pTexture, premultiplied_accumulate_blend());
+  }
   if (iSDLFlip != 0) {
     // iSDLFlip may be 3 (HORIZONTAL | VERTICAL) but there is no enum value for
     // that
@@ -1137,9 +1186,15 @@ void render_target::draw(SDL_Texture* pTexture, const SDL_Rect* prcSrcRect,
                    SDL_GetError());
     }
   }
+  if (ui_buffer) {
+    SDL_SetTextureBlendMode(pTexture, SDL_BLENDMODE_BLEND);
+  }
 }
 
 void render_target::draw_line(line_sequence* pLine, float iX, float iY) {
+  SDL_SetRenderDrawBlendMode(renderer, ui_buffer
+                                           ? premultiplied_accumulate_blend()
+                                           : SDL_BLENDMODE_BLEND);
   SDL_SetRenderDrawColor(renderer, pLine->red, pLine->green, pLine->blue,
                          pLine->alpha);
 
@@ -1171,6 +1226,77 @@ render_target::begin_intermediate_drawing(int iX, int iY, int iWidth,
 
   return std::make_unique<scoped_target_texture>(this, iX, iY, iWidth, iHeight,
                                                  /* bScale = */ false);
+}
+
+bool render_target::begin_ui_buffer(float iX, float iY, int iWidth, int iHeight,
+                                    float iExitScale) {
+  if (!supports_target_textures || ui_buffer || iWidth <= 0 || iHeight <= 0) {
+    return false;
+  }
+
+  // The scope rectangle stays at the origin so that contained draws in
+  // buffer-local coordinates are not offset; the exit position is carried
+  // separately.
+  auto buffer = std::make_unique<scoped_target_texture>(
+      this, 0.0f, 0.0f, iWidth, iHeight, /* bScale = */ false, iExitScale, iX,
+      iY);
+  if (!buffer->is_target()) return false;
+
+  ui_buffer = std::move(buffer);
+  ui_buffer_exit_scale_value = iExitScale;
+  ui_buffer_pos_x = iX;
+  ui_buffer_pos_y = iY;
+  s_ui_buffer_exit_scale = iExitScale;
+  return true;
+}
+
+float render_target::active_ui_buffer_exit_scale() {
+  return s_ui_buffer_exit_scale;
+}
+
+void render_target::end_ui_buffer() {
+  if (!ui_buffer) return;
+
+  // Destroying the buffer composites it at the buffer position.
+  ui_buffer.reset();
+  ui_buffer_exit_scale_value = 1.0f;
+  s_ui_buffer_exit_scale = 1.0f;
+
+  // Replay text queued while the buffer was active. Queued positions are
+  // window-local at native scale; shift them by the buffer position.
+  for (const ui_buffer_text& oText : ui_buffer_text_queue) {
+    float iX = oText.x + ui_buffer_pos_x;
+    float iY = oText.y + ui_buffer_pos_y;
+    if (oText.wrapped) {
+      oText.font_ptr->draw_text_wrapped(
+          this, oText.message.data(), oText.message.size(), iX, iY,
+          static_cast<int>(oText.width), oText.max_rows, oText.skip_rows,
+          static_cast<text_alignment>(oText.align));
+    } else {
+      oText.font_ptr->draw_text(this, oText.message.data(),
+                                oText.message.size(), iX, iY);
+    }
+  }
+  ui_buffer_text_queue.clear();
+}
+
+void render_target::queue_ui_buffer_text(const font* pFont,
+                                         const char* sMessage,
+                                         size_t iMessageLength, float iX,
+                                         float iY, float iWidth, int iMaxRows,
+                                         int iSkipRows, int iAlign,
+                                         bool bWrapped) {
+  ui_buffer_text oEntry;
+  oEntry.font_ptr = pFont;
+  oEntry.message.assign(sMessage, iMessageLength);
+  oEntry.x = iX;
+  oEntry.y = iY;
+  oEntry.width = iWidth;
+  oEntry.max_rows = iMaxRows;
+  oEntry.skip_rows = iSkipRows;
+  oEntry.align = iAlign;
+  oEntry.wrapped = bWrapped;
+  ui_buffer_text_queue.push_back(std::move(oEntry));
 }
 
 double render_target::draw_scale() const {
