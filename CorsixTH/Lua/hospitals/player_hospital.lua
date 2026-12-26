@@ -52,6 +52,7 @@ function PlayerHospital:PlayerHospital(world, avail_rooms, name)
     end_conditions = nil, -- The last piece of advice relating to win/lose goal given, not to be repeated this month
     first_helicopter = false, -- Whether the first time advice about helicopters has been given
     first_epidemic = false, -- Whether the first time advice about epidemics has been given
+    first_earthquake = false, -- Whether the first time advice about earthquakes has been given
   }
 
   self.win_declined = false -- Has not yet declined the level win fax
@@ -846,6 +847,10 @@ function PlayerHospital:tickEarthquake(stage)
   if stage == "warning_start" then
     ui:beginShakeScreen(0.2)
     ui:playRandomAnnouncement(announcements, AnnouncementPriority.Critical)
+    if not self.adviser_data.first_earthquake then
+      self:giveAdvice({_A.earthquake.alert})
+      self.adviser_data.first_earthquake = true
+    end
   elseif stage == "main_start" then
     ui:playRandomAnnouncement(announcements, AnnouncementPriority.Critical)
 
