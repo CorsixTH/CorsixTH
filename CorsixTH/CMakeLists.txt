@@ -106,11 +106,6 @@ if(NOT ATOMIC_BUILTIN)
   target_link_libraries(CorsixTH_lib PRIVATE atomic)
 endif()
 
-# Generate source files list
-# Note: Done after generating targets
-add_subdirectory(${PROJECT_SOURCE_DIR}/Src)
-add_subdirectory(${PROJECT_SOURCE_DIR}/SrcUnshared)
-
 # Set language standard
 set_property(TARGET CorsixTH_lib PROPERTY CXX_STANDARD 17)
 set_property(TARGET CorsixTH_lib PROPERTY CXX_EXTENSIONS OFF)
@@ -244,6 +239,23 @@ if(CORSIX_TH_USE_FFMPEG)
   endif()
 endif()
 
+# Find ICU
+set(WITH_ICU_LIB OFF)
+if(NOT WITH_ICU_MODE STREQUAL "OFF")
+  find_package(ICU COMPONENTS i18n uc)
+  if(ICU_FOUND AND ICU_I18N_FOUND)
+    target_link_libraries(CorsixTH_lib PRIVATE ICU::i18n ICU::uc)
+    set(WITH_ICU_LIB ON)
+    message("  ICU found")
+  elseif(WITH_ICU_MODE STREQUAL "ON")
+    message(FATAL_ERROR "Error: ICU required, but not found")
+  else()
+    message("  ICU NOT found; fall back to whitespace-only line breaking")
+  endif()
+else()
+  message("  ICU disabled; whitespace-only line breaking")
+endif()
+
 # FreeType and HarfBuzz
 find_package(Freetype REQUIRED)
 if(VCPKG_TARGET_TRIPLET)
@@ -254,7 +266,34 @@ else()
 endif()
 
 find_package(harfbuzz REQUIRED)
-target_link_libraries(CorsixTH_lib PUBLIC harfbuzz::harfbuzz)
+set(WITH_HARFBUZZ_ICU OFF)
+if(WITH_ICU_LIB)
+  if("icu" IN_LIST HARFBUZZ_FEATURES)
+    # vcpkg config has no harfbuzz-icu target
+    find_library(HARFBUZZ_ICU_LIBRARY NAMES harfbuzz-icu)
+    if(HARFBUZZ_ICU_LIBRARY)
+      target_link_libraries(CorsixTH_lib PRIVATE ${HARFBUZZ_ICU_LIBRARY})
+      set(WITH_HARFBUZZ_ICU ON)
+      message("  HarfBuzz ICU integration found")
+    else()
+      message("  HarfBuzz ICU integration NOT found")
+    endif()
+  elseif(NOT VCPKG_TARGET_TRIPLET)
+    find_package(PkgConfig QUIET)
+    if(PkgConfig_FOUND)
+      pkg_check_modules(HARFBUZZ_ICU QUIET IMPORTED_TARGET harfbuzz-icu)
+      if(TARGET PkgConfig::HARFBUZZ_ICU)
+        target_link_libraries(CorsixTH_lib PRIVATE PkgConfig::HARFBUZZ_ICU)
+        set(WITH_HARFBUZZ_ICU ON)
+        message("  HarfBuzz ICU integration found")
+      endif()
+    endif()
+  else()
+    message("  HarfBuzz ICU integration NOT found")
+  endif()
+endif()
+# Link after harfbuzz-icu
+target_link_libraries(CorsixTH_lib PRIVATE harfbuzz::harfbuzz)
 
 if(WITH_UPDATE_CHECK)
   find_package(CURL REQUIRED COMPONENTS HTTPS SSL)
@@ -368,6 +407,11 @@ else()
         "zstd was found, but no supported CMake target was exported")
 endif()
 target_link_libraries(CorsixTH_lib PRIVATE "${CORSIXTH_ZSTD_TARGET}")
+
+# Generate source files list
+# Note: Done after library configuration
+add_subdirectory(${PROJECT_SOURCE_DIR}/Src)
+add_subdirectory(${PROJECT_SOURCE_DIR}/SrcUnshared)
 
 # Launch script to facilitate out of source builds
 if(USE_SOURCE_DATADIRS)

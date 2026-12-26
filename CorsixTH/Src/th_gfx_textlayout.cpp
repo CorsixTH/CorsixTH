@@ -22,16 +22,30 @@ SOFTWARE.
 
 #include "th_gfx_textlayout.h"
 
+#include "config.h"
+
 #include <ft2build.h>  // IWYU pragma: keep
 // IWYU pragma: no_include "freetype/config/ftheader.h"
 
 #include <hb-ft.h>
+#ifdef WITH_HARFBUZZ_ICU
+#include <hb-icu.h>
+#endif
 #include <hb.h>
 
 #include FT_FREETYPE_H
 
+#ifdef WITH_ICU_LIB
+#include <unicode/brkiter.h>
+#include <unicode/locid.h>
+#include <unicode/uchar.h>
+#include <unicode/uscript.h>
+#include <unicode/utext.h>
+#endif
+
 #include <algorithm>
 #include <memory>
+#include <stdexcept>
 #include <string>
 #include <string_view>
 #include <utility>
@@ -43,16 +57,93 @@ namespace {
 
 /******************** unescaping ********************/
 
+// Whether the codepoint has an East Asian Width property (UAX #11) of
+// Fullwidth, Wide, or Halfwidth, and is neither Hangul nor emoji (emoji are
+// treated as Ambiguous).
+bool is_east_asian_wide(unsigned int cp) {
+#ifdef WITH_ICU_LIB
+  // East Asian characters begin with 0x2E80.
+  if (cp < 0x2E80) {
+    return false;
+  }
+
+  UChar32 c = static_cast<UChar32>(cp);
+  if (!U_IS_UNICODE_CHAR(c)) {
+    return false;
+  }
+  if (u_hasBinaryProperty(c, UCHAR_EMOJI)) {
+    return false;
+  }
+  switch (u_getIntPropertyValue(c, UCHAR_EAST_ASIAN_WIDTH)) {
+    case U_EA_FULLWIDTH:
+    case U_EA_WIDE:
+    case U_EA_HALFWIDTH:
+      return u_getIntPropertyValue(c, UCHAR_SCRIPT) != USCRIPT_HANGUL;
+    default:
+      return false;
+  }
+#else
+  return false;
+#endif
+}
+
 // sv.replace("//", "\n\n").split("\n\n").map(x => x.replace("\n", " ").strip())
 template <typename F>
 void unescape_th_text(std::string_view sv, F&& yield) {
   std::string str;
   bool leading_newline = false;
 
-  for (const char& c : sv) {
+  // Keep 2 codepoints for css-text-3 4.1.3
+  unsigned int cp_prev2 = 0;
+#ifdef WITH_ICU_LIB
+  // The codepoint being read, probably unfinished
+  unsigned int cp_prev = 0;
+  size_t cp_seq_len = 0;
+
+  auto push = [&](char c) {
+    str.push_back(c);
+
+    unsigned char uc = static_cast<unsigned char>(c);
+    if (cp_seq_len > 0 && (uc & 0xC0) == 0x80) {
+      // Continuation characters
+      cp_prev = (cp_prev << 6) | (uc & 0x3F);
+      --cp_seq_len;
+      return;
+    }
+
+    if (cp_seq_len > 0) {
+      // Broken sequence, resetting
+      cp_prev = 0;
+      cp_seq_len = 0;
+    }
+    // Start a new codepoint
+    cp_prev2 = cp_prev;
+
+    if (uc < 0x80) {
+      cp_prev = uc;
+    } else if ((uc & 0xE0) == 0xC0) {
+      cp_prev = uc & 0x1F;
+      cp_seq_len = 1;
+    } else if ((uc & 0xF0) == 0xE0) {
+      cp_prev = uc & 0x0F;
+      cp_seq_len = 2;
+    } else if ((uc & 0xF8) == 0xF0) {
+      cp_prev = uc & 0x07;
+      cp_seq_len = 3;
+    } else {
+      // Stray continuation byte or invalid lead: complete as invalid.
+      cp_prev = 0;
+    }
+  };
+#else
+  auto push = [&](char c) { str.push_back(c); };
+#endif
+
+  for (size_t i = 0; i < sv.size(); ++i) {
+    const char c = sv[i];
     if (str.empty()) {
       if (!is_ascii_space(c)) {
-        str.push_back(c);
+        push(c);
       } else if (c != '\n') {
         leading_newline = false;
       } else if (!leading_newline) {
@@ -73,9 +164,18 @@ void unescape_th_text(std::string_view sv, F&& yield) {
       leading_newline = false;
     } else {
       if (str.back() == '\n') {
-        str.back() = ' ';
+        // css-text-3 4.1.3: remove the break at zero-width spaces, and between
+        // wide characters.
+        //
+        // Slightly modified: we do not use zero-width spaces (0x200B).
+        if (is_east_asian_wide(cp_prev2) &&
+            is_east_asian_wide(next_utf8_codepoint(sv.substr(i)).first)) {
+          str.pop_back();
+        } else {
+          str.back() = ' ';
+        }
       }
-      str.push_back(c);
+      push(c);
     }
   }
 
@@ -85,26 +185,96 @@ void unescape_th_text(std::string_view sv, F&& yield) {
 
 /******************** line breaking ********************/
 
-enum class CJK_breakable { nonbreakable = 0, break_after, break_before };
+#ifdef WITH_ICU_LIB
 
-// Determine if the character code is a suitable Chinese/Japanese/Korean
-// character for a line break.
-CJK_breakable is_cjk_break_character(unsigned int charcode) {
-  if (charcode == 0x3000 ||  // Ideographic space
-      charcode == 0x3001 ||  // Ideographic comma
-      charcode == 0x3002 ||  // Ideographic full stop
-      charcode == 0x301e ||  // Double prime quotation mark
-      charcode == 0xff09 ||  // Fullwidth right parenthesis
-      charcode == 0xff0c ||  // Fullwidth comma
-      charcode == 0xff0d ||  // Fullwidth hyphen-minus
-      charcode == 0xff1a ||  // Fullwidth Colon
-      charcode == 0xff1b ||  // Fullwidth semicolon
-      charcode == 0xff1f)    // Fullwidth question mark
-    return CJK_breakable::break_after;
-  if (charcode == 0x301d ||  // Reversed double prime quotation mark
-      charcode == 0xff08)    // Fullwidth left parenthesis
-    return CJK_breakable::break_before;
-  return CJK_breakable::nonbreakable;
+// The ICU line break iterator is expensive to construct on first use (it loads
+// the CLDR line breaking rules), so the instance is created according to locale
+// and reused. Text layout happens on the UI thread only, so the cache is not
+// locked.
+icu::BreakIterator& get_line_break_iterator(std::string_view lang) {
+  static std::string iterator_locale;
+  static std::unique_ptr<icu::BreakIterator> iterator_ptr;
+
+  UErrorCode err = U_ZERO_ERROR;
+  icu::Locale locale = lang.empty() ? icu::Locale::getRoot()
+                                    : icu::Locale::forLanguageTag(lang, err);
+  if (U_FAILURE(err)) {
+    locale = icu::Locale::getRoot();
+  }
+  if (iterator_locale != locale.getName()) {
+    iterator_ptr.reset();
+  }
+
+  if (!iterator_ptr) {
+    err = U_ZERO_ERROR;
+    iterator_ptr.reset(icu::BreakIterator::createLineInstance(locale, err));
+    if (U_FAILURE(err)) {
+      iterator_ptr.reset();
+      throw std::runtime_error("cannot create ICU line break iterator");
+    }
+    iterator_locale = locale.getName();
+  }
+
+  return *iterator_ptr;
+}
+
+struct UTextDeleter {
+  void operator()(UText* p) const { utext_close(p); }
+};
+
+using UniqueUText = std::unique_ptr<UText, UTextDeleter>;
+
+std::vector<size_t> get_break_opportunities_icu(std::string_view sv,
+                                                std::string_view lang) {
+  UErrorCode err = U_ZERO_ERROR;
+  UniqueUText text{utext_openUTF8(nullptr, sv.data(),
+                                  static_cast<int64_t>(sv.size()), &err)};
+  if (U_FAILURE(err)) {
+    throw std::runtime_error("cannot open ICU UTF-8 text");
+  }
+
+  icu::BreakIterator& it = get_line_break_iterator(lang);
+  it.setText(text.get(), err);
+  if (U_FAILURE(err)) {
+    throw std::runtime_error("cannot set ICU line break iterator text");
+  }
+
+  std::vector<size_t> breaks;
+  for (int32_t b = it.next(); b != icu::BreakIterator::DONE; b = it.next()) {
+    breaks.push_back(b);
+  }
+
+  return breaks;
+}
+
+#endif  // WITH_ICU_LIB
+
+// Without ICU: break opportunities provided before whitespace only.
+std::vector<size_t> get_break_opportunities_fallback(std::string_view sv) {
+  std::vector<size_t> breaks;
+  for (size_t pos = 0; pos < sv.size();) {
+    pos = sv.find_first_not_of(" \t\n\r\f\v", pos);
+    pos = sv.find_first_of(" \t\n\r\f\v", pos);
+    if (pos == std::string_view::npos) {
+      break;
+    }
+    breaks.push_back(pos);
+  }
+  breaks.push_back(sv.size());
+  return breaks;
+}
+
+// Line break opportunities as byte offsets, not including 0, but including
+// sv.size().
+std::vector<size_t> get_break_opportunities(std::string_view sv,
+                                            std::string_view lang) {
+#ifdef WITH_ICU_LIB
+  try {
+    return get_break_opportunities_icu(sv, lang);
+  } catch (...) {  // NOLINT(bugprone-empty-catch)
+  }
+#endif
+  return get_break_opportunities_fallback(sv);
 }
 
 /******************** shaping ********************/
@@ -193,6 +363,10 @@ std::pair<UniqueHbFont, UniqueHbBuffer> shape_text(const freetype_font& font,
                                                    std::string_view sv) {
   UniqueHbFont hb_font{hb_ft_font_create_referenced(font.get_face())};
   UniqueHbBuffer hb_buf{hb_buffer_create()};
+
+#ifdef WITH_HARFBUZZ_ICU
+  hb_buffer_set_unicode_funcs(hb_buf.get(), hb_icu_get_unicode_funcs());
+#endif
 
   hb_ft_font_set_load_flags(hb_font.get(), font.is_monochrome()
                                                ? FT_LOAD_TARGET_MONO
@@ -293,40 +467,31 @@ void layout_paragraph(const font& font, std::string_view sv, int width,
   }
 
   std::vector<int> widths = build_prefix_widths(font, sv);
+  std::vector<size_t> breaks = get_break_opportunities(sv, font.get_language());
 
-  size_t start_pos = 0;
-  size_t break_pos = start_pos;
+  auto breaks_it = breaks.begin();
   for (size_t i = 0, next; i < sv.size(); i = next) {
-    auto [cp, seq_len] = next_utf8_codepoint(sv.substr(i));
-    next = i + seq_len;
-
-    // Determine if a line can be broken at the current position.
-    CJK_breakable cjk_breakable = is_cjk_break_character(cp);
-    if (cp == ' ' || cjk_breakable == CJK_breakable::break_before) {
-      break_pos = i;
-    }
-
-    // Make an automatic line break if one is needed.
-    if (widths[next] - widths[start_pos] > width) {
-      if (start_pos == break_pos) {
-        // Advance at least one char.
-        break_pos = next;
+    auto overflow_it = std::partition_point(
+        breaks_it, breaks.end(), [&widths, i, width](const auto& b) {
+          return widths[b] - widths[i] <= width;
+        });
+    if (overflow_it == breaks.end()) {
+      next = sv.size();
+    } else if (overflow_it != breaks.begin() && *(overflow_it - 1) > i) {
+      breaks_it = overflow_it - 1;
+      next = *breaks_it;
+    } else {
+      // Advance at least one char.
+      next = i + next_utf8_codepoint(sv.substr(i)).second;
+      for (size_t test = next; widths[test] - widths[i] <= width;
+           test += next_utf8_codepoint(sv.substr(test)).second) {
+        next = test;
       }
-      text.push_back(
-          {shape_run(font, sv.substr(start_pos, break_pos - start_pos))});
-
-      break_pos = sv.find_first_not_of(" \t\n\r\f\v", break_pos);
-      start_pos = break_pos;
-      next = break_pos;
-      continue;
     }
 
-    if (cjk_breakable == CJK_breakable::break_after) {
-      break_pos = next;
-    }
-  }
-  if (start_pos < sv.size()) {
-    text.push_back({shape_run(font, sv.substr(start_pos))});
+    text.push_back({shape_run(font, sv.substr(i, next - i))});
+
+    next = sv.find_first_not_of(" \t\n\r\f\v", next);
   }
 }
 
