@@ -711,6 +711,176 @@ function TreeControl:scrollToNode(node)
   self.scrollbar:setRange(1, self.tree_root:numVisibleDescendants(), self.num_rows, new_ordinal)
 end
 
+--! Select the given node as if the user had clicked on it, scrolling the tree
+-- so that the node becomes visible.
+--!param node (TreeNode?) The node to select, or nil to keep the tree as is.
+--!return (boolean) True if a node was selected.
+function TreeControl:selectNode(node)
+  if not node or node.hidden then
+    return false
+  end
+
+  self.selected_node = node
+  if self.val_change_callback then
+    self.val_change_callback(node, node:getLabel())
+  end
+
+  node:select()
+  self:scrollToNode(node)
+  return true
+end
+
+--! Move the selection one row up.
+--!return (boolean) True if a node was selected.
+function TreeControl:selectPrevNode()
+  local node = self.selected_node
+  if not node then
+    return self:selectNode(self.first_visible_node)
+  end
+
+  local prev = node:getPrevVisible()
+  if prev and prev.hidden then
+    -- The dummy root grouping multiple root nodes is not selectable.
+    prev = nil
+  end
+  return self:selectNode(prev)
+end
+
+--! Move the selection one row down.
+--!return (boolean) True if a node was selected.
+function TreeControl:selectNextNode()
+  local node = self.selected_node
+  if not node then
+    return self:selectNode(self.first_visible_node)
+  end
+  return self:selectNode(node:getNextVisible())
+end
+
+--! Collapse the selected node, or move the selection to its parent when it
+-- is already collapsed.
+--!return (boolean) True if a node was selected.
+function TreeControl:collapseSelectedNode()
+  local node = self.selected_node
+  if not node then
+    return false
+  end
+
+  if node:isExpanded() and node:hasChildren() then
+    node:contract()
+    return true
+  end
+
+  local parent = node:getParent()
+  if parent and not parent.hidden then
+    return self:selectNode(parent)
+  end
+  return false
+end
+
+--! Expand the selected node, or move the selection to its first child when
+-- it is already expanded.
+--!return (boolean) True if a node was selected.
+function TreeControl:expandSelectedNode()
+  local node = self.selected_node
+  if not node or not node:hasChildren() then
+    return false
+  end
+
+  if not node:isExpanded() then
+    node:expand()
+    return true
+  end
+
+  return self:selectNode(node:getChildByIndex(1))
+end
+
+--! Trigger the select callback for the currently selected node.
+function TreeControl:confirmSelection()
+  if self.selected_node and self.select_callback then
+    self.select_callback(self.selected_node)
+  end
+end
+
+--! Get the first node in the on-screen display order.
+--!return (TreeNode) The topmost visible node, or nil in an empty tree.
+function TreeControl:getFirstVisibleNode()
+  if self.tree_root.hidden then
+    return self.tree_root:getChildByIndex(1)
+  end
+  return self.tree_root
+end
+
+--! Select the topmost visible row.
+--!return (boolean) True if a node was selected.
+function TreeControl:selectFirstNode()
+  return self:selectNode(self:getFirstVisibleNode())
+end
+
+--! Select the bottommost visible row.
+--!return (boolean) True if a node was selected.
+function TreeControl:selectLastNode()
+  local node = self:getFirstVisibleNode()
+  if not node then
+    return false
+  end
+
+  while true do
+    local next_node = node:getNextVisible()
+    if not next_node then
+      break
+    end
+    node = next_node
+  end
+
+  return self:selectNode(node)
+end
+
+--! Move the selection one page up.
+--!return (boolean) True if a node was selected.
+function TreeControl:selectPrevPageNode()
+  local node = self.selected_node or self:getFirstVisibleNode()
+  if not node then
+    return false
+  end
+
+  local first = node
+  for _ = 1, math.max(1, math.floor(self.num_rows)) do
+    local prev_node = first:getPrevVisible()
+    if not prev_node or prev_node.hidden then
+      break
+    end
+    first = prev_node
+  end
+  if first == node then
+    return false
+  end
+
+  return self:selectNode(first)
+end
+
+--! Move the selection one page down.
+--!return (boolean) True if a node was selected.
+function TreeControl:selectNextPageNode()
+  local node = self.selected_node or self:getFirstVisibleNode()
+  if not node then
+    return false
+  end
+
+  local last = node
+  for _ = 1, math.max(1, math.floor(self.num_rows)) do
+    local next_node = last:getNextVisible()
+    if not next_node then
+      break
+    end
+    last = next_node
+  end
+  if last == node then
+    return false
+  end
+
+  return self:selectNode(last)
+end
+
 local function path_is_relative_to(target, base)
   if base == pathsep or target == base then
     return true

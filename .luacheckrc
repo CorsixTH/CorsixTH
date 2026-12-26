@@ -62,7 +62,7 @@ globals = { -- Globals
             "UIHotkeyAssignKeyPane", "UIInformation", "UIJukebox", "UILoadGame",
             "UILoadMap", "UILuaConsole", "UIMachine", "UIMakeDebugPatient",
             "UIMainMenu", "UIMapEditor", "UIMenuBar", "UIMenuList",
-            "UIMessage", "UINewGame", "UIOptions", "UIPatient", "UIMachineMenu",
+            "UIMessage", "UINewGame", "UIOptions", "UIPathBrowser", "UIPatient", "UIMachineMenu",
             "UIPlaceObjects", "UIPlaceStaff", "UIPolicy", "UIProgressReport",
             "UIQueue", "UIQueuePopup", "UIResizable", "UIResearch",
             "UISaveGame", "UISaveMap", "UIScrollSpeed",
