@@ -292,6 +292,12 @@ struct luaT_classinfo<freetype_font> {
   static inline const char* name() { return "FreeTypeFont"; }
 };
 
+class font_chain;
+template <>
+struct luaT_classinfo<font_chain> {
+  static inline const char* name() { return "FontChain"; }
+};
+
 struct layers;
 template <>
 struct luaT_classinfo<layers> {
@@ -540,6 +546,41 @@ B* luaT_touserdata_base(lua_State* L, int idx,
   if (std::strcmp(class_name, *it) == 0) {
     lua_pop(L, stack);
     return static_cast<T2*>(p);
+  }
+  std::printf("Warn: Unknown class name for usertype %s\n", class_name);
+  lua_pop(L, stack);
+  return nullptr;
+}
+
+template <typename B, typename T1, typename T2, typename T3>
+B* luaT_touserdata_base(lua_State* L, int idx,
+                        const std::initializer_list<const char*>& class_names) {
+  static_assert(std::is_base_of<B, T1>::value, "B must be a base class for T1");
+  static_assert(std::is_base_of<B, T2>::value, "B must be a base class for T2");
+  static_assert(std::is_base_of<B, T3>::value, "B must be a base class for T3");
+
+  const char* class_name = nullptr;
+  void* p;
+
+  int stack = luaT_get_userdata_classname(L, idx, &class_name, &p);
+  if (class_name == nullptr) {
+    return nullptr;
+  }
+
+  auto it = class_names.begin();
+  if (std::strcmp(class_name, *it) == 0) {
+    lua_pop(L, stack);
+    return static_cast<T1*>(p);
+  }
+  it++;
+  if (std::strcmp(class_name, *it) == 0) {
+    lua_pop(L, stack);
+    return static_cast<T2*>(p);
+  }
+  it++;
+  if (std::strcmp(class_name, *it) == 0) {
+    lua_pop(L, stack);
+    return static_cast<T3*>(p);
   }
   std::printf("Warn: Unknown class name for usertype %s\n", class_name);
   lua_pop(L, stack);

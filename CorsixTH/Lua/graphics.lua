@@ -525,6 +525,9 @@ function Graphics:onChangeLanguage()
         local fn = info[1]
         local new_object = fn(unpack(info, 2))
         object._proxy = new_object._proxy
+        -- Keep the members of a font chain alive as well; the chain itself
+        -- has no other strong references.
+        object._members = new_object._members
       end
     end
     g.load_info = load_info
@@ -650,6 +653,58 @@ end
 --- @param y_sep? (integer) **Deprecated**: use `font_options.y_sep` instead.
 --- @param ttf_color? (table) **Deprecated**: use `font_options.ttf_color` instead.
 --- @param force_bitmap? (boolean) **Deprecated**: use `font_options.force_bitmap` instead.
+--- Load a bitmap font from the given sprite table.
+---
+--- @param sprite_table (THSpriteSheet) The sprite table of the font.
+--- @param font_options (THFontOptions) A table with font options.
+function Graphics:_loadBitmapFont(sprite_table, font_options)
+  local font = TH.bitmap_font()
+  font:setSeparation(font_options.x_sep or 0, font_options.y_sep or 0)
+  font:setSheet(sprite_table, self.th_charset)
+  if font_options.apply_ui_scale then
+    font:setScaleFactor(self:getUIScale())
+  end
+  return font
+end
+
+--- Wrap a primary font with a fallback font of the other kind.
+---
+--- Bitmap fonts fall back to the unicode font for glyphs missing from the
+--- sprite table, and unicode fonts fall back to the sprite table glyphs.
+--- With the config option font_mode, the sprite table glyphs take
+--- priority over the unicode font, so that text keeps the original look
+--- wherever the sprite table covers it (e.g. western text).
+--- If no fallback is available, the primary font is returned unchanged.
+---
+--- @param font (THFont) The primary font.
+--- @param is_bitmap (boolean) Whether the primary font is a bitmap font.
+--- @param sprite_table (THSpriteSheet) The sprite table of the font slot.
+--- @param font_options (THFontOptions) A table with font options.
+--- @return (THFont|THFontChain) The font to use.
+--- @return (THFont[]?) The chain members, when a chain was created.
+function Graphics:_withFontFallback(font, is_bitmap, sprite_table, font_options)
+  local members = {}
+  if is_bitmap then
+    members[1] = font
+    if self.ttf_font_data then
+      members[2] = self:_loadTrueTypeFont("unicode", sprite_table, font_options)
+    end
+  elseif self.app.config.font_mode == 2 and sprite_table then
+    members[1] = self:_loadBitmapFont(sprite_table, font_options)
+    members[2] = font
+  elseif sprite_table then
+    members[1] = font
+    members[2] = self:_loadBitmapFont(sprite_table, font_options)
+  end
+  if members[1] == nil or members[2] == nil then
+    return font
+  end
+  local chain = TH.font_chain()
+  chain:add(members[1])
+  chain:add(members[2])
+  return chain, members
+end
+
 function Graphics:loadLanguageFont(name, sprite_table, font_options, y_sep, ttf_color, force_bitmap)
   -- Afterload fix for saves before 232
   if font_options == nil or type(font_options) == "number" then
@@ -668,11 +723,13 @@ function Graphics:loadLanguageFont(name, sprite_table, font_options, y_sep, ttf_
   end
 
   local font = self:_loadTrueTypeFont("unicode", sprite_table, font_options)
+  local members
+  font, members = self:_withFontFallback(font, false, sprite_table, font_options)
 
   -- A change of language or scale might cause the font to change,
   -- so wrap it in a proxy object which allows the actual object to
   -- be changed easily.
-  font = setmetatable({ _proxy = font }, font_proxy_mt)
+  font = setmetatable({ _proxy = font, _members = members }, font_proxy_mt)
   self.load_info[font] = {self.loadLanguageFont, self, name, sprite_table, font_options}
   return font
 end
@@ -770,19 +827,16 @@ function Graphics:loadFont(sprite_table, font_options, y_sep, ttf_color, force_b
       self:_isLanguageSupportedByTHAssets() or not sprite_table:isVisible(46)
   local font
   if use_bitmap_font then
-    font = TH.bitmap_font()
-    font:setSeparation(font_options.x_sep or 0, font_options.y_sep or 0)
-    font:setSheet(sprite_table, self.th_charset)
-    if font_options.apply_ui_scale then
-      font:setScaleFactor(self:getUIScale())
-    end
+    font = self:_loadBitmapFont(sprite_table, font_options)
   else
     font = self:_loadTrueTypeFont("unicode", sprite_table, font_options)
   end
+  local members
+  font, members = self:_withFontFallback(font, use_bitmap_font, sprite_table, font_options)
   -- A change of language or scale might cause the font to change,
   -- so wrap it in a proxy object which allows the actual object to
   -- be changed easily.
-  font = setmetatable({ _proxy = font }, font_proxy_mt)
+  font = setmetatable({ _proxy = font, _members = members }, font_proxy_mt)
   self.load_info[font] = { self.loadFont, self, sprite_table, font_options }
   return font
 end

@@ -194,8 +194,13 @@ function MoviePlayer:init()
   self.moviePlayer:setRenderer(self.video)
 
   local lose_palette = self.app.gfx:getPalette("lose.pl8")
-  self.lose_font = self.app.gfx:loadFontAndSpriteTable("QData", "Font39v", false, lose_palette)
-  self.lose_font_narrow = self.app.gfx:loadFontAndSpriteTable("QData", "Font40v", false, lose_palette)
+  -- The strings, and hence the language code, are not loaded yet at this
+  -- point, so load these fonts without a language; they are reloaded with
+  -- the proper language once it becomes available.
+  self.lose_font = self.app.gfx:loadFontAndSpriteTable("QData", "Font39v",
+      false, lose_palette, { ttf_language = "" })
+  self.lose_font_narrow = self.app.gfx:loadFontAndSpriteTable("QData", "Font40v",
+      false, lose_palette, { ttf_language = "" })
 
   --find movies in Anims folder
   local fs = self.app.fs

@@ -31,10 +31,13 @@ SOFTWARE.
 #include <climits>
 #include <cstdint>
 #include <string>
+#include <string_view>
 #include <unordered_map>
 #include <utility>
+#include <vector>
 
 #include "th_gfx_sdl.h"
+#include "th_gfx_textlayout.h"
 #include FT_FREETYPE_H
 #include FT_GLYPH_H
 #include FT_IMAGE_H
@@ -96,21 +99,30 @@ struct glyph_metrics {
   //! The glyph's width
   int width;
 
+  //! The glyph's height
+  int height;
+
   //! Left side bearing for horizontal layout
   int horiBearingX;
+
+  //! Distance from the baseline to the top of the glyph
+  int horiBearingY;
 
   //! Advance width for horizontal layout
   int horiAdvance;
 };
 
-class font {
- public:
-  virtual ~font() = default;
+class font;
 
-  //! Get the language of the text drawn with this font.
+//! The font selector interface used by the layouter.
+class font_selector {
+ public:
+  virtual ~font_selector() = default;
+
+  //! Get the language of the text.
   const std::string& get_language() const { return language; }
 
-  //! Set the language of the text drawn with this font.
+  //! Set the language of the text.
   /*!
       The language is a BCP-47 language tag, used for selecting locale glyph
       variants when shaping, and for tailored line breaking. Changing it clears
@@ -119,6 +131,25 @@ class font {
           for no specific language.
   */
   virtual void set_language(const char* lang) { language = lang ? lang : ""; };
+
+  //! Get the font to shape a stretch of text with.
+  /*!
+      @param sv The text to look up, encoded in UTF-8.
+      @return The first font in the chain which provides a glyph for a
+          codepoint of the text, or the first font in the chain if none
+          covers any of it.
+  */
+  virtual const font& get_font(std::string_view sv) const = 0;
+
+ protected:
+  std::string language{};
+};
+
+class font : public font_selector {
+ public:
+  virtual ~font() = default;
+
+  const font& get_font(std::string_view sv) const override { return *this; }
 
   //! Get the data of the glyph of a codepoint.
   /*!
@@ -137,6 +168,22 @@ class font {
                                                 uint32_t right) const {
     return {};
   }
+
+  //! Get the ascent and descent of a glyph, by glyph index.
+  /*!
+      @param index The index of the glyph, as returned by get_glyph_metrics.
+      @return The distance from the baseline to the top of the glyph, and
+          from the baseline to the bottom of the glyph, in 1/64 pixel.
+  */
+  virtual std::pair<int, int> get_glyph_extent(uint32_t index) const {
+    return {};
+  }
+
+  //! Get the spacing which is added below each line of drawn text.
+  /*!
+      @return The line spacing, in 1/64 pixel.
+  */
+  virtual int get_line_spacing() const { return 2 << 6; }
 
   //! Get the size of drawn text.
   /*!
@@ -190,9 +237,6 @@ class font {
       render_target* pCanvas, const char* sMessage, size_t iMessageLength,
       float iX, float iY, int iWidth, int iMaxRows = INT_MAX, int iSkipRows = 0,
       text_alignment eAlign = text_alignment::left) const = 0;
-
- protected:
-  std::string language{};
 };
 
 class bitmap_font final : public font {
@@ -227,6 +271,10 @@ class bitmap_font final : public font {
   std::pair<int, int> get_glyph_kerning(uint32_t left,
                                         uint32_t right) const override;
 
+  std::pair<int, int> get_glyph_extent(uint32_t index) const override;
+
+  int get_line_spacing() const override;
+
   text_layout get_text_dimensions(const char* sMessage, size_t iMessageLength,
                                   int iMaxWidth = INT_MAX) const override;
 
@@ -238,12 +286,81 @@ class bitmap_font final : public font {
       float iX, float iY, int iWidth, int iMaxRows = INT_MAX, int iSkipRows = 0,
       text_alignment eAlign = text_alignment::left) const override;
 
+  //! Draw a run of glyphs which a font_chain has already positioned.
+  /*!
+      @param pCanvas The canvas on which to draw.
+      @param oRun The run to draw, with glyph positions relative to (iX, iY).
+      @param iX The X position of the run origin on the canvas.
+      @param iY The Y position of the run origin on the canvas.
+  */
+  void draw_glyph_runs(render_target* pCanvas, const glyph_run& oRun, float iX,
+                       float iY) const;
+
  private:
   sprite_sheet* sheet{nullptr};
   int letter_spacing{};
   int line_spacing{};
   int scale_factor{1};
   bitmap_font_character_set character_set{bitmap_font_character_set::cp437};
+};
+
+//! An entry of a cache of rendered text or glyphs.
+struct cached_text {
+  //! The text being converted to pixels
+  char* message;
+
+  //! Raw pixel data in row major 8-bit greyscale
+  uint8_t* data;
+
+  //! Generated texture ready to be rendered
+  SDL_Texture* texture;
+
+  //! The length of sMessage
+  size_t message_length;
+
+  //! The size of the buffer allocated to store sMessage
+  size_t message_buffer_length;
+
+  //! Width of the image to draw
+  int width;
+
+  //! Height of the image to draw
+  int height;
+
+  //! The width of the longest line of text in in the textbox in pixels
+  int widest_line_width;
+
+  //! X Coordinate trailing the last character in canvas coordinates
+  int last_x;
+
+  //! Number of rows required
+  int row_count;
+
+  //! Alignment of the message in the box
+  text_alignment alignment;
+
+  //! True when the data reflects the message given the size constraints
+  bool is_valid;
+};
+
+//! Cache of the rendered texture of a positioned run of glyphs.
+/*!
+    Owned by a font_chain and filled by freetype_font::draw_glyph_runs, keyed
+    by the font which shaped the run and the glyph positions of the run. The
+    font of a filled cache must outlive the cache.
+*/
+struct run_texture_cache {
+  //! The rendered texture of the run
+  cached_text entry{};
+
+  //! The font which shaped and rendered the run
+  const font* ft{nullptr};
+
+  //! Value of the shaping font's cache generation at render time
+  unsigned int generation{0};
+
+  //! The glyphs which were rendered
+  glyph_run run{};
 };
 
 //! Adaptor around the FreeType2 library to a THFont.
@@ -323,6 +440,8 @@ class freetype_font final : public font {
   std::pair<int, int> get_glyph_kerning(uint32_t left,
                                         uint32_t right) const override;
 
+  std::pair<int, int> get_glyph_extent(uint32_t index) const override;
+
   //! Get the FreeType face of the font.
   FT_Face get_face() const { return font_face; }
 
@@ -345,6 +464,28 @@ class freetype_font final : public font {
       float iX, float iY, int iWidth, int iMaxRows = INT_MAX, int iSkipRows = 0,
       text_alignment eAlign = text_alignment::left) const override;
 
+  //! Draw a run of glyphs which a font_chain has already positioned.
+  /*!
+      The glyphs are rendered into a cached texture, keyed by the glyph
+      positions of the run and the font's cache generation.
+      @param pCanvas The canvas on which to draw.
+      @param oRun The run to draw, with glyph positions relative to (iX, iY).
+      @param iX The X position of the run origin on the canvas.
+      @param iY The Y position of the run origin on the canvas.
+      @param oCache The cache to render the run into. Must be provided by
+          the font_chain which positioned the run, and must outlive any
+          texture created into it.
+  */
+  void draw_glyph_runs(render_target* pCanvas, const glyph_run& oRun, float iX,
+                       float iY, run_texture_cache& oCache) const;
+
+  //! Free the rendered texture of a run cache.
+  /*!
+      Called when the font_chain owning the cache is destroyed.
+      @param oCache The cache whose texture to free.
+  */
+  void free_run_texture(run_texture_cache& oCache) const;
+
  private:
   class cached_glyph {
    public:
@@ -359,44 +500,6 @@ class freetype_font final : public font {
 
     cached_glyph& operator=(const cached_glyph&) = delete;
     cached_glyph& operator=(cached_glyph&& o) noexcept;
-  };
-
-  struct cached_text {
-    //! The text being converted to pixels
-    char* message;
-
-    //! Raw pixel data in row major 8-bit greyscale
-    uint8_t* data;
-
-    //! Generated texture ready to be rendered
-    SDL_Texture* texture;
-
-    //! The length of sMessage
-    size_t message_length;
-
-    //! The size of the buffer allocated to store sMessage
-    size_t message_buffer_length;
-
-    //! Width of the image to draw
-    int width;
-
-    //! Height of the image to draw
-    int height;
-
-    //! The width of the longest line of text in in the textbox in pixels
-    int widest_line_width;
-
-    //! X Coordinate trailing the last character in canvas coordinates
-    int last_x;
-
-    //! Number of rows required
-    int row_count;
-
-    //! Alignment of the message in the box
-    text_alignment alignment;
-
-    //! True when the data reflects the message given the size constraints
-    bool is_valid;
   };
 
   //! Render a FreeType2 monochrome bitmap to a cache canvas.
@@ -416,6 +519,10 @@ class freetype_font final : public font {
   bool is_done_freetype_init{false};
   mutable std::unordered_map<FT_UInt, cached_glyph> glyph_cache;
   mutable cached_text cache[1 << cache_size_log2]{};
+
+  //! Incremented whenever cached data becomes invalid, so caches elsewhere
+  //! which depend on this font can detect that their content is stale.
+  mutable unsigned int cache_generation{0};
 
   const cached_glyph& get_glyph(FT_UInt index) const;
 
@@ -457,6 +564,67 @@ class freetype_font final : public font {
   */
   void draw_texture(render_target* pCanvas, cached_text* pCacheEntry, float iX,
                     float iY) const;
+};
+
+//! A font which combines several fonts, using the first covering font.
+/*!
+    The fonts are used in the order in which they are added: for each
+    codepoint, the first font which provides a glyph for it is used, so
+    glyphs of different fonts can be mixed freely within a single line of
+    text.
+
+    The chain does not own its fonts; each font must be kept alive by its
+    creator for the lifetime of the chain.
+*/
+class font_chain : public font {
+ public:
+  font_chain() = default;
+  ~font_chain() override;
+
+  //! Append a font to the chain.
+  /*!
+      The language of the chain is taken from the first font appended which
+      has one.
+      @param pFont The font to append. The chain does not take ownership;
+          the font must outlive the chain.
+  */
+  void add_font(font* pFont);
+
+  //! Get the fonts in the chain, in lookup order.
+  const std::vector<font*>& get_fonts() const { return members; }
+
+  const font& get_font(std::string_view sv) const override;
+
+  void set_language(const char* lang) override;
+
+  int get_line_spacing() const override;
+
+  glyph_metrics get_glyph_metrics(unsigned int cp) const override;
+
+  text_layout get_text_dimensions(const char* sMessage, size_t iMessageLength,
+                                  int iMaxWidth = INT_MAX) const override;
+
+  void draw_text(render_target* pCanvas, const char* sMessage,
+                 size_t iMessageLength, float iX, float iY) const override;
+
+  text_layout draw_text_wrapped(
+      render_target* pCanvas, const char* sMessage, size_t iMessageLength,
+      float iX, float iY, int iWidth, int iMaxRows = INT_MAX, int iSkipRows = 0,
+      text_alignment eAlign = text_alignment::left) const override;
+
+ private:
+  //! Get the first font in the chain which provides a glyph for a codepoint.
+  /*!
+      @param cp The Unicode codepoint to look up.
+      @return The covering font, or nullptr if no font covers the codepoint.
+  */
+  const font* get_covering_font(unsigned int cp) const;
+
+  //! The fonts in the chain, in lookup order. Not owned.
+  std::vector<font*> members;
+
+  //! Cache of the run drawn last, passed to draw_glyph_runs.
+  mutable run_texture_cache run_cache{};
 };
 
 #endif  // CORSIX_TH_TH_GFX_FONT_H_

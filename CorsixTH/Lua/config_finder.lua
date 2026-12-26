@@ -170,6 +170,7 @@ local function new_config_defaults()
     enable_insurance_blue_banknote = true,
     enable_extra_awards = true,
     enable_attention_display = false,
+    font_mode = 0,
     autosave_frequency = 1,
     midi_api = nil,
     midi_port = nil,
@@ -642,6 +643,13 @@ param(config_values, 'theme_hospital_install', '[[X:\\ThemeHospital]]') .. [=[
 -- present in the original game. Examples include Russian, Chinese and Polish.
 --]=] .. '\n' ..
 param(config_values, 'unicode_font', '[[X:\\ThemeHospital\\font.ttc]]') .. [=[
+
+-------------------------------------------------------------------------------
+-- 0: Auto-select based on the game language.
+-- 1: Force unicode font even the language is supported by the bitmap font.
+-- 2: Prefer bitmap font over unicode font (e.g. for western text in CJK).
+--]=] .. '\n' ..
+param(config_values, 'font_mode') .. [=[
 
 -------------------------------------------------------------------------------
 -- Savegames. By default, the "Saves" directory alongside this config file will
