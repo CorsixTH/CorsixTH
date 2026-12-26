@@ -1224,7 +1224,221 @@ function Hospital:buildReceptionDesksCache()
   self.reception_desks = reception_desks
 end
 
---! Called at the end of each year
+--- Called at the end of the year to collect annual trophies and awards.
+--- These include strings that may be shown in the Annual Report
+--- Reputation and money are given after the report is closed.
+function Hospital:collectTrophies()
+  self.trophy_won_amount = 0 -- Money
+  self.award_won_amount = 0 -- Money
+  self.rep_amount = 0 -- Reputation
+
+  -- How many trophies and awards the player got this year.
+  self.trophies = {}
+  self.awards = {}
+
+  -- Check which awards and trophies the hospital gets.
+  -- Most of them are always available to earn. Others may not have been in the
+  -- original game, and are only enabled with the enable extra awards setting.
+  local prices = self.world.map.level_config.awards_trophies
+  if prices and prices.TrophyMayorBonus then
+    self:_checkTrophies(prices)
+    self:_checkAwards(prices)
+    if self.world.app.config.enable_extra_awards then
+      self:_checkExtraTrophies(prices)
+      self:_checkExtraAwards(prices)
+    end
+  end
+end
+
+---@param text string The text to show as motivation.
+---@param award_type "reputation" | "money"
+---@param amount integer How much the player got/lost.
+function Hospital:addTrophy(text, award_type, amount)
+  self.trophies[#self.trophies + 1] = {text = text, award_type = award_type, amount = amount}
+end
+
+---@param text string The text to show as motivation.
+---@param award_type "reputation" | "money"
+---@param amount integer How much the player got/lost.
+function Hospital:addAward(text, award_type, amount)
+  self.awards[#self.awards + 1] = {text = text, award_type = award_type, amount = amount}
+end
+
+--- Finds out which trophies the player should be given this year.
+--- @param prices table<string, integer>
+--- @private
+function Hospital:_checkTrophies(prices)
+  local anybody_cured = self.num_cured_ty > 1
+  -- Coke sales
+  if self.sodas_sold > prices.CansofCoke then
+    -- Bonus
+    self:addTrophy(_S.trophy_room.sold_drinks.trophies[math.random(1, 3)], "money", prices.CansofCokeBonus)
+    self.trophy_won_amount = self.trophy_won_amount + prices.CansofCokeBonus
+  end
+  -- Impressive VIP visits
+  if anybody_cured and self.num_vips_ty > 0 and self.pleased_vips_ty == self.num_vips_ty then
+    -- Bonus
+    local win_value = (prices.TrophyMayorBonus * self.pleased_vips_ty) + math.random(1, 5)
+    self:addTrophy(_S.trophy_room.happy_vips.trophies[math.random(1, 3)], "reputation", win_value)
+    self.rep_amount = self.rep_amount + win_value
+  end
+  -- Impressive Reputation in the year (above a threshold throughout the year)
+  if anybody_cured and self.has_impressive_reputation then
+    -- Bonus
+    self:addTrophy(_S.trophy_room.consistant_rep.trophies[math.random(1, 2)], "money", prices.TrophyReputationBonus)
+    self.trophy_won_amount = self.trophy_won_amount + prices.TrophyReputationBonus
+  end
+  -- Everyone treated successfully, no deaths, or around a 100% Cure rate in the year
+  if anybody_cured and self.num_deaths_this_year == 0 and self.not_cured_ty == 0 then
+    -- Bonus
+    self:addTrophy(_S.trophy_room.all_cured.trophies[math.random(1, 2)], "money", prices.TrophyAllCuredBonus)
+    self.trophy_won_amount = self.trophy_won_amount + prices.TrophyAllCuredBonus
+  elseif anybody_cured and self.num_deaths_this_year == 0 then
+    -- Bonus
+    self:addTrophy(_S.trophy_room.no_deaths.trophies[math.random(1, 3)], "money", prices.TrophyDeathBonus)
+    self.trophy_won_amount = self.trophy_won_amount + prices.TrophyDeathBonus
+  elseif anybody_cured and self.num_cured_ty > (self.not_cured_ty * 0.9) then
+    -- Bonus
+    self:addTrophy(_S.trophy_room.many_cured.trophies[math.random(1, 3)], "money", prices.TrophyCuresBonus)
+    self.trophy_won_amount = self.trophy_won_amount + prices.TrophyCuresBonus
+  end
+end
+
+--- Finds out which awards the player should be given this year.
+--- @param prices table<string, integer>
+--- @private
+function Hospital:_checkAwards(prices)
+  local anybody_cured = self.num_cured_ty > 1
+  -- Reputation
+  if anybody_cured and self.reputation > prices.ReputationAward then
+    -- Bonus
+    self:addAward(_S.trophy_room.high_rep.awards[math.random(1, 2)], "money", prices.AwardReputationBonus)
+    self.award_won_amount = self.award_won_amount + prices.AwardReputationBonus
+  elseif self.reputation < prices.ReputationPoor then
+    -- Penalty
+    self:addAward(_S.trophy_room.high_rep.penalty[math.random(1, 2)], "money", prices.AwardReputationPenalty)
+    self.award_won_amount = self.award_won_amount + prices.AwardReputationPenalty
+  end
+
+  -- Hospital Value
+  if anybody_cured and self.value > prices.HospValueAward then
+    -- Bonus
+    local win_value = prices.HospValueBonus * math.random(1, 15)
+    self:addAward(_S.trophy_room.hosp_value.awards[1], "reputation", win_value)
+    self.rep_amount = self.rep_amount + win_value
+  elseif self.value < prices.HospValuePoor then
+    -- Penalty
+    local lose_value = prices.HospValuePenalty * math.random(1, 15)
+    self:addAward(_S.trophy_room.hosp_value.penalty[1], "reputation", lose_value)
+    self.rep_amount = self.rep_amount + lose_value
+  end
+
+  -- Should these next few be linked so that you can only get one or should you get more than one if you met the targets?
+
+  -- Cures
+  if anybody_cured and self.num_cured_ty > prices.CuresAward then
+    -- Bonus
+    self:addAward(_S.trophy_room.many_cured.awards[math.random(1, 2)], "money", prices.CuresBonus)
+    self.award_won_amount = self.award_won_amount + prices.CuresBonus
+  elseif self.num_cured_ty < prices.CuresPoor then
+    -- Penalty
+    self:addAward(_S.trophy_room.many_cured.penalty[math.random(1, 2)], "money", prices.CuresPenalty)
+    self.award_won_amount = self.award_won_amount + prices.CuresPenalty
+  end
+
+  -- Deaths
+  if anybody_cured and self.num_deaths_this_year == 0 and self.not_cured_ty == 0 then
+    -- Bonus
+    self:addAward(_S.trophy_room.no_deaths.awards[1], "money", prices.AllCuresBonus)
+    self.award_won_amount = self.award_won_amount + prices.AllCuresBonus
+  elseif anybody_cured and self.num_deaths_this_year < prices.DeathsAward then
+    -- Bonus
+    self:addAward(_S.trophy_room.no_deaths.awards[math.random(1, 2)], "money", prices.DeathsBonus)
+    self.award_won_amount = self.award_won_amount + prices.DeathsBonus
+  elseif self.num_deaths_this_year > prices.DeathsPoor then
+    -- Penalty
+    self:addAward(_S.trophy_room.no_deaths.penalty[math.random(1, 2)], "money", prices.DeathsPenalty)
+    self.award_won_amount = self.award_won_amount + prices.DeathsPenalty
+  end
+
+  -- Cures v Deaths
+  -- This value is not really a ratio since the level files cannot contain decimal values.
+  local cure_ratio = 100
+  if self.num_deaths_this_year > 0 then
+    cure_ratio = self.num_cured_ty / self.num_deaths_this_year
+  end
+  if anybody_cured and cure_ratio > prices.CuresVDeathsAward then
+    -- Bonus
+    self:addAward(_S.trophy_room.curesvdeaths.awards[1], "money", prices.CuresVDeathsBonus)
+    self.award_won_amount = self.award_won_amount + prices.CuresVDeathsBonus
+  elseif cure_ratio <= prices.CuresVDeathsPoor then
+    -- Penalty
+    self:addAward(_S.trophy_room.curesvdeaths.penalty[1], "money", prices.CuresVDeathsPenalty)
+    self.award_won_amount = self.award_won_amount + prices.CuresVDeathsPenalty
+  end
+end
+
+--- Finds out which extra trophies the player should be given this year.
+--- @param prices table<string, integer>
+--- @private
+function Hospital:_checkExtraTrophies(prices)
+  -- Staff happiness
+  local sh_score = 0
+  local sh_count, sh_total = 0, 0
+  for _, month in pairs(self.staff_happiness) do
+    if month > 0 then
+       sh_count = sh_count + 1
+       sh_total = sh_total + month
+    end
+  end
+  if sh_count > 0 then sh_score = sh_total / sh_count * 100
+    if sh_score > prices.TrophyStaffHappiness then
+      self:addTrophy(_S.trophy_room.happy_staff.trophies[math.random(1, 3)], "money", prices.TrophyStaffHappinessBonus)
+      self.trophy_won_amount = self.trophy_won_amount + prices.TrophyStaffHappinessBonus
+    end
+  end
+  self.sh_score = sh_score
+end
+
+--- Finds out which extra awards the player should be given this year.
+--- @param prices table<string, integer>
+--- @private
+function Hospital:_checkExtraAwards(prices)
+  -- Happiness
+  -- Staff happiness
+  local sh_score = self.sh_score
+  if sh_score > 0 then
+    if sh_score > prices.StaffHappinessAward then
+      self:addTrophy(_S.trophy_room.happy_staff.awards[math.random(1, 2)], "money", prices.AwardStaffHappinessBonus)
+      self.trophy_won_amount = self.trophy_won_amount + prices.AwardStaffHappinessBonus
+    elseif sh_score < prices.StaffHappinessPoor then
+      self:addTrophy(_S.trophy_room.happy_staff.penalty[1], "money", prices.AwardStaffHappinessPenalty)
+      self.trophy_won_amount = self.trophy_won_amount + prices.AwardStaffHappinessPenalty
+    end
+  end
+  -- Patient happiness is measured on despawn, on death, and all current patients
+  local ph_count, ph_total = 0, 0
+  for _, measure in pairs(self.patient_happiness) do
+    ph_count = ph_count + 1
+    ph_total = ph_total + measure
+  end
+  for _, p in pairs(self.patients) do
+    ph_count = ph_count + 1
+    ph_total = ph_total + p:getAttribute("happiness")
+  end
+  if ph_count > 0 then
+    local ph_score = ph_total / ph_count * 100
+    if ph_score > prices.PeepHappinessAward then
+      self:addTrophy(_S.trophy_room.happy_patients.awards[math.random(1, 2)], "money", prices.PeepHappinessBonus)
+      self.trophy_won_amount = self.trophy_won_amount + prices.PeepHappinessBonus
+    elseif ph_score < prices.PeepHappinessPoor then
+      self:addTrophy(_S.trophy_room.happy_patients.penalty[math.random(1, 2)], "money", prices.PeepHappinessPenalty)
+      self.trophy_won_amount = self.trophy_won_amount + prices.PeepHappinessPenalty
+    end
+  end
+end
+
+--! Called at the end of each year, after annual report is closed
 function Hospital:onEndYear()
   self.sodas_sold = 0
   self.num_vips_ty = 0
@@ -1246,6 +1460,19 @@ function Hospital:onEndYear()
     self.player_salary = self.player_salary + math.random(8000,20000)
   end
   self.current_inflation = self.current_inflation * (1 + self.inflation_rate)
+end
+
+--! After the Annual Report is closed, apply the won/lost values.
+function Hospital:applyAwards()
+  if self.trophy_won_amount ~= 0 then
+    self:receiveMoney(self.trophy_won_amount, _S.transactions.eoy_trophy_bonus)
+  end
+  if self.award_won_amount ~= 0 then
+    self:receiveMoney(self.award_won_amount, _S.transactions.eoy_bonus_penalty)
+  end
+  if self.rep_amount ~= 0 then
+    self:changeReputationByPoints(math.floor(self.rep_amount))
+  end
 end
 
 -- Creates complete emergency with patients, what disease they have, what's needed

@@ -986,11 +986,13 @@ function World:onTick()
           end
 
           if self.game_date:isLastDayOfYear() then
-            -- It is crucial that the annual report gets to initialize before onEndYear is called.
-            -- Yearly statistics are reset there.
-            local UIAnnualReport = _G["UIAnnualReport"] ---@type UIAnnualReport
-            self.ui:addWindow(UIAnnualReport(self.ui, self))
-            self:onEndYear()
+          -- Collect trophies and awards for all hospital, including display strings for annual report
+          for _, hospital in ipairs(self.hospitals) do
+            hospital:collectTrophies()
+          end
+          local UIAnnualReport = _G["UIAnnualReport"] ---@type UIAnnualReport
+          self.ui:addWindow(UIAnnualReport(self.ui, self))
+          self:onEndYear() -- Reset stats
           end
         end
       end
@@ -1038,6 +1040,13 @@ function World:onTick()
     end
   end
   self.tick_timer = self.tick_timer - 1
+end
+
+--- Apply the money and reputation changes calculated from trophies and awards
+function World:applyAwards()
+  for _, hospital in ipairs(self.hospitals) do
+    hospital:applyTrophies() -- Each hospital will award itself money and reputation
+  end
 end
 
 --- Creates a save file in the "Autosaves" folder, using the "Autosave-mm-dd.sav" name template for filename.
