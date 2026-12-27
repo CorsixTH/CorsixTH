@@ -69,7 +69,7 @@ var NAVTREEINDEX =
 "classrender__target.html#a08762520c431862015e6379a0726d839",
 "globals_d.html",
 "structmap__tile__flags.html#a4a30e756dd10d9ba411114dabf99e62a",
-"th__lua__gfx_8cpp.html#acdd2abea75f6319f8197e3f2675358ae"
+"th__lua__gfx_8cpp.html#a65a03bdb331ae978e63eeae1f1922e65"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronization';

@@ -157,6 +157,7 @@ var NAVTREEINDEX4 =
 "th__gfx__font_8h.html#a414e32cd1b4e18d9fdad6ef657794871a811882fecd5c7618d7099ebbd39ea254":[2,0,1,0,32,7,0],
 "th__gfx__font_8h.html#a414e32cd1b4e18d9fdad6ef657794871aadb115059e28d960fa8badfac5516667":[2,0,1,0,32,7,1],
 "th__gfx__font_8h.html#a624fd268985f22668cf2f55951758e0e":[2,0,1,0,32,8],
+"th__gfx__font_8h.html#a8a25dbb1b4527a1e36991e226153ee68":[2,0,1,0,32,9],
 "th__gfx__font_8h.html#ac7a8cd37a3c6d1f14de6ca721a363bc2":[2,0,1,0,32,6],
 "th__gfx__font_8h.html#ac7a8cd37a3c6d1f14de6ca721a363bc2a0a845f99b6a57591e9314a5950d31882":[2,0,1,0,32,6,1],
 "th__gfx__font_8h.html#ac7a8cd37a3c6d1f14de6ca721a363bc2ae4c7846ff553ef91e8d03804493c86db":[2,0,1,0,32,6,0],
@@ -248,6 +249,5 @@ var NAVTREEINDEX4 =
 "th__lua_8h_source.html":[2,0,1,0,38],
 "th__lua__anims_8cpp.html":[2,0,1,0,39],
 "th__lua__anims_8cpp.html#ad0abb6adff6f120c5f8ced16f0b29403":[2,0,1,0,39,0],
-"th__lua__gfx_8cpp.html":[2,0,1,0,40],
-"th__lua__gfx_8cpp.html#a65a03bdb331ae978e63eeae1f1922e65":[2,0,1,0,40,2]
+"th__lua__gfx_8cpp.html":[2,0,1,0,40]
 };

@@ -15,5 +15,6 @@ var th__gfx__font_8h =
       [ "center", "th__gfx__font_8h.html#a414e32cd1b4e18d9fdad6ef657794871aadb115059e28d960fa8badfac5516667", null ],
       [ "right", "th__gfx__font_8h.html#a414e32cd1b4e18d9fdad6ef657794871a7c4f29407893c334a6cb7a87bf045c0d", null ]
     ] ],
-    [ "ft_max_width", "th__gfx__font_8h.html#a624fd268985f22668cf2f55951758e0e", null ]
+    [ "ft_max_width", "th__gfx__font_8h.html#a624fd268985f22668cf2f55951758e0e", null ],
+    [ "ft_metric", "th__gfx__font_8h.html#a8a25dbb1b4527a1e36991e226153ee68", null ]
 ];
