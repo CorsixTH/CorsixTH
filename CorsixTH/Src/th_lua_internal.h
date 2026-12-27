@@ -35,6 +35,7 @@ enum class lua_metatable {
   font,
   bitmap_font,
   freetype_font,
+  font_chain,
   layers,
   anims,
   anim,

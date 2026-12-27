@@ -31,6 +31,7 @@ SOFTWARE.
 #include <vector>
 
 class font;
+class font_selector;
 
 //! A positioned glyph.
 /*!
@@ -45,12 +46,19 @@ struct glyph_pos {
 
   //! Vertical offset from the baseline
   int y;
+
+  constexpr bool operator==(const glyph_pos& other) const {
+    return index == other.index && x == other.x && y == other.y;
+  }
 };
 
 //! A run of glyphs, sharing the same direction and font.
 struct glyph_run {
   //! The glyphs, positioned relative to the run origin
   std::vector<glyph_pos> glyphs;
+
+  //! The font which shaped this run.
+  const font* ft;
 
   //! Horizontal advance of the run
   int x_advance;
@@ -68,13 +76,13 @@ using glyph_text = std::vector<glyph_line>;
     next glyph does not fit into width, at the last break opportunity.
     Leading whitespace is skipped at the start of each line.
 
-    @param font The font to look up glyphs (and kerning) with.
+    @param selector The font selector to look up glyphs (and kerning) with.
     @param sv The message to lay out, encoded in UTF-8.
     @param width The maximum width of each line of text, in FreeType metrics
         (1/64 pixel).
     @return Lines of the message as positioned glyphs.
 */
-glyph_text layout_text(const font& font, std::string_view sv,
+glyph_text layout_text(const font_selector& selector, std::string_view sv,
                        int width = INT_MAX);
 
 #endif  // CORSIX_TH_TH_GFX_TEXTLAYOUT_H_

@@ -49,11 +49,12 @@ SOFTWARE.
 
 namespace {
 font* luaT_getfont(lua_State* L) {
-  font* p = luaT_touserdata_base<font, bitmap_font, freetype_font>(
-      L, 1, {"bitmap_font", "freetype_font"});
+  font* p = luaT_touserdata_base<font, bitmap_font, freetype_font, font_chain>(
+      L, 1, {"bitmap_font", "freetype_font", "font_chain"});
 #ifdef DEBUG
   if (p != nullptr && dynamic_cast<bitmap_font*>(p) == nullptr &&
-      dynamic_cast<freetype_font*>(p) == nullptr) {
+      dynamic_cast<freetype_font*>(p) == nullptr &&
+      dynamic_cast<font_chain*>(p) == nullptr) {
     std::fprintf(stderr, "font found which is not freetype or bitmap: %p\n", p);
   }
 #endif
@@ -526,6 +527,21 @@ int l_freetype_font_clear_cache(lua_State* L) {
   freetype_font* pFont = luaT_testuserdata<freetype_font>(L);
   pFont->clear_cache();
   return 0;
+}
+
+int l_font_chain_new(lua_State* L) {
+  luaT_stdnew<font_chain>(L, luaT_environindex, true);
+  return 1;
+}
+
+int l_font_chain_add(lua_State* L) {
+  font_chain* pChain = luaT_testuserdata<font_chain>(L);
+  font* pFont = luaT_testuserdata<font>(L, 2);
+  lua_settop(L, 2);
+
+  pChain->add_font(pFont);
+  lua_settop(L, 1);
+  return 1;
 }
 
 int l_font_get_size(lua_State* L) {
@@ -1279,6 +1295,14 @@ void lua_register_gfx(const lua_register_state* pState) {
     lcb.add_function(l_freetype_font_set_face, "setFace");
     lcb.add_function(l_freetype_font_get_copyright, "getCopyrightNotice");
     lcb.add_function(l_freetype_font_clear_cache, "clearCache");
+  }
+
+  // FontChain
+  {
+    lua_class_binding<font_chain> lcb(pState, "font_chain", l_font_chain_new,
+                                      lua_metatable::font_chain);
+    lcb.set_superclass(lua_metatable::font);
+    lcb.add_function(l_font_chain_add, "add", lua_metatable::font);
   }
 
   // Layers

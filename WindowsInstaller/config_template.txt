@@ -329,6 +329,13 @@ theme_hospital_install = [[ORIGINAL_HOSPITAL_DIRECTORY]]
 unicode_font = nil -- [[X:\ThemeHospital\font.ttc]]
 
 -------------------------------------------------------------------------------
+-- 0: Auto-select based on the game language.
+-- 1: Force unicode font even the language is supported by the bitmap font.
+-- 2: Prefer bitmap font over unicode font (e.g. for western text in CJK).
+--
+font_mode = 0
+
+-------------------------------------------------------------------------------
 -- Savegames. By default, the "Saves" directory alongside this config file will
 -- be used for storing saved games in. Should this not be suitable, then
 -- uncomment the following line, and point it to a directory which exists and
