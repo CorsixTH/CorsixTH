@@ -238,6 +238,12 @@ struct luaT_classinfo<render_target> {
   static inline const char* name() { return "Surface"; }
 };
 
+class th_buffer;
+template <>
+struct luaT_classinfo<th_buffer> {
+  static inline const char* name() { return "Buffer"; }
+};
+
 class level_map;
 template <>
 struct luaT_classinfo<level_map> {

@@ -33,12 +33,14 @@ SOFTWARE.
 #include <memory>
 #include <stack>
 #include <stdexcept>
+#include <string>
 #include <vector>
 
 #include "th_gfx_common.h"
 #include "vec2.h"
 
 class cursor;
+class font;
 class line_sequence;
 class lua_persist_reader;
 class lua_persist_writer;
@@ -412,19 +414,78 @@ class render_target {
    public:
     scoped_target_texture(render_target* pTarget, vec2<float> pos, int iWidth,
                           int iHeight, bool bScale);
+    //! Create a texture targeting the given rectangle, composited at
+    //! (iCompositeX, iCompositeY) with a factor of iExitScale when
+    //! destroyed. The backing is cleared to transparent black and contained
+    //! draws accumulate premultiplied, so the composite is exactly
+    //! equivalent to drawing contained content directly at the exit size.
+    scoped_target_texture(render_target* pTarget, float iX, float iY,
+                          int iWidth, int iHeight, bool bScale,
+                          float iExitScale, float iCompositeX,
+                          float iCompositeY);
     scoped_target_texture(scoped_target_texture&) = delete;
     scoped_target_texture& operator=(scoped_target_texture&) = delete;
     ~scoped_target_texture() override;
     void offset(SDL_FRect& targetRect) const;
     double scale_factor() const;
     bool is_target() const;
+    //! Whether contained draws accumulate premultiplied and the texture is
+    //! composited with the premultiplied over operator at the exit scale.
+    bool is_premultiplied() const { return exit_scale > 0.0f; }
+    //! Factor by which the backing is multiplied at the composite step.
+    float composite_scale() const { return exit_scale; }
+    //! Backing texture, for routing individual draws into the buffer.
+    SDL_Texture* get_texture() const { return texture; }
+    //! Queue a text draw to be replayed at native scale onto the render
+    //! target after the buffer has been composited.
+    void queue_text(const font* pFont, const char* sMessage,
+                    size_t iMessageLength, float iX, float iY, float iWidth,
+                    int iMaxRows, int iSkipRows, int iAlign, bool bWrapped);
+    //! Suppress the composite step, so that destruction only releases the
+    //! backing texture. Used when an uncomposited buffer is discarded.
+    void discard();
 
    private:
+    //! Text drawn while the buffer was active, queued for native-scale
+    //! replay after the composite.
+    struct queued_text {
+      const font* font_ptr;
+      std::string message;
+      float x;
+      float y;
+      float width;
+      int max_rows;
+      int skip_rows;
+      int align;
+      bool wrapped;
+    };
     render_target* target;
     scoped_target_texture* previous_target;
     SDL_FRect rect;
     bool scale;
+    float exit_scale{0.0f};
+    float composite_x{0.0f};
+    float composite_y{0.0f};
     SDL_Texture* texture{nullptr};
+    bool discarded{false};
+    std::vector<queued_text> text_queue;
+  };
+
+  //! Route individual draw calls into an explicit buffer's texture: while
+  //! the context is alive, the buffer's texture is the render target and
+  //! draws into the canvas go into the buffer. See th_buffer and
+  //! create_intermediate_buffer().
+  class buffer_draw_context {
+   public:
+    buffer_draw_context(render_target* pCanvas, scoped_target_texture* pBuffer);
+    ~buffer_draw_context();
+    buffer_draw_context(const buffer_draw_context&) = delete;
+    buffer_draw_context& operator=(const buffer_draw_context&) = delete;
+
+   private:
+    render_target* canvas;
+    scoped_target_texture* previous_target;
+    SDL_Texture* previous_sdl_target;
   };
 
   SDL_Renderer* get_renderer() const { return renderer; }
@@ -462,6 +523,48 @@ class render_target {
   std::unique_ptr<scoped_buffer> begin_intermediate_drawing(vec2<int> pos,
                                                             int iWidth,
                                                             int iHeight);
+
+  //! Create an explicit offscreen buffer covering the given rectangle,
+  //! composited at (iX, iY) with a factor of iExitScale when destroyed.
+  //! Drawing is routed into the buffer by making it the active target of
+  //! individual draw calls (see buffer_draw_context); contained drawing
+  //! lands in buffer-local coordinates at scale one and accumulates
+  //! premultiplied, so the composite is a single premultiplied linear
+  //! upscale which keeps opaque and translucent content pixel-faithful
+  //! while moving all scaling interpolation to that one step. Text is
+  //! queued instead and replayed at native scale after the composite.
+  /*!
+      @param iX X-coordinate of the buffer position at exit (screen space).
+      @param iY Y-coordinate of the buffer position at exit (screen space).
+      @param iWidth Width of the buffer, in unscaled pixels.
+      @param iHeight Height of the buffer, in unscaled pixels.
+      @param iExitScale Factor by which the buffer is scaled at exit.
+      @return The buffer, or nullptr if buffering is unsupported.
+   */
+  std::unique_ptr<scoped_buffer> create_intermediate_buffer(float iX, float iY,
+                                                            int iWidth,
+                                                            int iHeight,
+                                                            float iExitScale);
+
+  //! Whether drawing is currently going into a premultiplied intermediate
+  //! buffer, in which case fonts should queue their draw instead of drawing
+  //! into the buffer.
+  bool in_intermediate_buffer() const {
+    return current_target && current_target->is_premultiplied();
+  }
+
+  //! Scale factor the active intermediate buffer will be multiplied by at
+  //! exit, or 1.0 when none is active.
+  float intermediate_buffer_exit_scale() const {
+    return current_target ? current_target->composite_scale() : 1.0f;
+  }
+
+  //! Queue a text draw to be replayed at native scale when the active
+  //! intermediate buffer is composited. No-op without an active buffer.
+  void queue_intermediate_buffer_text(const font* pFont, const char* sMessage,
+                                      size_t iMessageLength, float iX, float iY,
+                                      float iWidth, int iMaxRows, int iSkipRows,
+                                      int iAlign, bool bWrapped);
 
  private:
   friend class scoped_target_texture;
@@ -506,6 +609,43 @@ class render_target {
   bool aspect_ratio_4_3{};
   bool override_resolution{};
   scale_mode override_resolution_scale_mode{};
+};
+
+//! An explicit offscreen intermediate buffer for a render target.
+/*!
+    Created with render_target::create_intermediate_buffer(). While the
+    buffer exists, a draw which takes a render target may be given the
+    buffer instead, in which case the draw lands in the buffer's texture in
+    buffer-local coordinates and accumulates premultiplied. composite()
+    flattens the buffer onto its render target with a single premultiplied
+    upscale and replays queued text at native scale; destroying the buffer
+    without compositing discards it.
+ */
+class th_buffer {
+ public:
+  //! Takes ownership of the session created by
+  //! render_target::create_intermediate_buffer().
+  th_buffer(render_target* pCanvas, render_target::scoped_buffer* pSession);
+  ~th_buffer();
+  th_buffer(const th_buffer&) = delete;
+  th_buffer& operator=(const th_buffer&) = delete;
+
+  //! The render target the buffer is composited onto.
+  render_target* canvas() const { return canvas_ptr; }
+
+  //! Flatten the buffer onto its render target, replaying queued text at
+  //! native scale afterwards. Does nothing after the first call.
+  void composite();
+
+  //! Make the buffer the target of individual draws until the matching
+  //! end_draw() call.
+  render_target::buffer_draw_context* begin_draw();
+  void end_draw();
+
+ private:
+  render_target* canvas_ptr;
+  std::unique_ptr<render_target::scoped_buffer> session;
+  std::unique_ptr<render_target::buffer_draw_context> active_context;
 };
 
 //! Stored image.

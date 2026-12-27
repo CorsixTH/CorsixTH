@@ -1162,6 +1162,11 @@ function Graphics:getMaxUIScale()
 end
 
 function Graphics:getUIScale()
+  -- While a window draws its panels into a UI buffer, coordinates are in
+  -- unscaled window space; see Window:draw.
+  if self.ui_scale_override then
+    return 1
+  end
   if self.actual_ui_scale ~= nil then
     return self.actual_ui_scale
   end

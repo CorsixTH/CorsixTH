@@ -53,6 +53,7 @@ enum class lua_metatable {
   line,
   iso_fs,
   midi_player,
+  buffer,
 
   count
 };
@@ -66,6 +67,34 @@ struct lua_register_state {
 
 void luaT_setclosure(const lua_register_state* pState, lua_CFunction fn,
                      int iUps);
+
+class render_target;
+class th_buffer;
+
+/**
+ * Drawing target for bindings which accept either the render target canvas
+ * or an explicit offscreen buffer: when given a buffer, drawing is routed
+ * into the buffer's texture for the duration of the binding, accumulating
+ * premultiplied and at buffer-local coordinates. A missing argument yields
+ * a null canvas, for drawing calls which only measure.
+ *
+ * @param canvas_mt_idx Stack index of the surface class metatable.
+ * @param buffer_mt_idx Stack index of the buffer class metatable. Bindings
+ *     must carry both metatables as upvalues, so that the same C function
+ *     can be shared by the surface and the buffer class.
+ */
+class drawable_target {
+ public:
+  drawable_target(lua_State* L, int idx, int canvas_mt_idx, int buffer_mt_idx);
+  ~drawable_target();
+  drawable_target(const drawable_target&) = delete;
+  drawable_target& operator=(const drawable_target&) = delete;
+
+  render_target* canvas;
+
+ private:
+  th_buffer* buffer;
+};
 
 template <typename... Args>
 void luaT_setclosure(const lua_register_state* pState, lua_CFunction fn,
