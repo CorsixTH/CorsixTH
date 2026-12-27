@@ -19,6 +19,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE. --]]
 
 local HumanoidAction = cth_require("humanoid_action")
+local Vip = cth_require("entities.humanoids.vip")
 
 class "SeekReceptionAction" (HumanoidAction)
 
@@ -41,9 +42,9 @@ end
 --- @return (boolean) # Whether the humanoid can start queueing.
 local function can_join_queue_at(humanoid, x, y, dist)
   local flag_cache = humanoid.world.map.th:getCellFlags(x, y)
-  return flag_cache.hospital and not flag_cache.room and
+  return (flag_cache.hospital and not flag_cache.room and
       dist <= can_join_queue_distance and
-      flag_cache.owner == humanoid.hospital:getPlayerIndex()
+      flag_cache.owner == humanoid.hospital:getPlayerIndex()) or false
 end
 
 --- Trim the last part of the path when it is possible to join the reception queue.

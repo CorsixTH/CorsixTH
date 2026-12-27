@@ -19,6 +19,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE. --]]
 
 local TH = require("TH")
+local lfs = require("lfs")
 
 cth_require("entities.humanoids.patient")
 cth_require("entities.humanoids.staff.doctor")
@@ -1686,9 +1687,9 @@ end
 --- then call findFreeObjectNearToUse instead.
 --- @param humanoid (Humanoid) The humanoid to search around
 --- @param object_type_name (string) The objects to search for
---- @param distance (integer) Maximum L1 distance to search from humanoid. If nil then everywhere in range will be searched.
---- @param only_usable (boolean) If true the object must be permitted for use
---- @param callback (function) Function to call for each result. If it returns true then the search will be ended.
+--- @param distance? (integer) Maximum L1 distance to search from humanoid. If nil then everywhere in range will be searched.
+--- @param only_usable? (boolean) If true the object must be permitted for use
+--- @param callback? (function) Function to call for each result. If it returns true then the search will be ended.
 function World:findObjectNear(humanoid, object_type_name, distance, only_usable, callback)
   if not distance then
     distance = 2^30
@@ -3100,7 +3101,7 @@ passable tiles (the norm for most objects)]]
 --- @param x (integer) x map tile position
 --- @param y (integer) y map tile position
 --- @param distance (integer) searchable distance for nearby objects
---- @return (boolean) indicating if exclusively passable or not
+--- @return (boolean) # indicating if exclusively passable or not
 function World:isTileExclusivelyPassable(x, y, distance)
   for o in pairs(self:findAllObjectsNear(x, y, distance)) do
     if o and not o.picked_up and o.footprint then

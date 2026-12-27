@@ -476,7 +476,7 @@ function ResearchDepartment:improveDrug(drug)
 end
 
 --- Called when it is time to improve a machine's strength or cost.
---- @param machine (Machine) The machine to improve, table taken from TheApp.objects
+--- @param machine (MachineProperties) The machine to improve, table taken from TheApp.objects
 function ResearchDepartment:improveMachine(machine)
   local research_info = self.research_progress[machine]
   -- Improving strength and cost should alternate
@@ -543,7 +543,7 @@ end
 --- Called when it is time to discover an object. This may currently only
 --- happen from research.
 --- @param object (Object) The object to discover, a table from `TheApp.objects`
---- @param automatic (boolean) If true the discovery was not made by the player's research department.
+--- @param automatic (boolean?) If true the discovery was not made by the player's research department.
 function ResearchDepartment:discoverObject(object, automatic)
   self.research_progress[object].discovered = true
 

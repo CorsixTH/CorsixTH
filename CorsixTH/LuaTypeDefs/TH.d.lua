@@ -1042,7 +1042,7 @@ function THIsoFilesystem:listFiles(path) end
 --- Determine if the given path is an ISO
 ---@param path string path to potential iso file
 ---@return boolean
-function THIsoFilesystem.isValidRoot(filePath) end
+function THIsoFilesystem.isValidRoot(path) end
 
 -- th_lua_lfs_ext.cpp
 
@@ -1186,7 +1186,7 @@ function THSoundArchive:getDuration(idx) end
 ---@param idx number|string
 ---@return string? data
 ---@return string? error
-function THSoundArchive:getFileData() end
+function THSoundArchive:getFileData(idx) end
 
 --- Check if the given sound index exists
 ---@param idx number|string
@@ -1256,7 +1256,7 @@ function THSoundFx:setCamera(x, y, radius) end
 function THSoundFx:reserveChannel() end
 
 --- Release a previously reserved channel
----@param chanel integer
+---@param channel integer
 ---@return THSoundFx # self
 function THSoundFx:releaseChannel(channel) end
 

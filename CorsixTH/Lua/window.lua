@@ -179,7 +179,7 @@ function Window:close()
 end
 
 --- Add the various key handlers for the window
----@param key (table) Each key to press as a string in an array
+---@param key (string|string[]) Each key to press as a string in an array
 ---@param handler (function)
 ---@param ... (any)
 function Window:addKeyHandler(key, handler, ...)
@@ -202,8 +202,9 @@ class "Panel"
 ---@field y integer
 ---@field width integer
 ---@field height integer
----@field private colour THRgba
+---@field private colour integer packed RRGGBBAA
 ---@field private custom_draw any
+---@field private label (string|string[])?
 ---@overload fun(): Panel
 local Panel = _G["Panel"] ---@type Panel
 
@@ -282,7 +283,7 @@ end
 
 --- Set the colour of a panel
 --- Note: This works only with ColourPanel and BevelPanel, not normal (sprite) panels.
----@param col? (THRgba) Colour given as a table with three fields red, green and blue, each an integer value in [0, 255].
+---@param col (THRgba) Colour given as a table with three fields red, green and blue, each an integer value in [0, 255].
 ---@param preserve_disable? (boolean) If true, do not adjust the panel's disabled colour.
 ---@return Panel
 function Panel:setColour(col, preserve_disable)
@@ -339,7 +340,7 @@ end
 --- Note: This works only with ColourPanel and BevelPanel, not normal (sprite) panels.
 --- Alignment values can be set to either of "left", "center", "right".
 --- Defaults to "left"
----@param label (string) The text to be drawn on top of the label.
+---@param label (string|string[]) The text to be drawn on top of the label.
 ---@param font? (THFont) The font to use. Default is Font01V in QData.
 ---@param align? (THFontAlign)
 ---@return Panel
@@ -698,8 +699,9 @@ end
 
 --- Searches (direct) child windows for window of the given class, and returns
 --- one (or nil if there weren't any at all).
----@param window_class (any) The class of window to search for.
----@return Window? # Found window, or nil if none exist
+---@generic T : Window
+---@param window_class T The class of window to search for.
+---@return T? # Found window, or nil if none exist
 function Window:getWindow(window_class)
   if self.windows then
     for _, window in ipairs(self.windows) do
@@ -1436,13 +1438,15 @@ function Textbox:textInput(text)
   self.panel:setLabel(self.text)
 end
 
---- Limit input handled by textbox to specific classes of characters
---- For types, it is one of, or an table of any number of input types
----@param types (string|table)
+---@alias TextboxInputTypes
 ---|"alpha" # Letters (lower and uppercase)
 ---|"numbers" # 0-9
 ---|"misc" # other characters, currently space and hyphen
 ---|"all" # experimental category that allows, theoretically, all input
+
+--- Limit input handled by textbox to specific classes of characters
+--- For types, it is one of, or an table of any number of input types
+---@param types TextboxInputTypes|TextboxInputTypes[]
 ---@return Textbox
 function Textbox:allowedInput(types)
   if type(types) ~= "table" then types = {types} end
@@ -1712,7 +1716,7 @@ function Window:draw(canvas, x, y)
       if panel.visible then
         if panel.custom_draw then
           panel:custom_draw(canvas, x, y)
-        else
+        elseif panel_sprites_draw then
           panel_sprites_draw(
               panel_sprites,
               canvas,
@@ -1724,6 +1728,7 @@ function Window:draw(canvas, x, y)
       end
     end
   end
+  local UI = cth_require("ui")
   if not class.is(self, UI) then -- prevent UI (sub)class from handling the textboxes too
     for _, box in ipairs(self.textboxes) do
       box:drawCursor(canvas, x, y)
@@ -2024,8 +2029,8 @@ local --[[persistable:window_drag_round]] function round(value, amount)
 end
 
 --- Initiate dragging of the window.
----@param x The X position of the cursor in window coordinates.
----@param y The Y position of the cursor in window coordinates.
+---@param x integer The X position of the cursor in window coordinates.
+---@param y integer The Y position of the cursor in window coordinates.
 ---@return boolean? # False if drag not possible
 function Window:beginDrag(x, y)
   if not self.width or not self.height or not self.ui or

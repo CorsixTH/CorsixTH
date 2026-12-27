@@ -119,7 +119,7 @@ function Room:getEntranceXY(inside)
 end
 
 --- Construct a 'walk' action to the tile next to the door, just outside the room.
---- @return Action to move to the tile just outside the room.
+--- @return WalkAction # Action to move to the tile just outside the room.
 function Room:createLeaveAction()
   local x, y = self:getEntranceXY(false)
   return WalkAction(x, y):setIsLeaving(true):truncateOnHighPriority()

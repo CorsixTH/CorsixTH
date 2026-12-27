@@ -21,7 +21,7 @@ SOFTWARE. --]]
 cth_require("announcer")
 
 local AnnouncementPriority = _G["AnnouncementPriority"] --[[@as AnnouncementPriority]]
-local Humanoid = _G['Humanoid'] ---@type Humanoid
+local Humanoid = cth_require("entities.humanoid")
 
 --! A Doctor, Nurse, Receptionist, Handyman, or Surgeon
 class "Staff" (Humanoid)
@@ -759,3 +759,5 @@ end
 
 -- Dummy callback for savegame compatibility
 local callbackNewRoom = --[[persistable:staff_build_staff_room_callback]] function() end
+
+return Staff

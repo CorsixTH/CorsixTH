@@ -20,6 +20,7 @@ SOFTWARE. --]]
 
 local TH = require("TH")
 local Window = cth_require("window")
+local UIFullscreen = cth_require("dialogs.fullscreen")
 
 class "UIBuildRoom" (Window)
 

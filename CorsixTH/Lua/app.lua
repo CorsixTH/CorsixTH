@@ -349,8 +349,9 @@ function App:init()
     return k - 1
   end
 
-  -- Also add the nice-to-have function math.round
+  -- Intentionally replacing math.round with engine implementation.
   strict_declare_global "math.round"
+  ---@diagnostic disable-next-line: duplicate-set-field
   math.round = function(input)
     return math.floor(input + 0.5)
   end
@@ -852,7 +853,10 @@ end
 --- @return (string?) error_message
 function App:readLevelFile(level, campaign_dir)
   local filename = self:_checkOrFind(level, campaign_dir)
-  local file, err = io.open(filename and filename or "")
+  if not filename then
+    return nil, "Could not find level file for " .. level
+  end
+  local file, err = io.open(filename)
   if not file then
     return nil, "Could not open the specified level file (" .. level .. "): " .. err
   end
@@ -2111,7 +2115,7 @@ function App:_checkOrFind(test_file, campaign_dir)
 end
 
 --- Restarts the current level (offers confirmation window first)
---- @param message (string) Optional message to the player
+--- @param message? (string) Optional message to the player
 function App:restart(message)
   assert(self.map, "Trying to restart while no map is loaded.")
   local UIConfirmDialog = _G["UIConfirmDialog"] ---@type UIConfirmDialog

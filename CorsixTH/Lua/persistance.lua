@@ -47,6 +47,7 @@ else
   end
 end
 
+---@diagnostic disable-next-line:lowercase-global
 function permanent(name, ...)
   if select('#', ...) == 0 then
     return function (...) return permanent(name, ...) end
@@ -58,6 +59,7 @@ function permanent(name, ...)
   return value
 end
 
+---@diagnostic disable-next-line:lowercase-global
 function unpermanent(name)
   assert(saved_permanents[name] ~= nil)
   saved_permanents[name] = nil
