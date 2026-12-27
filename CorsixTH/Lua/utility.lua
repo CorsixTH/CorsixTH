@@ -20,11 +20,16 @@ SOFTWARE. --]]
 
 local lfs = require("lfs")
 
---[[ Iterator factory for iterating over the deep children of a table.
-  For example: for fn in values(_G, "*.remove") do fn() end
-  Will call os.remove() and table.remove()
-  There can be multiple wildcards (asterisks).
---]]
+---@class Utility
+local u = {}
+
+---Iterator factory for iterating over the deep children of a table.
+---For example: for fn in values(_G, "*.remove") do fn() end
+---Will call os.remove() and table.remove()
+---There can be multiple wildcards (asterisks).
+---@param root_table table
+---@param wildcard string
+---@return function # iterator function
 function values(root_table, wildcard)
   local wildcard_parts = {}
   for part in wildcard:gmatch("[^.]+") do
@@ -67,29 +72,34 @@ function values(root_table, wildcard)
   end
   return f
 end
+u.values = values
 
---! Check whether the table is empty.
---!return (bool) Whether the table has no entries of any kind.
+---Check whether the table is empty.
+---@param table table Table to check
+---@return (boolean) # Whether the table has no entries of any kind.
 function isTableEmpty(table)
   return next(table) == nil
 end
+u.isTableEmpty = isTableEmpty
 
---! Get a random item from an array.
---!param array Array with 0 or more items.
---!return (nil or an item)
+---Get a random item from an array.
+---@generic T
+---@param array T[] with 0 or more items.
+---@return T?
 function getRandomEntryFromArray(array)
   if #array == 0 then return nil end
   if #array == 1 then return array[1] end
   return array[math.random(1, #array)]
 end
+u.getRandomEntryFromArray = getRandomEntryFromArray
 
--- Variation on loadfile() which allows for the loaded file to have global
--- references resolved in supplied tables. On failure, returns nil and an
--- error. On success, returns the file as a function just like loadfile() does
--- with the difference that the first argument to this function should be a
--- table in which globals are looked up and written to.
--- Note: Unlike normal loadfile, this version also accepts files which start
--- with the UTF-8 byte order marker
+---Variation on loadfile() which allows for the loaded file to have global
+---references resolved in supplied tables. On failure, returns nil and an
+---error. On success, returns the file as a function just like loadfile() does
+---with the difference that the first argument to this function should be a
+---table in which globals are looked up and written to.
+---Note: Unlike normal loadfile, this version also accepts files which start
+---with the UTF-8 byte order marker
 function loadfile_envcall(filename)
   -- Read file contents
   local f, err = io.open(filename)
@@ -113,6 +123,7 @@ function loadfile_envcall(filename)
   f:close()
   return loadstring_envcall(result, "@" .. filename)
 end
+u.loadfile_envcall = loadfile_envcall
 
 if _G._VERSION == "Lua 5.1" then
   function loadstring_envcall(contents, chunkname)
@@ -146,6 +157,7 @@ else
     end
   end
 end
+u.loadstring_envcall = loadstring_envcall
 
 -- Make pairs() and ipairs() respect metamethods (they already do in Lua 5.2)
 do
@@ -185,61 +197,79 @@ end
 -- Helper functions for flags
 -- NB: flag must be a SINGLE flag, i.e. a power of two: 1, 2, 4, 8, ...
 
--- Check if flag is set in flags
+---Check if flag is set in flags
+---@param flags integer
+---@param flag integer
 function flag_isset(flags, flag)
   flags = flags % (2*flag)
   return flags >= flag
 end
+u.flag_isset = flag_isset
 
--- Set flag in flags and return new flags (unchanged if flag was already set).
+---Set flag in flags and return new flags (unchanged if flag was already set).
+---@param flags integer
+---@param flag integer
 function flag_set(flags, flag)
   if not flag_isset(flags, flag) then
     flags = flags + flag
   end
   return flags
 end
+u.flag_set = flag_set
 
--- Clear flag in flags and return new flags (unchanged if flag was already cleared).
+---Clear flag in flags and return new flags (unchanged if flag was already cleared).
+---@param flags integer
+---@param flag integer
 function flag_clear(flags, flag)
   if flag_isset(flags, flag) then
     flags = flags - flag
   end
   return flags
 end
+u.flag_clear = flag_clear
 
--- Toggle flag in flags, i.e. set if currently cleared, clear if currently set.
+---Toggle flag in flags, i.e. set if currently cleared, clear if currently set.
+---@param flags integer
+---@param flag integer
 function flag_toggle(flags, flag)
   return flag_isset(flags, flag) and flag_clear(flags, flag) or flag_set(flags, flag)
 end
+u.flag_toggle = u.flag_toggle
 
 -- Various constants
-DrawFlags = {}
-DrawFlags.FlipHorizontal  = 2^0
-DrawFlags.FlipVertical    = 2^1
-DrawFlags.Alpha50         = 2^2
-DrawFlags.Alpha75         = 2^3
-DrawFlags.AltPalette      = 2^4
-DrawFlags.EarlyList       = 2^10
-DrawFlags.BoundBoxHitTest = 2^12
-DrawFlags.Crop            = 2^13
-DrawFlags.Nearest         = 2^14
+---@enum DrawFlags
+DrawFlags = {
+  FlipHorizontal  = 2^0,
+  FlipVertical    = 2^1,
+  Alpha50         = 2^2,
+  Alpha75         = 2^3,
+  AltPalette      = 2^4,
+  EarlyList       = 2^10,
+  BoundBoxHitTest = 2^12,
+  Crop            = 2^13,
+  Nearest         = 2^14,
+}
+u.DrawFlags = DrawFlags
 
--- Order of animations within a tile. Animations with a smaller number are
--- drawn first.
-DrawingLayers = {}
-DrawingLayers.Litter = 0
-DrawingLayers.Door = 0
-DrawingLayers.RatHole = 0
-DrawingLayers.NorthSideObject = 1
-DrawingLayers.WestSideObject = 2
-DrawingLayers.AtomAnalyser = 3
-DrawingLayers.ReceptionistFacingUser = 3 -- Facing east or south.
-DrawingLayers.Entity = 4 -- All 'normal' animations.
-DrawingLayers.ReceptionistFacingAway = 5 -- Facing west or north.
-DrawingLayers.MachineSmoke = 6 -- smoke animation should be in front of machine (entity)
-DrawingLayers.FloatingDollars = 7
-DrawingLayers.EastSideObject = 8
-DrawingLayers.SouthSideObject = 9
+---Order of animations within a tile. Animations with a smaller number are
+---drawn first.
+---@enum DrawingLayers
+DrawingLayers = {
+  Litter = 0,
+  Door = 0,
+  RatHole = 0,
+  NorthSideObject = 1,
+  WestSideObject = 2,
+  AtomAnalyser = 3,
+  ReceptionistFacingUser = 3, -- Facing east or south.
+  Entity = 4, -- All 'normal' animations.
+  ReceptionistFacingAway = 5, -- Facing west or north.
+  MachineSmoke = 6, -- smoke animation should be in front of machine (entity)
+  FloatingDollars = 7,
+  EastSideObject = 8,
+  SouthSideObject = 9,
+}
+u.DrawingLayers = DrawingLayers
 
 -- Keep in sync with animation_effect in th_gfx_common.h
 ---@enum AnimationEffect
@@ -248,32 +278,33 @@ AnimationEffect = {
   Glowing = 1,
   Jelly = 2,
 }
+u.AnimationEffect = AnimationEffect
 
---- @class Colours Predefined colours
---- @field PanelDefault THRgba
---- @field Disabled THRgba
---- @field Setting THRgba
---- @field SettingHover THRgba
---- @field SettingActive THRgba
---- @field HotkeyBox THRgba
---- @field HotkeyBoxActive THRgba
---- @field Textbox THRgba
---- @field Scrollbar THRgba
---- @field Title THRgba
---- @field Caption THRgba
---- @field AdviserPanelBackground THRgba
---- @field AdviserPanelHighlight THRgba
---- @field AdviserPanelShadow THRgba
---- @field AdviserPanelDeleteButton THRgba
---- @field FatalError THRgba
---- @field White THRgba
---- @field Black THRgba
---- @field Red THRgba
---- @field Green THRgba
---- @field Blue THRgba
---- @field Magenta THRgba
---- @field Cyan THRgba
---- @field Yellow THRgba
+---@class Colours Predefined colours
+---@field PanelDefault THRgba
+---@field Disabled THRgba
+---@field Setting THRgba
+---@field SettingHover THRgba
+---@field SettingActive THRgba
+---@field HotkeyBox THRgba
+---@field HotkeyBoxActive THRgba
+---@field Textbox THRgba
+---@field Scrollbar THRgba
+---@field Title THRgba
+---@field Caption THRgba
+---@field AdviserPanelBackground THRgba
+---@field AdviserPanelHighlight THRgba
+---@field AdviserPanelShadow THRgba
+---@field AdviserPanelDeleteButton THRgba
+---@field FatalError THRgba
+---@field White THRgba
+---@field Black THRgba
+---@field Red THRgba
+---@field Green THRgba
+---@field Blue THRgba
+---@field Magenta THRgba
+---@field Cyan THRgba
+---@field Yellow THRgba
 Colours = {}
 Colours.PanelDefault = { -- CorsixTH's default panel colour (pale purple)
   red = 154, green = 146, blue = 198
@@ -345,8 +376,12 @@ Colours.Cyan = {
 Colours.Yellow = {
   red = 255, green = 255, blue = 000
 }
+u.Colours = Colours
 
--- Compare values of two simple (non-nested) tables
+--- Compare values of two simple (non-nested) tables
+---@param t1 table
+---@param t2 table
+---@return boolean
 function compare_tables(t1, t2)
   local count1 = 0
   for k, v in pairs(t1) do
@@ -360,8 +395,12 @@ function compare_tables(t1, t2)
   if count1 ~= count2 then return false end
   return true
 end
+u.compare_tables = compare_tables
 
--- Convert a list to a set
+---Convert a list to a set
+---@generic T
+---@param list T[] list
+---@return table<T, boolean> set
 function list_to_set(list)
   local set = {}
   for _, v in ipairs(list) do
@@ -369,16 +408,22 @@ function list_to_set(list)
   end
   return set
 end
+u.list_to_set = list_to_set
 
---! Find the smallest bucket with its upper value less or equal to a given number,
---! and return the value of the bucket, or its index.
---!param number (number) Value to accept by the bucket.
---!param buckets (list) Available buckets, pairs of {upper=x, value=y} tables,
---  in increasing x value, where nil is taken as infinite. The y value is
---  returned for the first bucket in the list where number <= x (in normal mode).
---  If y is nil, the index of the bucket in the list is returned.
---!param alt_mode (boolean) If true, the comparison becomes number < x instead.
---!return (number) Value or index of the matching bucket.
+---Find the smallest bucket with its upper value less or equal to a given number,
+---and return the value of the bucket, or its index.
+---
+---The buckets must be provided with increasing upper values. The value of the
+---first bucket in the list where number <= the upper of the bucket is
+---returned. If alt_mode is true than < is used instead.
+---
+---If the bucket has no value, or the value is nil then the index of the bucket
+---is returned.
+---@generic T
+---@param number (number) Value to accept by the bucket.
+---@param buckets ({upper: number?, value: T}[]) Available buckets in increasing value, where nil is infinite
+---@param alt_mode (boolean) If true, the comparison becomes number < x instead.
+---@return (T|integer) value Value or index of the matching bucket.
 function rangeMapLookup(number, buckets, alt_mode)
   local function boundaryCheck(upper)
     return alt_mode and upper > number or upper >= number
@@ -391,33 +436,38 @@ function rangeMapLookup(number, buckets, alt_mode)
   end
   assert(false) -- Should never get here.
 end
+u.rangeMapLookup = rangeMapLookup
 
--- this is a pseudo bitwise OR operation
--- assumes value2 is always a power of 2 (limits carry errors in the addition)
--- mimics the logic of hasBit with the addition if bit not set
---!param value1 (int) value to check set bit of
---!param value2 (int) power of 2 value - bit enumeration
---!return (int) value1 and value2 'bitwise' or.
+---Pseudo bitwise OR operation
+---
+---Assumes value2 is always a power of 2 (limits carry errors in the addition).
+---Mimics the logic of hasBit with the addition if bit not set
+---@param value1 (integer) value to check set bit of
+---@param value2 (integer) power of 2 value - bit enumeration
+---@return (integer) value1 and value2 'bitwise' or.
 function bitOr(value1, value2)
   return value1 % (value2 + value2) >= value2 and value1 or value1 + value2
 end
+u.bitOr = bitOr
 
---! Check bit is set
---!param value (int) value to check set bit of
---!param bit (int) 0-base index of bit to check
---!return (boolean) true if bit is set.
+---Check bit is set
+---@param value (integer) value to check set bit of
+---@param bit (integer) 0-base index of bit to check
+---@return (boolean) # true if bit is set.
 function hasBit(value, bit)
   local p = 2 ^ bit
   return value % (p + p) >= p
 end
+u.hasBit = hasBit
 
---! Convert an array table to a string.
---! Joins each elements by the provided separator. As a convenience feature
---! if the input is not an array it will be converted to a string and
---! returned.
---!param array (table) array to join.
---!param separator (string) separator between elements.
---!return (string) The joined string.
+---Convert an array table to a string.
+---
+---Joins each elements by the provided separator. As a convenience feature
+---if the input is not an array it will be converted to a string and
+---returned.
+---@param array (any[]) array to join.
+---@param separator? (string) separator between elements.
+---@return (string) # The joined string.
 function array_join(array, separator)
   separator = separator or ","
 
@@ -439,8 +489,9 @@ function array_join(array, separator)
 
   return result
 end
+u.array_join = array_join
 
---- Merge content of tables in one table
+---Merge content of tables in one table
 ---@param ... any[]
 ---@return any[]
 function table_merge(...)
@@ -452,6 +503,7 @@ function table_merge(...)
   end
   return result
 end
+u.table_merge = table_merge
 
 --- Checks if the table contains item
 ---@param table any[]
@@ -465,6 +517,7 @@ function table_contains(table, value)
   end
   return false
 end
+u.table_contains = table_contains
 
 local function serialize_string(val, options)
   local level = options and options.long_bracket_level_start or 0
@@ -540,17 +593,21 @@ local function serialize_table(obj, options, depth, pt_reflist)
   return result
 end
 
---! Serialize a value. Call it with the value to serialize and print the output.
---  By default it will end recursion when a cycle is detected.
---!param val Value to serialize.
---!param options Option settings, table, 'detect_cycles' field boolean that
---  ends recursion on a cycle, and 'max_depth' integer that ends recursion at the
---  specified depth. By default initialized with "{detect_cycles = True}"
---  'long_bracket_level_start' field integer that sets the starting long bracket level for escaping strings.
---  If not set, level zero is used.
---!param depth Recursion depth, should be omitted.
---!param pt_reflist Seen nodes, should be omitted.
---!return The serialized output.
+---@class SerializeOptions
+---@field detect_cycles? boolean End recursive serialization when a cycle is detected (default: true)
+---@field max_depth? integer End recursive serialization at the given depth, nil for unlimited (default: nil)
+---@field long_bracket_level_start? integer When escaping strings use this number of long brackets (defualt: 0)
+local SerializeOptions = {}
+
+---Serialize a value
+---
+---Call it with the value to serialize and print the output.
+---By default it will end recursion when a cycle is detected.
+---@param val any Value to serialize.
+---@param options SerializeOptions
+---@param depth integer Recursion depth, should not be used by external callers
+---@param pt_reflist any[] Seen nodes, should not be used by external callers
+---@return string # The serialized output
 function serialize(val, options, depth, pt_reflist)
   if type(val) == "string" then
     return serialize_string(val, options)
@@ -560,17 +617,25 @@ function serialize(val, options, depth, pt_reflist)
     return tostring(val)
   end
 end
+u.serialize = serialize
 
---! Simplified interface for serializing a value with option for depth
--- See serialize for further explanation
--- Output is dumped to the console
---!param value A table or string to inspect
---!param depth (num) Optional, defaults at 1
+---Simplified interface for serializing a value with option for depth
+---
+---Output is dumped to the console
+---@see serialize for further explanation
+---@param value table A table or string to inspect
+---@param depth? (integer) Optional, defaults at 1
 function inspect(value, depth)
   print(serialize(value, {detect_cycles = true, max_depth = depth or 1, pretty = true}))
 end
+u.inspect = inspect
 
---- Clones a table, but only the first level.
+---Clones a table, but only the first level
+---
+---If tbl is not a table then it is returned to the caller
+---@generic T
+---@param tbl T Table to clone
+---@return T
 function shallow_clone(tbl)
   if type(tbl) ~= "table" then return tbl end
   local meta = getmetatable(tbl)
@@ -581,14 +646,15 @@ function shallow_clone(tbl)
   setmetatable(target, meta)
   return target
 end
+u.shallow_clone = shallow_clone
 
---! Complete key removal and pause collection for the duration of the function
---! call.
---!
---! Note that the function is run as a pcall, so any error will be caught and
---! returned.
---!param fn (function) Function to call while GC is paused.
---!param ... Arguments to pass to fn.
+---Complete key removal and pause collection for the duration of the function
+---call.
+---
+---Note that the function is run as a pcall, so any error will be caught and
+---returned.
+---@param fn (function) Function to call while GC is paused.
+---@param ... any Arguments to pass to fn.
 function pause_gc_and_use_weak_keys(fn, ...)
   -- In Lua 5.2 and later tables with weak keys (__mode = "k") may hold keys
   -- that have already been finalized. According to the Lua reference manual
@@ -606,23 +672,26 @@ function pause_gc_and_use_weak_keys(fn, ...)
 
   return unpack(res)
 end
+u.pause_gc_and_use_weak_keys = pause_gc_and_use_weak_keys
 
---- Strip trailing slashes from a path.
+---Strip trailing slashes from a path.
 ---@param path (string) The path to strip.
 ---@return (string) # The path without trailing slashes.
 function stripTrailingSlashes(path)
   -- Remove one or more trailing / or \ characters
   return path:gsub("[/\\]+$", "")
 end
+u.stripTrailingSlashes = stripTrailingSlashes
 
---- Checks if a given path is a directory.
+---Checks if a given path is a directory.
 ---@param path (string) The path to check.
 ---@return (boolean) # True if the path is a directory, false otherwise.
 function isDirectory(path)
   return lfs.attributes(path, "mode") == "directory"
 end
+u.isDirectory = isDirectory
 
---- Checks if a given path is a directory and can be opened.
+---Checks if a given path is a directory and can be opened.
 ---@param path (string) The path to check.
 ---@return (boolean) # True if the path is a directory and is accessible, false otherwise.
 function canOpenDirectory(path)
@@ -632,9 +701,12 @@ function canOpenDirectory(path)
   -- "lfs.dir()" will throw an error if the directory isn't accessible/doesn't exist
   -- (it does the same job of the "isDirectory()" function, but also checks if the directory can be opened)
 end
+u.canOpenDirectory = canOpenDirectory
 
---- Open a URL shown in game in the OS's web browser, tailored to each OS variant
----@param url(string) Web address to navigate to
+---Open a URL shown in game in the OS's web browser, tailored to each OS variant
+---
+---WARNING: Input is not escaped. Do NOT use with untrusted input.
+---@param url (string) Web address to navigate to
 function openURL(url)
   local platform = TheApp.os
   if platform == "windows" then
@@ -645,10 +717,11 @@ function openURL(url)
     os.execute(string.format('xdg-open "%s"', url))
   end
 end
+u.openURL = openURL
 
---- A function to set the menu hotkey strings, whether a string or table.
---- Usage: hotkey_value_label(hotkey name as string, hotkeys)
---- Ex: hotkey_value_label("ingame_loadMenu", hotkeys) will produce (SHIFT+L) by default.
+---A function to set the menu hotkey strings, whether a string or table.
+---Usage: hotkey_value_label(hotkey name as string, hotkeys)
+---Ex: hotkey_value_label("ingame_loadMenu", hotkeys) will produce (SHIFT+L) by default.
 ---@param hotkey_name (string) Name of hotkey to be converted to string.
 ---@param hotkeys (table) The user's hotkeys
 ---@return (string) The hotkey returned in this format: (KEY+KEY)
@@ -659,6 +732,7 @@ function hotkey_value_label(hotkey_name, hotkeys)
   end
   return string.upper(array_join(hotkey_value, "+"))
 end
+u.hotkey_value_label = hotkey_value_label
 
 -- Tracy Profiler stubs
 if not tracy then
@@ -672,3 +746,5 @@ if not tracy then
     Message = function(message) end
   }
 end
+
+return u
