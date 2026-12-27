@@ -144,10 +144,11 @@ end
 ---
 --- The weight to scale from is the caller's choice. Percentage events use the
 --- hospital's weight.
---- @param event (integer) The event identifier, 0 to 24
---- @param weight (integer) The weight to scale a percentage event from
---- @param amount (integer) The caller's signed figure, for the events that use one
---- @return (integer, integer) The change to credit and the change to weight
+---@param event (integer) The event identifier, 0 to 24
+---@param weight (integer) The weight to scale a percentage event from
+---@param amount (integer) The caller's signed figure, for the events that use one
+---@return (integer) delta_credit The change to credit
+---@return (integer) delta_weight The change to weight
 function ReputationAccount.eventDelta(event, weight, amount)
   local change = event_changes[event]
   if not change then
@@ -182,10 +183,10 @@ end
 --- A credit and weight that show a given rating at a plausible scale.
 ---
 --- Calculate a credit and a weight based on a known rating and outcomes.
---- @param rating (integer) The rating to reproduce, defaulting to neutral
---- @param outcomes (integer) How many outcomes have been seen, which sets the
---- scale.
---- @return (integer, integer) The credit and the weight to restore
+---@param rating integer The rating to reproduce, defaulting to neutral
+---@param outcomes integer How many outcomes have been seen, which sets the scale.
+---@return integer basic_credit The credit to restore
+---@return integer weight The weight to restore
 function ReputationAccount.accountingForRating(rating, outcomes)
   rating = rating or ReputationAccount.rating_neutral
 

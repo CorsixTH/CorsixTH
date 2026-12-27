@@ -38,13 +38,13 @@ local UIPlaceObjects = _G["UIPlaceObjects"] ---@type UIPlaceObjects
 
 --- Constructor for the class.
 --- @param ui (UI) The active ui.
---- @param object_list (ObjectToPlace[]) A list of tables with objects to place. Keys are
+--- @param object_list? (ObjectToPlace[]) A list of tables with objects to place. Keys are
 --- * `object`: The object_type of the object
 --- * `qty`: Number of objects.
 --- * `existing_object`: If not nil, an already existing object that is about to be moved.
 ---   In particular, if that object has a variable called `current_frame` then that frame
 ---   will be used when drawing the object as it is being moved.
----  @param pay_for boolean
+---  @param pay_for? boolean
 function UIPlaceObjects:UIPlaceObjects(ui, object_list, pay_for)
   self:Window()
 
@@ -167,6 +167,8 @@ function UIPlaceObjects:resize(num_slots)
   self.height = 167 + (num_slots) * 29
 end
 
+---@param object_list? (ObjectToPlace[])
+---@param pay_for? boolean
 function UIPlaceObjects:addObjects(object_list, pay_for)
   self.visible = true -- even if no objects are to be placed, make the window visible again
 

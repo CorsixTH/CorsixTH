@@ -86,6 +86,9 @@ function KnockDoorAction:update()
 
   elseif self.state == 1 then
     local door = self.humanoid.user_of
+    if not door then
+      error("Humanoid is not using a door in KnockDoorAction:update")
+    end
     door:removeUser(self.humanoid)
     self.humanoid.user_of = nil
     door:getRoom():tryAdvanceQueue()

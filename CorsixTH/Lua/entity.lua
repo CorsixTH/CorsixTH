@@ -186,12 +186,12 @@ function Entity:setSpeed(x, y)
 end
 
 --- Combined form of `setTile`, `setPosition`, and `setSpeed`
---- @param tx (integer) The 1-based X coordinate of the tile.
---- @param ty (integer) The 1-based Y coordinate of the tile.
---- @param px (integer) The 0-based X pixel offset from the default position.
---- @param py (integer) The 0-based Y pixel offset from the default position.
---- @param sx (integer) The X component of the speed in pixels per tick.
---- @param sy (integer) The Y component of the speed in pixels per tick.
+---@param tx (integer) The 1-based X coordinate of the tile.
+---@param ty (integer) The 1-based Y coordinate of the tile.
+---@param px (integer?) The 0-based X pixel offset from the default position.
+---@param py (integer?) The 0-based Y pixel offset from the default position.
+---@param sx (integer?) The X component of the speed in pixels per tick.
+---@param sy (integer?) The Y component of the speed in pixels per tick.
 function Entity:setTilePositionSpeed(tx, ty, px, py, sx, sy)
   self:setTile(tx, ty)
   self:setPosition(px or 0, py or 0)

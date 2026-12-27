@@ -870,6 +870,9 @@ end
 
 function Map:afterLoad(old, new)
   local level_config = self.level_config
+  if not level_config then
+    error("Loaded map without a level_config")
+  end
   local gbv = level_config.gbv
 
   if old < 6 then
@@ -992,3 +995,5 @@ function Map:afterLoad(old, new)
     gbv.RestSnooker = gbv.RestSnooker or 40
   end
 end
+
+return Map

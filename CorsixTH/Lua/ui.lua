@@ -30,6 +30,7 @@ class "UI" (Window)
 ---@class UI: Window
 ---@field app App
 ---@field hospital Hospital The hospital of the user.
+---@field public drag_mouse_move function? Assigned by window or resizable on mouse drag
 ---@overload fun(app: App, minimal: boolean): UI
 local UI = _G["UI"] ---@type UI
 
@@ -271,7 +272,7 @@ end
 ---
 --- The `keys` is either a single key as string like `"left"` or `"z"` or `"F9"`,
 --- or an array with modifier(s) and the key (e.g. {"ctrl", "s"}).
---- @param keys (string| string[]) The keyboard key which should trigger the callback (for
+--- @param keys (string|string[]) The keyboard key which should trigger the callback (for
 --- @param window (Window) The UI window which should receive the callback.
 --- @param callback (function) The method to be called on `window` when `key` is pressed.
 --- @param ... any Additional arguments to `callback`.

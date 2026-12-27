@@ -243,10 +243,11 @@ DrawingLayers.SouthSideObject = 9
 
 -- Keep in sync with animation_effect in th_gfx_common.h
 ---@enum AnimationEffect
-AnimationEffect = {}
-AnimationEffect.None = 0
-AnimationEffect.Glowing = 1
-AnimationEffect.Jelly = 2
+AnimationEffect = {
+  None = 0,
+  Glowing = 1,
+  Jelly = 2,
+}
 
 --- @class Colours Predefined colours
 --- @field PanelDefault THRgba

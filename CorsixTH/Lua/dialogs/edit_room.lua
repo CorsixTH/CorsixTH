@@ -25,17 +25,18 @@ local UIPlaceObjects = cth_require("dialogs.place_objects")
 class "UIEditRoom" (UIPlaceObjects)
 
 ---@class UIEditRoom: UIPlaceObjects
+---@field ui GameUI
 ---@overload fun(ui: UI, room_type: table): UIEditRoom
 local UIEditRoom = _G["UIEditRoom"] ---@type UIEditRoom
 
 ---Constructor of the UIEditRoom class.
----@param ui UI
+---@param ui GameUI
 ---@param room_type table
 function UIEditRoom:UIEditRoom(ui, room_type)
 
   -- NB: UIEditRoom:onCursorWorldPositionChange is called by the UIPlaceObjects
   -- constructor, hence the initialisation of required fields prior to the call.
-  self.UIPlaceObjects(self, ui)
+  self:UIPlaceObjects(ui)
 
   local app = ui.app
   local blue_red_swap = self.anims.Alt32_BlueRedSwap

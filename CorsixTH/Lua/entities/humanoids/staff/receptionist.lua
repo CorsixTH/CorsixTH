@@ -19,10 +19,8 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE. --]]
 
 cth_require("announcer")
-cth_require("entities.humanoids.staff")
-
+local Staff = cth_require("entities.humanoids.staff")
 local AnnouncementPriority = _G["AnnouncementPriority"] --[[@as AnnouncementPriority]]
-local Staff = _G['Staff'] ---@type Staff
 
 --! A Doctor, Nurse, Receptionist, Handyman, or Surgeon
 class "Receptionist" (Staff)

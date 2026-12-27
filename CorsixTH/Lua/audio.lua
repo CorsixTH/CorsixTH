@@ -305,9 +305,13 @@ function Audio:dumpSoundArchive(out_dir)
     local filename = self.sound_archive:getFilename(i)
     info:write(i, ",", filename, ",", self.sound_archive:getDuration(i), ",\n")
     local file = io.open(out_dir .. i .. "_" .. filename, "wb")
-    file:write(self.sound_archive:getFileData(i))
-    file:close()
-    print("".. i .. "/" .. #self.sound_archive - 1)
+    if not file then
+      print("Failed to create file: " .. out_dir .. i .. "_" .. filename)
+    else
+      file:write(self.sound_archive:getFileData(i))
+      file:close()
+      print("".. i .. "/" .. #self.sound_archive - 1)
+    end
   end
   info:close()
   print("Sounds dumped to: " .. out_dir)
@@ -344,6 +348,7 @@ function Audio:playSound(name, where, is_announcement, played_callback,
       self.played_sound_callbacks[tostring(played_callback_id)] = played_callback
     end
     if where then
+      local Map = cth_require("map")
       x, y = Map:WorldToScreen(where.tile_x, where.tile_y)
       local dx, dy = where.th:getPosition()
       local ui = self.app.ui
@@ -503,6 +508,7 @@ function Audio:entitySoundsHandler(sounds, entity, silences, silences_pointer)
     end
 
     if canSoundsBePlayed() then
+      local Map = cth_require("map")
       local x, y = Map:WorldToScreen(entity.tile_x, entity.tile_y)
       local dx, dy = entity.th:getPosition()
       x = x + dx - self.app.ui.screen_offset_x
@@ -959,7 +965,7 @@ end
 function Audio:updatePlaylistPreferences()
   local path = cth_require("config_finder").config_filename:sub(1, -11) .. "disabledtracks.txt"
   local fi, err = io.open(path, "w")
-  if err then return end -- Fail silently
+  if fi == nil or err then return end -- Fail silently
   for _, track in pairs(self.background_playlist) do
     if not track.enabled then fi:write(track.filename or track.filename_music, '\n') end
   end

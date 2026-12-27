@@ -11,9 +11,11 @@ end
 
 -- Set a large enough cstacklimit to load complex saves in stack based
 -- versions of lua, such as 5.4.[01]
+---@diagnostic disable: deprecated
 if debug.setcstacklimit then
   debug.setcstacklimit(30000)
 end
+---@diagnostic enable: deprecated
 
 -- Redefine dofile such that it adds the direction name and file extension, and
 -- won't redo a file which it has previously done.
@@ -33,6 +35,7 @@ package.path = code_dir .. "?.lua;" .. code_dir .. "?/init.lua;" .. package.path
 local done_files = {}
 local persist = require("persist")
 local save_results
+---@diagnostic disable: deprecated
 if table.pack then
   -- Lua 5.2
   save_results = function(t, k, ...)
@@ -46,6 +49,7 @@ else
     return ...
   end
 end
+---@diagnostic enable: deprecated
 
 _G['corsixth'] = {}
 
@@ -70,6 +74,7 @@ corsixth.require = function(name)
   return save_results(done_files, name, persist.dofile(code_dir .. name .. ".lua"))
 end
 
+---@diagnostic disable-next-line: lowercase-global
 cth_require = corsixth.require
 
 -- Load standard library extensions
@@ -80,10 +85,12 @@ local support = list_to_set({"Lua 5.1", "Lua 5.2", "Lua 5.3", "Lua 5.4", "Lua 5.
 if not support[_VERSION] then
   error "Please recompile CorsixTH and link against Lua version 5.1 to 5.5"
 end
+---@diagnostic disable: deprecated
 if _VERSION ~= "Lua 5.1" then
   -- Compatibility: Keep the global unpack function
   unpack = table.unpack -- luacheck: ignore 121
 end
+---@diagnostic enable: deprecated
 
 -- Enable strict mode
 cth_require("strict")

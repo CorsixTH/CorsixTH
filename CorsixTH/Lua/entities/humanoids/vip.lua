@@ -55,8 +55,7 @@ If rating exceeds values, it will be capped as necessary
 --[[ initialisation --]]
 cth_require("utility")
 local ReputationAccount = cth_require("reputation")
-
-local Humanoid = _G['Humanoid'] ---@type Humanoid
+local Humanoid = cth_require("entities.humanoid")
 
 --! A `Vip` who is in the hospital to evaluate the hospital and produce a report
 class "Vip" (Humanoid)
@@ -519,3 +518,5 @@ function Vip:afterLoad(old, new)
   self:updateDynamicInfo()
   Humanoid.afterLoad(self, old, new)
 end
+
+return Vip

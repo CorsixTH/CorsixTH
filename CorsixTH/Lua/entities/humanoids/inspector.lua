@@ -21,7 +21,7 @@ SOFTWARE. --]]
 cth_require("announcer")
 
 local AnnouncementPriority = _G["AnnouncementPriority"] --[[@as AnnouncementPriority]]
-local Humanoid = _G['Humanoid'] ---@type Humanoid
+local Humanoid = cth_require("entities.humanoid")
 
 --[[ An `Inspector` is called to the hospital after an epidemic to issue a report]]
 class "Inspector" (Humanoid)
@@ -97,3 +97,5 @@ function Inspector:afterLoad(old, new)
   self:updateDynamicInfo()
   Humanoid.afterLoad(self, old, new)
 end
+
+return Inspector
