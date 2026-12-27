@@ -58,9 +58,6 @@ struct text_layout {
   //! Number of rows the rendered text spans
   int row_count;
 
-  //! Top-left corner of the rendered text
-  vec2<int> start;
-
   //! Bottom-right corner of the rendered text, at the end of the last letter
   vec2<int> end;
 
