@@ -204,27 +204,24 @@ std::vector<size_t> get_break_opportunities(std::string_view sv,
 glyph_run shape_run(const bitmap_font& font, std::string_view sv) {
   glyph_run run{};
 
-  vec2<int> pen{};
-  uint32_t glyph_index_prev = 0;
-
+  int kerning = font.get_letter_spacing();
   for (size_t i = 0, next; i < sv.size(); i = next) {
     auto [cp, seq_len] = next_utf8_codepoint(sv.substr(i));
     next = i + seq_len;
 
-    glyph_metrics glyph = font.get_glyph_metrics(cp);
-
-    // Apply kerning
-    if (glyph_index_prev != 0) {
-      pen += font.get_glyph_kerning(glyph_index_prev, glyph.index);
+    unsigned int glyph = font.get_glyph(cp);
+    if (glyph == 0) {
+      continue;
     }
 
-    run.glyphs.push_back({glyph.index, pen});
+    if (run.x_advance != 0) {
+      run.x_advance += kerning;
+    }
+    run.glyphs.push_back({glyph, {run.x_advance, 0}});
 
-    glyph_index_prev = glyph.index;
-    pen.x += glyph.horiAdvance;
+    run.x_advance += font.get_glyph_width(glyph);
   }
 
-  run.x_advance = pen.x;
   return run;
 }
 
@@ -233,8 +230,8 @@ std::vector<int> build_prefix_widths(const bitmap_font& font,
   std::vector<int> widths;
   widths.reserve(sv.size() + 1);
 
+  int kerning = font.get_letter_spacing();
   int x = 0;
-  uint32_t glyph_index_prev = 0;
   for (size_t i = 0, next; i < sv.size(); i = next) {
     while (widths.size() < i + 1) {
       widths.push_back(x);
@@ -243,14 +240,16 @@ std::vector<int> build_prefix_widths(const bitmap_font& font,
     auto [cp, seq_len] = next_utf8_codepoint(sv.substr(i));
     next = i + seq_len;
 
-    glyph_metrics glyph = font.get_glyph_metrics(cp);
-
-    // Apply kerning
-    if (glyph_index_prev != 0) {
-      x += font.get_glyph_kerning(glyph_index_prev, glyph.index).x;
+    unsigned int glyph = font.get_glyph(cp);
+    if (glyph == 0) {
+      continue;
     }
-    glyph_index_prev = glyph.index;
-    x += glyph.horiAdvance;
+
+    if (x != 0) {
+      x += kerning;
+    }
+
+    x += font.get_glyph_width(glyph);
   }
   while (widths.size() < sv.size() + 1) {
     widths.push_back(x);

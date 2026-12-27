@@ -77,24 +77,6 @@ struct font_shadow_options {
   argb_colour color{0xFF000000u};
 };
 
-//! See FT_Glyph_Metrics.
-/*!
-    All metrics are in FreeType metrics (1 unit = 1/64 pixel).
-*/
-struct glyph_metrics {
-  //! The glyph's index
-  uint32_t index;
-
-  //! The glyph's width
-  int width;
-
-  //! Left side bearing for horizontal layout
-  int horiBearingX;
-
-  //! Advance width for horizontal layout
-  int horiAdvance;
-};
-
 class font {
  public:
   virtual ~font() = default;
@@ -112,22 +94,12 @@ class font {
   */
   virtual void set_language(const char* lang) { language = lang ? lang : ""; };
 
-  //! Get the data of the glyph of a codepoint.
+  //! Get the glyph index of a codepoint.
   /*!
       @param cp The Unicode codepoint to look up.
-      @return The data of the glyph of the codepoint.
+      @return The glyph index, or 0 if missing.
   */
-  virtual glyph_metrics get_glyph_metrics(unsigned int cp) const = 0;
-
-  //! Get the kerning between two glyphs. See FT_Get_Kerning.
-  /*!
-      @param left The index of the left glyph.
-      @param right The index of the right glyph.
-      @return The kerning as (horizontal, vertical) offsets, in 1/64 pixel.
-  */
-  virtual vec2<int> get_glyph_kerning(uint32_t left, uint32_t right) const {
-    return {};
-  }
+  virtual unsigned int get_glyph(unsigned int cp) const { return 0; };
 
   //! Get the size of drawn text.
   /*!
@@ -205,9 +177,20 @@ class bitmap_font final : public font {
   */
   void set_separation(int iCharSep, int iLineSep);
 
-  glyph_metrics get_glyph_metrics(unsigned int cp) const override;
+  unsigned int get_glyph(unsigned int cp) const override;
 
-  vec2<int> get_glyph_kerning(uint32_t left, uint32_t right) const override;
+  //! Get width of the glyph.
+  /*!
+      @param index The glyph index.
+      @return Width of the glyph, in FreeType metrics.
+  */
+  int get_glyph_width(unsigned int index) const;
+
+  //! Get the spacing between glyphs.
+  /*!
+      @return The spacing as horizontal offsets, in FreeType metrics.
+  */
+  int get_letter_spacing() const;
 
   text_layout draw_text(
       render_target* pCanvas, std::string_view msg, vec2<int> pos,
@@ -294,9 +277,7 @@ class freetype_font final : public font {
 
   void set_language(const char* lang) override;
 
-  glyph_metrics get_glyph_metrics(unsigned int cp) const override;
-
-  vec2<int> get_glyph_kerning(uint32_t left, uint32_t right) const override;
+  unsigned int get_glyph(unsigned int cp) const override;
 
   //! Get the FreeType face of the font.
   FT_Face get_face() const { return font_face; }
@@ -386,7 +367,7 @@ class freetype_font final : public font {
   mutable std::unordered_map<FT_UInt, cached_glyph> glyph_cache;
   mutable cached_text cache[1 << cache_size_log2]{};
 
-  const cached_glyph& get_glyph(FT_UInt index) const;
+  const cached_glyph& get_cached_glyph(FT_UInt index) const;
 
   // The following four methods are implemented by the rendering engine.
 
