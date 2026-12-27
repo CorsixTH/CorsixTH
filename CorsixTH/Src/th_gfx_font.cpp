@@ -89,13 +89,13 @@ glyph_metrics bitmap_font::get_glyph_metrics(unsigned int cp) const {
   int height;
   sheet->get_sprite_size_unchecked(font_cp - first_ascii, &width, &height);
 
-  return {font_cp - first_ascii + 1, (width * scale_factor) << 6, 0,
-          ((width + letter_spacing) * scale_factor) << 6};
+  return {font_cp - first_ascii + 1, width * scale_factor * ft_metric, 0,
+          (width + letter_spacing) * scale_factor * ft_metric};
 }
 
 std::pair<int, int> bitmap_font::get_glyph_kerning(uint32_t left,
                                                    uint32_t right) const {
-  return {(letter_spacing * scale_factor) << 6, 0};
+  return {letter_spacing * scale_factor * ft_metric, 0};
 }
 
 text_layout bitmap_font::get_text_dimensions(const char* sMessage,
@@ -123,9 +123,9 @@ text_layout bitmap_font::draw_text_wrapped(render_target* pCanvas,
     iY = std::round(iY);
 
     // Convert to FreeType metrics
-    iWidth = iWidth > ft_max_width ? INT_MAX : iWidth << 6;
+    iWidth = iWidth > ft_max_width ? INT_MAX : iWidth * ft_metric;
 
-    int scaled_line_spacing = (line_spacing * scale_factor) << 6;
+    int scaled_line_spacing = line_spacing * scale_factor * ft_metric;
 
     // Split the message into lines, and determine the position within the
     // line for each character.
@@ -153,10 +153,11 @@ text_layout bitmap_font::draw_text_wrapped(render_target* pCanvas,
           int iCharHeight = 0;
           sheet->get_sprite_size_unchecked(oGlyphPos.index - 1, &iCharWidth,
                                            &iCharHeight);
-          iCharHeight = (iCharHeight * scale_factor) << 6;
+          iCharHeight = iCharHeight * scale_factor * ft_metric;
           if (iCharHeight > iLineHeight) iLineHeight = iCharHeight;
-          iLineWidth = iRunX + oGlyphPos.x +
-                       (((iCharWidth + letter_spacing) * scale_factor) << 6);
+          iLineWidth =
+              iRunX + oGlyphPos.x +
+              ((iCharWidth + letter_spacing) * scale_factor * ft_metric);
         }
         iRunX += oRun.x_advance;
       }
@@ -184,11 +185,12 @@ text_layout bitmap_font::draw_text_wrapped(render_target* pCanvas,
               continue;
             }
 
-            sheet->draw_sprite(pCanvas, oGlyphPos.index - 1,
-                               iX + ((iAlignDelta + iRunX + oGlyphPos.x) >> 6),
-                               iY + ((iLineTop + oGlyphPos.y) >> 6),
-                               thdf_nearest, 0, animation_effect::none,
-                               scale_factor);
+            sheet->draw_sprite(
+                pCanvas, oGlyphPos.index - 1,
+                iX + static_cast<int>((iAlignDelta + iRunX + oGlyphPos.x) /
+                                      ft_metric),
+                iY + static_cast<int>((iLineTop + oGlyphPos.y) / ft_metric),
+                thdf_nearest, 0, animation_effect::none, scale_factor);
           }
           iRunX += oRun.x_advance;
         }
@@ -199,9 +201,9 @@ text_layout bitmap_font::draw_text_wrapped(render_target* pCanvas,
       oDrawArea.row_count++;
     }
 
-    oDrawArea.width = iWidestLine >> 6;
-    oDrawArea.end_x = (iLineWidth + iAlignDelta) >> 6;
-    oDrawArea.end_y = iLineTop >> 6;
+    oDrawArea.width = iWidestLine / ft_metric;
+    oDrawArea.end_x = (iLineWidth + iAlignDelta) / ft_metric;
+    oDrawArea.end_y = iLineTop / ft_metric;
   }
   oDrawArea.end_x = iX + oDrawArea.end_x;
   oDrawArea.end_y = iY + oDrawArea.end_y;
@@ -507,11 +509,11 @@ text_layout freetype_font::draw_text_wrapped(render_target* pCanvas,
     pEntry->is_valid = false;
 
     // Convert to FreeType metrics
-    iWidth = iWidth > ft_max_width ? INT_MAX : iWidth << 6;
+    iWidth = iWidth > ft_max_width ? INT_MAX : iWidth * ft_metric;
 
     int width_before_shadow = iWidth;
     if (iWidth < INT_MAX && shadow_opts.enabled) {
-      width_before_shadow -= abs(shadow_opts.offset_x) << 6;
+      width_before_shadow -= abs(shadow_opts.offset_x) * ft_metric;
     }
 
     // Set the entry metadata to that of the new message.
@@ -522,7 +524,7 @@ text_layout freetype_font::draw_text_wrapped(render_target* pCanvas,
     }
     std::memcpy(pEntry->message, sMessage, iMessageLength);
     pEntry->message_length = iMessageLength;
-    pEntry->width = iWidth >> 6;
+    pEntry->width = iWidth / ft_metric;
     pEntry->alignment = eAlign;
 
     // Split the message into lines, and determine the position within the
@@ -595,15 +597,15 @@ text_layout freetype_font::draw_text_wrapped(render_target* pCanvas,
       iNumRows++;
     }
     if (iPriorLinesHeight > 0) iPriorLinesHeight -= iLineSpacing;
-    pEntry->height = static_cast<int>(1 + (iPriorLinesHeight >> 6));
-    pEntry->widest_line_width = static_cast<int>(1 + (iWidestLine >> 6));
+    pEntry->height = static_cast<int>(1 + iPriorLinesHeight / ft_metric);
+    pEntry->widest_line_width = static_cast<int>(1 + iWidestLine / ft_metric);
     if (shadow_opts.enabled) {
       pEntry->widest_line_width += std::abs(shadow_opts.offset_x);
       pEntry->height += std::abs(shadow_opts.offset_y);
     }
     if (iWidth == INT_MAX) pEntry->width = pEntry->widest_line_width;
     pEntry->row_count = iNumRows;
-    pEntry->last_x = 1 + (static_cast<int>(iLineWidth + iAlignDelta) >> 6);
+    pEntry->last_x = 1 + static_cast<int>(iLineWidth + iAlignDelta) / ft_metric;
 
     // Prepare a canvas for rendering.
     pEntry->data = new uint8_t[pEntry->width * pEntry->height];
@@ -619,8 +621,8 @@ text_layout freetype_font::draw_text_wrapped(render_target* pCanvas,
           FT_BitmapGlyph pGlyph =
               reinterpret_cast<FT_BitmapGlyph>(oGlyphData.glyph);
           FT_Pos x =
-              pGlyph->left + ((oOffset.first + iRunX + oGlyphPos.x) >> 6);
-          FT_Pos y = ((oOffset.second + oGlyphPos.y) >> 6) - pGlyph->top;
+              pGlyph->left + (oOffset.first + iRunX + oGlyphPos.x) / ft_metric;
+          FT_Pos y = (oOffset.second + oGlyphPos.y) / ft_metric - pGlyph->top;
           // We may have asked for grayscale but been given monochrome,
           // hence use the bitmap's pixel_mode to pick a renderer.
           switch (pGlyph->bitmap.pixel_mode) {

@@ -40,7 +40,9 @@ SOFTWARE.
 #include FT_IMAGE_H
 #include FT_TYPES_H
 
-constexpr int ft_max_width = INT_MAX >> 6;
+//! 1 unit = 1/64 pixel
+constexpr int ft_metric = 64;
+constexpr int ft_max_width = INT_MAX / ft_metric;
 
 enum class text_alignment {
   left = 0,
