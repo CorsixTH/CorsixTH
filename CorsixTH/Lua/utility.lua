@@ -159,41 +159,6 @@ else
 end
 u.loadstringEnvCall = loadstring_envcall
 
--- Make pairs() and ipairs() respect metamethods (they already do in Lua 5.2)
-do
-  local metamethod_called = false
-  pairs(setmetatable({}, {__pairs = function() metamethod_called = true end}))
-  if not metamethod_called then
-    local next = next
-    local getmetatable = getmetatable
-    pairs = function(t) -- luacheck: ignore 121
-      local mt = getmetatable(t)
-      if mt then
-        local __pairs = mt.__pairs
-        if __pairs then
-          return __pairs(t)
-        end
-      end
-      return next, t
-    end
-  end
-  metamethod_called = false
-  ipairs(setmetatable({}, {__ipairs = function() metamethod_called = true end}))
-  if not metamethod_called then
-    local ipairs_orig = ipairs
-    ipairs = function(t) -- luacheck: ignore 121
-      local mt = getmetatable(t)
-      if mt then
-        local __ipairs = mt.__ipairs
-        if __ipairs then
-          return __ipairs(t)
-        end
-      end
-      return ipairs_orig(t)
-    end
-  end
-end
-
 -- Helper functions for flags
 -- NB: flag must be a SINGLE flag, i.e. a power of two: 1, 2, 4, 8, ...
 u.flag = {}
