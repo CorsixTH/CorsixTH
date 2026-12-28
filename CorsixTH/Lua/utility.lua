@@ -519,6 +519,9 @@ function table_contains(table, value)
 end
 u.table_contains = table_contains
 
+---Helper function to serialize strings with the appropriate number of brackets
+---@param val string Value to serialize
+---@param options? SerializeOptions
 local function serialize_string(val, options)
   local level = options and options.long_bracket_level_start or 0
   while string.find(val, ']' .. string.rep('=', level) .. ']') do
@@ -528,8 +531,12 @@ local function serialize_string(val, options)
   return '[' .. string.rep('=', level) .. '[' .. val .. ']' .. string.rep('=', level) .. ']'
 end
 
--- Helper function to print the contents of a table. Child tables are printed recursively.
--- Call without specifying depth, only obj and (if wished) max_depth.
+---Helper function to print the contents of a table. Child tables are printed recursively.
+---Call without specifying depth, only obj and (if wished) max_depth.
+---@param obj table Value to serialize.
+---@param options? SerializeOptions
+---@param depth? integer Recursion depth
+---@param pt_reflist? any[] Seen nodes
 local function serialize_table(obj, options, depth, pt_reflist)
   -- Used to prevent infinite loops
   pt_reflist = pt_reflist or {}
@@ -593,20 +600,14 @@ local function serialize_table(obj, options, depth, pt_reflist)
   return result
 end
 
----@class SerializeOptions
----@field detect_cycles? boolean End recursive serialization when a cycle is detected (default: true)
----@field max_depth? integer End recursive serialization at the given depth, nil for unlimited (default: nil)
----@field long_bracket_level_start? integer When escaping strings use this number of long brackets (defualt: 0)
-local SerializeOptions = {}
-
 ---Serialize a value
 ---
 ---Call it with the value to serialize and print the output.
 ---By default it will end recursion when a cycle is detected.
 ---@param val any Value to serialize.
----@param options SerializeOptions
----@param depth integer Recursion depth, should not be used by external callers
----@param pt_reflist any[] Seen nodes, should not be used by external callers
+---@param options? SerializeOptions
+---@param depth? integer Recursion depth, should not be used by external callers
+---@param pt_reflist? any[] Seen nodes, should not be used by external callers
 ---@return string # The serialized output
 function serialize(val, options, depth, pt_reflist)
   if type(val) == "string" then
