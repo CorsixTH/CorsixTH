@@ -387,14 +387,20 @@ bool movie_player::load(const char* szFilepath) {
   const char* open_path = szFilepath;
 #ifdef _WIN32
   std::string converted_path;
+  std::string plain_path;
+  const char* fallback_path = szFilepath;
   if (szFilepath != nullptr) {
     constexpr char file_prefix[] = "file:";
     const std::size_t file_prefix_len = sizeof(file_prefix) - 1;
     if (std::strncmp(szFilepath, file_prefix, file_prefix_len) == 0) {
+      fallback_path = szFilepath + file_prefix_len;
+      plain_path = fallback_path;
       std::string utf8_path = ansi_to_utf8(szFilepath + file_prefix_len);
       if (!utf8_path.empty()) {
-        converted_path = std::string(file_prefix) + utf8_path;
+        converted_path = utf8_path;
         open_path = converted_path.c_str();
+      } else {
+        open_path = plain_path.c_str();
       }
     } else if (std::strncmp(szFilepath, "subfile,", 8) == 0) {
       const char* subfile_path = std::strstr(szFilepath, ",,:");
@@ -408,6 +414,7 @@ bool movie_player::load(const char* szFilepath) {
         }
       }
     } else {
+      plain_path = szFilepath;
       std::string utf8_path = ansi_to_utf8(szFilepath);
       if (!utf8_path.empty()) {
         converted_path = utf8_path;
@@ -419,8 +426,11 @@ bool movie_player::load(const char* szFilepath) {
 
   iError = avformat_open_input(&format_context, open_path, nullptr, nullptr);
 #ifdef _WIN32
-  if (iError < 0 && open_path != szFilepath) {
-    iError = avformat_open_input(&format_context, szFilepath, nullptr, nullptr);
+  if (iError < 0 && !plain_path.empty() && open_path != plain_path.c_str()) {
+    iError = avformat_open_input(&format_context, plain_path.c_str(), nullptr, nullptr);
+  }
+  if (iError < 0 && open_path != fallback_path) {
+    iError = avformat_open_input(&format_context, fallback_path, nullptr, nullptr);
   }
 #endif
   if (iError < 0) {
