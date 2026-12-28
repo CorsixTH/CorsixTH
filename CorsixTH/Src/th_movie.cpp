@@ -42,13 +42,53 @@ extern "C" {
 #include <SDL3/SDL.h>
 #include <SDL3_mixer/SDL_mixer.h>
 
+#ifdef _WIN32
+#include <windows.h>
+#endif
+
 #include <chrono>
 #include <cstring>
 #include <iostream>
 #include <stdexcept>
+#include <string>
 #include <utility>
 
 namespace {
+
+#ifdef _WIN32
+std::string ansi_to_utf8(const char* path) {
+  if (path == nullptr || *path == '\0') {
+    return {};
+  }
+  int wide_len = MultiByteToWideChar(CP_ACP, 0, path, -1, nullptr, 0);
+  if (wide_len <= 0) {
+    return {};
+  }
+  std::wstring wide(static_cast<size_t>(wide_len), L'\0');
+  if (MultiByteToWideChar(CP_ACP, 0, path, -1, wide.data(), wide_len) <= 0) {
+    return {};
+  }
+  if (!wide.empty() && wide.back() == L'\0') {
+    wide.pop_back();
+  }
+  if (wide.empty()) {
+    return {};
+  }
+  int utf8_len = WideCharToMultiByte(CP_UTF8, 0, wide.c_str(),
+                                     static_cast<int>(wide.size()), nullptr, 0,
+                                     nullptr, nullptr);
+  if (utf8_len <= 0) {
+    return {};
+  }
+  std::string utf8(static_cast<size_t>(utf8_len), '\0');
+  if (WideCharToMultiByte(CP_UTF8, 0, wide.c_str(),
+                          static_cast<int>(wide.size()), utf8.data(), utf8_len,
+                          nullptr, nullptr) <= 0) {
+    return {};
+  }
+  return utf8;
+}
+#endif
 
 void th_movie_audio_callback(void* userdata, SDL_AudioStream* stream,
                              int additional_amount, int /*total_amount*/) {
@@ -344,7 +384,45 @@ bool movie_player::load(const char* szFilepath) {
   unload();  // Unload any currently loaded video to free memory
   aborting = false;
 
-  iError = avformat_open_input(&format_context, szFilepath, nullptr, nullptr);
+  const char* open_path = szFilepath;
+#ifdef _WIN32
+  std::string converted_path;
+  if (szFilepath != nullptr) {
+    constexpr char file_prefix[] = "file:";
+    const std::size_t file_prefix_len = sizeof(file_prefix) - 1;
+    if (std::strncmp(szFilepath, file_prefix, file_prefix_len) == 0) {
+      std::string utf8_path = ansi_to_utf8(szFilepath + file_prefix_len);
+      if (!utf8_path.empty()) {
+        converted_path = std::string(file_prefix) + utf8_path;
+        open_path = converted_path.c_str();
+      }
+    } else if (std::strncmp(szFilepath, "subfile,", 8) == 0) {
+      const char* subfile_path = std::strstr(szFilepath, ",,:");
+      if (subfile_path != nullptr) {
+        subfile_path += 3;
+        std::string utf8_path = ansi_to_utf8(subfile_path);
+        if (!utf8_path.empty()) {
+          converted_path.assign(szFilepath, subfile_path);
+          converted_path += utf8_path;
+          open_path = converted_path.c_str();
+        }
+      }
+    } else {
+      std::string utf8_path = ansi_to_utf8(szFilepath);
+      if (!utf8_path.empty()) {
+        converted_path = utf8_path;
+        open_path = converted_path.c_str();
+      }
+    }
+  }
+#endif
+
+  iError = avformat_open_input(&format_context, open_path, nullptr, nullptr);
+#ifdef _WIN32
+  if (iError < 0 && open_path != szFilepath) {
+    iError = avformat_open_input(&format_context, szFilepath, nullptr, nullptr);
+  }
+#endif
   if (iError < 0) {
     av_strerror(iError, error_buffer, movie_error_buffer_capacity);
     last_error = std::string(error_buffer);

@@ -390,7 +390,7 @@ function MoviePlayer:playMovie(filename, wait_for_stop, callback)
     local message = "MoviePlayer:playMovie - Warning: " .. warning
     if self.app.world then
       self.app.world:gameLog(message)
-    elseif self.app.config.debug then
+    else
       print(message)
     end
   end
@@ -435,7 +435,7 @@ function MoviePlayer:playMovie(filename, wait_for_stop, callback)
     local message = "MoviePlayer:playMovie - Warning: " .. warning
     if self.app.world then
       self.app.world:gameLog(message)
-    elseif self.app.config.debug then
+    else
       print(message)
     end
   end
