@@ -123,7 +123,7 @@ function loadfile_envcall(filename)
   f:close()
   return loadstring_envcall(result, "@" .. filename)
 end
-u.loadfile_envcall = loadfile_envcall
+u.loadfileEnvCall = loadfile_envcall
 
 if _G._VERSION == "Lua 5.1" then
   function loadstring_envcall(contents, chunkname)
@@ -157,7 +157,7 @@ else
     end
   end
 end
-u.loadstring_envcall = loadstring_envcall
+u.loadstringEnvCall = loadstring_envcall
 
 -- Make pairs() and ipairs() respect metamethods (they already do in Lua 5.2)
 do
@@ -196,6 +196,7 @@ end
 
 -- Helper functions for flags
 -- NB: flag must be a SINGLE flag, i.e. a power of two: 1, 2, 4, 8, ...
+u.flag = {}
 
 ---Check if flag is set in flags
 ---@param flags integer
@@ -204,7 +205,7 @@ function flag_isset(flags, flag)
   flags = flags % (2*flag)
   return flags >= flag
 end
-u.flag_isset = flag_isset
+u.flag.isset = flag_isset
 
 ---Set flag in flags and return new flags (unchanged if flag was already set).
 ---@param flags integer
@@ -215,7 +216,7 @@ function flag_set(flags, flag)
   end
   return flags
 end
-u.flag_set = flag_set
+u.flag.set = flag_set
 
 ---Clear flag in flags and return new flags (unchanged if flag was already cleared).
 ---@param flags integer
@@ -226,7 +227,7 @@ function flag_clear(flags, flag)
   end
   return flags
 end
-u.flag_clear = flag_clear
+u.flag.clear = flag_clear
 
 ---Toggle flag in flags, i.e. set if currently cleared, clear if currently set.
 ---@param flags integer
@@ -234,7 +235,7 @@ u.flag_clear = flag_clear
 function flag_toggle(flags, flag)
   return flag_isset(flags, flag) and flag_clear(flags, flag) or flag_set(flags, flag)
 end
-u.flag_toggle = u.flag_toggle
+u.flag.toggle = u.flag_toggle
 
 -- Various constants
 ---@enum DrawFlags
@@ -395,7 +396,7 @@ function compare_tables(t1, t2)
   if count1 ~= count2 then return false end
   return true
 end
-u.compare_tables = compare_tables
+u.compareTables = compare_tables
 
 ---Convert a list to a set
 ---@generic T
@@ -408,7 +409,7 @@ function list_to_set(list)
   end
   return set
 end
-u.list_to_set = list_to_set
+u.listToSet = list_to_set
 
 ---Find the smallest bucket with its upper value less or equal to a given number,
 ---and return the value of the bucket, or its index.
@@ -489,7 +490,7 @@ function array_join(array, separator)
 
   return result
 end
-u.array_join = array_join
+u.arrayJoin = array_join
 
 ---Merge content of tables in one table
 ---@param ... any[]
@@ -503,7 +504,7 @@ function table_merge(...)
   end
   return result
 end
-u.table_merge = table_merge
+u.tableMerge = table_merge
 
 --- Checks if the table contains item
 ---@param table any[]
@@ -517,7 +518,7 @@ function table_contains(table, value)
   end
   return false
 end
-u.table_contains = table_contains
+u.tableContains = table_contains
 
 ---Helper function to serialize strings with the appropriate number of brackets
 ---@param val string Value to serialize
@@ -647,7 +648,7 @@ function shallow_clone(tbl)
   setmetatable(target, meta)
   return target
 end
-u.shallow_clone = shallow_clone
+u.shallowClone = shallow_clone
 
 ---Complete key removal and pause collection for the duration of the function
 ---call.
@@ -673,7 +674,7 @@ function pause_gc_and_use_weak_keys(fn, ...)
 
   return unpack(res)
 end
-u.pause_gc_and_use_weak_keys = pause_gc_and_use_weak_keys
+u.pauseGCAndUseWeakKeys = pause_gc_and_use_weak_keys
 
 ---Strip trailing slashes from a path.
 ---@param path (string) The path to strip.
@@ -733,6 +734,6 @@ function hotkey_value_label(hotkey_name, hotkeys)
   end
   return string.upper(array_join(hotkey_value, "+"))
 end
-u.hotkey_value_label = hotkey_value_label
+u.hotkeyValueLabel = hotkey_value_label
 
 return u
