@@ -40,7 +40,9 @@ SOFTWARE.
 #include "vec2.h"
 
 class cursor;
+class draw_target;
 class font;
+class render_target;
 class line_sequence;
 class lua_persist_reader;
 class lua_persist_writer;
@@ -291,12 +293,32 @@ class wx_storing : public full_colour_renderer {
   uint8_t* alpha_data;
 };
 
-class render_target {
+//! A target which individual draw calls may be directed into: either a
+//! render target itself, or an intermediate buffer owned by one.
+class draw_target {
+ public:
+  virtual ~draw_target() = default;
+
+  //! Return the render target draws land in. For a buffer, this also makes
+  //! the buffer the target of individual draws until the matching end_draw()
+  //! call.
+  virtual render_target* begin_draw() = 0;
+
+  //! End a span of draws started by begin_draw().
+  virtual void end_draw() = 0;
+};
+
+class render_target : public draw_target {
  public:  // External API
   explicit render_target(const render_target_creation_params& params);
   render_target(const render_target& other) = delete;
   render_target& operator=(const render_target& other) = delete;
   ~render_target();
+
+  //! Draw calls land directly in this target.
+  render_target* begin_draw() override { return this; }
+
+  void end_draw() override {}
 
   //! Encode an RGB triplet for fillRect()
   static constexpr uint32_t map_colour(uint8_t iR, uint8_t iG, uint8_t iB) {
@@ -621,7 +643,7 @@ class render_target {
     upscale and replays queued text at native scale; destroying the buffer
     without compositing discards it.
  */
-class th_buffer {
+class th_buffer : public draw_target {
  public:
   //! Takes ownership of the session created by
   //! render_target::create_intermediate_buffer().
@@ -638,9 +660,9 @@ class th_buffer {
   void composite();
 
   //! Make the buffer the target of individual draws until the matching
-  //! end_draw() call.
-  render_target::buffer_draw_context* begin_draw();
-  void end_draw();
+  //! end_draw() call, and return the target those draws land in.
+  render_target* begin_draw() override;
+  void end_draw() override;
 
  private:
   render_target* canvas_ptr;

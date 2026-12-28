@@ -1316,12 +1316,12 @@ void th_buffer::composite() {
   session.reset();
 }
 
-render_target::buffer_draw_context* th_buffer::begin_draw() {
-  if (!session) return nullptr;
+render_target* th_buffer::begin_draw() {
+  if (!session) return canvas_ptr;
   active_context = std::make_unique<render_target::buffer_draw_context>(
       canvas_ptr,
       static_cast<render_target::scoped_target_texture*>(session.get()));
-  return active_context.get();
+  return canvas_ptr;
 }
 
 void th_buffer::end_draw() { active_context.reset(); }

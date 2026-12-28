@@ -152,7 +152,7 @@ int l_rawbitmap_draw(lua_State* L) {
   ZoneScoped;
 
   raw_bitmap* pBitmap = luaT_testuserdata<raw_bitmap>(L);
-  drawable_target oTarget(L, 2, luaT_upvalueindex(1), luaT_upvalueindex(2));
+  drawable_target oTarget(L, 2, luaT_upvalueindex(1));
   render_target* pCanvas = oTarget.canvas;
 
   if (lua_gettop(L) >= 8) {
@@ -234,7 +234,7 @@ int l_spritesheet_draw(lua_State* L) {
   ZoneScoped;
 
   sprite_sheet* pSheet = luaT_testuserdata<sprite_sheet>(L);
-  drawable_target oTarget(L, 2, luaT_upvalueindex(1), luaT_upvalueindex(2));
+  drawable_target oTarget(L, 2, luaT_upvalueindex(1));
   render_target* pCanvas = oTarget.canvas;
   int iSprite =
       static_cast<int>(luaL_checkinteger(L, 3));  // No array adjustment
@@ -553,7 +553,7 @@ int l_font_draw(lua_State* L) {
   ZoneScoped;
 
   font* pFont = luaT_getfont(L);
-  drawable_target oTarget(L, 2, luaT_upvalueindex(1), luaT_upvalueindex(2));
+  drawable_target oTarget(L, 2, luaT_upvalueindex(1));
   render_target* pCanvas = oTarget.canvas;
   size_t iMsgLen;
   const char* sMsg = luaT_checkstring(L, 3, &iMsgLen);
@@ -622,7 +622,7 @@ int l_font_draw_wrapped(lua_State* L) {
   ZoneScoped;
 
   font* pFont = luaT_getfont(L);
-  drawable_target oTarget(L, 2, luaT_upvalueindex(1), luaT_upvalueindex(2));
+  drawable_target oTarget(L, 2, luaT_upvalueindex(1));
   render_target* pCanvas = oTarget.canvas;
   size_t iMsgLen;
   const char* sMsg = luaT_checkstring(L, 3, &iMsgLen);
@@ -990,7 +990,7 @@ int l_surface_end_frame(lua_State* L) {
 int l_surface_nonoverlapping(lua_State* L) {
   ZoneScoped;
 
-  drawable_target oTarget(L, 1, luaT_upvalueindex(1), luaT_upvalueindex(2));
+  drawable_target oTarget(L, 1, luaT_upvalueindex(1));
   render_target* pCanvas = oTarget.canvas;
   if (lua_isnone(L, 2) || lua_toboolean(L, 2) != 0)
     pCanvas->start_nonoverlapping_draws();
@@ -1020,7 +1020,7 @@ int l_surface_map(lua_State* L) {
 int l_surface_rect(lua_State* L) {
   ZoneScoped;
 
-  drawable_target oTarget(L, 1, luaT_upvalueindex(1), luaT_upvalueindex(2));
+  drawable_target oTarget(L, 1, luaT_upvalueindex(1));
   render_target* pCanvas = oTarget.canvas;
   if (pCanvas->fill_rect(static_cast<uint32_t>(luaL_checkinteger(L, 2)),
                          {static_cast<float>(luaL_checknumber(L, 3)),
@@ -1052,7 +1052,7 @@ int l_surface_screenshot(lua_State* L) {
 int l_surface_push_clip(lua_State* L) {
   ZoneScoped;
 
-  drawable_target oTarget(L, 1, luaT_upvalueindex(1), luaT_upvalueindex(2));
+  drawable_target oTarget(L, 1, luaT_upvalueindex(1));
   render_target* pCanvas = oTarget.canvas;
   clip_rect rcClip;
   rcClip.x = static_cast<clip_rect::x_y_type>(luaL_checkinteger(L, 2));
@@ -1067,7 +1067,7 @@ int l_surface_push_clip(lua_State* L) {
 int l_surface_pop_clip(lua_State* L) {
   ZoneScoped;
 
-  drawable_target oTarget(L, 1, luaT_upvalueindex(1), luaT_upvalueindex(2));
+  drawable_target oTarget(L, 1, luaT_upvalueindex(1));
   render_target* pCanvas = oTarget.canvas;
   pCanvas->pop_clip_rect();
   lua_settop(L, 1);
@@ -1105,6 +1105,11 @@ int l_buffer_composite(lua_State* L) {
 
 int l_buffer_new(lua_State* L) {
   return luaL_error(L, "Buffers are created with Surface:createBuffer");
+}
+
+int l_drawable_new(lua_State* L) {
+  return luaL_error(
+      L, "Drawables are created as Surface or with Surface:createBuffer");
 }
 
 int l_surface_get_render_size(lua_State* L) {
@@ -1257,7 +1262,7 @@ int l_line_draw(lua_State* L) {
   ZoneScoped;
 
   line_sequence* pLine = luaT_testuserdata<line_sequence>(L);
-  drawable_target oTarget(L, 2, luaT_upvalueindex(1), luaT_upvalueindex(2));
+  drawable_target oTarget(L, 2, luaT_upvalueindex(1));
   render_target* pCanvas = oTarget.canvas;
   pLine->draw(pCanvas, {static_cast<float>(luaL_optnumber(L, 3, 0)),
                         static_cast<float>(luaL_optnumber(L, 4, 0))});
@@ -1286,32 +1291,33 @@ int l_line_depersist(lua_State* L) {
 
 }  // namespace
 
-drawable_target::drawable_target(lua_State* L, int idx, int canvas_mt_idx,
-                                 int buffer_mt_idx) {
+drawable_target::drawable_target(lua_State* L, int idx, int mt_idx) {
   if (lua_isnoneornil(L, idx)) {
+    target = nullptr;
     canvas = nullptr;
-    buffer = nullptr;
     return;
   }
-  canvas = luaT_testuserdata<render_target>(L, idx, canvas_mt_idx, false);
-  if (canvas != nullptr) {
-    buffer = nullptr;
-    return;
-  }
-  buffer = luaT_testuserdata<th_buffer>(L, idx, buffer_mt_idx, false);
-  if (buffer == nullptr) {
-    canvas = luaT_testuserdata<render_target>(L, idx, canvas_mt_idx);
-  } else {
-    canvas = buffer->canvas();
-    buffer->begin_draw();
-  }
+  target = luaT_testuserdata<draw_target>(L, idx, mt_idx);
+  canvas = target->begin_draw();
 }
 
 drawable_target::~drawable_target() {
-  if (buffer != nullptr) buffer->end_draw();
+  if (target != nullptr) target->end_draw();
 }
 
 void lua_register_gfx(const lua_register_state* pState) {
+  // Drawable: abstract base shared by surface and buffer, carrying the
+  // drawing helpers which accept either kind of object.
+  {
+    lua_class_binding<draw_target> lcb(pState, "drawable", l_drawable_new,
+                                       lua_metatable::drawable);
+    lcb.add_function(l_surface_nonoverlapping, "nonOverlapping",
+                     lua_metatable::drawable);
+    lcb.add_function(l_surface_rect, "drawRect", lua_metatable::drawable);
+    lcb.add_function(l_surface_push_clip, "pushClip", lua_metatable::drawable);
+    lcb.add_function(l_surface_pop_clip, "popClip", lua_metatable::drawable);
+  }
+
   // Palette
   {
     lua_class_binding<palette> lcb(pState, "palette", l_palette_new,
@@ -1326,8 +1332,7 @@ void lua_register_gfx(const lua_register_state* pState) {
     lcb.add_function(l_rawbitmap_load, "load", lua_metatable::surface);
     lcb.add_function(l_rawbitmap_set_pal, "setPalette", lua_metatable::palette);
     lcb.add_function(l_rawbitmap_size, "size");
-    lcb.add_function(l_rawbitmap_draw, "draw", lua_metatable::surface,
-                     lua_metatable::buffer);
+    lcb.add_function(l_rawbitmap_draw, "draw", lua_metatable::drawable);
   }
 
   // Sprite sheet
@@ -1339,8 +1344,7 @@ void lua_register_gfx(const lua_register_state* pState) {
     lcb.add_function(l_spritesheet_set_pal, "setPalette",
                      lua_metatable::palette);
     lcb.add_function(l_spritesheet_size, "size");
-    lcb.add_function(l_spritesheet_draw, "draw", lua_metatable::surface,
-                     lua_metatable::buffer);
+    lcb.add_function(l_spritesheet_draw, "draw", lua_metatable::drawable);
     lcb.add_function(l_spritesheet_hittest, "hitTest");
     lcb.add_function(l_spritesheet_isvisible, "isVisible");
   }
@@ -1351,10 +1355,9 @@ void lua_register_gfx(const lua_register_state* pState) {
     lua_class_binding<font> lcb(pState, "font", l_font_new,
                                 lua_metatable::font);
     lcb.add_function(l_font_get_size, "sizeOf");
-    lcb.add_function(l_font_draw, "draw", lua_metatable::surface,
-                     lua_metatable::buffer);
-    lcb.add_function(l_font_draw_wrapped, "drawWrapped", lua_metatable::surface,
-                     lua_metatable::buffer);
+    lcb.add_function(l_font_draw, "draw", lua_metatable::drawable);
+    lcb.add_function(l_font_draw_wrapped, "drawWrapped",
+                     lua_metatable::drawable);
     lcb.add_function(l_font_draw_tooltip, "drawTooltip",
                      lua_metatable::surface);
     lcb.add_function(l_font_is_bitmap, "isBitmap");
@@ -1409,21 +1412,14 @@ void lua_register_gfx(const lua_register_state* pState) {
   {
     lua_class_binding<render_target> lcb(pState, "surface", l_surface_new,
                                          lua_metatable::surface);
+    lcb.set_superclass(lua_metatable::drawable);
     lcb.add_function(l_surface_update, "update");
     lcb.add_function(l_surface_fill_black, "fillBlack");
     lcb.add_function(l_surface_fill_colour, "fillColour");
     lcb.add_function(l_surface_start_frame, "startFrame");
     lcb.add_function(l_surface_end_frame, "endFrame");
-    lcb.add_function(l_surface_nonoverlapping, "nonOverlapping",
-                     lua_metatable::surface, lua_metatable::buffer);
     lcb.add_function(l_surface_map, "mapRGB");
     lcb.add_function(l_surface_set_blue_filter_active, "setBlueFilterActive");
-    lcb.add_function(l_surface_rect, "drawRect", lua_metatable::surface,
-                     lua_metatable::buffer);
-    lcb.add_function(l_surface_push_clip, "pushClip", lua_metatable::surface,
-                     lua_metatable::buffer);
-    lcb.add_function(l_surface_pop_clip, "popClip", lua_metatable::surface,
-                     lua_metatable::buffer);
     lcb.add_function(l_surface_create_buffer, "createBuffer",
                      lua_metatable::buffer);
     lcb.add_function(l_surface_get_render_size, "getRenderSize");
@@ -1443,15 +1439,8 @@ void lua_register_gfx(const lua_register_state* pState) {
   {
     lua_class_binding<th_buffer> lcb(pState, "buffer", l_buffer_new,
                                      lua_metatable::buffer);
+    lcb.set_superclass(lua_metatable::drawable);
     lcb.add_function(l_buffer_composite, "composite");
-    lcb.add_function(l_surface_rect, "drawRect", lua_metatable::surface,
-                     lua_metatable::buffer);
-    lcb.add_function(l_surface_nonoverlapping, "nonOverlapping",
-                     lua_metatable::surface, lua_metatable::buffer);
-    lcb.add_function(l_surface_push_clip, "pushClip", lua_metatable::surface,
-                     lua_metatable::buffer);
-    lcb.add_function(l_surface_pop_clip, "popClip", lua_metatable::surface,
-                     lua_metatable::buffer);
   }
 
   // Line
@@ -1462,8 +1451,7 @@ void lua_register_gfx(const lua_register_state* pState) {
     lcb.add_function(l_line_to, "lineTo");
     lcb.add_function(l_set_width, "setWidth");
     lcb.add_function(l_set_colour, "setColour");
-    lcb.add_function(l_line_draw, "draw", lua_metatable::surface,
-                     lua_metatable::buffer);
+    lcb.add_function(l_line_draw, "draw", lua_metatable::drawable);
     lcb.add_metamethod(l_line_persist, "persist");
     lcb.add_metamethod(l_line_depersist, "depersist");
   }

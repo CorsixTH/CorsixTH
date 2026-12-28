@@ -39,6 +39,7 @@ enum class lua_metatable {
   anims,
   anim,
   pathfinder,
+  drawable,
   surface,
   bitmap,
   cursor,
@@ -68,24 +69,24 @@ struct lua_register_state {
 void luaT_setclosure(const lua_register_state* pState, lua_CFunction fn,
                      int iUps);
 
+class draw_target;
 class render_target;
-class th_buffer;
 
 /**
- * Drawing target for bindings which accept either the render target canvas
- * or an explicit offscreen buffer: when given a buffer, drawing is routed
- * into the buffer's texture for the duration of the binding, accumulating
- * premultiplied and at buffer-local coordinates. A missing argument yields
- * a null canvas, for drawing calls which only measure.
+ * Drawing target for bindings which accept any drawable object: either the
+ * render target canvas or an explicit offscreen buffer. When given a buffer,
+ * the draw is bracketed by begin_draw()/end_draw(), routing it into the
+ * buffer's texture and accumulating premultiplied and at buffer-local
+ * coordinates. A missing argument yields a null canvas, for drawing calls
+ * which only measure.
  *
- * @param canvas_mt_idx Stack index of the surface class metatable.
- * @param buffer_mt_idx Stack index of the buffer class metatable. Bindings
- *     must carry both metatables as upvalues, so that the same C function
- *     can be shared by the surface and the buffer class.
+ * @param mt_idx Stack index of the drawable class metatable. Bindings must
+ *     carry it as an upvalue, so that the same C function can be shared by
+ *     every class inheriting from the drawable class.
  */
 class drawable_target {
  public:
-  drawable_target(lua_State* L, int idx, int canvas_mt_idx, int buffer_mt_idx);
+  drawable_target(lua_State* L, int idx, int mt_idx);
   ~drawable_target();
   drawable_target(const drawable_target&) = delete;
   drawable_target& operator=(const drawable_target&) = delete;
@@ -93,7 +94,7 @@ class drawable_target {
   render_target* canvas;
 
  private:
-  th_buffer* buffer;
+  draw_target* target;
 };
 
 template <typename... Args>

@@ -57,13 +57,13 @@ function THRawBitmap:setPalette(palette) end
 ---@return integer height
 function THRawBitmap:size() end
 
----@param canvas THRenderTarget
+---@param canvas THDrawable
 ---@param x number?
 ---@param y number?
 ---@return THRawBitmap # self
 function THRawBitmap:draw(canvas, x, y) end
 
----@param canvas THRenderTarget
+---@param canvas THDrawable
 ---@param x number
 ---@param y number
 ---@param srcX integer
@@ -95,7 +95,7 @@ function THSpriteSheet:setPalette(pal) end
 ---@return integer height
 function THSpriteSheet:size(sprite) end
 
----@param canvas THRenderTarget
+---@param canvas THDrawable
 ---@param sprite integer
 ---@param x number? default 0
 ---@param y number? default 0
@@ -147,7 +147,7 @@ local THFont = {}
 ---@return integer rowCount
 function THFont:sizeOf(str, maxWidth) end
 
----@param canvas THRenderTarget? Target to draw to. If nil then only calculate draw area.
+---@param canvas THDrawable? Target to draw to. If nil then only calculate draw area.
 ---@param str string The message to draw
 ---@param x number
 ---@param y number
@@ -158,7 +158,7 @@ function THFont:sizeOf(str, maxWidth) end
 ---@return number endX right edge pixel
 function THFont:draw(canvas, str, x, y, width, height, align) end
 
----@param canvas THRenderTarget? Target to draw to. If nil then only calculate draw area.
+---@param canvas THDrawable? Target to draw to. If nil then only calculate draw area.
 ---@param str string The message to draw
 ---@param x number
 ---@param y number
@@ -259,7 +259,37 @@ local THResolutionScaleMode = { none = 0, integer = 1, nearest = 2, linear = 3 }
 ---@field modes? {[string]: boolean} Display mode options
 local THRenderTargetCreationParams = {}
 
----@class THRenderTarget
+--- Base class shared by THRenderTarget and THBuffer, carrying the drawing
+--- helpers which accept either kind of object.
+---@class THDrawable
+local THDrawable = {}
+
+--- Meant to be called in pairs at the start and end of a non-overlapping
+--- sequence of draw calls as an optimization hint.
+---@param start boolean? if absent or true start the non-overlapping region, otherwise end
+---@return THDrawable # self
+function THDrawable:nonOverlapping(start) end
+
+---@param colour integer Packed RGB
+---@param x number
+---@param y number
+---@param width number
+---@param height number
+---@return THDrawable? # self on success
+---@return string? error
+function THDrawable:drawRect(colour, x, y, width, height) end
+
+---@param x integer
+---@param y integer
+---@param width integer
+---@param height integer
+---@return THDrawable # self
+function THDrawable:pushClip(x, y, width, height) end
+
+---@return THDrawable # self
+function THDrawable:popClip() end
+
+---@class THRenderTarget: THDrawable
 ---@overload fun(parms: THRenderTargetCreationParams): THRenderTarget
 local THRenderTarget = {}
 
@@ -288,12 +318,6 @@ function THRenderTarget:startFrame() end
 ---@return string? error
 function THRenderTarget:endFrame() end
 
---- Meant to be called in pairs at the start and end of a non-overlapping
---- sequence of draw calls as an optimization hint.
----@param start boolean? if absent or true start the non-overlapping region, otherwise end
----@return THRenderTarget # self
-function THRenderTarget:nonOverlapping(start) end
-
 --- Convert rgb triplet to packed representation
 ---@param r integer Red component [0-255]
 ---@param g integer Green component [0-255]
@@ -304,25 +328,6 @@ function THRenderTarget:mapRGB(r, g, b) end
 --- Activate or deactivate blue 'pause' filter
 ---@param activate boolean? default true
 function THRenderTarget:setBlueFilterActive(activate) end
-
----@param colour integer Packed RGB
----@param x number
----@param y number
----@param width number
----@param height number
----@return THRenderTarget? # self on success
----@return string? error
-function THRenderTarget:drawRect(colour, x, y, width, height) end
-
----@param x integer
----@param y integer
----@param width integer
----@param height integer
----@return THRenderTarget # self
-function THRenderTarget:pushClip(x, y, width, height) end
-
----@return THRenderTarget # self
-function THRenderTarget:popClip() end
 
 ---@return integer width target width in render pixels
 ---@return integer height target height in render pixels
@@ -372,6 +377,27 @@ function THRenderTarget:setCaptureMouse(activate) end
 ---@return number y vertical position in render pixels
 function THRenderTarget:getMousePosition() end
 
+--- Create an offscreen intermediate buffer positioned at (x, y). Draws
+--- given the buffer instead of this render target land in the buffer's
+--- texture, premultiplied and at buffer-local coordinates.
+---@param x number horizontal position in render pixels
+---@param y number vertical position in render pixels
+---@param width integer buffer width in pixels
+---@param height integer buffer height in pixels
+---@param exitScale number scale factor the buffer content is drawn at
+---@return THBuffer|boolean # the buffer, or false when unsupported
+function THRenderTarget:createBuffer(x, y, width, height, exitScale) end
+
+--- Offscreen intermediate buffer created with THRenderTarget:createBuffer().
+--- Destroying the buffer without compositing discards its content.
+---@class THBuffer: THDrawable
+local THBuffer = {}
+
+--- Flatten the buffer onto its render target, replaying queued text at
+--- native scale afterwards. Does nothing after the first call.
+---@return THBuffer # self
+function THBuffer:composite() end
+
 ---@class THLineSequence
 ---@overload fun(): THLineSequence
 local THLineSequence = {}
@@ -396,7 +422,7 @@ function THLineSequence:setWidth(w) end
 ---@param a integer? Alpha component. Default 255 [0-255]
 function THLineSequence:setColour(r, g, b, a) end
 
----@param canvas THRenderTarget
+---@param canvas THDrawable
 ---@param x number?
 ---@param y number?
 ---@return THLineSequence # self
@@ -901,7 +927,7 @@ function THAnimation:getSecondaryMarker() end
 ---@return THAnimation # self
 function THAnimation:tick() end
 
----@param canvas THRenderTarget
+---@param canvas THDrawable
 ---@param x integer
 ---@param y integer
 ---@return THAnimation # self
@@ -997,7 +1023,7 @@ function THSpriteRenderList:setLayer(layer, id) end
 ---@return THSpriteRenderList # self
 function THSpriteRenderList:tick() end
 
----@param canvas THRenderTarget
+---@param canvas THDrawable
 ---@param x integer
 ---@param y integer
 ---@return THSpriteRenderList # self

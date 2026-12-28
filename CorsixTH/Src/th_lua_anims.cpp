@@ -606,7 +606,7 @@ int l_anim_tick(lua_State* L) {
 template <typename T>
 int l_anim_draw(lua_State* L) {
   T* pAnimation = luaT_testuserdata<T>(L);
-  drawable_target oTarget(L, 2, luaT_upvalueindex(1), luaT_upvalueindex(2));
+  drawable_target oTarget(L, 2, luaT_upvalueindex(1));
   int x = static_cast<int>(luaL_checkinteger(L, 3));
   int y = static_cast<int>(luaL_checkinteger(L, 4));
   pAnimation->draw(oTarget.canvas, {x, y});
@@ -764,8 +764,7 @@ void lua_register_anims(const lua_register_state* pState) {
     lcb.add_function(l_anim_get_primary_marker, "getPrimaryMarker");
     lcb.add_function(l_anim_get_secondary_marker, "getSecondaryMarker");
     lcb.add_function(l_anim_tick<animation>, "tick");
-    lcb.add_function(l_anim_draw<animation>, "draw", lua_metatable::surface,
-                     lua_metatable::buffer);
+    lcb.add_function(l_anim_draw<animation>, "draw", lua_metatable::drawable);
     lcb.add_function(l_anim_set_patient_effect, "setPatientEffect");
     lcb.add_function(l_anim_set_highlight<animation>, "setHighlight");
     lcb.add_function(l_anim_clear_highlight<animation>, "clearHighlight");
@@ -816,6 +815,6 @@ void lua_register_anims(const lua_register_state* pState) {
     lcb.add_function(l_anim_set_layer<sprite_render_list>, "setLayer");
     lcb.add_function(l_anim_tick<sprite_render_list>, "tick");
     lcb.add_function(l_anim_draw<sprite_render_list>, "draw",
-                     lua_metatable::surface, lua_metatable::buffer);
+                     lua_metatable::drawable);
   }
 }
