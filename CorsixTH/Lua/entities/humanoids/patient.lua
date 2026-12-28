@@ -19,6 +19,8 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE. --]]
 
 local Humanoid = cth_require("entities.humanoid")
+local util = require("utility")
+local AnimationEffect = util.AnimationEffect
 
 --! A `Humanoid` who is in the hospital for diagnosis and/or treatment.
 class "Patient" (Humanoid)
@@ -702,7 +704,7 @@ function Patient:_dailyHealthChecks()
     return health
   end
 
-  local dying_moods = rangeMapLookup(health, health_treshold_rangemap, true)
+  local dying_moods = util.rangeMapLookup(health, health_treshold_rangemap, true)
   -- Above 0.22 on health, lookup returns an index we can exit early on
   if type(dying_moods) == "number" then
     return health
@@ -810,13 +812,13 @@ end
 --!return (number) Quanitity of vomit inducing litter
 function Patient:_dailyObjectHappinessEffects()
   -- It is nice to see plants, but dead plants make you unhappy.
-  local plant = getRandomEntryFromArray(self:findObjectsInSquare(2, "plant"))
+  local plant = util.getRandomEntryFromArray(self:findObjectsInSquare(2, "plant"))
   if plant then
     self:changeAttribute("happiness", -0.0003 + (plant:isPleasingFactor() * 0.0001))
   end
 
   -- It always makes you happy to see you are in safe place.
-  local extinguisher = getRandomEntryFromArray(self:findObjectsInSquare(2, "extinguisher"))
+  local extinguisher = util.getRandomEntryFromArray(self:findObjectsInSquare(2, "extinguisher"))
   if extinguisher then self:changeAttribute("happiness", 0.0002) end
 
   -- sitting makes you happy whilst standing and walking does not

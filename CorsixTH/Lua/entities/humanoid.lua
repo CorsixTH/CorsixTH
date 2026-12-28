@@ -40,6 +40,8 @@ SOFTWARE. --]]
 ---| "Alien Male Patient"
 ---| "Alien Female Patient"
 
+local util = require("utility")
+local DrawFlags = util.DrawFlags
 local Entity = _G['Entity'] ---@type Entity
 
 --! An `Entity` which occupies a single tile and is capable of moving around the map.

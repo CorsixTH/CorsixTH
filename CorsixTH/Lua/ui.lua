@@ -18,6 +18,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE. --]]
 
+local util = require("utility")
 local UIInformation = cth_require("dialogs.information")
 local UIOptions = cth_require("dialogs.resizables.options")
 local UILuaConsole = cth_require("dialogs.resizables.lua_console")
@@ -288,9 +289,9 @@ function UI:addKeyHandler(keys, window, callback, ...)
   -- Check to see if "keys" key exist in the hotkeys table.
   if self.app.hotkeys[keys] ~= nil then
     if type(self.app.hotkeys[keys]) == "table" then
-      temp_keys = shallow_clone(self.app.hotkeys[keys])
+      temp_keys = util.shallowClone(self.app.hotkeys[keys])
     elseif type(self.app.hotkeys[keys]) == "string" then
-      temp_keys = shallow_clone({self.app.hotkeys[keys]})
+      temp_keys = util.shallowClone({self.app.hotkeys[keys]})
     end
   else
     if type(keys) == "string" then
@@ -305,7 +306,7 @@ function UI:addKeyHandler(keys, window, callback, ...)
     local temp_keys_copy = {}
 
     if type(temp_keys) == "table" then
-      temp_keys_copy = shallow_clone(temp_keys)
+      temp_keys_copy = util.shallowClone(temp_keys)
     elseif type(temp_keys) == "string" then
       temp_keys_copy = {temp_keys}
     end
@@ -325,7 +326,7 @@ function UI:addKeyHandler(keys, window, callback, ...)
     end
 
     local key = table.remove(temp_keys, #temp_keys):lower()
-    local modifiers = list_to_set(temp_keys) -- SET of modifiers
+    local modifiers = util.listToSet(temp_keys) -- SET of modifiers
     if not self.key_handlers[key] then
       -- No handlers for this key? Create a new table.
       self.key_handlers[key] = {}
@@ -353,7 +354,7 @@ function UI:addKeyHandler(keys, window, callback, ...)
       end
 
       local key_02 = table.remove(temp_keys_copy, #temp_keys_copy):lower()
-      local modifiers_02 = list_to_set(temp_keys_copy) -- SET of modifiers
+      local modifiers_02 = util.listToSet(temp_keys_copy) -- SET of modifiers
       if not self.key_handlers[key_02] then
         -- No handlers for this key? Create a new table.
         self.key_handlers[key_02] = {}
@@ -382,9 +383,9 @@ function UI:removeKeyHandler(keys, window)
   -- Check to see if "keys" key exist in the hotkeys table.
   if self.app.hotkeys[keys] ~= nil then
     if type(self.app.hotkeys[keys]) == "table" then
-      temp_keys = shallow_clone(self.app.hotkeys[keys])
+      temp_keys = util.shallowClone(self.app.hotkeys[keys])
     elseif type(self.app.hotkeys[keys]) == "string" then
-      temp_keys = shallow_clone({self.app.hotkeys[keys]})
+      temp_keys = util.shallowClone({self.app.hotkeys[keys]})
     end
   else
     if type(keys) == "string" then
@@ -399,9 +400,9 @@ function UI:removeKeyHandler(keys, window)
     local temp_keys_copy = {}
 
     if type(temp_keys) == "table" then
-      temp_keys_copy = shallow_clone(temp_keys)
+      temp_keys_copy = util.shallowClone(temp_keys)
     elseif type(temp_keys) == "string" then
-      temp_keys_copy = shallow_clone({temp_keys})
+      temp_keys_copy = util.shallowClone({temp_keys})
     end
 
     for _, v in pairs(temp_keys_copy) do
@@ -419,10 +420,10 @@ function UI:removeKeyHandler(keys, window)
     end
 
     local key = table.remove(temp_keys, #temp_keys):lower()
-    local modifiers = list_to_set(temp_keys) -- SET of modifiers
+    local modifiers = util.listToSet(temp_keys) -- SET of modifiers
     if self.key_handlers[key] then
       for index, info in ipairs(self.key_handlers[key]) do
-        if info.window == window and compare_tables(info.modifiers, modifiers) then
+        if info.window == window and util.compareTables(info.modifiers, modifiers) then
           table.remove(self.key_handlers[key], index)
         end
       end
@@ -447,10 +448,10 @@ function UI:removeKeyHandler(keys, window)
       end
 
       local key_02 = table.remove(temp_keys_copy, #temp_keys_copy):lower()
-      local modifiers_02 = list_to_set(temp_keys_copy) -- SET of modifiers
+      local modifiers_02 = util.listToSet(temp_keys_copy) -- SET of modifiers
       if self.key_handlers[key_02] then
         for index, info in ipairs(self.key_handlers[key_02]) do
-          if info.window == window and compare_tables(info.modifiers, modifiers_02) then
+          if info.window == window and util.compareTables(info.modifiers, modifiers_02) then
             table.remove(self.key_handlers[key_02], index)
           end
         end
@@ -786,7 +787,7 @@ function UI:onKeyDown(rawchar, modifiers, _is_repeat)
       -- Iterate over key handlers and call each one whose modifier(s) are pressed
       -- NB: Only if the exact correct modifiers are pressed will the shortcut get processed.
       for _, handler in ipairs(keyHandlers) do
-        if compare_tables(handler.modifiers, modifiers) then
+        if util.compareTables(handler.modifiers, modifiers) then
           handler.callback(handler.window, unpack(handler))
           handled = true
         end
@@ -884,7 +885,7 @@ function UI:onTextInput(text)
       -- Iterate over key handlers and call each one whose modifier(s) are pressed
       -- NB: Only if the exact correct modifiers are pressed will the shortcut get processed.
       for _, handler in ipairs(keyHandlers) do
-        if compare_tables(handler.modifiers, self.modifiers_down) then
+        if util.compareTables(handler.modifiers, self.modifiers_down) then
           handler.callback(handler.window, unpack(handler))
         end
       end

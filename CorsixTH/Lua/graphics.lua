@@ -19,6 +19,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE. --]]
 
 local TH = require("TH")
+local util = require("utility")
 
 local pathsep = package.config:sub(1, 1)
 
@@ -124,7 +125,7 @@ function Graphics:Graphics(app, gfx_set, charset)
     end
 
     local graphics_config_file = graphics_folder .. "file_mapping.txt"
-    local result, err = loadfile_envcall(graphics_config_file)
+    local result, err = util.loadfileEnvCall(graphics_config_file)
 
     if not result then
       print("Warning: Failed to read custom graphics configuration:\n" .. err)
@@ -514,7 +515,7 @@ local font_proxy_mt = {
 function Graphics:onChangeLanguage()
   self.cache.language_fonts = {} -- Tainted by OpenType locl
 
-  pause_gc_and_use_weak_keys(function(g)
+  util.pauseGCAndUseWeakKeys(function(g)
     -- Some fonts might need changing between bitmap and freetype
     local load_info = g.load_info
     g.load_info = {} -- Any newly made objects are temporary, and shouldn't
@@ -697,7 +698,7 @@ function Graphics:_loadTrueTypeFont(name, sprite_table, font_options)
       font_options.scale_factor = s
     end
 
-    local locl_options = shallow_clone(font_options)
+    local locl_options = util.shallowClone(font_options)
     locl_options.ttf_language = locl_options.ttf_language or
         self.app:getLangCode()
 
@@ -931,7 +932,7 @@ end
 
 function Graphics:updateTarget(target)
   self.target = target
-  pause_gc_and_use_weak_keys(function(g)
+  util.pauseGCAndUseWeakKeys(function(g)
     for _, res_set in ipairs({"reload_functions", "reload_functions_last"}) do
       for resource, reloader in pairs(g[res_set]) do
         reloader(resource)

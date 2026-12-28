@@ -19,6 +19,9 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE. --]]
 
 local TH = require("TH")
+local util = require("utility")
+local DrawFlags = util.DrawFlags
+local flag_toggle = util.flag.toggle
 local HumanoidAction = cth_require("humanoid_action")
 
 class "UseObjectAction" (HumanoidAction)

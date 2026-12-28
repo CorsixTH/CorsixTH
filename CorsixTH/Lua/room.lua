@@ -18,6 +18,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE. --]]
 
+local util = require("utility")
 local ReputationAccount = cth_require("reputation")
 
 class "Room"
@@ -1155,9 +1156,9 @@ function Room:getStaffServiceQuality()
   return quality
 end
 
-local window_tile = list_to_set({116, 117, 118, 119, 120, 121, 124, 125, 126, 127})
+local window_tile = util.listToSet({116, 117, 118, 119, 120, 121, 124, 125, 126, 127})
 --- Count the number of windows in the room
---- @return (int) Number of windows
+---@return integer # Number of windows
 function Room:countWindows()
   local map, count = self.world.ui.app.map.th, 0
   for x = self.x, self.x + self.width do

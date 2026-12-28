@@ -20,6 +20,7 @@ SOFTWARE. --]]
 
 cth_require("announcer")
 
+local util = require("utility")
 local AnnouncementPriority = _G["AnnouncementPriority"] --[[@as AnnouncementPriority]]
 local Humanoid = cth_require("entities.humanoid")
 
@@ -69,7 +70,7 @@ function Staff:tickDay()
   end
 
   -- It is nice to see plants, but dead plants make you unhappy
-  local plant = getRandomEntryFromArray(self:findObjectsInSquare(2, "plant"))
+  local plant = util.getRandomEntryFromArray(self:findObjectsInSquare(2, "plant"))
   if plant then
     self:changeAttribute("happiness", -0.003 + (plant:isPleasingFactor() * 0.001))
   end

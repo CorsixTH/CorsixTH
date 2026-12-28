@@ -18,6 +18,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE. --]]
 
+local util = require("utility")
 local Object = cth_require("entities.object")
 
 local object = {
@@ -70,7 +71,7 @@ function Rathole:Rathole(hospital, object_type, x, y, direction, etc)
 end
 
 function Rathole:getDrawingLayer()
-  return DrawingLayers.RatHole
+  return util.DrawingLayers.RatHole
 end
 
 return object

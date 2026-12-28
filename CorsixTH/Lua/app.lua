@@ -23,6 +23,7 @@ local rnc = require("rnc")
 local lfs = require("lfs")
 local TH = require("TH")
 local SDL = require("sdl")
+local util = require("utility")
 
 -- Load string globals early
   strict_declare_global "_S"
@@ -607,8 +608,8 @@ function App:verifyPlayerMusicDir(path)
   -- Checks if the specified directory has music files
   local function dirHasMusic(music_path)
     -- Build a lookup table of allowed extensions (waveform + instructional)
-    local waveform = list_to_set(self.audio.allowed_waveform_formats)
-    local instructional = list_to_set(self.audio.allowed_instructional_formats)
+    local waveform = util.listToSet(self.audio.allowed_waveform_formats)
+    local instructional = util.listToSet(self.audio.allowed_instructional_formats)
 
     -- Scan directory for files with matching extensions
     for file in lfs.dir(music_path) do
@@ -624,7 +625,7 @@ function App:verifyPlayerMusicDir(path)
   local dir_to_check = path or self.config.audio_music
   local msg
   if not dir_to_check then return false end
-  if not isDirectory(dir_to_check) then
+  if not util.isDirectory(dir_to_check) then
       msg = _S and
           _S.errors.custom_music_bad_path:format(path) or
           print("Warning: Custom Music directory at '" .. dir_to_check ..
@@ -835,7 +836,7 @@ end
 --- @return (table?) file_content
 --- @return (string?) error_message
 function App:readCampaignFile(campaign_file)
-  local chunk, err = loadfile_envcall(campaign_file)
+  local chunk, err = util.loadfileEnvCall(campaign_file)
   if not chunk then
     return nil, "Error loading " .. campaign_file .. ":\n" .. tostring(err)
   else
@@ -1939,7 +1940,7 @@ function App:getReleaseData(savegame_version)
       break
     elseif (release.version - savegame_version) < 0 then
       -- we're not on a release version
-      local develop = shallow_clone(release) -- prevent recursion
+      local develop = util.shallowClone(release) -- prevent recursion
       develop.version = savegame_version
       develop.patch = release.patch .. "-dev" .. savegame_version
       release_data = develop
@@ -2271,7 +2272,7 @@ function App:checkForUpdates()
     return
   end
 
-  local update_table = loadstring_envcall(update_body, "@updatechecker") {}
+  local update_table = util.loadstringEnvCall(update_body, "@updatechecker") {}
   update_table.revision = update_table.revision or 0
   local changelog = update_table["changelog_" .. default_language]
   local new_version = update_table.major .. '.' .. update_table.minor .. '.' .. update_table.revision

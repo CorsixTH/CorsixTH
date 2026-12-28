@@ -19,6 +19,8 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE. --]]
 
 local TH = require("TH")
+local util = require("utility")
+local DrawFlags = util.DrawFlags
 local Window = cth_require("window")
 
 --! The (ideally) helpful advisor who pops up from the bottom dialog during a game.

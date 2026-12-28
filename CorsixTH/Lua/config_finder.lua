@@ -46,8 +46,9 @@ SOFTWARE. --]]
 
 local pathsep = package.config:sub(1, 1)
 local ourpath = debug.getinfo(1, "S").source:sub(2, -22)
-local serialize = serialize -- from utility
 local lfs = require("lfs")
+local util = require("utility")
+local serialize = util.serialize
 
 local function pathconcat(a, b)
   -- Don't pathsep if a was empty
@@ -1089,7 +1090,7 @@ local function load_config(path, res)
   if not lfs.attributes(path) then
     save_config(path, new_config_defaults())
   end
-  local chunk, err = loadfile_envcall(path)
+  local chunk, err = util.loadfileEnvCall(path)
   if chunk then
     chunk(res)
   end
@@ -1103,7 +1104,7 @@ local function load_hotkeys(path, res)
   if not lfs.attributes(path) then
     save_hotkeys(path, new_hotkeys_defaults())
   end
-  local chunk, err = loadfile_envcall(path)
+  local chunk, err = util.loadfileEnvCall(path)
   if chunk then
     chunk(res)
   end

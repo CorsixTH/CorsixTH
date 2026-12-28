@@ -18,6 +18,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE. --]]
 
+local util = require("utility")
 local ReputationAccount = cth_require("reputation")
 
 -- The "Winning and Losing Conditions" section of level files uses Criteria
@@ -330,7 +331,7 @@ local advice = {
 }
 
 -- These advice strings come from _A.warnings, everything else from _A.level_progress
-local warnings = list_to_set({ "money_low", "cash_low_consider_loan", "financial_trouble", "finanical_trouble2",
+local warnings = util.listToSet({ "money_low", "cash_low_consider_loan", "financial_trouble", "finanical_trouble2",
   "money_very_low_take_loan", "bankruptcy_imminent", "financial_trouble3",
   "staff_unhappy", "staff_unhappy2",
   "patients_unhappy", "patients_annoyed",
@@ -339,11 +340,11 @@ local warnings = list_to_set({ "money_low", "cash_low_consider_loan", "financial
 
 -- Map strings to the statistic they are formatted with
 local format_map = {
-  target = list_to_set({ "reputation_good_enough", "financial_criteria_met", "hospital_value_enough" }),
-  gap = list_to_set({ "improve_reputation", "close_to_win_increase_value", "financial_trouble",
+  target = util.listToSet({ "reputation_good_enough", "financial_criteria_met", "hospital_value_enough" }),
+  gap = util.listToSet({ "improve_reputation", "close_to_win_increase_value", "financial_trouble",
     "finanical_trouble2", "financial_trouble3" }),
   -- todo: add strings that include the current criterion measure
-  -- measure = list_to_set({""})
+  -- measure = util.listToSet({""})
 }
 
 ---Generate advice for this hospital on achieving the world goals

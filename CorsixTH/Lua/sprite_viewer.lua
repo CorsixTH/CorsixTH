@@ -22,6 +22,9 @@ SOFTWARE. --]]
 -- when you don't have a copy of AnimView, or the means to compile it, then a
 -- crude sprite viewer is better than no sprite viewer.
 
+local util = require("utility")
+local Colours = util.Colours
+
 local is_open = false
 local gfx = TheApp.gfx
 local font -- Set on open

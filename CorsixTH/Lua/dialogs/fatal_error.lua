@@ -18,6 +18,8 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE. --]]
 
+local util = require("utility")
+local Colours = util.Colours
 local Window = cth_require("window")
 
 --- The UIFatalError window should be presented only when a fatal, non-recoverable error
@@ -148,7 +150,7 @@ end
 --- Open the gamelog in the operating system's default application.
 function UIFatalError:openFilePath()
   local file_path = self.text[2]:gsub('"', '\\"')
-  openURL(file_path)
+  util.openURL(file_path)
 end
 
 --- Override: Change the cursor when hovering over the gamelog path.

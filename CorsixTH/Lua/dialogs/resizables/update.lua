@@ -18,6 +18,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE. --]]
 
+local util = require("utility")
 local UIResizable = cth_require("dialogs.resizable")
 
 --! Options window used in the main menu and ingame.
@@ -115,7 +116,7 @@ function UIUpdate:draw(canvas, x, y)
 end
 
 function UIUpdate:buttonDownload()
-  openURL(self.download_url)
+  util.openURL(self.download_url)
 end
 
 function UIUpdate:buttonIgnore()

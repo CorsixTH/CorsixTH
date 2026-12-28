@@ -18,16 +18,17 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE. --]]
 
+local math_floor, tostring, table_concat
+    = math.floor, tostring, table.concat
+local thMap = require("TH").map
+local util = require("utility")
+
 --! Lua extensions to the C++ THMap class
 class "Map"
 
 ---@class Map
 ---@overload fun(app: App): Map
 local Map = _G["Map"] ---@type Map
-
-local math_floor, tostring, table_concat
-    = math.floor, tostring, table.concat
-local thMap = require("TH").map
 
 ---@param app App
 function Map:Map(app)
@@ -274,7 +275,7 @@ function Map:load(level, difficulty, level_name, map_file, level_intro, map_edit
 end
 
 -- A set of the TH campaign levels with additional CorsixTH config files, found in CorsixTH/Levels.
-local additional_config = list_to_set({"05", "07", "08", 11, 12})
+local additional_config = util.listToSet({"05", "07", "08", 11, 12})
 
 --! Load further level configurations for the main campaign.
 --!param difficulty (string)
@@ -392,7 +393,7 @@ function Map:save(filename)
 end
 
 -- A set of the level difficulties. Full is default
-local correct_difficulties = list_to_set({"easy", "full", "hard"})
+local correct_difficulties = util.listToSet({"easy", "full", "hard"})
 
 --[[! Loads map configurations from files.
 !param filename (string) The absolute path to the config file to load
@@ -824,13 +825,13 @@ function Map:_fixTiles()
     end
 
     -- Only buildings should be part of the hospital.
-    local hosp_tiles = list_to_set( {
+    local hosp_tiles = util.listToSet( {
       17, 70, 18, 19, 23, 16, 21, 22, 66, 76, 20 -- indoor tiles
     } )
     local non_hosp_flags = { hospital = false }
 
     -- Only indoor and certain outdoor tiles should be transverable.
-    local pathable_tiles = list_to_set( {
+    local pathable_tiles = util.listToSet( {
       17, 70, 18, 19, 23, 16, 21, 22, 66, 76, 20, -- indoor tiles
       4, 15, 5, -- concrete paths and helipad
       41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58 -- road tiles

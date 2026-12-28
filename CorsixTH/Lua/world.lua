@@ -20,6 +20,7 @@ SOFTWARE. --]]
 
 local TH = require("TH")
 local lfs = require("lfs")
+local util = require("utility")
 
 cth_require("entities.humanoids.patient")
 cth_require("entities.humanoids.staff.doctor")
@@ -1854,7 +1855,7 @@ function World:newFloatingDollarSign(patient, amount, insurance)
     spritelist:append(2 + digit, xbase + 5 * (len - i), 5)
   end
   spritelist:setTile(self.map.th, patient.tile_x, patient.tile_y,
-      DrawingLayers.FloatingDollars)
+      util.DrawingLayers.FloatingDollars)
 
   self.floating_dollars[spritelist] = true
 end
@@ -1870,7 +1871,7 @@ function World:newEntity(class, animation, mood_marker)
   local th = TH.animation()
   th:setAnimation(self.anims, animation)
   local entity = _G[class](th)
-  if not table_contains(self.entities, entity) then
+  if not util.tableContains(self.entities, entity) then
     self.entities[#self.entities + 1] = entity
   end
   entity.world = self
@@ -2186,7 +2187,7 @@ function World:wouldNonSideObjectsNotHaveAccessToRoomDoor(object_x, object_y, ro
   local object_use_positions_names = Object:usePositionNames()
   for _, usage_position_type in ipairs(object_use_positions_names) do
     local more_usage_tiles = Object:getXYforUsePosition(object_x, object_y, object_layout, usage_position_type)
-    usage_tiles = table_merge(usage_tiles, more_usage_tiles)
+    usage_tiles = util.tableMerge(usage_tiles, more_usage_tiles)
   end
 
   for _, usage_tile in ipairs(usage_tiles) do
@@ -2300,7 +2301,7 @@ function World:objectPlaced(entity, id)
     id = entity.object_type.id
   end
 
-  if not table_contains(self.entities, entity) then
+  if not util.tableContains(self.entities, entity) then
     self.entities[#self.entities + 1] = entity
   end
 

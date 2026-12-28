@@ -91,10 +91,10 @@ if not tracy then
 end
 
 -- Load standard library extensions
-cth_require("utility")
+local util = cth_require("utility")
 
 -- Check Lua version
-local support = list_to_set({"Lua 5.1", "Lua 5.2", "Lua 5.3", "Lua 5.4", "Lua 5.5"})
+local support = util.listToSet({"Lua 5.1", "Lua 5.2", "Lua 5.3", "Lua 5.4", "Lua 5.5"})
 if not support[_VERSION] then
   error "Please recompile CorsixTH and link against Lua version 5.1 to 5.5"
 end

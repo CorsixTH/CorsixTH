@@ -26,21 +26,54 @@ local u = {}
 ---Check whether the table is empty.
 ---@param table table Table to check
 ---@return (boolean) # Whether the table has no entries of any kind.
-function isTableEmpty(table)
+function u.isTableEmpty(table)
   return next(table) == nil
 end
-u.isTableEmpty = isTableEmpty
 
 ---Get a random item from an array.
 ---@generic T
 ---@param array T[] with 0 or more items.
 ---@return T?
-function getRandomEntryFromArray(array)
+function u.getRandomEntryFromArray(array)
   if #array == 0 then return nil end
   if #array == 1 then return array[1] end
   return array[math.random(1, #array)]
 end
-u.getRandomEntryFromArray = getRandomEntryFromArray
+
+local loadstring_envcall
+if _G._VERSION == "Lua 5.1" then
+  loadstring_envcall = function(contents, chunkname)
+    -- Lua 5.1 has setfenv(), which allows environments to be set at runtime
+    local result, err = loadstring(contents, chunkname)
+    if result then
+      return function(env, ...)
+        setfenv(result, env)
+        return result(...)
+      end
+    else
+      return result, err
+    end
+  end
+else
+  loadstring_envcall = function(contents, chunkname)
+    -- Lua 5.2+ lacks setfenv()
+    -- load() still only allows a chunk to have an environment set once, so
+    -- we give it an empty environment and use __[new]index metamethods on it
+    -- to allow the same effect as changing the actual environment.
+    local env_mt = {}
+    local result, err = load(contents, chunkname, "bt", setmetatable({}, env_mt))
+    if result then
+      return function(env, ...)
+        env_mt.__index = env
+        env_mt.__newindex = env
+        return result(...)
+      end
+    else
+      return result, err
+    end
+  end
+end
+u.loadstringEnvCall = loadstring_envcall
 
 ---Variation on loadfile() which allows for the loaded file to have global
 ---references resolved in supplied tables. On failure, returns nil and an
@@ -49,7 +82,8 @@ u.getRandomEntryFromArray = getRandomEntryFromArray
 ---table in which globals are looked up and written to.
 ---Note: Unlike normal loadfile, this version also accepts files which start
 ---with the UTF-8 byte order marker
-function loadfile_envcall(filename)
+---@param filename string path to open
+function u.loadfileEnvCall(filename)
   -- Read file contents
   local f, err = io.open(filename)
   if not f then
@@ -72,88 +106,53 @@ function loadfile_envcall(filename)
   f:close()
   return loadstring_envcall(result, "@" .. filename)
 end
-u.loadfileEnvCall = loadfile_envcall
-
-if _G._VERSION == "Lua 5.1" then
-  function loadstring_envcall(contents, chunkname)
-    -- Lua 5.1 has setfenv(), which allows environments to be set at runtime
-    local result, err = loadstring(contents, chunkname)
-    if result then
-      return function(env, ...)
-        setfenv(result, env)
-        return result(...)
-      end
-    else
-      return result, err
-    end
-  end
-else
-  function loadstring_envcall(contents, chunkname)
-    -- Lua 5.2+ lacks setfenv()
-    -- load() still only allows a chunk to have an environment set once, so
-    -- we give it an empty environment and use __[new]index metamethods on it
-    -- to allow the same effect as changing the actual environment.
-    local env_mt = {}
-    local result, err = load(contents, chunkname, "bt", setmetatable({}, env_mt))
-    if result then
-      return function(env, ...)
-        env_mt.__index = env
-        env_mt.__newindex = env
-        return result(...)
-      end
-    else
-      return result, err
-    end
-  end
-end
-u.loadstringEnvCall = loadstring_envcall
 
 -- Helper functions for flags
 -- NB: flag must be a SINGLE flag, i.e. a power of two: 1, 2, 4, 8, ...
+---@class UtilityFlag
 u.flag = {}
 
 ---Check if flag is set in flags
 ---@param flags integer
 ---@param flag integer
-function flag_isset(flags, flag)
+function u.flag.isset(flags, flag)
   flags = flags % (2*flag)
   return flags >= flag
 end
-u.flag.isset = flag_isset
+local flag_isset = u.flag.isset
 
 ---Set flag in flags and return new flags (unchanged if flag was already set).
 ---@param flags integer
 ---@param flag integer
-function flag_set(flags, flag)
+function u.flag.set(flags, flag)
   if not flag_isset(flags, flag) then
     flags = flags + flag
   end
   return flags
 end
-u.flag.set = flag_set
+local flag_set = u.flag.set
 
 ---Clear flag in flags and return new flags (unchanged if flag was already cleared).
 ---@param flags integer
 ---@param flag integer
-function flag_clear(flags, flag)
+function u.flag.clear(flags, flag)
   if flag_isset(flags, flag) then
     flags = flags - flag
   end
   return flags
 end
-u.flag.clear = flag_clear
+local flag_clear = u.flag.clear
 
 ---Toggle flag in flags, i.e. set if currently cleared, clear if currently set.
 ---@param flags integer
 ---@param flag integer
-function flag_toggle(flags, flag)
+function u.flag.toggle(flags, flag)
   return flag_isset(flags, flag) and flag_clear(flags, flag) or flag_set(flags, flag)
 end
-u.flag.toggle = u.flag_toggle
 
 -- Various constants
 ---@enum DrawFlags
-DrawFlags = {
+u.DrawFlags = {
   FlipHorizontal  = 2^0,
   FlipVertical    = 2^1,
   Alpha50         = 2^2,
@@ -164,12 +163,11 @@ DrawFlags = {
   Crop            = 2^13,
   Nearest         = 2^14,
 }
-u.DrawFlags = DrawFlags
 
 ---Order of animations within a tile. Animations with a smaller number are
 ---drawn first.
 ---@enum DrawingLayers
-DrawingLayers = {
+u.DrawingLayers = {
   Litter = 0,
   Door = 0,
   RatHole = 0,
@@ -184,16 +182,14 @@ DrawingLayers = {
   EastSideObject = 8,
   SouthSideObject = 9,
 }
-u.DrawingLayers = DrawingLayers
 
 -- Keep in sync with animation_effect in th_gfx_common.h
 ---@enum AnimationEffect
-AnimationEffect = {
+u.AnimationEffect = {
   None = 0,
   Glowing = 1,
   Jelly = 2,
 }
-u.AnimationEffect = AnimationEffect
 
 ---@class Colours Predefined colours
 ---@field PanelDefault THRgba
@@ -220,7 +216,7 @@ u.AnimationEffect = AnimationEffect
 ---@field Magenta THRgba
 ---@field Cyan THRgba
 ---@field Yellow THRgba
-Colours = {}
+local Colours = {}
 Colours.PanelDefault = { -- CorsixTH's default panel colour (pale purple)
   red = 154, green = 146, blue = 198
 }
@@ -297,7 +293,7 @@ u.Colours = Colours
 ---@param t1 table
 ---@param t2 table
 ---@return boolean
-function compare_tables(t1, t2)
+function u.compareTables(t1, t2)
   local count1 = 0
   for k, v in pairs(t1) do
     count1 = count1 + 1
@@ -310,20 +306,18 @@ function compare_tables(t1, t2)
   if count1 ~= count2 then return false end
   return true
 end
-u.compareTables = compare_tables
 
 ---Convert a list to a set
 ---@generic T
 ---@param list T[] list
 ---@return table<T, boolean> set
-function list_to_set(list)
+function u.listToSet(list)
   local set = {}
   for _, v in ipairs(list) do
     set[v] = true
   end
   return set
 end
-u.listToSet = list_to_set
 
 ---Find the smallest bucket with its upper value less or equal to a given number,
 ---and return the value of the bucket, or its index.
@@ -337,9 +331,9 @@ u.listToSet = list_to_set
 ---@generic T
 ---@param number (number) Value to accept by the bucket.
 ---@param buckets ({upper: number?, value: T}[]) Available buckets in increasing value, where nil is infinite
----@param alt_mode (boolean) If true, the comparison becomes number < x instead.
+---@param alt_mode? (boolean) If true, the comparison becomes number < x instead.
 ---@return (T|integer) value Value or index of the matching bucket.
-function rangeMapLookup(number, buckets, alt_mode)
+function u.rangeMapLookup(number, buckets, alt_mode)
   local function boundaryCheck(upper)
     return alt_mode and upper > number or upper >= number
   end
@@ -349,9 +343,9 @@ function rangeMapLookup(number, buckets, alt_mode)
       return bucket.value or index
     end
   end
+  ---@diagnostic disable-next-line: missing-return
   assert(false) -- Should never get here.
 end
-u.rangeMapLookup = rangeMapLookup
 
 ---Pseudo bitwise OR operation
 ---
@@ -360,20 +354,18 @@ u.rangeMapLookup = rangeMapLookup
 ---@param value1 (integer) value to check set bit of
 ---@param value2 (integer) power of 2 value - bit enumeration
 ---@return (integer) value1 and value2 'bitwise' or.
-function bitOr(value1, value2)
+function u.bitOr(value1, value2)
   return value1 % (value2 + value2) >= value2 and value1 or value1 + value2
 end
-u.bitOr = bitOr
 
 ---Check bit is set
 ---@param value (integer) value to check set bit of
 ---@param bit (integer) 0-base index of bit to check
 ---@return (boolean) # true if bit is set.
-function hasBit(value, bit)
+function u.hasBit(value, bit)
   local p = 2 ^ bit
   return value % (p + p) >= p
 end
-u.hasBit = hasBit
 
 ---Convert an array table to a string.
 ---
@@ -383,7 +375,7 @@ u.hasBit = hasBit
 ---@param array (any[]) array to join.
 ---@param separator? (string) separator between elements.
 ---@return (string) # The joined string.
-function array_join(array, separator)
+function u.arrayJoin(array, separator)
   separator = separator or ","
 
   if type(array) ~= "table" then
@@ -404,12 +396,11 @@ function array_join(array, separator)
 
   return result
 end
-u.arrayJoin = array_join
 
 ---Merge content of tables in one table
 ---@param ... any[]
 ---@return any[]
-function table_merge(...)
+function u.tableMerge(...)
   local result = {}
    for _, t in ipairs({...}) do
       for _, v in ipairs(t) do
@@ -418,13 +409,12 @@ function table_merge(...)
   end
   return result
 end
-u.tableMerge = table_merge
 
 --- Checks if the table contains item
 ---@param table any[]
 ---@param value any
----@return boolean # Wether the value is in the table.
-function table_contains(table, value)
+---@return boolean # Whether the value is in the table.
+function u.tableContains(table, value)
   for _, val in pairs(table) do
     if val == value then
       return true
@@ -432,7 +422,6 @@ function table_contains(table, value)
   end
   return false
 end
-u.tableContains = table_contains
 
 ---Helper function to serialize strings with the appropriate number of brackets
 ---@param val string Value to serialize
@@ -486,7 +475,7 @@ local function serialize_table(obj, options, depth, pt_reflist)
     if options.pretty then
       result = result .. "\n" .. indent
     end
-    result = result .. serialize(v, options, depth + 1, pt_reflist)
+    result = result .. u.serialize(v, options, depth + 1, pt_reflist)
   end
 
   for k, v in pairs(obj) do
@@ -500,9 +489,9 @@ local function serialize_table(obj, options, depth, pt_reflist)
       end
 
       result = result .. "[ "
-      result = result .. serialize(k, options, depth + 1, pt_reflist)
+      result = result .. u.serialize(k, options, depth + 1, pt_reflist)
       result = result .. " ]="
-      result = result .. serialize(v, options, depth + 1, pt_reflist)
+      result = result .. u.serialize(v, options, depth + 1, pt_reflist)
     end
   end
   indent = string.rep(" ", (depth - 1) * 2)
@@ -524,7 +513,7 @@ end
 ---@param depth? integer Recursion depth, should not be used by external callers
 ---@param pt_reflist? any[] Seen nodes, should not be used by external callers
 ---@return string # The serialized output
-function serialize(val, options, depth, pt_reflist)
+function u.serialize(val, options, depth, pt_reflist)
   if type(val) == "string" then
     return serialize_string(val, options)
   elseif type(val) == "table" then
@@ -533,7 +522,6 @@ function serialize(val, options, depth, pt_reflist)
     return tostring(val)
   end
 end
-u.serialize = serialize
 
 ---Simplified interface for serializing a value with option for depth
 ---
@@ -541,10 +529,9 @@ u.serialize = serialize
 ---@see serialize for further explanation
 ---@param value table A table or string to inspect
 ---@param depth? (integer) Optional, defaults at 1
-function inspect(value, depth)
-  print(serialize(value, {detect_cycles = true, max_depth = depth or 1, pretty = true}))
+function u.inspect(value, depth)
+  print(u.serialize(value, {detect_cycles = true, max_depth = depth or 1, pretty = true}))
 end
-u.inspect = inspect
 
 ---Clones a table, but only the first level
 ---
@@ -552,7 +539,7 @@ u.inspect = inspect
 ---@generic T
 ---@param tbl T Table to clone
 ---@return T
-function shallow_clone(tbl)
+function u.shallowClone(tbl)
   if type(tbl) ~= "table" then return tbl end
   local meta = getmetatable(tbl)
   local target = {}
@@ -562,7 +549,6 @@ function shallow_clone(tbl)
   setmetatable(target, meta)
   return target
 end
-u.shallowClone = shallow_clone
 
 ---Complete key removal and pause collection for the duration of the function
 ---call.
@@ -571,7 +557,7 @@ u.shallowClone = shallow_clone
 ---returned.
 ---@param fn (function) Function to call while GC is paused.
 ---@param ... any Arguments to pass to fn.
-function pause_gc_and_use_weak_keys(fn, ...)
+function u.pauseGCAndUseWeakKeys(fn, ...)
   -- In Lua 5.2 and later tables with weak keys (__mode = "k") may hold keys
   -- that have already been finalized. According to the Lua reference manual
   -- the objects are marked and finalized in one cycle and collected and
@@ -588,42 +574,19 @@ function pause_gc_and_use_weak_keys(fn, ...)
 
   return unpack(res)
 end
-u.pauseGCAndUseWeakKeys = pause_gc_and_use_weak_keys
-
----Strip trailing slashes from a path.
----@param path (string) The path to strip.
----@return (string) # The path without trailing slashes.
-function stripTrailingSlashes(path)
-  -- Remove one or more trailing / or \ characters
-  return path:gsub("[/\\]+$", "")
-end
-u.stripTrailingSlashes = stripTrailingSlashes
 
 ---Checks if a given path is a directory.
 ---@param path (string) The path to check.
 ---@return (boolean) # True if the path is a directory, false otherwise.
-function isDirectory(path)
+function u.isDirectory(path)
   return lfs.attributes(path, "mode") == "directory"
 end
-u.isDirectory = isDirectory
-
----Checks if a given path is a directory and can be opened.
----@param path (string) The path to check.
----@return (boolean) # True if the path is a directory and is accessible, false otherwise.
-function canOpenDirectory(path)
-  local ok, _ = pcall(lfs.dir, path)
-  return ok
-
-  -- "lfs.dir()" will throw an error if the directory isn't accessible/doesn't exist
-  -- (it does the same job of the "isDirectory()" function, but also checks if the directory can be opened)
-end
-u.canOpenDirectory = canOpenDirectory
 
 ---Open a URL shown in game in the OS's web browser, tailored to each OS variant
 ---
 ---WARNING: Input is not escaped. Do NOT use with untrusted input.
 ---@param url (string) Web address to navigate to
-function openURL(url)
+function u.openURL(url)
   local platform = TheApp.os
   if platform == "windows" then
     os.execute(string.format('start "" "%s"', url))
@@ -633,7 +596,6 @@ function openURL(url)
     os.execute(string.format('xdg-open "%s"', url))
   end
 end
-u.openURL = openURL
 
 ---A function to set the menu hotkey strings, whether a string or table.
 ---Usage: hotkey_value_label(hotkey name as string, hotkeys)
@@ -641,13 +603,12 @@ u.openURL = openURL
 ---@param hotkey_name (string) Name of hotkey to be converted to string.
 ---@param hotkeys (table) The user's hotkeys
 ---@return (string) The hotkey returned in this format: (KEY+KEY)
-function hotkey_value_label(hotkey_name, hotkeys)
+function u.hotkeyValueLabel(hotkey_name, hotkeys)
   local hotkey_value = hotkeys and hotkeys[hotkey_name]
   if hotkey_value == nil then
     return ""
   end
-  return string.upper(array_join(hotkey_value, "+"))
+  return string.upper(u.arrayJoin(hotkey_value, "+"))
 end
-u.hotkeyValueLabel = hotkey_value_label
 
 return u

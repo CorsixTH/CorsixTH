@@ -23,6 +23,7 @@ local rnc = require("rnc")
 local lfs = require("lfs")
 local SDL = require("sdl")
 local TH = require("TH")
+local util = require("utility")
 
 --! Layer which handles the Lua-facing side of loading and playing audio.
 class "Audio"
@@ -108,8 +109,8 @@ function Audio:init()
     - Uses titles from MIDI.TXT if found, else the filename.
   --]]
   local midi_txt -- File name of midi.txt file, if any.
-  local waveform = list_to_set(self.allowed_waveform_formats)
-  local instructional = list_to_set(self.allowed_instructional_formats)
+  local waveform = util.listToSet(self.allowed_waveform_formats)
+  local instructional = util.listToSet(self.allowed_instructional_formats)
 
   local _f, _s, _v
   if music_dir then
@@ -884,7 +885,7 @@ end
 function Audio:tellInterestedEntitiesTheyCanNowPlaySounds()
   if not canSoundsBePlayed() then return end
 
-  if not isTableEmpty(self.entities_waiting_for_sound_to_be_enabled) then
+  if not util.isTableEmpty(self.entities_waiting_for_sound_to_be_enabled) then
     for entity, callback in pairs(self.entities_waiting_for_sound_to_be_enabled) do
       callback()
       self.entities_waiting_for_sound_to_be_enabled[entity] = nil

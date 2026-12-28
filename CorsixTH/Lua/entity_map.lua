@@ -18,6 +18,8 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE. --]]
 
+local util = require("utility")
+
 class "EntityMap"
 
 ---@class EntityMap
@@ -193,7 +195,7 @@ end
 ---@param y (integer) the y coordinate to obtain adjacent patients from
 function EntityMap:getHumanoidsInSquareAndInAdjacentSquares(x, y)
   local adjacent_patients = {}
-  local tiles = table_merge({{x = x , y = y}}, self:getAdjacentSquares(x, y))
+  local tiles = util.tableMerge({{x = x , y = y}}, self:getAdjacentSquares(x, y))
   for _, coord in ipairs(tiles) do
     for _, humanoid in ipairs(self:getHumanoidsAtCoordinate(coord.x, coord.y)) do
       adjacent_patients[#adjacent_patients + 1] = humanoid

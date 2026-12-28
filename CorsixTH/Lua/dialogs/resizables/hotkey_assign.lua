@@ -18,6 +18,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE. --]]
 
+local util = require("utility")
 local UIResizable = cth_require("dialogs.resizable")
 local Window = cth_require("window")
 
@@ -106,7 +107,7 @@ local key_hierarchy = {
 ---@param noted_keys (table) Array of keys to normalize
 ---@return (table) # New array of normalized keys
 local function normalize_modifiers(noted_keys)
-  local res = shallow_clone(noted_keys)
+  local res = util.shallowClone(noted_keys)
 
   -- Go through the new key table and remove "left" or "right" from any modifier strings.
   for k, v in ipairs(res) do
@@ -159,7 +160,7 @@ end
 ---@param noted_keys (table) Array of keys to check for modifiers
 ---@return (table) # New array of keys without modifiers
 local function remove_modifiers(noted_keys)
-  local res = shallow_clone(noted_keys)
+  local res = util.shallowClone(noted_keys)
 
   for k, v in ipairs(res) do
     -- Ctrl
@@ -196,14 +197,14 @@ end
 local function is_hotkey_used(keys, app)
   -- Find out if there is another hotkey with the same key assignment.
   -- Make sure it's not the same key we are currently mapping.
-  local our_key_str = serialize(keys)
+  local our_key_str = util.serialize(keys)
   local key_str = ""
   -- Go through the app.hotkeys table...
   for k, _ in pairs(app.hotkeys) do
     if type(app.hotkeys[k]) == "table" then
-      key_str = serialize(app.hotkeys[k])
+      key_str = util.serialize(app.hotkeys[k])
     elseif type(app.hotkeys[k]) == "string" then
-      key_str = serialize({app.hotkeys[k]})
+      key_str = util.serialize({app.hotkeys[k]})
     end
 
     -- If the key(s) that were pressed match the current key in the "app.hotkey" table...
@@ -245,9 +246,10 @@ local function hotkey_input(hotkey, hotkey_buttons_table, app)
   end
 
   -- If the noted key input is "enter", "return", or "escape"...
-  if array_join(noted_keys) == array_join( {"enter"} ) or
-      array_join(noted_keys) == array_join( {"return"} ) or
-      array_join(noted_keys) == array_join( {"escape"} ) then
+  local join = util.arrayJoin
+  if join(noted_keys) == join( {"enter"} ) or
+      join(noted_keys) == join( {"return"} ) or
+      join(noted_keys) == join( {"escape"} ) then
     -- Abort, as we don't want the enter or esc key used for anything other
     --  than "global_confirm" and "global_cancel".
     hotkey_buttons_table[hotkey]:abort()
@@ -270,9 +272,9 @@ local function hotkey_input(hotkey, hotkey_buttons_table, app)
 
   -- If this hotkey was used for a different action, swap with current assignment
   if hotkey_used and hotkey_used_key and hotkey ~= hotkey_used_key then
-    app.hotkeys[hotkey_used_key] = shallow_clone(app.hotkeys[hotkey])
+    app.hotkeys[hotkey_used_key] = util.shallowClone(app.hotkeys[hotkey])
     if hotkey_buttons_table[hotkey_used_key] then
-      hotkey_buttons_table[hotkey_used_key]:setText( string.upper(array_join(app.hotkeys[hotkey_used_key], "+")) )
+      hotkey_buttons_table[hotkey_used_key]:setText( string.upper(join(app.hotkeys[hotkey_used_key], "+")) )
     end
   end
 
@@ -287,7 +289,7 @@ local function hotkey_input(hotkey, hotkey_buttons_table, app)
     app.hotkeys["global_window_close_alt"] = noted_keys
   end
 
-  hotkey_buttons_table[hotkey]:setText( string.upper( array_join(app.hotkeys[hotkey], "+") ) )
+  hotkey_buttons_table[hotkey]:setText(string.upper(join(app.hotkeys[hotkey], "+")))
 end
 
 ---@param ui UI
@@ -322,7 +324,7 @@ function UIHotkeyAssign:UIHotkeyAssign(ui, mode)
   self.hotkey_buttons = hotkey_buttons
 
   if not hotkeys_backedUp then
-    hotkey_backup = shallow_clone(self.app.hotkeys)
+    hotkey_backup = util.shallowClone(self.app.hotkeys)
     hotkeys_backedUp = true
   end
 
@@ -564,7 +566,7 @@ end
 
 function UIHotkeyAssign:buttonCancel()
   --Reset all keys back to what they were before opening the hotkey window.
-  self.app.hotkeys = shallow_clone(hotkey_backup)
+  self.app.hotkeys = util.shallowClone(hotkey_backup)
   hotkeys_backedUp = false
 
   self:close()
@@ -639,7 +641,7 @@ function UIHotkeyAssignKeyPane:UIHotkeyAssignKeyPane(x, y, ui, key_options, app_
           pos_x + panel_width, pos_y, panel_width, panel_height, col_hotkeybox,
           col_highlight, col_shadow, nil, col_hotkeybox_lowered)
           :makeHotkeyBox(function() self:confirm_func(key) end, nil)
-          :setText(string.upper(array_join(app_hotkeys[key], "+")))
+          :setText(string.upper(util.arrayJoin(app_hotkeys[key], "+")))
       current_pos_y = current_pos_y + 1
     end
     current_pos_x = current_pos_x + 1
@@ -656,7 +658,7 @@ end
 
 function UIHotkeyAssignKeyPane:resetAllButtonText(app_hotkeys)
   for k, _ in pairs(self.hotkey_buttons) do
-    self.hotkey_buttons[k]:setText(string.upper(array_join(app_hotkeys[k], "+")))
+    self.hotkey_buttons[k]:setText(string.upper(util.arrayJoin(app_hotkeys[k], "+")))
   end
 end
 

@@ -18,6 +18,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE. --]]
 
+local util = require("utility")
 cth_require("announcer")
 local Staff = cth_require("entities.humanoids.staff")
 local AnnouncementPriority = _G["AnnouncementPriority"] --[[@as AnnouncementPriority]]
@@ -88,9 +89,9 @@ end
 function Receptionist:getDrawingLayer()
   local direction = self.last_move_direction
   if direction == "west" or direction == "north" then
-    return DrawingLayers.ReceptionistFacingAway
+    return util.DrawingLayers.ReceptionistFacingAway
   end
-  return DrawingLayers.ReceptionistFacingUser
+  return util.DrawingLayers.ReceptionistFacingUser
 end
 
 function Receptionist:onPickup()

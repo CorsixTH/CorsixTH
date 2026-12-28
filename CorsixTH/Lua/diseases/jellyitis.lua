@@ -18,6 +18,8 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE. --]]
 
+local util = require("utility")
+
 ---@type Disease
 local disease = {
   id = "jellyitis",
@@ -31,7 +33,7 @@ local disease = {
   emergency_sound = "emerg014.wav",
   emergency_number = 12,
   contagious = false,
-  effect = AnimationEffect.Jelly,
+  effect = util.AnimationEffect.Jelly,
   initPatient = function(patient)
     if math.random(0, 1) == 0 then
       patient:setType("Standard Male Patient")

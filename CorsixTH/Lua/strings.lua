@@ -20,6 +20,7 @@ SOFTWARE. --]]
 
 local lfs = require("lfs")
 local TH = require("TH")
+local util = require("utility")
 
 --! Layer which handles the loading of localised text.
 class "Strings"
@@ -39,13 +40,13 @@ local function id(...) return ... end
 
 function Strings:init()
   -- Load (but do not execute) everything from the language directory
-  -- Note that files are loaded with loadfile_envcall
+  -- Note that files are loaded with Utility.loadfileEnvCall
   self.language_chunks = {}
   local pathsep = package.config:sub(1,1)
   local path = self.app:getFullPath({"Lua", "languages"}, true)
   for file in lfs.dir(path) do
     if file:match("%.lua$") then
-      local result, err = loadfile_envcall(path .. file)
+      local result, err = util.loadfileEnvCall(path .. file)
       if not result then
         print("Error loading languages" .. pathsep ..  file .. ":\n" .. tostring(err))
       else
@@ -322,7 +323,7 @@ end
 function Strings:_loadPrivate(language, env, ...)
   local chunk = self.language_to_chunk[language:lower()]
   if not chunk then -- If selected language could not be found, try to revert to English
-    print(serialize(self.language_to_chunk, {detect_cycles=true, pretty=true}))
+    print(util.serialize(self.language_to_chunk, {detect_cycles=true, pretty=true}))
     print("Language '" .. language .. "' could not be found. Reverting to English.")
     chunk = self.language_to_chunk["english"]
     if not chunk then -- If english could not be found, raise an error

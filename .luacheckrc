@@ -22,19 +22,9 @@ self = false
 
 globals = { -- Globals
             "_A", "_S",
-            "corsixth", "cth_require",
-            "class", "Colours", "compare_tables", "DrawFlags",
-            "DrawingLayers", "destrict", "flag_clear", "flag_isset",
-            "flag_set", "flag_toggle", "lfs", "list_to_set",
-            "loadfile_envcall", "loadstring_envcall",
-            "pause_gc_and_use_weak_keys", "permanent",
-            "rangeMapLookup", "rnc", "strict_declare_global",
-            "unpermanent", "values", "serialize",
-            "array_join", "table_merge", "table_contains", "shallow_clone",
-            "staff_initials_cache", "hasBit", "bitOr", "inspect",
-            "getRandomEntryFromArray", "isTableEmpty",
-            "stripTrailingSlashes", "isDirectory",
-            "canOpenDirectory", "openURL", "hotkey_value_label", "tracy",
+            "corsixth", "cth_require", "class", "destrict", "lfs", "permanent",
+            "rnc", "strict_declare_global", "unpermanent",
+            "staff_initials_cache", "tracy",
 
             -- Game classes
             "AIHospital", "AnimationManager", "AnimationEffect", "App", "Audio",

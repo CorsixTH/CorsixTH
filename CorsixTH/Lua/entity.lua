@@ -18,6 +18,9 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE. --]]
 
+local TH = require("TH")
+local util = require("utility")
+
 --- Abstraction for visible gameplay things which sit somewhere on the map.
 class "Entity"
 
@@ -46,8 +49,6 @@ class "Entity"
 ---@field timer_function function Function that takes self, is executed when `timer_time` reaches 0.
 ---@overload fun(animation: THAnimation): Entity
 local Entity = _G["Entity"] ---@type Entity
-
-local TH = require("TH")
 
 ---@param animation THAnimation
 function Entity:Entity(animation)
@@ -383,7 +384,7 @@ end
 --- normal objects should have layers between 3 and 7, east side object should have layer 8 and south side
 --- objects layer 9.
 function Entity:getDrawingLayer()
-  return DrawingLayers.Entity
+  return util.DrawingLayers.Entity
 end
 
 return Entity
