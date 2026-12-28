@@ -24,7 +24,6 @@ SOFTWARE.
 
 #include "config.h"
 
-#include <cmath>
 #include <cstdlib>
 #include <initializer_list>
 #include <list>
@@ -39,12 +38,11 @@ SOFTWARE.
 abstract_pathfinder::abstract_pathfinder(pathfinder* pf)
     : parent(pf), map(nullptr) {}
 
-path_node* abstract_pathfinder::init(const level_map* pMap, int iStartX,
-                                     int iStartY) {
+path_node* abstract_pathfinder::init(const level_map* pMap, vec2<int> start) {
   int iWidth = pMap->get_width();
   parent->destination = nullptr;
   parent->allocate_node_cache(iWidth, pMap->get_height());
-  path_node* pNode = &parent->nodes.at(iStartY * iWidth + iStartX);
+  path_node* pNode = &parent->nodes.at(start.y * iWidth + start.x);
   pNode->prev = nullptr;
   pNode->cost = 0;
   pNode->distance = 0;
@@ -129,36 +127,35 @@ void abstract_pathfinder::record_neighbour_if_passable(
 int basic_pathfinder::guess_distance(path_node* pNode) {
   // As diagonal movement is not allowed, the minimum distance between two
   // points is the sum of the distance in X and the distance in Y.
-  return abs(pNode->x - destination_x) + abs(pNode->y - destination_y);
+  return (pNode->pos - destination).manhattan();
 }
 
 bool basic_pathfinder::try_node(path_node* pNode, map_tile_flags flags,
                                 path_node* pNeighbour,
                                 travel_direction direction) {
   map_tile_flags neighbour_flags =
-      map->get_tile_unchecked(pNeighbour->x, pNeighbour->y)->flags;
+      map->get_tile_unchecked(pNeighbour->pos)->flags;
   record_neighbour_if_passable(pNode, neighbour_flags, pNeighbour);
   return false;
 }
 
-bool basic_pathfinder::find_path(const level_map* pMap, int iStartX,
-                                 int iStartY, int iEndX, int iEndY) {
+bool basic_pathfinder::find_path(const level_map* pMap, vec2<int> start,
+                                 vec2<int> end) {
   if (pMap == nullptr) {
     pMap = parent->default_map;
   }
-  if (pMap == nullptr || pMap->get_tile(iEndX, iEndY) == nullptr ||
-      !pMap->get_tile_unchecked(iEndX, iEndY)->flags.passable) {
+  if (pMap == nullptr || pMap->get_tile(end) == nullptr ||
+      !pMap->get_tile_unchecked(end)->flags.passable) {
     parent->destination = nullptr;
     return false;
   }
 
   map = pMap;
-  destination_x = iEndX;
-  destination_y = iEndY;
+  destination = end;
 
-  path_node* pNode = init(pMap, iStartX, iStartY);
+  path_node* pNode = init(pMap, start);
   int iWidth = pMap->get_width();
-  path_node* pTarget = &parent->nodes.at(iEndY * iWidth + iEndX);
+  path_node* pTarget = &parent->nodes.at(end.y * iWidth + end.x);
 
   while (true) {
     if (pNode == pTarget) {
@@ -166,7 +163,7 @@ bool basic_pathfinder::find_path(const level_map* pMap, int iStartX,
       return true;
     }
 
-    map_tile_flags flags = pMap->get_tile_unchecked(pNode->x, pNode->y)->flags;
+    map_tile_flags flags = pMap->get_tile_unchecked(pNode->pos)->flags;
     if (search_neighbours(pNode, flags, iWidth)) {
       return true;
     }
@@ -187,30 +184,30 @@ bool hospital_finder::try_node(path_node* pNode, map_tile_flags flags,
                                path_node* pNeighbour,
                                travel_direction direction) {
   map_tile_flags neighbour_flags =
-      map->get_tile_unchecked(pNeighbour->x, pNeighbour->y)->flags;
+      map->get_tile_unchecked(pNeighbour->pos)->flags;
   record_neighbour_if_passable(pNode, neighbour_flags, pNeighbour);
   return false;
 }
 
-bool hospital_finder::find_path_to_hospital(const level_map* pMap, int iStartX,
-                                            int iStartY) {
+bool hospital_finder::find_path_to_hospital(const level_map* pMap,
+                                            vec2<int> start) {
   if (pMap == nullptr) {
     pMap = parent->default_map;
   }
-  if (pMap == nullptr || pMap->get_tile(iStartX, iStartY) == nullptr ||
-      !pMap->get_tile_unchecked(iStartX, iStartY)->flags.passable) {
+  if (pMap == nullptr || pMap->get_tile(start) == nullptr ||
+      !pMap->get_tile_unchecked(start)->flags.passable) {
     parent->destination = nullptr;
     return false;
   }
 
   map = pMap;
 
-  path_node* pNode = init(pMap, iStartX, iStartY);
+  path_node* pNode = init(pMap, start);
   int iWidth = pMap->get_width();
 
   while (true) {
     pNode->visited = true;
-    map_tile_flags flags = pMap->get_tile_unchecked(pNode->x, pNode->y)->flags;
+    map_tile_flags flags = pMap->get_tile_unchecked(pNode->pos)->flags;
 
     if (flags.hospital) {
       parent->destination = pNode;
@@ -241,7 +238,7 @@ bool idle_tile_finder::try_node(path_node* pNode, map_tile_flags flags,
   }
 
   map_tile_flags neighbour_flags =
-      map->get_tile_unchecked(pNeighbour->x, pNeighbour->y)->flags;
+      map->get_tile_unchecked(pNeighbour->pos)->flags;
   /* When finding an idle tile, do not navigate through doors */
   switch (direction) {
     case travel_direction::north:
@@ -271,9 +268,7 @@ bool idle_tile_finder::try_node(path_node* pNode, map_tile_flags flags,
 
   /* Identify the neighbour in the open list nearest to the start */
   if (pNeighbour->prev != pNeighbour) {
-    int iDX = pNeighbour->x - start_x;
-    int iDY = pNeighbour->y - start_y;
-    double fDistance = sqrt((double)(iDX * iDX + iDY * iDY));
+    double fDistance = (pNeighbour->pos - start).length();
     if (best_next_node == nullptr || fDistance < best_distance) {
       best_next_node = pNeighbour;
       best_distance = fDistance;
@@ -282,8 +277,8 @@ bool idle_tile_finder::try_node(path_node* pNode, map_tile_flags flags,
   return false;
 }
 
-bool idle_tile_finder::find_idle_tile(const level_map* pMap, int iStartX,
-                                      int iStartY, int iN, int parcelId) {
+bool idle_tile_finder::find_idle_tile(const level_map* pMap, vec2<int> start,
+                                      int iN, int parcelId) {
   if (pMap == nullptr) {
     pMap = parent->default_map;
   }
@@ -292,15 +287,14 @@ bool idle_tile_finder::find_idle_tile(const level_map* pMap, int iStartX,
     return false;
   }
 
-  start_x = iStartX;
-  start_y = iStartY;
+  start = start;
   map = pMap;
 
   if (parcelId <= 0 || parcelId > pMap->get_parcel_count() ||
       pMap->get_parcel_owner(parcelId) == 0)
     parcelId = 0;
 
-  path_node* pNode = init(pMap, iStartX, iStartY);
+  path_node* pNode = init(pMap, start);
   int iWidth = pMap->get_width();
   path_node* pPossibleResult = nullptr;
 
@@ -308,7 +302,7 @@ bool idle_tile_finder::find_idle_tile(const level_map* pMap, int iStartX,
     pNode->visited = true;
 
     // Check whether pNode is a feasible destination.
-    const map_tile* node_tile = pMap->get_tile_unchecked(pNode->x, pNode->y);
+    const map_tile* node_tile = pMap->get_tile_unchecked(pNode->pos);
     map_tile_flags flags = node_tile->flags;
 
     bool correct_parcel = parcelId == 0 || parcelId == node_tile->iParcelId;
@@ -357,10 +351,9 @@ bool object_visitor::try_node(path_node* pNode, map_tile_flags flags,
                               path_node* pNeighbour,
                               travel_direction direction) {
   int iObjectNumber = 0;
-  const map_tile* pMapNode =
-      map->get_tile_unchecked(pNeighbour->x, pNeighbour->y);
+  const map_tile* pMapNode = map->get_tile_unchecked(pNeighbour->pos);
   map_tile_flags neighbour_flags =
-      map->get_tile_unchecked(pNeighbour->x, pNeighbour->y)->flags;
+      map->get_tile_unchecked(pNeighbour->pos)->flags;
   for (auto thob : pMapNode->objects) {
     if (thob == target) {
       iObjectNumber++;
@@ -377,8 +370,8 @@ bool object_visitor::try_node(path_node* pNode, map_tile_flags flags,
     /*   0 (north), 1 (east), 2 (south), 3 (west) */
     /* The distance to the object from the search starting point */
     lua_pushvalue(L, visit_function_index);
-    lua_pushinteger(L, pNeighbour->x + 1);
-    lua_pushinteger(L, pNeighbour->y + 1);
+    lua_pushinteger(L, pNeighbour->pos.x + 1);
+    lua_pushinteger(L, pNeighbour->pos.y + 1);
     lua_pushinteger(L, static_cast<int>(direction));
     lua_pushinteger(L, pNode->distance);
     lua_call(L, 4, 1);
@@ -421,10 +414,10 @@ bool object_visitor::try_node(path_node* pNode, map_tile_flags flags,
   return false;
 }
 
-bool object_visitor::visit_objects(const level_map* pMap, int iStartX,
-                                   int iStartY, object_type eTHOB,
-                                   int iMaxDistance, lua_State* L,
-                                   int iVisitFunction, bool anyObjectType) {
+bool object_visitor::visit_objects(const level_map* pMap, vec2<int> start,
+                                   object_type eTHOB, int iMaxDistance,
+                                   lua_State* L, int iVisitFunction,
+                                   bool anyObjectType) {
   if (pMap == nullptr) {
     pMap = parent->default_map;
   }
@@ -440,12 +433,12 @@ bool object_visitor::visit_objects(const level_map* pMap, int iStartX,
   target = eTHOB;
   map = pMap;
 
-  path_node* pNode = init(pMap, iStartX, iStartY);
+  path_node* pNode = init(pMap, start);
   int iWidth = pMap->get_width();
 
   while (true) {
     pNode->visited = true;
-    map_tile_flags flags = pMap->get_tile_unchecked(pNode->x, pNode->y)->flags;
+    map_tile_flags flags = pMap->get_tile_unchecked(pNode->pos)->flags;
     if (search_neighbours(pNode, flags, iWidth)) {
       return true;
     }
@@ -486,8 +479,7 @@ void pathfinder::allocate_node_cache(int iWidth, int iHeight) {
       for (int iX = 0; iX < iWidth; ++iX) {
         path_node& node = nodes[iY * iWidth + iX];
         node.prev = &node;
-        node.x = iX;
-        node.y = iY;
+        node.pos = {iX, iY};
         node.visited = false;
         // Other fields are undefined as the node is not part of a
         // path, and thus can be left uninitialised.
@@ -516,21 +508,15 @@ int pathfinder::get_path_length() const {
   }
 }
 
-bool pathfinder::get_path_end(int* pX, int* pY) const {
+bool pathfinder::get_path_end(vec2<int>* pPos) const {
   if (destination == nullptr) {
-    if (pX) {
-      *pX = -1;
-    }
-    if (pY) {
-      *pY = -1;
+    if (pPos) {
+      *pPos = {-1, -1};
     }
     return false;
   }
-  if (pX) {
-    *pX = destination->x;
-  }
-  if (pY) {
-    *pY = destination->y;
+  if (pPos) {
+    *pPos = destination->pos;
   }
   return true;
 }
@@ -549,9 +535,9 @@ void pathfinder::push_result(lua_State* L) const {
   lua_createtable(L, iLength + 1, 0);
 
   for (const path_node* pNode = destination; pNode; pNode = pNode->prev) {
-    lua_pushinteger(L, pNode->x + 1);
+    lua_pushinteger(L, pNode->pos.x + 1);
     lua_rawseti(L, -3, pNode->distance + 1);
-    lua_pushinteger(L, pNode->y + 1);
+    lua_pushinteger(L, pNode->pos.y + 1);
     lua_rawseti(L, -2, pNode->distance + 1);
   }
 }
@@ -638,8 +624,8 @@ void pathfinder::persist(lua_persist_writer* pWriter) const {
   pWriter->write_uint(node_cache_width);
   pWriter->write_uint(node_cache_height);
   for (const path_node* pNode = destination; pNode; pNode = pNode->prev) {
-    pWriter->write_uint(pNode->x);
-    pWriter->write_uint(pNode->y);
+    pWriter->write_uint(pNode->pos.x);
+    pWriter->write_uint(pNode->pos.y);
   }
 }
 

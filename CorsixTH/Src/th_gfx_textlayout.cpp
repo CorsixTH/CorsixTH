@@ -112,8 +112,7 @@ CJK_breakable is_cjk_break_character(unsigned int charcode) {
 glyph_run shape_run(const bitmap_font& font, std::string_view sv) {
   glyph_run run{};
 
-  int x = 0;
-  int y = 0;
+  vec2<int> pen{};
   uint32_t glyph_index_prev = 0;
 
   for (size_t i = 0, next; i < sv.size(); i = next) {
@@ -124,19 +123,16 @@ glyph_run shape_run(const bitmap_font& font, std::string_view sv) {
 
     // Apply kerning
     if (glyph_index_prev != 0) {
-      std::pair<int, int> kerning =
-          font.get_glyph_kerning(glyph_index_prev, glyph.index);
-      x += kerning.first;
-      y += kerning.second;
+      pen += font.get_glyph_kerning(glyph_index_prev, glyph.index);
     }
 
-    run.glyphs.push_back({glyph.index, x, y});
+    run.glyphs.push_back({glyph.index, pen});
 
     glyph_index_prev = glyph.index;
-    x += glyph.horiAdvance;
+    pen.x += glyph.horiAdvance;
   }
 
-  run.x_advance = x;
+  run.x_advance = pen.x;
   return run;
 }
 
@@ -159,7 +155,7 @@ std::vector<int> build_prefix_widths(const bitmap_font& font,
 
     // Apply kerning
     if (glyph_index_prev != 0) {
-      x += font.get_glyph_kerning(glyph_index_prev, glyph.index).first;
+      x += font.get_glyph_kerning(glyph_index_prev, glyph.index).x;
     }
     glyph_index_prev = glyph.index;
     x += glyph.horiAdvance;
@@ -225,8 +221,9 @@ glyph_run shape_run(const freetype_font& font, std::string_view sv) {
   glyph_run run{};
   run.glyphs.reserve(cnt);
   for (unsigned int i = 0; i < cnt; ++i) {
-    run.glyphs.push_back({static_cast<uint32_t>(info[i].codepoint),
-                          run.x_advance + pos[i].x_offset, pos[i].y_offset});
+    run.glyphs.push_back(
+        {static_cast<uint32_t>(info[i].codepoint),
+         vec2<int>{run.x_advance + pos[i].x_offset, pos[i].y_offset}});
     run.x_advance += pos[i].x_advance;
   }
 

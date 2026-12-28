@@ -179,12 +179,12 @@ int l_anims_set_alt_pal(lua_State* L) {
 
 int l_anims_set_primary_marker(lua_State* L) {
   animation_manager* pAnims = luaT_testuserdata<animation_manager>(L);
-  lua_pushboolean(
-      L, pAnims->set_frame_primary_marker(
-             luaL_checkinteger(L, 2), static_cast<int>(luaL_checkinteger(L, 3)),
-             static_cast<int>(luaL_checkinteger(L, 4)))
-             ? 1
-             : 0);
+  lua_pushboolean(L, pAnims->set_frame_primary_marker(
+                         luaL_checkinteger(L, 2),
+                         {static_cast<int>(luaL_checkinteger(L, 3)),
+                          static_cast<int>(luaL_checkinteger(L, 4))})
+                         ? 1
+                         : 0);
   return 1;
 }
 
@@ -196,12 +196,12 @@ int l_anims_tick(lua_State* L) {
 
 int l_anims_set_secondary_marker(lua_State* L) {
   animation_manager* pAnims = luaT_testuserdata<animation_manager>(L);
-  lua_pushboolean(
-      L, pAnims->set_frame_secondary_marker(
-             luaL_checkinteger(L, 2), static_cast<int>(luaL_checkinteger(L, 3)),
-             static_cast<int>(luaL_checkinteger(L, 4)))
-             ? 1
-             : 0);
+  lua_pushboolean(L, pAnims->set_frame_secondary_marker(
+                         luaL_checkinteger(L, 2),
+                         {static_cast<int>(luaL_checkinteger(L, 3)),
+                          static_cast<int>(luaL_checkinteger(L, 4))})
+                         ? 1
+                         : 0);
   return 1;
 }
 
@@ -214,7 +214,7 @@ int l_anims_draw(lua_State* L) {
   int iY = static_cast<int>(luaL_checkinteger(L, 6));
   int iFlags = static_cast<int>(luaL_optinteger(L, 7, 0));
 
-  pAnims->draw_frame(pCanvas, iFrame, *pLayers, iX, iY, iFlags);
+  pAnims->draw_frame(pCanvas, iFrame, *pLayers, vec2<int>{iX, iY}, iFlags);
 
   lua_settop(L, 1);
   return 1;
@@ -391,7 +391,7 @@ int l_anim_set_tile(lua_State* L) {
     int y = static_cast<int>(luaL_checkinteger(L, 4));
     int drawing_layer = static_cast<int>(luaL_checkinteger(L, 5));
 
-    map_tile* node = pMap->get_tile(x - 1, y - 1);
+    map_tile* node = pMap->get_tile({x - 1, y - 1});
     if (node) {
       pAnimation->attach_to_tile({x - 1, y - 1}, node, drawing_layer);
     } else {
@@ -512,7 +512,7 @@ int l_anim_set_pixel_offset(lua_State* L) {
 
   int x = static_cast<int>(luaL_checkinteger(L, 2));
   int y = static_cast<int>(luaL_checkinteger(L, 3));
-  pAnimation->set_pixel_offset(x, y);
+  pAnimation->set_pixel_offset({x, y});
 
   lua_settop(L, 1);
   return 1;
@@ -534,7 +534,7 @@ int l_anim_set_speed(lua_State* L) {
 
   int x = static_cast<int>(luaL_optinteger(L, 2, 0));
   int y = static_cast<int>(luaL_optinteger(L, 3, 0));
-  pAnimation->set_speed(x, y);
+  pAnimation->set_speed({x, y});
 
   lua_settop(L, 1);
   return 1;
@@ -579,21 +579,19 @@ int l_anim_get_tag(lua_State* L) {
 
 int l_anim_get_primary_marker(lua_State* L) {
   animation* pAnimation = luaT_testuserdata<animation>(L);
-  int iX = 0;
-  int iY = 0;
-  pAnimation->get_primary_marker(&iX, &iY);
-  lua_pushinteger(L, iX);
-  lua_pushinteger(L, iY);
+  vec2<int> pos{};
+  pAnimation->get_primary_marker(&pos);
+  lua_pushinteger(L, pos.x);
+  lua_pushinteger(L, pos.y);
   return 2;
 }
 
 int l_anim_get_secondary_marker(lua_State* L) {
   animation* pAnimation = luaT_testuserdata<animation>(L);
-  int iX = 0;
-  int iY = 0;
-  pAnimation->get_secondary_marker(&iX, &iY);
-  lua_pushinteger(L, iX);
-  lua_pushinteger(L, iY);
+  vec2<int> pos{};
+  pAnimation->get_secondary_marker(&pos);
+  lua_pushinteger(L, pos.x);
+  lua_pushinteger(L, pos.y);
   return 2;
 }
 
@@ -662,8 +660,8 @@ int l_srl_set_sheet(lua_State* L) {
 int l_srl_append(lua_State* L) {
   sprite_render_list* pSrl = luaT_testuserdata<sprite_render_list>(L);
   pSrl->append_sprite(luaL_checkinteger(L, 2),
-                      static_cast<int>(luaL_checkinteger(L, 3)),
-                      static_cast<int>(luaL_checkinteger(L, 4)));
+                      {static_cast<int>(luaL_checkinteger(L, 3)),
+                       static_cast<int>(luaL_checkinteger(L, 4))});
   lua_settop(L, 1);
   return 1;
 }

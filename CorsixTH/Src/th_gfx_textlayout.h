@@ -30,6 +30,8 @@ SOFTWARE.
 #include <utility>
 #include <vector>
 
+#include "vec2.h"
+
 class font;
 
 //! A positioned glyph.
@@ -40,11 +42,8 @@ struct glyph_pos {
   //! The glyph's index
   uint32_t index;
 
-  //! Horizontal pen position within its run
-  int x;
-
-  //! Vertical offset from the baseline
-  int y;
+  //! Position relative to the run origin and baseline
+  vec2<int> pos;
 };
 
 //! A run of glyphs, sharing the same direction and font.

@@ -23,89 +23,98 @@ SOFTWARE.
 #ifndef CORSIX_TH_VEC2_H_
 #define CORSIX_TH_VEC2_H_
 
+#include <cmath>
 #include <iostream>
+#include <iterator>
+#include <utility>
 
 template <typename T>
 struct vec2 {
   T x;
   T y;
 
-  constexpr vec2() = default;
-  constexpr vec2(const vec2&) = default;
-  constexpr vec2(vec2&&) = default;
-
-  constexpr vec2& operator=(const vec2&) = default;
-  constexpr vec2& operator=(vec2&&) = default;
+  template <typename U>
+  operator vec2<U>() const {
+    return {static_cast<U>(x), static_cast<U>(y)};
+  }
 
   constexpr vec2 operator-() const { return {-x, -y}; }
 
   template <typename U>
-  constexpr vec2 operator+(const U& o) const {
+  constexpr auto operator+(const U& o) const -> vec2<decltype(x + o.x)> {
     return {x + o.x, y + o.y};
   }
 
   template <typename U>
-  constexpr vec2 operator-(const U& o) const {
+  constexpr auto operator-(const U& o) const -> vec2<decltype(x - o.x)> {
     return {x - o.x, y - o.y};
   }
 
   template <typename U>
-  constexpr vec2 operator*(const U& s) const {
+  constexpr auto operator*(const U& s) const -> vec2<decltype(x * s)> {
     return {x * s, y * s};
   }
 
   template <typename U>
-  constexpr vec2 operator/(const U& s) const {
+  constexpr auto operator/(const U& s) const -> vec2<decltype(x / s)> {
     return {x / s, y / s};
   }
 
   template <typename U>
-  constexpr vec2 operator>>(const U& s) const {
+  constexpr auto operator>>(const U& s) const -> vec2<decltype(x >> s)> {
     return {x >> s, y >> s};
   }
 
   template <typename U>
-  constexpr vec2 operator<<(const U& s) const {
+  constexpr auto operator<<(const U& s) const -> vec2<decltype(x << s)> {
     return {x << s, y << s};
   }
 
+  constexpr T area() const { return x * y; }
+
+  constexpr T lengthSquared() const { return x * x + y * y; }
+
+  constexpr double length() const { return std::sqrt(lengthSquared()); }
+
+  constexpr T manhattan() const { return std::abs(x) + std::abs(y); }
+
   template <typename U>
-  constexpr auto& operator+=(const U& o) {
+  constexpr vec2& operator+=(const U& o) {
     x += o.x;
     y += o.y;
     return *this;
   }
 
   template <typename U>
-  constexpr auto& operator-=(const U& o) {
+  constexpr vec2& operator-=(const U& o) {
     x -= o.x;
     y -= o.y;
     return *this;
   }
 
   template <typename U>
-  constexpr auto& operator*=(const U& s) {
+  constexpr vec2& operator*=(const U& s) {
     x *= s;
     y *= s;
     return *this;
   }
 
   template <typename U>
-  constexpr auto& operator/=(const U& s) {
+  constexpr vec2& operator/=(const U& s) {
     x /= s;
     y /= s;
     return *this;
   }
 
   template <typename U>
-  constexpr auto& operator>>=(const U& s) {
+  constexpr vec2& operator>>=(const U& s) {
     x >>= s;
     y >>= s;
     return *this;
   }
 
   template <typename U>
-  constexpr auto& operator<<=(const U& s) {
+  constexpr vec2& operator<<=(const U& s) {
     x <<= s;
     y <<= s;
     return *this;
@@ -118,13 +127,55 @@ inline std::ostream& operator<<(std::ostream& os, const vec2<T>& v) {
 }
 
 template <typename T, typename U>
-inline constexpr vec2<T> operator*(const U& s, const vec2<T>& v) {
+inline constexpr auto operator*(const U& s, const vec2<T>& v)
+    -> decltype(v * s) {
   return v * s;
 }
 
 template <typename T, typename U>
-inline constexpr vec2<T> operator/(const U& s, const vec2<T>& v) {
+inline constexpr auto operator/(const U& s, const vec2<T>& v)
+    -> decltype(v / s) {
   return v / s;
+}
+
+template <typename T>
+inline constexpr T tensor_max(const T& a, const T& b) {
+  return std::max(a, b);
+}
+
+template <typename T>
+inline constexpr vec2<T> tensor_max(const vec2<T>& v, const T& s) {
+  return {tensor_max(v.x, s), tensor_max(v.y, s)};
+}
+
+template <typename T>
+inline constexpr vec2<T> tensor_max(const vec2<T>& a, const vec2<T>& b) {
+  return {tensor_max(a.x, b.x), tensor_max(a.y, b.y)};
+}
+
+template <typename T>
+inline constexpr T tensor_min(const T& a, const T& b) {
+  return std::min(a, b);
+}
+
+template <typename T>
+inline constexpr vec2<T> tensor_min(const vec2<T>& v, const T& s) {
+  return {tensor_min(v.x, s), tensor_min(v.y, s)};
+}
+
+template <typename T>
+inline constexpr vec2<T> tensor_min(const vec2<T>& a, const vec2<T>& b) {
+  return {tensor_min(a.x, b.x), tensor_min(a.y, b.y)};
+}
+
+template <typename T>
+inline constexpr T round(const T& v) {
+  return std::round(v);
+}
+
+template <typename T>
+inline constexpr vec2<T> round(const vec2<T>& v) {
+  return {round(v.x), round(v.y)};
 }
 
 #endif  // CORSIX_TH_VEC2_H_

@@ -262,8 +262,7 @@ sound_player* sound_player::singleton = nullptr;
 sound_player::sound_player()
     : sounds(nullptr),
       sound_count(0),
-      camera_x(0),
-      camera_y(0),
+      camera(),
       camera_radius(1.0),
       sound_effect_volume(0.5),
       sound_effects_enabled(true) {
@@ -331,22 +330,20 @@ uint32_t sound_player::play(size_t iIndex, double dVolume, int loops,
                   static_cast<float>(pitch));
 }
 
-uint32_t sound_player::play_at(size_t iIndex, int iX, int iY, int loops) {
+uint32_t sound_player::play_at(size_t iIndex, vec2<int> pos, int loops) {
   if (sound_effects_enabled) {
-    return play_at(iIndex, sound_effect_volume, iX, iY, loops);
+    return play_at(iIndex, sound_effect_volume, pos, loops);
   }
   return null_handle;
 }
 
-uint32_t sound_player::play_at(size_t iIndex, double dVolume, int iX, int iY,
+uint32_t sound_player::play_at(size_t iIndex, double dVolume, vec2<int> pos,
                                int loops, double pitch) {
   if (iIndex >= sound_count || !sounds[iIndex]) {
     return null_handle;
   }
 
-  const double fDX = iX - camera_x;
-  const double fDY = iY - camera_y;
-  double fDistance = sqrt(fDX * fDX + fDY * fDY);
+  double fDistance = (vec2<double>(pos) - camera).length();
   if (fDistance > camera_radius) return null_handle;
   fDistance = fDistance / camera_radius;
 
@@ -442,9 +439,8 @@ uint32_t sound_player::play_raw(size_t iIndex, float volume, int loops,
   return channels[channel].handle;
 }
 
-void sound_player::set_camera(int iX, int iY, int iRadius) {
-  camera_x = iX;
-  camera_y = iY;
+void sound_player::set_camera(vec2<int> pos, int iRadius) {
+  camera = pos;
   camera_radius = static_cast<double>(iRadius);
   if (camera_radius < 0.001) camera_radius = 0.001;
 }
