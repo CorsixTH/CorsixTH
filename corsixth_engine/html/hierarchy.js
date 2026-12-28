@@ -86,7 +86,6 @@ var hierarchy =
         ] ]
       ] ]
     ] ],
-    [ "map_scanline_iterator", "classmap__scanline__iterator.html", null ],
     [ "map_tile", "structmap__tile.html", null ],
     [ "map_tile_flags", "structmap__tile__flags.html", null ],
     [ "map_tile_iterator", "classmap__tile__iterator.html", null ],
@@ -123,5 +122,8 @@ var hierarchy =
     [ "th_sprite_properties", "structth__sprite__properties.html", null ],
     [ "th_string_list", "classth__string__list.html", null ],
     [ "vec2&lt; T &gt;", "structvec2.html", null ],
+    [ "vec2&lt; int &gt;", "structvec2.html", [
+      [ "map_scanline_iterator", "classmap__scanline__iterator.html", null ]
+    ] ],
     [ "window_size", "structwindow__size.html", null ]
 ];

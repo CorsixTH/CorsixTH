@@ -12,6 +12,5 @@ var searchData=
   ['south_9',['south',['../structanimation__start__frames.html#a26d97dadc37a99d3322acc2a3f8c1c5c',1,'animation_start_frames']]],
   ['speed_10',['speed',['../classanimation.html#a0b1f05bbf42a6c9d62c825ef8a5fb778',1,'animation']]],
   ['sprites_11',['sprites',['../classmap__typical__overlay.html#a38e96b576c7404a59746f39436d5ebd9',1,'map_typical_overlay']]],
-  ['start_5fx_12',['start_x',['../structtext__layout.html#a6b5f6946412090cc2a0fdda4483cb446',1,'text_layout::start_x'],['../classidle__tile__finder.html#aa675283ea8ca4feca7711e12644be050',1,'idle_tile_finder::start_x']]],
-  ['start_5fy_13',['start_y',['../structtext__layout.html#a064c929e7da42670b65c123fe4f3aeef',1,'text_layout::start_y'],['../classidle__tile__finder.html#ad76ad8927c1dd6f35691ed0f26ea4117',1,'idle_tile_finder::start_y']]]
+  ['start_12',['start',['../structtext__layout.html#a6124f3388b8180ecb7daa5ae856c9259',1,'text_layout::start'],['../classidle__tile__finder.html#a7ce8b10a8e18dd98cf20135870d8786e',1,'idle_tile_finder::start']]]
 ];

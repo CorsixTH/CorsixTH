@@ -98,10 +98,10 @@ $(function(){initNavTree('classline__sequence.html','','classline__sequence-memb
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a17bb984985ba1693425acf4700b56c4e" id="r_a17bb984985ba1693425acf4700b56c4e"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a17bb984985ba1693425acf4700b56c4e">line_sequence</a> ()</td></tr>
-<tr class="memitem:ac500e00bc649985451a8e233ea5c244f" id="r_ac500e00bc649985451a8e233ea5c244f"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac500e00bc649985451a8e233ea5c244f">move_to</a> (double fX, double fY)</td></tr>
-<tr class="memitem:a5fc9e4197bd45191d767736113926fd1" id="r_a5fc9e4197bd45191d767736113926fd1"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5fc9e4197bd45191d767736113926fd1">line_to</a> (double fX, double fY)</td></tr>
+<tr class="memitem:a52defbb4f7f077ce04d34930627e0c3c" id="r_a52defbb4f7f077ce04d34930627e0c3c"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a52defbb4f7f077ce04d34930627e0c3c">move_to</a> (<a class="el" href="structvec2.html">vec2</a>&lt; double &gt; pos)</td></tr>
+<tr class="memitem:a1f6f648271e28ccb3adfb15dd982fc81" id="r_a1f6f648271e28ccb3adfb15dd982fc81"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1f6f648271e28ccb3adfb15dd982fc81">line_to</a> (<a class="el" href="structvec2.html">vec2</a>&lt; double &gt; pos)</td></tr>
 <tr class="memitem:ad4d7b852f2b35d4d746e77ed1c5b13dc" id="r_ad4d7b852f2b35d4d746e77ed1c5b13dc"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad4d7b852f2b35d4d746e77ed1c5b13dc">set_width</a> (double lineWidth)</td></tr>
-<tr class="memitem:a1dc5cf9661cb40ca4bf440b3fa83f127" id="r_a1dc5cf9661cb40ca4bf440b3fa83f127"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1dc5cf9661cb40ca4bf440b3fa83f127">draw</a> (<a class="el" href="classrender__target.html">render_target</a> *pCanvas, float iX, float iY)</td></tr>
+<tr class="memitem:a94ed0f940d24d7f4ada335b20aac21f1" id="r_a94ed0f940d24d7f4ada335b20aac21f1"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a94ed0f940d24d7f4ada335b20aac21f1">draw</a> (<a class="el" href="classrender__target.html">render_target</a> *pCanvas, <a class="el" href="structvec2.html">vec2</a>&lt; float &gt; pos)</td></tr>
 <tr class="memitem:ab6d80f125e25a804e0c6b38585fbcc30" id="r_ab6d80f125e25a804e0c6b38585fbcc30"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab6d80f125e25a804e0c6b38585fbcc30">set_colour</a> (uint8_t iR, uint8_t iG, uint8_t iB, uint8_t iA=255)</td></tr>
 <tr class="memitem:ae1f5c98760edfb3a72e9fa062d94752e" id="r_ae1f5c98760edfb3a72e9fa062d94752e"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae1f5c98760edfb3a72e9fa062d94752e">persist</a> (<a class="el" href="classlua__persist__writer.html">lua_persist_writer</a> *pWriter) const</td></tr>
 <tr class="memitem:a317d3f75eb269d9fde2e889ec1ef5a36" id="r_a317d3f75eb269d9fde2e889ec1ef5a36"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a317d3f75eb269d9fde2e889ec1ef5a36">depersist</a> (<a class="el" href="classlua__persist__reader.html">lua_persist_reader</a> *pReader)</td></tr>
@@ -146,8 +146,8 @@ Friends</h2></td></tr>
 
 </div>
 </div>
-<a id="a1dc5cf9661cb40ca4bf440b3fa83f127" name="a1dc5cf9661cb40ca4bf440b3fa83f127"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a1dc5cf9661cb40ca4bf440b3fa83f127">&#9670;&#160;</a></span>draw()</h2>
+<a id="a94ed0f940d24d7f4ada335b20aac21f1" name="a94ed0f940d24d7f4ada335b20aac21f1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a94ed0f940d24d7f4ada335b20aac21f1">&#9670;&#160;</a></span>draw()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -160,20 +160,15 @@ Friends</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>iX</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>iY</em></span>&#160;)</td>
+          <td class="paramtype"><a class="el" href="structvec2.html">vec2</a>&lt; float &gt;</td>          <td class="paramname"><span class="paramname"><em>pos</em></span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
 </div>
 </div>
-<a id="a5fc9e4197bd45191d767736113926fd1" name="a5fc9e4197bd45191d767736113926fd1"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a5fc9e4197bd45191d767736113926fd1">&#9670;&#160;</a></span>line_to()</h2>
+<a id="a1f6f648271e28ccb3adfb15dd982fc81" name="a1f6f648271e28ccb3adfb15dd982fc81"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1f6f648271e28ccb3adfb15dd982fc81">&#9670;&#160;</a></span>line_to()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -181,20 +176,16 @@ Friends</h2></td></tr>
         <tr>
           <td class="memname">void line_sequence::line_to </td>
           <td>(</td>
-          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>fX</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
+          <td class="paramtype"><a class="el" href="structvec2.html">vec2</a>&lt; double &gt;</td>          <td class="paramname"><span class="paramname"><em>pos</em></span></td><td>)</td>
           <td></td>
-          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>fY</em></span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
 </div>
 </div>
-<a id="ac500e00bc649985451a8e233ea5c244f" name="ac500e00bc649985451a8e233ea5c244f"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ac500e00bc649985451a8e233ea5c244f">&#9670;&#160;</a></span>move_to()</h2>
+<a id="a52defbb4f7f077ce04d34930627e0c3c" name="a52defbb4f7f077ce04d34930627e0c3c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a52defbb4f7f077ce04d34930627e0c3c">&#9670;&#160;</a></span>move_to()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -202,12 +193,8 @@ Friends</h2></td></tr>
         <tr>
           <td class="memname">void line_sequence::move_to </td>
           <td>(</td>
-          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>fX</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
+          <td class="paramtype"><a class="el" href="structvec2.html">vec2</a>&lt; double &gt;</td>          <td class="paramname"><span class="paramname"><em>pos</em></span></td><td>)</td>
           <td></td>
-          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>fY</em></span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">

@@ -92,7 +92,10 @@ $(function(){initNavTree('vec2_8h.html','',''); });
   <div class="headertitle"><div class="title">vec2.h File Reference</div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><code>#include &lt;iostream&gt;</code><br />
+<div class="textblock"><code>#include &lt;cmath&gt;</code><br />
+<code>#include &lt;iostream&gt;</code><br />
+<code>#include &lt;iterator&gt;</code><br />
+<code>#include &lt;utility&gt;</code><br />
 </div>
 <p><a href="vec2_8h_source.html">Go to the source code of this file.</a></p>
 <table class="memberdecls">
@@ -104,14 +107,30 @@ Classes</h2></td></tr>
 Functions</h2></td></tr>
 <tr class="memitem:afabb9eefe84d7528bed3619c5e455083" id="r_afabb9eefe84d7528bed3619c5e455083"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
 <tr class="memitem:afabb9eefe84d7528bed3619c5e455083 template"><td class="memItemLeft" align="right" valign="top">std::ostream &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afabb9eefe84d7528bed3619c5e455083">operator&lt;&lt;</a> (std::ostream &amp;os, const <a class="el" href="structvec2.html">vec2</a>&lt; T &gt; &amp;v)</td></tr>
-<tr class="memitem:ae04d119748e1df69a71adf92154a3e22" id="r_ae04d119748e1df69a71adf92154a3e22"><td class="memTemplParams" colspan="2">template&lt;typename T, typename U&gt; </td></tr>
-<tr class="memitem:ae04d119748e1df69a71adf92154a3e22 template"><td class="memItemLeft" align="right" valign="top">constexpr <a class="el" href="structvec2.html">vec2</a>&lt; T &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae04d119748e1df69a71adf92154a3e22">operator*</a> (const U &amp;s, const <a class="el" href="structvec2.html">vec2</a>&lt; T &gt; &amp;v)</td></tr>
-<tr class="memitem:af2da831c91078c65489ed78729f4beaf" id="r_af2da831c91078c65489ed78729f4beaf"><td class="memTemplParams" colspan="2">template&lt;typename T, typename U&gt; </td></tr>
-<tr class="memitem:af2da831c91078c65489ed78729f4beaf template"><td class="memItemLeft" align="right" valign="top">constexpr <a class="el" href="structvec2.html">vec2</a>&lt; T &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af2da831c91078c65489ed78729f4beaf">operator/</a> (const U &amp;s, const <a class="el" href="structvec2.html">vec2</a>&lt; T &gt; &amp;v)</td></tr>
+<tr class="memitem:af7a88ec4595b77f379a34707df7f945c" id="r_af7a88ec4595b77f379a34707df7f945c"><td class="memTemplParams" colspan="2">template&lt;typename T, typename U&gt; </td></tr>
+<tr class="memitem:af7a88ec4595b77f379a34707df7f945c template"><td class="memItemLeft" align="right" valign="top">constexpr auto&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af7a88ec4595b77f379a34707df7f945c">operator*</a> (const U &amp;s, const <a class="el" href="structvec2.html">vec2</a>&lt; T &gt; &amp;v) -&gt; decltype(v *s)</td></tr>
+<tr class="memitem:a4a165414dba2f4315741b9e6f1826e17" id="r_a4a165414dba2f4315741b9e6f1826e17"><td class="memTemplParams" colspan="2">template&lt;typename T, typename U&gt; </td></tr>
+<tr class="memitem:a4a165414dba2f4315741b9e6f1826e17 template"><td class="memItemLeft" align="right" valign="top">constexpr auto&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4a165414dba2f4315741b9e6f1826e17">operator/</a> (const U &amp;s, const <a class="el" href="structvec2.html">vec2</a>&lt; T &gt; &amp;v) -&gt; decltype(v/s)</td></tr>
+<tr class="memitem:aa7a0ac53d255a7b33554a5bb13e1478d" id="r_aa7a0ac53d255a7b33554a5bb13e1478d"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
+<tr class="memitem:aa7a0ac53d255a7b33554a5bb13e1478d template"><td class="memItemLeft" align="right" valign="top">constexpr T&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa7a0ac53d255a7b33554a5bb13e1478d">tensor_max</a> (const T &amp;a, const T &amp;b)</td></tr>
+<tr class="memitem:a9f2a5d2ea9ce8e1e5972fbb17cdab839" id="r_a9f2a5d2ea9ce8e1e5972fbb17cdab839"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
+<tr class="memitem:a9f2a5d2ea9ce8e1e5972fbb17cdab839 template"><td class="memItemLeft" align="right" valign="top">constexpr <a class="el" href="structvec2.html">vec2</a>&lt; T &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9f2a5d2ea9ce8e1e5972fbb17cdab839">tensor_max</a> (const <a class="el" href="structvec2.html">vec2</a>&lt; T &gt; &amp;v, const T &amp;s)</td></tr>
+<tr class="memitem:ace14656a132bf70ec11c5a2148db47ba" id="r_ace14656a132bf70ec11c5a2148db47ba"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
+<tr class="memitem:ace14656a132bf70ec11c5a2148db47ba template"><td class="memItemLeft" align="right" valign="top">constexpr <a class="el" href="structvec2.html">vec2</a>&lt; T &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ace14656a132bf70ec11c5a2148db47ba">tensor_max</a> (const <a class="el" href="structvec2.html">vec2</a>&lt; T &gt; &amp;a, const <a class="el" href="structvec2.html">vec2</a>&lt; T &gt; &amp;b)</td></tr>
+<tr class="memitem:a356f1b35d828e0dafde6865b7d9cbc52" id="r_a356f1b35d828e0dafde6865b7d9cbc52"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
+<tr class="memitem:a356f1b35d828e0dafde6865b7d9cbc52 template"><td class="memItemLeft" align="right" valign="top">constexpr T&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a356f1b35d828e0dafde6865b7d9cbc52">tensor_min</a> (const T &amp;a, const T &amp;b)</td></tr>
+<tr class="memitem:a4b205ff1d3a07cfb75a3965225589329" id="r_a4b205ff1d3a07cfb75a3965225589329"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
+<tr class="memitem:a4b205ff1d3a07cfb75a3965225589329 template"><td class="memItemLeft" align="right" valign="top">constexpr <a class="el" href="structvec2.html">vec2</a>&lt; T &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4b205ff1d3a07cfb75a3965225589329">tensor_min</a> (const <a class="el" href="structvec2.html">vec2</a>&lt; T &gt; &amp;v, const T &amp;s)</td></tr>
+<tr class="memitem:ab97d326ee31d5c8eb949f368e3b948fd" id="r_ab97d326ee31d5c8eb949f368e3b948fd"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
+<tr class="memitem:ab97d326ee31d5c8eb949f368e3b948fd template"><td class="memItemLeft" align="right" valign="top">constexpr <a class="el" href="structvec2.html">vec2</a>&lt; T &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab97d326ee31d5c8eb949f368e3b948fd">tensor_min</a> (const <a class="el" href="structvec2.html">vec2</a>&lt; T &gt; &amp;a, const <a class="el" href="structvec2.html">vec2</a>&lt; T &gt; &amp;b)</td></tr>
+<tr class="memitem:a3509c545bf1c1579626159487f928f1c" id="r_a3509c545bf1c1579626159487f928f1c"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
+<tr class="memitem:a3509c545bf1c1579626159487f928f1c template"><td class="memItemLeft" align="right" valign="top">constexpr T&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3509c545bf1c1579626159487f928f1c">round</a> (const T &amp;v)</td></tr>
+<tr class="memitem:ab062d2c917c22dcef75a17df93160dc8" id="r_ab062d2c917c22dcef75a17df93160dc8"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
+<tr class="memitem:ab062d2c917c22dcef75a17df93160dc8 template"><td class="memItemLeft" align="right" valign="top">constexpr <a class="el" href="structvec2.html">vec2</a>&lt; T &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab062d2c917c22dcef75a17df93160dc8">round</a> (const <a class="el" href="structvec2.html">vec2</a>&lt; T &gt; &amp;v)</td></tr>
 </table>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
-<a id="ae04d119748e1df69a71adf92154a3e22" name="ae04d119748e1df69a71adf92154a3e22"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ae04d119748e1df69a71adf92154a3e22">&#9670;&#160;</a></span>operator*()</h2>
+<a id="af7a88ec4595b77f379a34707df7f945c" name="af7a88ec4595b77f379a34707df7f945c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af7a88ec4595b77f379a34707df7f945c">&#9670;&#160;</a></span>operator*()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -122,14 +141,14 @@ template&lt;typename T, typename U&gt; </div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="structvec2.html">vec2</a>&lt; T &gt; operator* </td>
+          <td class="memname">auto operator* </td>
           <td>(</td>
           <td class="paramtype">const U &amp;</td>          <td class="paramname"><span class="paramname"><em>s</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">const <a class="el" href="structvec2.html">vec2</a>&lt; T &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>v</em></span>&#160;)</td>
+          <td class="paramtype">const <a class="el" href="structvec2.html">vec2</a>&lt; T &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>v</em></span>&#160;)-&gt;decltype(v *s)</td>
         </tr>
       </table>
   </td>
@@ -141,8 +160,8 @@ template&lt;typename T, typename U&gt; </div>
 
 </div>
 </div>
-<a id="af2da831c91078c65489ed78729f4beaf" name="af2da831c91078c65489ed78729f4beaf"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#af2da831c91078c65489ed78729f4beaf">&#9670;&#160;</a></span>operator/()</h2>
+<a id="a4a165414dba2f4315741b9e6f1826e17" name="a4a165414dba2f4315741b9e6f1826e17"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4a165414dba2f4315741b9e6f1826e17">&#9670;&#160;</a></span>operator/()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -153,14 +172,14 @@ template&lt;typename T, typename U&gt; </div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="structvec2.html">vec2</a>&lt; T &gt; operator/ </td>
+          <td class="memname">auto operator/ </td>
           <td>(</td>
           <td class="paramtype">const U &amp;</td>          <td class="paramname"><span class="paramname"><em>s</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">const <a class="el" href="structvec2.html">vec2</a>&lt; T &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>v</em></span>&#160;)</td>
+          <td class="paramtype">const <a class="el" href="structvec2.html">vec2</a>&lt; T &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>v</em></span>&#160;)-&gt;decltype(v/s)</td>
         </tr>
       </table>
   </td>
@@ -197,6 +216,246 @@ template&lt;typename T&gt; </div>
   </td>
   <td class="mlabels-right">
 <span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a3509c545bf1c1579626159487f928f1c" name="a3509c545bf1c1579626159487f928f1c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3509c545bf1c1579626159487f928f1c">&#9670;&#160;</a></span>round() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">T round </td>
+          <td>(</td>
+          <td class="paramtype">const T &amp;</td>          <td class="paramname"><span class="paramname"><em>v</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ab062d2c917c22dcef75a17df93160dc8" name="ab062d2c917c22dcef75a17df93160dc8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab062d2c917c22dcef75a17df93160dc8">&#9670;&#160;</a></span>round() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structvec2.html">vec2</a>&lt; T &gt; round </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structvec2.html">vec2</a>&lt; T &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>v</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aa7a0ac53d255a7b33554a5bb13e1478d" name="aa7a0ac53d255a7b33554a5bb13e1478d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa7a0ac53d255a7b33554a5bb13e1478d">&#9670;&#160;</a></span>tensor_max() <span class="overload">[1/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">T tensor_max </td>
+          <td>(</td>
+          <td class="paramtype">const T &amp;</td>          <td class="paramname"><span class="paramname"><em>a</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const T &amp;</td>          <td class="paramname"><span class="paramname"><em>b</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ace14656a132bf70ec11c5a2148db47ba" name="ace14656a132bf70ec11c5a2148db47ba"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ace14656a132bf70ec11c5a2148db47ba">&#9670;&#160;</a></span>tensor_max() <span class="overload">[2/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structvec2.html">vec2</a>&lt; T &gt; tensor_max </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structvec2.html">vec2</a>&lt; T &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>a</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structvec2.html">vec2</a>&lt; T &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>b</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a9f2a5d2ea9ce8e1e5972fbb17cdab839" name="a9f2a5d2ea9ce8e1e5972fbb17cdab839"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9f2a5d2ea9ce8e1e5972fbb17cdab839">&#9670;&#160;</a></span>tensor_max() <span class="overload">[3/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structvec2.html">vec2</a>&lt; T &gt; tensor_max </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structvec2.html">vec2</a>&lt; T &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>v</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const T &amp;</td>          <td class="paramname"><span class="paramname"><em>s</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a356f1b35d828e0dafde6865b7d9cbc52" name="a356f1b35d828e0dafde6865b7d9cbc52"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a356f1b35d828e0dafde6865b7d9cbc52">&#9670;&#160;</a></span>tensor_min() <span class="overload">[1/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">T tensor_min </td>
+          <td>(</td>
+          <td class="paramtype">const T &amp;</td>          <td class="paramname"><span class="paramname"><em>a</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const T &amp;</td>          <td class="paramname"><span class="paramname"><em>b</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ab97d326ee31d5c8eb949f368e3b948fd" name="ab97d326ee31d5c8eb949f368e3b948fd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab97d326ee31d5c8eb949f368e3b948fd">&#9670;&#160;</a></span>tensor_min() <span class="overload">[2/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structvec2.html">vec2</a>&lt; T &gt; tensor_min </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structvec2.html">vec2</a>&lt; T &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>a</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structvec2.html">vec2</a>&lt; T &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>b</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a4b205ff1d3a07cfb75a3965225589329" name="a4b205ff1d3a07cfb75a3965225589329"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4b205ff1d3a07cfb75a3965225589329">&#9670;&#160;</a></span>tensor_min() <span class="overload">[3/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structvec2.html">vec2</a>&lt; T &gt; tensor_min </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structvec2.html">vec2</a>&lt; T &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>v</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const T &amp;</td>          <td class="paramname"><span class="paramname"><em>s</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel constexpr">constexpr</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">

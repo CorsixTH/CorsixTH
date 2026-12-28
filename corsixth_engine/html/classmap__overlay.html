@@ -112,7 +112,7 @@ Inheritance diagram for map_overlay:</div>
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:ab3428e805e6ac5e84f7cd5370cd00b61" id="r_ab3428e805e6ac5e84f7cd5370cd00b61"><td class="memItemLeft" align="right" valign="top">virtual&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab3428e805e6ac5e84f7cd5370cd00b61">~map_overlay</a> ()=default</td></tr>
-<tr class="memitem:adcb121010026a42ef64b03f643b382b4" id="r_adcb121010026a42ef64b03f643b382b4"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#adcb121010026a42ef64b03f643b382b4">draw_cell</a> (<a class="el" href="classrender__target.html">render_target</a> *pCanvas, float iCanvasX, float iCanvasY, const <a class="el" href="classlevel__map.html">level_map</a> *pMap, int iNodeX, int iNodeY)=0</td></tr>
+<tr class="memitem:a3798e0dba3143d7a7893b9bc6f1c799e" id="r_a3798e0dba3143d7a7893b9bc6f1c799e"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3798e0dba3143d7a7893b9bc6f1c799e">draw_cell</a> (<a class="el" href="classrender__target.html">render_target</a> *pCanvas, <a class="el" href="structvec2.html">vec2</a>&lt; float &gt; canvas_pos, const <a class="el" href="classlevel__map.html">level_map</a> *pMap, <a class="el" href="structvec2.html">vec2</a>&lt; int &gt; node)=0</td></tr>
 </table>
 <a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="ab3428e805e6ac5e84f7cd5370cd00b61" name="ab3428e805e6ac5e84f7cd5370cd00b61"></a>
@@ -141,8 +141,8 @@ Public Member Functions</h2></td></tr>
 </div>
 </div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
-<a id="adcb121010026a42ef64b03f643b382b4" name="adcb121010026a42ef64b03f643b382b4"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#adcb121010026a42ef64b03f643b382b4">&#9670;&#160;</a></span>draw_cell()</h2>
+<a id="a3798e0dba3143d7a7893b9bc6f1c799e" name="a3798e0dba3143d7a7893b9bc6f1c799e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3798e0dba3143d7a7893b9bc6f1c799e">&#9670;&#160;</a></span>draw_cell()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -158,12 +158,7 @@ Public Member Functions</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>iCanvasX</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>iCanvasY</em></span>, </td>
+          <td class="paramtype"><a class="el" href="structvec2.html">vec2</a>&lt; float &gt;</td>          <td class="paramname"><span class="paramname"><em>canvas_pos</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -173,12 +168,7 @@ Public Member Functions</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>iNodeX</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>iNodeY</em></span>&#160;)</td>
+          <td class="paramtype"><a class="el" href="structvec2.html">vec2</a>&lt; int &gt;</td>          <td class="paramname"><span class="paramname"><em>node</em></span>&#160;)</td>
         </tr>
       </table>
   </td>
@@ -188,7 +178,7 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Implemented in <a class="el" href="classmap__flags__overlay.html#a96d39295349a75ca1e16b0c5d6cb8a08">map_flags_overlay</a>, <a class="el" href="classmap__overlay__pair.html#ae1349aafb497d5df1f749013fe7b0d86">map_overlay_pair</a>, <a class="el" href="classmap__parcels__overlay.html#a9ef88fe9a75fc5f7da02e4c3f30bf1d5">map_parcels_overlay</a>, and <a class="el" href="classmap__text__overlay.html#aab49d043168b105005b8e5a7196fa68f">map_text_overlay</a>.</p>
+<p>Implemented in <a class="el" href="classmap__flags__overlay.html#a4fb1e376988a4cbeec3eb3bdab1fc54a">map_flags_overlay</a>, <a class="el" href="classmap__overlay__pair.html#ab1d50784b001be7bc98f09e5c7946c08">map_overlay_pair</a>, <a class="el" href="classmap__parcels__overlay.html#a81f9b7403e3f27013e108845d5b48811">map_parcels_overlay</a>, and <a class="el" href="classmap__text__overlay.html#a811b21f0d7fce6cd5ace072635097e75">map_text_overlay</a>.</p>
 
 </div>
 </div>

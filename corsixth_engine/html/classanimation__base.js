@@ -14,7 +14,7 @@ var classanimation__base =
     [ "set_highlight", "classanimation__base.html#ae2dbc8c27b8f3c1ca8923288d9766091", null ],
     [ "set_layer", "classanimation__base.html#acb6951726157fd6da78361eee1fb786d", null ],
     [ "set_layers_from", "classanimation__base.html#aec4a304733222d0da1bd109eb22351b0", null ],
-    [ "set_pixel_offset", "classanimation__base.html#ad74623488fa31ee69e539f6eeaa9429a", null ],
+    [ "set_pixel_offset", "classanimation__base.html#a59f9efb9e32d943bbc37894a62c8cb68", null ],
     [ "set_scale_factor", "classanimation__base.html#ad6e209aa92a2217d55858e540468c0cd", null ],
     [ "set_tile", "classanimation__base.html#a754c41b891cc519ea62d6f2c5227468b", null ],
     [ "highlight", "classanimation__base.html#af1d37a69088ba3b9dae32f25393ea4e6", null ],

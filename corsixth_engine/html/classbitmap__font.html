@@ -115,14 +115,14 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:aec1bd02a6df9767eb10d2c3ebb179076"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the separation between characters and between lines.  <br /></td></tr>
 <tr class="memitem:a653527c668fce0b4200cd824f3690ea0" id="r_a653527c668fce0b4200cd824f3690ea0"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structglyph__metrics.html">glyph_metrics</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a653527c668fce0b4200cd824f3690ea0">get_glyph_metrics</a> (unsigned int cp) const override</td></tr>
 <tr class="memdesc:a653527c668fce0b4200cd824f3690ea0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the data of the glyph of a codepoint.  <br /></td></tr>
-<tr class="memitem:a8eed20b198335a56ff47948796107232" id="r_a8eed20b198335a56ff47948796107232"><td class="memItemLeft" align="right" valign="top">std::pair&lt; int, int &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8eed20b198335a56ff47948796107232">get_glyph_kerning</a> (uint32_t left, uint32_t right) const override</td></tr>
-<tr class="memdesc:a8eed20b198335a56ff47948796107232"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the kerning between two glyphs. See FT_Get_Kerning.  <br /></td></tr>
+<tr class="memitem:a8ea646013c262171441b66faa83ae5f6" id="r_a8ea646013c262171441b66faa83ae5f6"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structvec2.html">vec2</a>&lt; int &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8ea646013c262171441b66faa83ae5f6">get_glyph_kerning</a> (uint32_t left, uint32_t right) const override</td></tr>
+<tr class="memdesc:a8ea646013c262171441b66faa83ae5f6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the kerning between two glyphs. See FT_Get_Kerning.  <br /></td></tr>
 <tr class="memitem:a6f736048af39e94d9dae8a08ae20b019" id="r_a6f736048af39e94d9dae8a08ae20b019"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structtext__layout.html">text_layout</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6f736048af39e94d9dae8a08ae20b019">get_text_dimensions</a> (const char *sMessage, size_t iMessageLength, int iMaxWidth=INT_MAX) const override</td></tr>
 <tr class="memdesc:a6f736048af39e94d9dae8a08ae20b019"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the size of drawn text.  <br /></td></tr>
-<tr class="memitem:ad1cee3504a2e5c6fd3ed77eb41dd45df" id="r_ad1cee3504a2e5c6fd3ed77eb41dd45df"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad1cee3504a2e5c6fd3ed77eb41dd45df">draw_text</a> (<a class="el" href="classrender__target.html">render_target</a> *pCanvas, const char *sMessage, size_t iMessageLength, float iX, float iY) const override</td></tr>
-<tr class="memdesc:ad1cee3504a2e5c6fd3ed77eb41dd45df"><td class="mdescLeft">&#160;</td><td class="mdescRight">Draw a single line of text.  <br /></td></tr>
-<tr class="memitem:a0ad1f62a9372d124de20b12fa1d2b49f" id="r_a0ad1f62a9372d124de20b12fa1d2b49f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structtext__layout.html">text_layout</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0ad1f62a9372d124de20b12fa1d2b49f">draw_text_wrapped</a> (<a class="el" href="classrender__target.html">render_target</a> *pCanvas, const char *sMessage, size_t iMessageLength, float iX, float iY, int iWidth, int iMaxRows=INT_MAX, int iSkipRows=0, <a class="el" href="th__gfx__font_8h.html#a414e32cd1b4e18d9fdad6ef657794871">text_alignment</a> eAlign=<a class="el" href="th__gfx__font_8h.html#a414e32cd1b4e18d9fdad6ef657794871a811882fecd5c7618d7099ebbd39ea254">text_alignment::left</a>) const override</td></tr>
-<tr class="memdesc:a0ad1f62a9372d124de20b12fa1d2b49f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Draw a single line of text, splitting it at word boundaries.  <br /></td></tr>
+<tr class="memitem:ac6b66ca823bb9d8ea9cd5884c3a64920" id="r_ac6b66ca823bb9d8ea9cd5884c3a64920"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac6b66ca823bb9d8ea9cd5884c3a64920">draw_text</a> (<a class="el" href="classrender__target.html">render_target</a> *pCanvas, const char *sMessage, size_t iMessageLength, <a class="el" href="structvec2.html">vec2</a>&lt; float &gt; pos) const override</td></tr>
+<tr class="memdesc:ac6b66ca823bb9d8ea9cd5884c3a64920"><td class="mdescLeft">&#160;</td><td class="mdescRight">Draw a single line of text.  <br /></td></tr>
+<tr class="memitem:aa641b1507d81476d17083b07e3e9c34c" id="r_aa641b1507d81476d17083b07e3e9c34c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structtext__layout.html">text_layout</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa641b1507d81476d17083b07e3e9c34c">draw_text_wrapped</a> (<a class="el" href="classrender__target.html">render_target</a> *pCanvas, const char *sMessage, size_t iMessageLength, <a class="el" href="structvec2.html">vec2</a>&lt; float &gt; pos, int iWidth, int iMaxRows=INT_MAX, int iSkipRows=0, <a class="el" href="th__gfx__font_8h.html#a414e32cd1b4e18d9fdad6ef657794871">text_alignment</a> eAlign=<a class="el" href="th__gfx__font_8h.html#a414e32cd1b4e18d9fdad6ef657794871a811882fecd5c7618d7099ebbd39ea254">text_alignment::left</a>) const override</td></tr>
+<tr class="memdesc:aa641b1507d81476d17083b07e3e9c34c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Draw a single line of text, splitting it at word boundaries.  <br /></td></tr>
 <tr class="inherit_header pub_methods_classfont"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pub_methods_classfont')"><span class="dynarrow"><span class="arrowhead closed"></span></span>Public Member Functions inherited from <a class="el" href="classfont.html">font</a></td></tr>
 <tr class="memitem:a6d3697a8101681ed7963dd23baac19a3 inherit pub_methods_classfont" id="r_a6d3697a8101681ed7963dd23baac19a3"><td class="memItemLeft" align="right" valign="top">virtual&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classfont.html#a6d3697a8101681ed7963dd23baac19a3">~font</a> ()=default</td></tr>
 <tr class="memitem:aea7d467dfbf869f8f7bb49c3758f77f3 inherit pub_methods_classfont" id="r_aea7d467dfbf869f8f7bb49c3758f77f3"><td class="memItemLeft" align="right" valign="top">const std::string &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classfont.html#aea7d467dfbf869f8f7bb49c3758f77f3">get_language</a> () const</td></tr>
@@ -162,8 +162,8 @@ Additional Inherited Members</h2></td></tr>
 </div>
 </div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
-<a id="ad1cee3504a2e5c6fd3ed77eb41dd45df" name="ad1cee3504a2e5c6fd3ed77eb41dd45df"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ad1cee3504a2e5c6fd3ed77eb41dd45df">&#9670;&#160;</a></span>draw_text()</h2>
+<a id="ac6b66ca823bb9d8ea9cd5884c3a64920" name="ac6b66ca823bb9d8ea9cd5884c3a64920"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac6b66ca823bb9d8ea9cd5884c3a64920">&#9670;&#160;</a></span>draw_text()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -189,12 +189,7 @@ Additional Inherited Members</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>iX</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>iY</em></span>&#160;) const</td>
+          <td class="paramtype"><a class="el" href="structvec2.html">vec2</a>&lt; float &gt;</td>          <td class="paramname"><span class="paramname"><em>pos</em></span>&#160;) const</td>
         </tr>
       </table>
   </td>
@@ -210,18 +205,17 @@ Additional Inherited Members</h2></td></tr>
     <tr><td class="paramname">pCanvas</td><td>The render target to draw onto. </td></tr>
     <tr><td class="paramname">sMessage</td><td>A UTF-8 encoded string containing a single line of text to draw. </td></tr>
     <tr><td class="paramname">iMessageLength</td><td>The length, in bytes (not characters), of the string at sMessage. </td></tr>
-    <tr><td class="paramname">iX</td><td>The X coordinate of the top-left corner of the bounding rectangle for the drawn text. </td></tr>
-    <tr><td class="paramname">iY</td><td>The Y coordinate of the top-left corner of the bounding rectangle for the drawn text. </td></tr>
+    <tr><td class="paramname">pos</td><td>The coordinates of the top-left corner of the bounding rectangle for the drawn text. </td></tr>
   </table>
   </dd>
 </dl>
 
-<p>Implements <a class="el" href="classfont.html#a0ac88d4ffa2c7a0e303726ae74009725">font</a>.</p>
+<p>Implements <a class="el" href="classfont.html#a068af30901ef795400fe86e4f49fad90">font</a>.</p>
 
 </div>
 </div>
-<a id="a0ad1f62a9372d124de20b12fa1d2b49f" name="a0ad1f62a9372d124de20b12fa1d2b49f"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a0ad1f62a9372d124de20b12fa1d2b49f">&#9670;&#160;</a></span>draw_text_wrapped()</h2>
+<a id="aa641b1507d81476d17083b07e3e9c34c" name="aa641b1507d81476d17083b07e3e9c34c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa641b1507d81476d17083b07e3e9c34c">&#9670;&#160;</a></span>draw_text_wrapped()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -247,12 +241,7 @@ Additional Inherited Members</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>iX</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>iY</em></span>, </td>
+          <td class="paramtype"><a class="el" href="structvec2.html">vec2</a>&lt; float &gt;</td>          <td class="paramname"><span class="paramname"><em>pos</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -288,8 +277,7 @@ Additional Inherited Members</h2></td></tr>
     <tr><td class="paramname">pCanvas</td><td>The canvas on which to draw. Can be nullptr, in which case nothing is drawn, but other calculations are still made. </td></tr>
     <tr><td class="paramname">sMessage</td><td>The line of text to draw, encoded in CP437. </td></tr>
     <tr><td class="paramname">iMessageLength</td><td>The length (in bytes) of sMessage. </td></tr>
-    <tr><td class="paramname">iX</td><td>The X position to start drawing on the canvas. </td></tr>
-    <tr><td class="paramname">iY</td><td>The Y position to start drawing on the canvas. </td></tr>
+    <tr><td class="paramname">pos</td><td>The position to start drawing on the canvas. </td></tr>
     <tr><td class="paramname">iWidth</td><td>The maximum width of each line of text. </td></tr>
     <tr><td class="paramname">iMaxRows</td><td>The maximum number of rows to draw. Default is INT_MAX. </td></tr>
     <tr><td class="paramname">iSkipRows</td><td>Start rendering text after skipping this many rows. </td></tr>
@@ -298,12 +286,12 @@ Additional Inherited Members</h2></td></tr>
   </dd>
 </dl>
 
-<p>Implements <a class="el" href="classfont.html#a4ccecce8e4d26e4c21bde3a3af3ffb66">font</a>.</p>
+<p>Implements <a class="el" href="classfont.html#ab2c198ba0dc2353a8816980780189318">font</a>.</p>
 
 </div>
 </div>
-<a id="a8eed20b198335a56ff47948796107232" name="a8eed20b198335a56ff47948796107232"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a8eed20b198335a56ff47948796107232">&#9670;&#160;</a></span>get_glyph_kerning()</h2>
+<a id="a8ea646013c262171441b66faa83ae5f6" name="a8ea646013c262171441b66faa83ae5f6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8ea646013c262171441b66faa83ae5f6">&#9670;&#160;</a></span>get_glyph_kerning()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -312,7 +300,7 @@ Additional Inherited Members</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">std::pair&lt; int, int &gt; bitmap_font::get_glyph_kerning </td>
+          <td class="memname"><a class="el" href="structvec2.html">vec2</a>&lt; int &gt; bitmap_font::get_glyph_kerning </td>
           <td>(</td>
           <td class="paramtype">uint32_t</td>          <td class="paramname"><span class="paramname"><em>left</em></span>, </td>
         </tr>
@@ -339,7 +327,7 @@ Additional Inherited Members</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The kerning as (horizontal, vertical) offsets, in 1/64 pixel. </dd></dl>
 
-<p>Reimplemented from <a class="el" href="classfont.html#ad46d0c68dbe62e13f236e8594f40f7fe">font</a>.</p>
+<p>Reimplemented from <a class="el" href="classfont.html#a7140fddbb78c19e369a2fa4f645d2d6d">font</a>.</p>
 
 </div>
 </div>

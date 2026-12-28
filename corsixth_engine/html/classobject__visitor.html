@@ -111,12 +111,12 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:a2f82d1054ea30c033853409cc71a0b5c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Guess distance to the destination for <em class="arg">pNode</em>.  <br /></td></tr>
 <tr class="memitem:a7d5fabfa3ee1f713147b0163108bc524" id="r_a7d5fabfa3ee1f713147b0163108bc524"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7d5fabfa3ee1f713147b0163108bc524">try_node</a> (<a class="el" href="structpath__node.html">path_node</a> *pNode, <a class="el" href="structmap__tile__flags.html">map_tile_flags</a> flags, <a class="el" href="structpath__node.html">path_node</a> *pNeighbour, <a class="el" href="th__pathfind_8h.html#a1a54dca757fa5d61604c4eb1a8809f82">travel_direction</a> direction) override</td></tr>
 <tr class="memdesc:a7d5fabfa3ee1f713147b0163108bc524"><td class="mdescLeft">&#160;</td><td class="mdescRight">Try the <em class="arg">pNeighbour</em> node.  <br /></td></tr>
-<tr class="memitem:a59f6bd5d68a5cda948498f285134bdb5" id="r_a59f6bd5d68a5cda948498f285134bdb5"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a59f6bd5d68a5cda948498f285134bdb5">visit_objects</a> (const <a class="el" href="classlevel__map.html">level_map</a> *pMap, int iStartX, int iStartY, <a class="el" href="th__map_8h.html#a7551c65dbbbe1253742f3ee62a0e82ab">object_type</a> eTHOB, int iMaxDistance, lua_State *<a class="el" href="#ac60d8cf09b1d28d3312404681e3c8a95">L</a>, int iVisitFunction, bool anyObjectType)</td></tr>
+<tr class="memitem:acac19181b569eecfb057c23ab4392912" id="r_acac19181b569eecfb057c23ab4392912"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#acac19181b569eecfb057c23ab4392912">visit_objects</a> (const <a class="el" href="classlevel__map.html">level_map</a> *pMap, <a class="el" href="structvec2.html">vec2</a>&lt; int &gt; start, <a class="el" href="th__map_8h.html#a7551c65dbbbe1253742f3ee62a0e82ab">object_type</a> eTHOB, int iMaxDistance, lua_State *<a class="el" href="#ac60d8cf09b1d28d3312404681e3c8a95">L</a>, int iVisitFunction, bool anyObjectType)</td></tr>
 <tr class="inherit_header pub_methods_classabstract__pathfinder"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pub_methods_classabstract__pathfinder')"><span class="dynarrow"><span class="arrowhead closed"></span></span>Public Member Functions inherited from <a class="el" href="classabstract__pathfinder.html">abstract_pathfinder</a></td></tr>
 <tr class="memitem:a1fc8e0082b14b07039a2435d29b9cf91 inherit pub_methods_classabstract__pathfinder" id="r_a1fc8e0082b14b07039a2435d29b9cf91"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classabstract__pathfinder.html#a1fc8e0082b14b07039a2435d29b9cf91">abstract_pathfinder</a> (<a class="el" href="classpathfinder.html">pathfinder</a> *pf)</td></tr>
 <tr class="memitem:a455de665ce5cc599d829a152fd7f5e27 inherit pub_methods_classabstract__pathfinder" id="r_a455de665ce5cc599d829a152fd7f5e27"><td class="memItemLeft" align="right" valign="top">virtual&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classabstract__pathfinder.html#a455de665ce5cc599d829a152fd7f5e27">~abstract_pathfinder</a> ()=default</td></tr>
-<tr class="memitem:a5486c7697943a6390d06d0db3c8643e8 inherit pub_methods_classabstract__pathfinder" id="r_a5486c7697943a6390d06d0db3c8643e8"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structpath__node.html">path_node</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classabstract__pathfinder.html#a5486c7697943a6390d06d0db3c8643e8">init</a> (const <a class="el" href="classlevel__map.html">level_map</a> *pMap, int iStartX, int iStarty)</td></tr>
-<tr class="memdesc:a5486c7697943a6390d06d0db3c8643e8 inherit pub_methods_classabstract__pathfinder"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initialize the path finder.  <br /></td></tr>
+<tr class="memitem:aef71ac8f1a242f3a7280d88d2792aee6 inherit pub_methods_classabstract__pathfinder" id="r_aef71ac8f1a242f3a7280d88d2792aee6"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structpath__node.html">path_node</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classabstract__pathfinder.html#aef71ac8f1a242f3a7280d88d2792aee6">init</a> (const <a class="el" href="classlevel__map.html">level_map</a> *pMap, <a class="el" href="structvec2.html">vec2</a>&lt; int &gt; start)</td></tr>
+<tr class="memdesc:aef71ac8f1a242f3a7280d88d2792aee6 inherit pub_methods_classabstract__pathfinder"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initialize the path finder.  <br /></td></tr>
 <tr class="memitem:a61b7bf41d705d9461d4d772fe341acef inherit pub_methods_classabstract__pathfinder" id="r_a61b7bf41d705d9461d4d772fe341acef"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classabstract__pathfinder.html#a61b7bf41d705d9461d4d772fe341acef">search_neighbours</a> (<a class="el" href="structpath__node.html">path_node</a> *pNode, <a class="el" href="structmap__tile__flags.html">map_tile_flags</a> flags, int iWidth)</td></tr>
 <tr class="memdesc:a61b7bf41d705d9461d4d772fe341acef inherit pub_methods_classabstract__pathfinder"><td class="mdescLeft">&#160;</td><td class="mdescRight">Expand the <em class="arg">pNode</em> to its neighbours.  <br /></td></tr>
 <tr class="memitem:a13a2c4694326f7578c498e269dd6394b inherit pub_methods_classabstract__pathfinder" id="r_a13a2c4694326f7578c498e269dd6394b"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classabstract__pathfinder.html#a13a2c4694326f7578c498e269dd6394b">record_neighbour_if_passable</a> (<a class="el" href="structpath__node.html">path_node</a> *pNode, <a class="el" href="structmap__tile__flags.html">map_tile_flags</a> neighbour_flags, <a class="el" href="structpath__node.html">path_node</a> *pNeighbour)</td></tr>
@@ -253,8 +253,8 @@ Additional Inherited Members</h2></td></tr>
 
 </div>
 </div>
-<a id="a59f6bd5d68a5cda948498f285134bdb5" name="a59f6bd5d68a5cda948498f285134bdb5"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a59f6bd5d68a5cda948498f285134bdb5">&#9670;&#160;</a></span>visit_objects()</h2>
+<a id="acac19181b569eecfb057c23ab4392912" name="acac19181b569eecfb057c23ab4392912"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acac19181b569eecfb057c23ab4392912">&#9670;&#160;</a></span>visit_objects()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -267,12 +267,7 @@ Additional Inherited Members</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>iStartX</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>iStartY</em></span>, </td>
+          <td class="paramtype"><a class="el" href="structvec2.html">vec2</a>&lt; int &gt;</td>          <td class="paramname"><span class="paramname"><em>start</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>

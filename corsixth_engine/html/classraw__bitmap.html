@@ -110,10 +110,10 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:a43f4b8a009df37e785561638376895b1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Load the image from the supplied pixel data.  <br /></td></tr>
 <tr class="memitem:ac5de9e839ba6b2c24d508b9aa7d61acc" id="r_ac5de9e839ba6b2c24d508b9aa7d61acc"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac5de9e839ba6b2c24d508b9aa7d61acc">load_from_png</a> (const uint8_t *pixelData, size_t pixelDataLength, <a class="el" href="classrender__target.html">render_target</a> *eventualCanvas, uint32_t spriteFlags)</td></tr>
 <tr class="memdesc:ac5de9e839ba6b2c24d508b9aa7d61acc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Load the image from the supplied png file data.  <br /></td></tr>
-<tr class="memitem:a1b96a16b7266e4c6707c5058e9229aa6" id="r_a1b96a16b7266e4c6707c5058e9229aa6"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1b96a16b7266e4c6707c5058e9229aa6">draw</a> (<a class="el" href="classrender__target.html">render_target</a> *pCanvas, float iX, float iY)</td></tr>
-<tr class="memdesc:a1b96a16b7266e4c6707c5058e9229aa6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Draw the image at a given position at the given canvas.  <br /></td></tr>
-<tr class="memitem:a32c7edfca79db7b883b13469e27f9836" id="r_a32c7edfca79db7b883b13469e27f9836"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a32c7edfca79db7b883b13469e27f9836">draw</a> (<a class="el" href="classrender__target.html">render_target</a> *pCanvas, float iX, float iY, int iSrcX, int iSrcY, int iWidth, int iHeight, double fScaleFactor=0)</td></tr>
-<tr class="memdesc:a32c7edfca79db7b883b13469e27f9836"><td class="mdescLeft">&#160;</td><td class="mdescRight">Draw part of the image at a given position at the given canvas.  <br /></td></tr>
+<tr class="memitem:a37f49c110847e6eca983d75c4e48004e" id="r_a37f49c110847e6eca983d75c4e48004e"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a37f49c110847e6eca983d75c4e48004e">draw</a> (<a class="el" href="classrender__target.html">render_target</a> *pCanvas, <a class="el" href="structvec2.html">vec2</a>&lt; float &gt; pos)</td></tr>
+<tr class="memdesc:a37f49c110847e6eca983d75c4e48004e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Draw the image at a given position at the given canvas.  <br /></td></tr>
+<tr class="memitem:aac828ac5cab217ff18bd4fccdf718152" id="r_aac828ac5cab217ff18bd4fccdf718152"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aac828ac5cab217ff18bd4fccdf718152">draw</a> (<a class="el" href="classrender__target.html">render_target</a> *pCanvas, <a class="el" href="structvec2.html">vec2</a>&lt; float &gt; pos, <a class="el" href="structvec2.html">vec2</a>&lt; int &gt; src, int iWidth, int iHeight, double fScaleFactor=0)</td></tr>
+<tr class="memdesc:aac828ac5cab217ff18bd4fccdf718152"><td class="mdescLeft">&#160;</td><td class="mdescRight">Draw part of the image at a given position at the given canvas.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Stored image. </p>
@@ -161,8 +161,8 @@ Public Member Functions</h2></td></tr>
 </div>
 </div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
-<a id="a1b96a16b7266e4c6707c5058e9229aa6" name="a1b96a16b7266e4c6707c5058e9229aa6"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a1b96a16b7266e4c6707c5058e9229aa6">&#9670;&#160;</a></span>draw() <span class="overload">[1/2]</span></h2>
+<a id="a37f49c110847e6eca983d75c4e48004e" name="a37f49c110847e6eca983d75c4e48004e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a37f49c110847e6eca983d75c4e48004e">&#9670;&#160;</a></span>draw() <span class="overload">[1/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -175,12 +175,7 @@ Public Member Functions</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>iX</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>iY</em></span>&#160;)</td>
+          <td class="paramtype"><a class="el" href="structvec2.html">vec2</a>&lt; float &gt;</td>          <td class="paramname"><span class="paramname"><em>pos</em></span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -189,16 +184,15 @@ Public Member Functions</h2></td></tr>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">pCanvas</td><td>Canvas to draw at. </td></tr>
-    <tr><td class="paramname">iX</td><td>Destination x position. </td></tr>
-    <tr><td class="paramname">iY</td><td>Destination y position. </td></tr>
+    <tr><td class="paramname">pos</td><td>Destination position. </td></tr>
   </table>
   </dd>
 </dl>
 
 </div>
 </div>
-<a id="a32c7edfca79db7b883b13469e27f9836" name="a32c7edfca79db7b883b13469e27f9836"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a32c7edfca79db7b883b13469e27f9836">&#9670;&#160;</a></span>draw() <span class="overload">[2/2]</span></h2>
+<a id="aac828ac5cab217ff18bd4fccdf718152" name="aac828ac5cab217ff18bd4fccdf718152"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aac828ac5cab217ff18bd4fccdf718152">&#9670;&#160;</a></span>draw() <span class="overload">[2/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -211,22 +205,12 @@ Public Member Functions</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>iX</em></span>, </td>
+          <td class="paramtype"><a class="el" href="structvec2.html">vec2</a>&lt; float &gt;</td>          <td class="paramname"><span class="paramname"><em>pos</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>iY</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>iSrcX</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>iSrcY</em></span>, </td>
+          <td class="paramtype"><a class="el" href="structvec2.html">vec2</a>&lt; int &gt;</td>          <td class="paramname"><span class="paramname"><em>src</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -250,10 +234,8 @@ Public Member Functions</h2></td></tr>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">pCanvas</td><td>Canvas to draw at. </td></tr>
-    <tr><td class="paramname">iX</td><td>Destination x position. </td></tr>
-    <tr><td class="paramname">iY</td><td>Destination y position. </td></tr>
-    <tr><td class="paramname">iSrcX</td><td>X position of the part to display. </td></tr>
-    <tr><td class="paramname">iSrcY</td><td>Y position of the part to display. </td></tr>
+    <tr><td class="paramname">pos</td><td>Destination position. </td></tr>
+    <tr><td class="paramname">src</td><td>Position of the part to display. </td></tr>
     <tr><td class="paramname">iWidth</td><td>Width of the part to display. </td></tr>
     <tr><td class="paramname">iHeight</td><td>Height of the part to display. </td></tr>
     <tr><td class="paramname">fScaleFactor</td><td>Factor to scale the drawn part by, or 0 to use the global scaling setting. </td></tr>

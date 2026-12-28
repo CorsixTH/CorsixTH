@@ -115,16 +115,16 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:ab90337a3160ffd895025560c5d99ae0a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the number of sprites in the sheet.  <br /></td></tr>
 <tr class="memitem:a4fe75b10b980a05cc05d65d5bc49afd2" id="r_a4fe75b10b980a05cc05d65d5bc49afd2"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4fe75b10b980a05cc05d65d5bc49afd2">get_sprite_size</a> (size_t iSprite, int *pWidth, int *pHeight) const</td></tr>
 <tr class="memdesc:a4fe75b10b980a05cc05d65d5bc49afd2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get size of a sprite.  <br /></td></tr>
-<tr class="memitem:ab2f3716e0c52276deef2012d30cf6a22" id="r_ab2f3716e0c52276deef2012d30cf6a22"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab2f3716e0c52276deef2012d30cf6a22">get_sprite_size_unchecked</a> (size_t iSprite, int *pWidth, int *pHeight) const</td></tr>
-<tr class="memdesc:ab2f3716e0c52276deef2012d30cf6a22"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get size of a sprite, assuming all input is correctly supplied.  <br /></td></tr>
+<tr class="memitem:a7210dcfb88ddbcac03b31d9fa2f362be" id="r_a7210dcfb88ddbcac03b31d9fa2f362be"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7210dcfb88ddbcac03b31d9fa2f362be">get_sprite_size_unchecked</a> (size_t iSprite, <a class="el" href="structvec2.html">vec2</a>&lt; int &gt; *pSize) const</td></tr>
+<tr class="memdesc:a7210dcfb88ddbcac03b31d9fa2f362be"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get size of a sprite, assuming all input is correctly supplied.  <br /></td></tr>
 <tr class="memitem:a5187a26c9e86bfeff430b4f6e788c2db" id="r_a5187a26c9e86bfeff430b4f6e788c2db"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5187a26c9e86bfeff430b4f6e788c2db">get_sprite_average_colour</a> (size_t iSprite, <a class="el" href="th__gfx__sdl_8h.html#a1d012a1f446c53db9b54034691b0cfe8">argb_colour</a> *pColour) const</td></tr>
 <tr class="memdesc:a5187a26c9e86bfeff430b4f6e788c2db"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the best colour to represent the sprite.  <br /></td></tr>
 <tr class="memitem:a85ed582a9ddea549a73ee7a01eaa71f1" id="r_a85ed582a9ddea549a73ee7a01eaa71f1"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a85ed582a9ddea549a73ee7a01eaa71f1">is_sprite_visible</a> (size_t iSprite) const</td></tr>
 <tr class="memdesc:a85ed582a9ddea549a73ee7a01eaa71f1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return whether the given sprite show any pixel when displayed.  <br /></td></tr>
-<tr class="memitem:aeeb680d895051af0f9596e63bceecd36" id="r_aeeb680d895051af0f9596e63bceecd36"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aeeb680d895051af0f9596e63bceecd36">draw_sprite</a> (<a class="el" href="classrender__target.html">render_target</a> *pCanvas, size_t iSprite, float iX, float iY, uint32_t iFlags, size_t effect_ticks=0u, <a class="el" href="th__gfx__common_8h.html#a8e846920e67994e9d8e8906098446870">animation_effect</a> effect=<a class="el" href="th__gfx__common_8h.html#a8e846920e67994e9d8e8906098446870a334c4a4c42fdb79d7ebc3e73b517e6f8">animation_effect::none</a>, int scale_factor=1)</td></tr>
-<tr class="memdesc:aeeb680d895051af0f9596e63bceecd36"><td class="mdescLeft">&#160;</td><td class="mdescRight">Draw a sprite onto the canvas.  <br /></td></tr>
-<tr class="memitem:a02cd46638981135e21f0c97e60002399" id="r_a02cd46638981135e21f0c97e60002399"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a02cd46638981135e21f0c97e60002399">hit_test_sprite</a> (size_t iSprite, int iX, int iY, uint32_t iFlags) const</td></tr>
-<tr class="memdesc:a02cd46638981135e21f0c97e60002399"><td class="mdescLeft">&#160;</td><td class="mdescRight">Test whether a sprite was hit.  <br /></td></tr>
+<tr class="memitem:a164edd3fe1fb2ebf5dffb00568e2c1f5" id="r_a164edd3fe1fb2ebf5dffb00568e2c1f5"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a164edd3fe1fb2ebf5dffb00568e2c1f5">draw_sprite</a> (<a class="el" href="classrender__target.html">render_target</a> *pCanvas, size_t iSprite, <a class="el" href="structvec2.html">vec2</a>&lt; float &gt; pos, uint32_t iFlags, size_t effect_ticks=0u, <a class="el" href="th__gfx__common_8h.html#a8e846920e67994e9d8e8906098446870">animation_effect</a> effect=<a class="el" href="th__gfx__common_8h.html#a8e846920e67994e9d8e8906098446870a334c4a4c42fdb79d7ebc3e73b517e6f8">animation_effect::none</a>, int scale_factor=1)</td></tr>
+<tr class="memdesc:a164edd3fe1fb2ebf5dffb00568e2c1f5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Draw a sprite onto the canvas.  <br /></td></tr>
+<tr class="memitem:a3f17a233111da7f65867dab71595b26e" id="r_a3f17a233111da7f65867dab71595b26e"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3f17a233111da7f65867dab71595b26e">hit_test_sprite</a> (size_t iSprite, <a class="el" href="structvec2.html">vec2</a>&lt; int &gt; pos, uint32_t iFlags) const</td></tr>
+<tr class="memdesc:a3f17a233111da7f65867dab71595b26e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Test whether a sprite was hit.  <br /></td></tr>
 <tr class="memitem:af4d52e255cda53ca2dddde9c46f6cfad" id="r_af4d52e255cda53ca2dddde9c46f6cfad"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af4d52e255cda53ca2dddde9c46f6cfad">wx_draw_sprite</a> (size_t iSprite, uint8_t *pRGBData, uint8_t *pAData)</td></tr>
 <tr class="memdesc:af4d52e255cda53ca2dddde9c46f6cfad"><td class="mdescLeft">&#160;</td><td class="mdescRight">Draw a sprite into wxImage data arrays (for the Map Editor).  <br /></td></tr>
 </table><table class="memberdecls">
@@ -178,8 +178,8 @@ Friends</h2></td></tr>
 </div>
 </div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
-<a id="aeeb680d895051af0f9596e63bceecd36" name="aeeb680d895051af0f9596e63bceecd36"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aeeb680d895051af0f9596e63bceecd36">&#9670;&#160;</a></span>draw_sprite()</h2>
+<a id="a164edd3fe1fb2ebf5dffb00568e2c1f5" name="a164edd3fe1fb2ebf5dffb00568e2c1f5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a164edd3fe1fb2ebf5dffb00568e2c1f5">&#9670;&#160;</a></span>draw_sprite()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -197,12 +197,7 @@ Friends</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>iX</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>iY</em></span>, </td>
+          <td class="paramtype"><a class="el" href="structvec2.html">vec2</a>&lt; float &gt;</td>          <td class="paramname"><span class="paramname"><em>pos</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -232,8 +227,7 @@ Friends</h2></td></tr>
   <table class="params">
     <tr><td class="paramname">pCanvas</td><td>Canvas to draw on. </td></tr>
     <tr><td class="paramname">iSprite</td><td>Sprite to draw. </td></tr>
-    <tr><td class="paramname">iX</td><td>X position to draw the sprite. </td></tr>
-    <tr><td class="paramname">iY</td><td>Y position to draw the sprite. </td></tr>
+    <tr><td class="paramname">pos</td><td>Position to draw the sprite. </td></tr>
     <tr><td class="paramname">iFlags</td><td>Flags to apply for drawing. </td></tr>
     <tr><td class="paramname">effect_ticks</td><td>The number of ticks into the effect animation. </td></tr>
     <tr><td class="paramname">effect</td><td>The animation effect to apply to the sprite. </td></tr>
@@ -332,8 +326,8 @@ Friends</h2></td></tr>
 
 </div>
 </div>
-<a id="ab2f3716e0c52276deef2012d30cf6a22" name="ab2f3716e0c52276deef2012d30cf6a22"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ab2f3716e0c52276deef2012d30cf6a22">&#9670;&#160;</a></span>get_sprite_size_unchecked()</h2>
+<a id="a7210dcfb88ddbcac03b31d9fa2f362be" name="a7210dcfb88ddbcac03b31d9fa2f362be"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7210dcfb88ddbcac03b31d9fa2f362be">&#9670;&#160;</a></span>get_sprite_size_unchecked()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -346,12 +340,7 @@ Friends</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">int *</td>          <td class="paramname"><span class="paramname"><em>pWidth</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">int *</td>          <td class="paramname"><span class="paramname"><em>pHeight</em></span>&#160;) const</td>
+          <td class="paramtype"><a class="el" href="structvec2.html">vec2</a>&lt; int &gt; *</td>          <td class="paramname"><span class="paramname"><em>pSize</em></span>&#160;) const</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -360,16 +349,15 @@ Friends</h2></td></tr>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">iSprite</td><td>Sprite to get info from. </td></tr>
-    <tr><td class="paramname">pWidth</td><td>[out] The sprite width is stored in the destination. </td></tr>
-    <tr><td class="paramname">pHeight</td><td>[out] The sprite height is stored in the destination. </td></tr>
+    <tr><td class="paramname">pSize</td><td>[out] The sprite size is stored in the destination. </td></tr>
   </table>
   </dd>
 </dl>
 
 </div>
 </div>
-<a id="a02cd46638981135e21f0c97e60002399" name="a02cd46638981135e21f0c97e60002399"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a02cd46638981135e21f0c97e60002399">&#9670;&#160;</a></span>hit_test_sprite()</h2>
+<a id="a3f17a233111da7f65867dab71595b26e" name="a3f17a233111da7f65867dab71595b26e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3f17a233111da7f65867dab71595b26e">&#9670;&#160;</a></span>hit_test_sprite()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -382,12 +370,7 @@ Friends</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>iX</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>iY</em></span>, </td>
+          <td class="paramtype"><a class="el" href="structvec2.html">vec2</a>&lt; int &gt;</td>          <td class="paramname"><span class="paramname"><em>pos</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -401,8 +384,7 @@ Friends</h2></td></tr>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">iSprite</td><td>Sprite being tested. </td></tr>
-    <tr><td class="paramname">iX</td><td>X position of the point to test relative to the origin of the sprite. </td></tr>
-    <tr><td class="paramname">iY</td><td>Y position of the point to test relative to the origin of the sprite. </td></tr>
+    <tr><td class="paramname">pos</td><td>Coordinates of the point to test relative to the origin of the sprite. </td></tr>
     <tr><td class="paramname">iFlags</td><td>Draw flags to apply to the sprite before testing. </td></tr>
   </table>
   </dd>

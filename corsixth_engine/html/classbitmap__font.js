@@ -1,9 +1,9 @@
 var classbitmap__font =
 [
     [ "bitmap_font", "classbitmap__font.html#a0e7ef1838deb327570510416c271f841", null ],
-    [ "draw_text", "classbitmap__font.html#ad1cee3504a2e5c6fd3ed77eb41dd45df", null ],
-    [ "draw_text_wrapped", "classbitmap__font.html#a0ad1f62a9372d124de20b12fa1d2b49f", null ],
-    [ "get_glyph_kerning", "classbitmap__font.html#a8eed20b198335a56ff47948796107232", null ],
+    [ "draw_text", "classbitmap__font.html#ac6b66ca823bb9d8ea9cd5884c3a64920", null ],
+    [ "draw_text_wrapped", "classbitmap__font.html#aa641b1507d81476d17083b07e3e9c34c", null ],
+    [ "get_glyph_kerning", "classbitmap__font.html#a8ea646013c262171441b66faa83ae5f6", null ],
     [ "get_glyph_metrics", "classbitmap__font.html#a653527c668fce0b4200cd824f3690ea0", null ],
     [ "get_sprite_sheet", "classbitmap__font.html#a41a2ca9d59479e23b8bbdadb5fd581ef", null ],
     [ "get_text_dimensions", "classbitmap__font.html#a6f736048af39e94d9dae8a08ae20b019", null ],

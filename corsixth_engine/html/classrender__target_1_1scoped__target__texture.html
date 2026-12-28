@@ -106,9 +106,9 @@ Inheritance diagram for render_target::scoped_target_texture:</div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr class="memitem:a241bad6fff16457dab3f94bc78e5c8a5" id="r_a241bad6fff16457dab3f94bc78e5c8a5"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a241bad6fff16457dab3f94bc78e5c8a5">scoped_target_texture</a> (<a class="el" href="classrender__target.html">render_target</a> *pTarget, float iX, float iY, int iWidth, int iHeight, bool bScale)</td></tr>
+<tr class="memitem:a1fb9943241831336af2bb7ea294d8194" id="r_a1fb9943241831336af2bb7ea294d8194"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1fb9943241831336af2bb7ea294d8194">scoped_target_texture</a> (<a class="el" href="classrender__target.html">render_target</a> *pTarget, <a class="el" href="structvec2.html">vec2</a>&lt; float &gt; pos, int iWidth, int iHeight, bool bScale)</td></tr>
 <tr class="memitem:a0631bdffb5e7ce3feef50c2929d4da65" id="r_a0631bdffb5e7ce3feef50c2929d4da65"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0631bdffb5e7ce3feef50c2929d4da65">scoped_target_texture</a> (scoped_target_texture &amp;)=delete</td></tr>
-<tr class="memitem:a877dda3e2dc7b8f9421a6aae19a58699" id="r_a877dda3e2dc7b8f9421a6aae19a58699"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#a241bad6fff16457dab3f94bc78e5c8a5">scoped_target_texture</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a877dda3e2dc7b8f9421a6aae19a58699">operator=</a> (<a class="el" href="#a241bad6fff16457dab3f94bc78e5c8a5">scoped_target_texture</a> &amp;)=delete</td></tr>
+<tr class="memitem:a877dda3e2dc7b8f9421a6aae19a58699" id="r_a877dda3e2dc7b8f9421a6aae19a58699"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#a1fb9943241831336af2bb7ea294d8194">scoped_target_texture</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a877dda3e2dc7b8f9421a6aae19a58699">operator=</a> (<a class="el" href="#a1fb9943241831336af2bb7ea294d8194">scoped_target_texture</a> &amp;)=delete</td></tr>
 <tr class="memitem:ab4ffb06e3306d8ff3d5f4e41652d03cd" id="r_ab4ffb06e3306d8ff3d5f4e41652d03cd"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab4ffb06e3306d8ff3d5f4e41652d03cd">~scoped_target_texture</a> () override</td></tr>
 <tr class="memitem:ac668461112eeb954a7bb4c4b15b1e366" id="r_ac668461112eeb954a7bb4c4b15b1e366"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac668461112eeb954a7bb4c4b15b1e366">offset</a> (SDL_FRect &amp;targetRect) const</td></tr>
 <tr class="memitem:ad7a5230977b608390626abb6e7753de7" id="r_ad7a5230977b608390626abb6e7753de7"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad7a5230977b608390626abb6e7753de7">scale_factor</a> () const</td></tr>
@@ -117,8 +117,8 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:ac779ac872c54d8976e4c0bc268b2a52b inherit pub_methods_classrender__target_1_1scoped__buffer" id="r_ac779ac872c54d8976e4c0bc268b2a52b"><td class="memItemLeft" align="right" valign="top">virtual&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classrender__target_1_1scoped__buffer.html#ac779ac872c54d8976e4c0bc268b2a52b">~scoped_buffer</a> ()=default</td></tr>
 </table>
 <a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
-<a id="a241bad6fff16457dab3f94bc78e5c8a5" name="a241bad6fff16457dab3f94bc78e5c8a5"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a241bad6fff16457dab3f94bc78e5c8a5">&#9670;&#160;</a></span>scoped_target_texture() <span class="overload">[1/2]</span></h2>
+<a id="a1fb9943241831336af2bb7ea294d8194" name="a1fb9943241831336af2bb7ea294d8194"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1fb9943241831336af2bb7ea294d8194">&#9670;&#160;</a></span>scoped_target_texture() <span class="overload">[1/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -131,12 +131,7 @@ Public Member Functions</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>iX</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>iY</em></span>, </td>
+          <td class="paramtype"><a class="el" href="structvec2.html">vec2</a>&lt; float &gt;</td>          <td class="paramname"><span class="paramname"><em>pos</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -253,9 +248,9 @@ Public Member Functions</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="#a241bad6fff16457dab3f94bc78e5c8a5">scoped_target_texture</a> &amp; render_target::scoped_target_texture::operator= </td>
+          <td class="memname"><a class="el" href="#a1fb9943241831336af2bb7ea294d8194">scoped_target_texture</a> &amp; render_target::scoped_target_texture::operator= </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="#a241bad6fff16457dab3f94bc78e5c8a5">scoped_target_texture</a> &amp;</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td class="paramtype"><a class="el" href="#a1fb9943241831336af2bb7ea294d8194">scoped_target_texture</a> &amp;</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>

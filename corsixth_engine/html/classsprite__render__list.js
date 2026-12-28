@@ -1,6 +1,6 @@
 var classsprite__render__list =
 [
-    [ "append_sprite", "classsprite__render__list.html#a1b875b8a44346e0401399ce9dde173b6", null ],
+    [ "append_sprite", "classsprite__render__list.html#a8eb283b3bc40025697ac3c3e50b6b79d", null ],
     [ "depersist", "classsprite__render__list.html#a6b687686c1514ff3cb30d9ae33f59b1c", null ],
     [ "draw", "classsprite__render__list.html#a5e2665fa3f69a06aec7b4a3e45bb41fa", null ],
     [ "draw_fn", "classsprite__render__list.html#a5852c901ba4f1507d0e8cb7061c02cdc", null ],
@@ -11,7 +11,7 @@ var classsprite__render__list =
     [ "persist", "classsprite__render__list.html#a5ce3f2ef05a0fed14e1d29cfacb123ec", null ],
     [ "set_lifetime", "classsprite__render__list.html#abecce313aa8d70a2eafbe58cc04e892f", null ],
     [ "set_sheet", "classsprite__render__list.html#af29bb3805803d5d2d3987c48828dc7da", null ],
-    [ "set_speed", "classsprite__render__list.html#a9b319e9fb2a474601b693eb3d28c515d", null ],
+    [ "set_speed", "classsprite__render__list.html#a17ef2424877c3f7732239317e4c9aef3", null ],
     [ "set_use_intermediate_buffer", "classsprite__render__list.html#a7b57354824f6b72166844b0628224e51", null ],
     [ "tick", "classsprite__render__list.html#ad09736d16bf8d01859c51bf776343e67", null ]
 ];

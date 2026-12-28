@@ -103,12 +103,12 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:ab8de3eb43e17ada1c4bb1bfe97bae498" id="r_ab8de3eb43e17ada1c4bb1bfe97bae498"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab8de3eb43e17ada1c4bb1bfe97bae498">pathfinder</a> ()</td></tr>
 <tr class="memitem:a24ef413c5d8fd1ece183845fa9c82717" id="r_a24ef413c5d8fd1ece183845fa9c82717"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a24ef413c5d8fd1ece183845fa9c82717">~pathfinder</a> ()</td></tr>
 <tr class="memitem:ab785af8286b19cb0185be21978dec868" id="r_ab785af8286b19cb0185be21978dec868"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab785af8286b19cb0185be21978dec868">set_default_map</a> (const <a class="el" href="classlevel__map.html">level_map</a> *pMap)</td></tr>
-<tr class="memitem:aac2c62ad69a164e48df78f61f7337af3" id="r_aac2c62ad69a164e48df78f61f7337af3"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aac2c62ad69a164e48df78f61f7337af3">find_path</a> (const <a class="el" href="classlevel__map.html">level_map</a> *pMap, int iStartX, int iStartY, int iEndX, int iEndY)</td></tr>
-<tr class="memitem:a6de1a3673da70489fa09478769300512" id="r_a6de1a3673da70489fa09478769300512"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6de1a3673da70489fa09478769300512">find_idle_tile</a> (const <a class="el" href="classlevel__map.html">level_map</a> *pMap, int iStartX, int iStartY, int iN, int parcelId)</td></tr>
-<tr class="memitem:aa225342cd8e628caa3be28e7bf37bb6d" id="r_aa225342cd8e628caa3be28e7bf37bb6d"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa225342cd8e628caa3be28e7bf37bb6d">find_path_to_hospital</a> (const <a class="el" href="classlevel__map.html">level_map</a> *pMap, int iStartX, int iStartY)</td></tr>
-<tr class="memitem:a9b61004f251463f5dbcc5f77091554f6" id="r_a9b61004f251463f5dbcc5f77091554f6"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9b61004f251463f5dbcc5f77091554f6">visit_objects</a> (const <a class="el" href="classlevel__map.html">level_map</a> *pMap, int iStartX, int iStartY, <a class="el" href="th__map_8h.html#a7551c65dbbbe1253742f3ee62a0e82ab">object_type</a> eTHOB, int iMaxDistance, lua_State *L, int iVisitFunction, bool anyObjectType)</td></tr>
+<tr class="memitem:aa43ced7baf0c122fb0a9f96cc05e8b0c" id="r_aa43ced7baf0c122fb0a9f96cc05e8b0c"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa43ced7baf0c122fb0a9f96cc05e8b0c">find_path</a> (const <a class="el" href="classlevel__map.html">level_map</a> *pMap, <a class="el" href="structvec2.html">vec2</a>&lt; int &gt; start, <a class="el" href="structvec2.html">vec2</a>&lt; int &gt; end)</td></tr>
+<tr class="memitem:a38af2f4b26cf1bd600e78771e8efdaac" id="r_a38af2f4b26cf1bd600e78771e8efdaac"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a38af2f4b26cf1bd600e78771e8efdaac">find_idle_tile</a> (const <a class="el" href="classlevel__map.html">level_map</a> *pMap, <a class="el" href="structvec2.html">vec2</a>&lt; int &gt; start, int iN, int parcelId)</td></tr>
+<tr class="memitem:a201e4f9862c0ef3db815dd928d173142" id="r_a201e4f9862c0ef3db815dd928d173142"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a201e4f9862c0ef3db815dd928d173142">find_path_to_hospital</a> (const <a class="el" href="classlevel__map.html">level_map</a> *pMap, <a class="el" href="structvec2.html">vec2</a>&lt; int &gt; start)</td></tr>
+<tr class="memitem:a33e94d5e006b2a64866de203f1f53241" id="r_a33e94d5e006b2a64866de203f1f53241"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a33e94d5e006b2a64866de203f1f53241">visit_objects</a> (const <a class="el" href="classlevel__map.html">level_map</a> *pMap, <a class="el" href="structvec2.html">vec2</a>&lt; int &gt; start, <a class="el" href="th__map_8h.html#a7551c65dbbbe1253742f3ee62a0e82ab">object_type</a> eTHOB, int iMaxDistance, lua_State *L, int iVisitFunction, bool anyObjectType)</td></tr>
 <tr class="memitem:aedfba9b775e60548fdc9f3046975ca57" id="r_aedfba9b775e60548fdc9f3046975ca57"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aedfba9b775e60548fdc9f3046975ca57">get_path_length</a> () const</td></tr>
-<tr class="memitem:a60dfcdd25fe44ab4fde8e7500b2efb6e" id="r_a60dfcdd25fe44ab4fde8e7500b2efb6e"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a60dfcdd25fe44ab4fde8e7500b2efb6e">get_path_end</a> (int *pX, int *pY) const</td></tr>
+<tr class="memitem:a590c0c912c46b160e86ee813f1b99ecf" id="r_a590c0c912c46b160e86ee813f1b99ecf"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a590c0c912c46b160e86ee813f1b99ecf">get_path_end</a> (<a class="el" href="structvec2.html">vec2</a>&lt; int &gt; *pPos) const</td></tr>
 <tr class="memitem:a5d33960795c82663e78bb20ec703fce1" id="r_a5d33960795c82663e78bb20ec703fce1"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5d33960795c82663e78bb20ec703fce1">push_result</a> (lua_State *L) const</td></tr>
 <tr class="memitem:a93737a931e58deae7c3464fe09f2953b" id="r_a93737a931e58deae7c3464fe09f2953b"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a93737a931e58deae7c3464fe09f2953b">persist</a> (<a class="el" href="classlua__persist__writer.html">lua_persist_writer</a> *pWriter) const</td></tr>
 <tr class="memitem:a58532e4f9ff2370aac72df556e4942ed" id="r_a58532e4f9ff2370aac72df556e4942ed"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a58532e4f9ff2370aac72df556e4942ed">depersist</a> (<a class="el" href="classlua__persist__reader.html">lua_persist_reader</a> *pReader)</td></tr>
@@ -134,7 +134,7 @@ Public Attributes</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Finds paths through maps. </p>
-<p>A pathfinder is used for finding a path through a map. A single pathfinder instance is not reentrant, but separate instances are. Users of the class should call <a class="el" href="#aac2c62ad69a164e48df78f61f7337af3">find_path()</a> to test if there is a path between two points on a map, and then use <a class="el" href="#aedfba9b775e60548fdc9f3046975ca57">get_path_length()</a> and/or <a class="el" href="#a5d33960795c82663e78bb20ec703fce1">push_result()</a> to get the actual path.</p>
+<p>A pathfinder is used for finding a path through a map. A single pathfinder instance is not reentrant, but separate instances are. Users of the class should call <a class="el" href="#aa43ced7baf0c122fb0a9f96cc05e8b0c">find_path()</a> to test if there is a path between two points on a map, and then use <a class="el" href="#aedfba9b775e60548fdc9f3046975ca57">get_path_length()</a> and/or <a class="el" href="#a5d33960795c82663e78bb20ec703fce1">push_result()</a> to get the actual path.</p>
 <p>Internally, the A* search algorithm is used. The open set is implemented as a heap in open_heap, and there is no explicit closed set. For each cell of the map, a <a class="el" href="structpath__node.html">path_node</a> structure is created (and cached between searches if the map size is constant), which holds information about said map cell in the current search. The algorithm is implemented in such a way that most path find operations do not need to allocate (or free) any memory. </p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="ab8de3eb43e17ada1c4bb1bfe97bae498" name="ab8de3eb43e17ada1c4bb1bfe97bae498"></a>
@@ -219,8 +219,8 @@ Public Attributes</h2></td></tr>
 
 </div>
 </div>
-<a id="a6de1a3673da70489fa09478769300512" name="a6de1a3673da70489fa09478769300512"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a6de1a3673da70489fa09478769300512">&#9670;&#160;</a></span>find_idle_tile()</h2>
+<a id="a38af2f4b26cf1bd600e78771e8efdaac" name="a38af2f4b26cf1bd600e78771e8efdaac"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a38af2f4b26cf1bd600e78771e8efdaac">&#9670;&#160;</a></span>find_idle_tile()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -236,12 +236,7 @@ Public Attributes</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>iStartX</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>iStartY</em></span>, </td>
+          <td class="paramtype"><a class="el" href="structvec2.html">vec2</a>&lt; int &gt;</td>          <td class="paramname"><span class="paramname"><em>start</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -263,8 +258,8 @@ Public Attributes</h2></td></tr>
 
 </div>
 </div>
-<a id="aac2c62ad69a164e48df78f61f7337af3" name="aac2c62ad69a164e48df78f61f7337af3"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aac2c62ad69a164e48df78f61f7337af3">&#9670;&#160;</a></span>find_path()</h2>
+<a id="aa43ced7baf0c122fb0a9f96cc05e8b0c" name="aa43ced7baf0c122fb0a9f96cc05e8b0c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa43ced7baf0c122fb0a9f96cc05e8b0c">&#9670;&#160;</a></span>find_path()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -280,22 +275,12 @@ Public Attributes</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>iStartX</em></span>, </td>
+          <td class="paramtype"><a class="el" href="structvec2.html">vec2</a>&lt; int &gt;</td>          <td class="paramname"><span class="paramname"><em>start</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>iStartY</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>iEndX</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>iEndY</em></span>&#160;)</td>
+          <td class="paramtype"><a class="el" href="structvec2.html">vec2</a>&lt; int &gt;</td>          <td class="paramname"><span class="paramname"><em>end</em></span>&#160;)</td>
         </tr>
       </table>
   </td>
@@ -307,8 +292,8 @@ Public Attributes</h2></td></tr>
 
 </div>
 </div>
-<a id="aa225342cd8e628caa3be28e7bf37bb6d" name="aa225342cd8e628caa3be28e7bf37bb6d"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aa225342cd8e628caa3be28e7bf37bb6d">&#9670;&#160;</a></span>find_path_to_hospital()</h2>
+<a id="a201e4f9862c0ef3db815dd928d173142" name="a201e4f9862c0ef3db815dd928d173142"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a201e4f9862c0ef3db815dd928d173142">&#9670;&#160;</a></span>find_path_to_hospital()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -324,12 +309,7 @@ Public Attributes</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>iStartX</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>iStartY</em></span>&#160;)</td>
+          <td class="paramtype"><a class="el" href="structvec2.html">vec2</a>&lt; int &gt;</td>          <td class="paramname"><span class="paramname"><em>start</em></span>&#160;)</td>
         </tr>
       </table>
   </td>
@@ -341,8 +321,8 @@ Public Attributes</h2></td></tr>
 
 </div>
 </div>
-<a id="a60dfcdd25fe44ab4fde8e7500b2efb6e" name="a60dfcdd25fe44ab4fde8e7500b2efb6e"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a60dfcdd25fe44ab4fde8e7500b2efb6e">&#9670;&#160;</a></span>get_path_end()</h2>
+<a id="a590c0c912c46b160e86ee813f1b99ecf" name="a590c0c912c46b160e86ee813f1b99ecf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a590c0c912c46b160e86ee813f1b99ecf">&#9670;&#160;</a></span>get_path_end()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -350,12 +330,8 @@ Public Attributes</h2></td></tr>
         <tr>
           <td class="memname">bool pathfinder::get_path_end </td>
           <td>(</td>
-          <td class="paramtype">int *</td>          <td class="paramname"><span class="paramname"><em>pX</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">int *</td>          <td class="paramname"><span class="paramname"><em>pY</em></span>&#160;) const</td>
+          <td class="paramtype"><a class="el" href="structvec2.html">vec2</a>&lt; int &gt; *</td>          <td class="paramname"><span class="paramname"><em>pPos</em></span></td><td>)</td>
+          <td> const</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -481,8 +457,8 @@ Public Attributes</h2></td></tr>
 
 </div>
 </div>
-<a id="a9b61004f251463f5dbcc5f77091554f6" name="a9b61004f251463f5dbcc5f77091554f6"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a9b61004f251463f5dbcc5f77091554f6">&#9670;&#160;</a></span>visit_objects()</h2>
+<a id="a33e94d5e006b2a64866de203f1f53241" name="a33e94d5e006b2a64866de203f1f53241"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a33e94d5e006b2a64866de203f1f53241">&#9670;&#160;</a></span>visit_objects()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -498,12 +474,7 @@ Public Attributes</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>iStartX</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>iStartY</em></span>, </td>
+          <td class="paramtype"><a class="el" href="structvec2.html">vec2</a>&lt; int &gt;</td>          <td class="paramname"><span class="paramname"><em>start</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>

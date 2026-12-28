@@ -104,10 +104,8 @@ Public Member Functions</h2></td></tr>
 Public Attributes</h2></td></tr>
 <tr class="memitem:a8965214c4063fe5f73f80db5427743b1" id="r_a8965214c4063fe5f73f80db5427743b1"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="structpath__node.html">path_node</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8965214c4063fe5f73f80db5427743b1">prev</a></td></tr>
 <tr class="memdesc:a8965214c4063fe5f73f80db5427743b1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pointer to the previous node in the path to this cell.  <br /></td></tr>
-<tr class="memitem:ac4134de21b533d5d884f34dd9dfb8a45" id="r_ac4134de21b533d5d884f34dd9dfb8a45"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac4134de21b533d5d884f34dd9dfb8a45">x</a></td></tr>
-<tr class="memdesc:ac4134de21b533d5d884f34dd9dfb8a45"><td class="mdescLeft">&#160;</td><td class="mdescRight">X-position of this cell (constant).  <br /></td></tr>
-<tr class="memitem:a463f2b8a385abbc363f0a134ea244edf" id="r_a463f2b8a385abbc363f0a134ea244edf"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a463f2b8a385abbc363f0a134ea244edf">y</a></td></tr>
-<tr class="memdesc:a463f2b8a385abbc363f0a134ea244edf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Y-position of this cell (constant).  <br /></td></tr>
+<tr class="memitem:a1861864336c8bba3210d60a06898dff7" id="r_a1861864336c8bba3210d60a06898dff7"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structvec2.html">vec2</a>&lt; int &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1861864336c8bba3210d60a06898dff7">pos</a></td></tr>
+<tr class="memdesc:a1861864336c8bba3210d60a06898dff7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Position of this cell (constant).  <br /></td></tr>
 <tr class="memitem:a1e642e183e267daabac4b16445d5ae70" id="r_a1e642e183e267daabac4b16445d5ae70"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1e642e183e267daabac4b16445d5ae70">cost</a></td></tr>
 <tr class="memdesc:a1e642e183e267daabac4b16445d5ae70"><td class="mdescLeft">&#160;</td><td class="mdescRight">Current lowest cost to this cell.  <br /></td></tr>
 <tr class="memitem:ac6fedf23f597c1e4b5da90c03379d124" id="r_ac6fedf23f597c1e4b5da90c03379d124"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac6fedf23f597c1e4b5da90c03379d124">distance</a></td></tr>
@@ -218,6 +216,22 @@ Public Attributes</h2></td></tr>
 
 </div>
 </div>
+<a id="a1861864336c8bba3210d60a06898dff7" name="a1861864336c8bba3210d60a06898dff7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1861864336c8bba3210d60a06898dff7">&#9670;&#160;</a></span>pos</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structvec2.html">vec2</a>&lt;int&gt; path_node::pos</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Position of this cell (constant). </p>
+
+</div>
+</div>
 <a id="a8965214c4063fe5f73f80db5427743b1" name="a8965214c4063fe5f73f80db5427743b1"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a8965214c4063fe5f73f80db5427743b1">&#9670;&#160;</a></span>prev</h2>
 
@@ -248,38 +262,6 @@ Public Attributes</h2></td></tr>
 </div><div class="memdoc">
 
 <p>True if the cell has already been visited (popped from the open heap). </p>
-
-</div>
-</div>
-<a id="ac4134de21b533d5d884f34dd9dfb8a45" name="ac4134de21b533d5d884f34dd9dfb8a45"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ac4134de21b533d5d884f34dd9dfb8a45">&#9670;&#160;</a></span>x</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">int path_node::x</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>X-position of this cell (constant). </p>
-
-</div>
-</div>
-<a id="a463f2b8a385abbc363f0a134ea244edf" name="a463f2b8a385abbc363f0a134ea244edf"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a463f2b8a385abbc363f0a134ea244edf">&#9670;&#160;</a></span>y</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">int path_node::y</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Y-position of this cell (constant). </p>
 
 </div>
 </div>

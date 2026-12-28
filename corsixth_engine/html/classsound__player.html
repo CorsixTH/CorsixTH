@@ -110,8 +110,8 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a002ec77b9fd73012dee8f68ce480126d" id="r_a002ec77b9fd73012dee8f68ce480126d"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a002ec77b9fd73012dee8f68ce480126d">~sound_player</a> ()</td></tr>
 <tr class="memitem:ae142d80dc6029651ed3bd1655c89350a" id="r_ae142d80dc6029651ed3bd1655c89350a"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae142d80dc6029651ed3bd1655c89350a">populate_from</a> (<a class="el" href="classsound__archive.html">sound_archive</a> *pArchive)</td></tr>
 <tr class="memitem:a3edca0b644f230f6ac4789265c308fd2" id="r_a3edca0b644f230f6ac4789265c308fd2"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3edca0b644f230f6ac4789265c308fd2">play</a> (size_t iIndex, double dVolume, int loops, double pitch=1.0)</td></tr>
-<tr class="memitem:a890f368d707dd8f9245aa335b2dbf86f" id="r_a890f368d707dd8f9245aa335b2dbf86f"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a890f368d707dd8f9245aa335b2dbf86f">play_at</a> (size_t iIndex, int iX, int iY, int loops)</td></tr>
-<tr class="memitem:aa5986d3510e0964e0deec84ef3b3a080" id="r_aa5986d3510e0964e0deec84ef3b3a080"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa5986d3510e0964e0deec84ef3b3a080">play_at</a> (size_t iIndex, double dVolume, int iX, int iY, int loops, double pitch=1.0)</td></tr>
+<tr class="memitem:ace437ccbfa15eeedb25c40ae2bf89e06" id="r_ace437ccbfa15eeedb25c40ae2bf89e06"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ace437ccbfa15eeedb25c40ae2bf89e06">play_at</a> (size_t iIndex, <a class="el" href="structvec2.html">vec2</a>&lt; int &gt; pos, int loops)</td></tr>
+<tr class="memitem:a8035782ccbe628c3ad6a9dbf29e5923c" id="r_a8035782ccbe628c3ad6a9dbf29e5923c"><td class="memItemLeft" align="right" valign="top">uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8035782ccbe628c3ad6a9dbf29e5923c">play_at</a> (size_t iIndex, double dVolume, <a class="el" href="structvec2.html">vec2</a>&lt; int &gt; pos, int loops, double pitch=1.0)</td></tr>
 <tr class="memitem:a5aa0598ecacfbc257e4ae7a4996aaf1f" id="r_a5aa0598ecacfbc257e4ae7a4996aaf1f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#ad150da33ef9938c98e785628b9deb229">toggle_pause_result</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5aa0598ecacfbc257e4ae7a4996aaf1f">toggle_pause</a> (uint32_t handle)</td></tr>
 <tr class="memitem:af63ebe4b21470848960e2a2412ae98fc" id="r_af63ebe4b21470848960e2a2412ae98fc"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af63ebe4b21470848960e2a2412ae98fc">stop</a> (uint32_t handle)</td></tr>
 <tr class="memitem:a0d661dee301fcefb14e716497613bbd4" id="r_a0d661dee301fcefb14e716497613bbd4"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0d661dee301fcefb14e716497613bbd4">is_playing</a> (uint32_t handle)</td></tr>
@@ -119,8 +119,8 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:ad3981e5c3fc921036b1665ea46432e8a" id="r_ad3981e5c3fc921036b1665ea46432e8a"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad3981e5c3fc921036b1665ea46432e8a">set_sound_effect_volume</a> (float volume)</td></tr>
 <tr class="memdesc:ad3981e5c3fc921036b1665ea46432e8a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the default volume for sound effects.  <br /></td></tr>
 <tr class="memitem:ab3706925c1c24054ff5ac8e7b6d1954a" id="r_ab3706925c1c24054ff5ac8e7b6d1954a"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab3706925c1c24054ff5ac8e7b6d1954a">set_sound_effects_enabled</a> (bool bOn)</td></tr>
-<tr class="memitem:ad10af9d329495d402fcce97071d02b49" id="r_ad10af9d329495d402fcce97071d02b49"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad10af9d329495d402fcce97071d02b49">set_camera</a> (int iX, int iY, int iRadius)</td></tr>
-<tr class="memdesc:ad10af9d329495d402fcce97071d02b49"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the position of the camera for play_at calculations.  <br /></td></tr>
+<tr class="memitem:a3a23f73b26a9783303a7e7491a9fc743" id="r_a3a23f73b26a9783303a7e7491a9fc743"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3a23f73b26a9783303a7e7491a9fc743">set_camera</a> (<a class="el" href="structvec2.html">vec2</a>&lt; int &gt; pos, int iRadius)</td></tr>
+<tr class="memdesc:a3a23f73b26a9783303a7e7491a9fc743"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the position of the camera for play_at calculations.  <br /></td></tr>
 <tr class="memitem:a161c2136e5ef64a9d40e7703b0958863" id="r_a161c2136e5ef64a9d40e7703b0958863"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a161c2136e5ef64a9d40e7703b0958863">reserve_channel</a> ()</td></tr>
 <tr class="memitem:a01d89dcbf03325def5883a577c5a425e" id="r_a01d89dcbf03325def5883a577c5a425e"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a01d89dcbf03325def5883a577c5a425e">release_channel</a> (int channel)</td></tr>
 <tr class="memdesc:a01d89dcbf03325def5883a577c5a425e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Releases a previously reserved SDL_mixer channel.  <br /></td></tr>
@@ -334,8 +334,8 @@ Static Public Attributes</h2></td></tr>
 
 </div>
 </div>
-<a id="aa5986d3510e0964e0deec84ef3b3a080" name="aa5986d3510e0964e0deec84ef3b3a080"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aa5986d3510e0964e0deec84ef3b3a080">&#9670;&#160;</a></span>play_at() <span class="overload">[1/2]</span></h2>
+<a id="a8035782ccbe628c3ad6a9dbf29e5923c" name="a8035782ccbe628c3ad6a9dbf29e5923c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8035782ccbe628c3ad6a9dbf29e5923c">&#9670;&#160;</a></span>play_at() <span class="overload">[1/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -353,12 +353,7 @@ Static Public Attributes</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>iX</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>iY</em></span>, </td>
+          <td class="paramtype"><a class="el" href="structvec2.html">vec2</a>&lt; int &gt;</td>          <td class="paramname"><span class="paramname"><em>pos</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -388,8 +383,8 @@ Static Public Attributes</h2></td></tr>
 
 </div>
 </div>
-<a id="a890f368d707dd8f9245aa335b2dbf86f" name="a890f368d707dd8f9245aa335b2dbf86f"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a890f368d707dd8f9245aa335b2dbf86f">&#9670;&#160;</a></span>play_at() <span class="overload">[2/2]</span></h2>
+<a id="ace437ccbfa15eeedb25c40ae2bf89e06" name="ace437ccbfa15eeedb25c40ae2bf89e06"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ace437ccbfa15eeedb25c40ae2bf89e06">&#9670;&#160;</a></span>play_at() <span class="overload">[2/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -402,12 +397,7 @@ Static Public Attributes</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>iX</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>iY</em></span>, </td>
+          <td class="paramtype"><a class="el" href="structvec2.html">vec2</a>&lt; int &gt;</td>          <td class="paramname"><span class="paramname"><em>pos</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -481,13 +471,13 @@ Static Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <p>Reserves an SDL_mixer channel for exclusive use.</p>
-<p>Not necessary to use in conjunction with <a class="el" href="#a3edca0b644f230f6ac4789265c308fd2">play()</a> or <a class="el" href="#a890f368d707dd8f9245aa335b2dbf86f">play_at()</a>, as these methods will automatically reserve and release channels.</p>
+<p>Not necessary to use in conjunction with <a class="el" href="#a3edca0b644f230f6ac4789265c308fd2">play()</a> or <a class="el" href="#ace437ccbfa15eeedb25c40ae2bf89e06">play_at()</a>, as these methods will automatically reserve and release channels.</p>
 <dl class="section return"><dt>Returns</dt><dd>The reserved channel index, or -1 if no channels are available. </dd></dl>
 
 </div>
 </div>
-<a id="ad10af9d329495d402fcce97071d02b49" name="ad10af9d329495d402fcce97071d02b49"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ad10af9d329495d402fcce97071d02b49">&#9670;&#160;</a></span>set_camera()</h2>
+<a id="a3a23f73b26a9783303a7e7491a9fc743" name="a3a23f73b26a9783303a7e7491a9fc743"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3a23f73b26a9783303a7e7491a9fc743">&#9670;&#160;</a></span>set_camera()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -495,12 +485,7 @@ Static Public Attributes</h2></td></tr>
         <tr>
           <td class="memname">void sound_player::set_camera </td>
           <td>(</td>
-          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>iX</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>iY</em></span>, </td>
+          <td class="paramtype"><a class="el" href="structvec2.html">vec2</a>&lt; int &gt;</td>          <td class="paramname"><span class="paramname"><em>pos</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>

@@ -10,8 +10,9 @@ var searchData=
   ['animation_7',['animation',['../classanimation.html#a18195c5c1bbe9b1e064df4ac8369a89a',1,'animation']]],
   ['animation_5fbase_8',['animation_base',['../classanimation__base.html#adb0d38637edd978dd6a921548f3b0658',1,'animation_base']]],
   ['animation_5fmanager_9',['animation_manager',['../classanimation__manager.html#a5818f65757ec6be5673ebaddcab0cb3d',1,'animation_manager']]],
-  ['append_5fsprite_10',['append_sprite',['../classsprite__render__list.html#a1b875b8a44346e0401399ce9dde173b6',1,'sprite_render_list']]],
+  ['append_5fsprite_10',['append_sprite',['../classsprite__render__list.html#a8eb283b3bc40025697ac3c3e50b6b79d',1,'sprite_render_list']]],
   ['are_5fbytes_5favailable_11',['are_bytes_available',['../classmemory__reader.html#a3550e113facd16b87d041dbb72c368a0',1,'memory_reader']]],
   ['are_5fparcels_5fadjacent_12',['are_parcels_adjacent',['../classlevel__map.html#a3200a67d20b2a15786a59b6a15ff389b',1,'level_map']]],
-  ['attach_5fto_5ftile_13',['attach_to_tile',['../classanimation__base.html#ab9bc980b38009f86e0114c181cf7ac1e',1,'animation_base']]]
+  ['area_13',['area',['../structvec2.html#a1a180e9e02c3d69bd271ebac4537c987',1,'vec2']]],
+  ['attach_5fto_5ftile_14',['attach_to_tile',['../classanimation__base.html#ab9bc980b38009f86e0114c181cf7ac1e',1,'animation_base']]]
 ];

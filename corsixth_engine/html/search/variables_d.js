@@ -8,7 +8,8 @@ var searchData=
   ['piece_5fsize_5',['piece_size',['../classload__multi__buffer.html#a4723640f04203af60dfa62a65584ba53',1,'load_multi_buffer']]],
   ['pixel_5foffset_6',['pixel_offset',['../classanimation__base.html#ada7d287219948a991dc60d97b75c7caa',1,'animation_base']]],
   ['pmusic_7',['pMusic',['../classmusic.html#a9cbd221b3fd78357c1de9931c919abf9',1,'music']]],
-  ['position_8',['position',['../structth__sprite__properties.html#aacd4b74fbff612d67a52960e2bbdf78e',1,'th_sprite_properties']]],
-  ['present_5fimmediate_9',['present_immediate',['../structrender__target__creation__params.html#aab53a7369291f16c8501f714ba2c8703',1,'render_target_creation_params']]],
-  ['prev_10',['prev',['../classlink__list.html#aecf4e1b1052f5650e59b12e29602a120',1,'link_list::prev'],['../structpath__node.html#a8965214c4063fe5f73f80db5427743b1',1,'path_node::prev']]]
+  ['pos_8',['pos',['../structglyph__pos.html#a78a23b7c2181489eb750be7aee4b658d',1,'glyph_pos::pos'],['../structpath__node.html#a1861864336c8bba3210d60a06898dff7',1,'path_node::pos']]],
+  ['position_9',['position',['../structth__sprite__properties.html#aacd4b74fbff612d67a52960e2bbdf78e',1,'th_sprite_properties']]],
+  ['present_5fimmediate_10',['present_immediate',['../structrender__target__creation__params.html#aab53a7369291f16c8501f714ba2c8703',1,'render_target_creation_params']]],
+  ['prev_11',['prev',['../classlink__list.html#aecf4e1b1052f5650e59b12e29602a120',1,'link_list::prev'],['../structpath__node.html#a8965214c4063fe5f73f80db5427743b1',1,'path_node::prev']]]
 ];

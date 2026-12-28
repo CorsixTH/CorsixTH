@@ -118,15 +118,15 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:a74928a8f4b84ad4a38873d306ee16a97"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the index of the frame after a given frame.  <br /></td></tr>
 <tr class="memitem:a4f6ef0a21fa85e36cff6af1e172eab27" id="r_a4f6ef0a21fa85e36cff6af1e172eab27"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4f6ef0a21fa85e36cff6af1e172eab27">set_animation_alt_palette_map</a> (size_t iAnimation, const uint8_t *pMap, uint32_t iAlt32)</td></tr>
 <tr class="memdesc:a4f6ef0a21fa85e36cff6af1e172eab27"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the palette remap data for an animation.  <br /></td></tr>
-<tr class="memitem:a22dc3ea5e945ac326bbb5f63bfd272ad" id="r_a22dc3ea5e945ac326bbb5f63bfd272ad"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a22dc3ea5e945ac326bbb5f63bfd272ad">draw_frame</a> (<a class="el" href="classrender__target.html">render_target</a> *pCanvas, size_t iFrame, const <a class="el" href="structlayers.html">::layers</a> &amp;oLayers, float iX, float iY, uint32_t iFlags, <a class="el" href="th__gfx__common_8h.html#a8e846920e67994e9d8e8906098446870">animation_effect</a> patient_effect=<a class="el" href="th__gfx__common_8h.html#a8e846920e67994e9d8e8906098446870a334c4a4c42fdb79d7ebc3e73b517e6f8">animation_effect::none</a>, size_t patient_effect_offset=0, int scale_factor=1) const</td></tr>
-<tr class="memdesc:a22dc3ea5e945ac326bbb5f63bfd272ad"><td class="mdescLeft">&#160;</td><td class="mdescRight">Draw an animation frame.  <br /></td></tr>
-<tr class="memitem:a55d2c9ac9a24f76228fa8acd37c44c13" id="r_a55d2c9ac9a24f76228fa8acd37c44c13"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a55d2c9ac9a24f76228fa8acd37c44c13">get_frame_extent</a> (size_t iFrame, const <a class="el" href="structlayers.html">::layers</a> &amp;oLayers, int *pMinX, int *pMaxX, int *pMinY, int *pMaxY, uint32_t iFlags) const</td></tr>
+<tr class="memitem:a079bc3189a7c6c663c56fcf30675eda1" id="r_a079bc3189a7c6c663c56fcf30675eda1"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a079bc3189a7c6c663c56fcf30675eda1">draw_frame</a> (<a class="el" href="classrender__target.html">render_target</a> *pCanvas, size_t iFrame, const <a class="el" href="structlayers.html">::layers</a> &amp;oLayers, <a class="el" href="structvec2.html">vec2</a>&lt; float &gt; pos, uint32_t iFlags, <a class="el" href="th__gfx__common_8h.html#a8e846920e67994e9d8e8906098446870">animation_effect</a> patient_effect=<a class="el" href="th__gfx__common_8h.html#a8e846920e67994e9d8e8906098446870a334c4a4c42fdb79d7ebc3e73b517e6f8">animation_effect::none</a>, size_t patient_effect_offset=0, int scale_factor=1) const</td></tr>
+<tr class="memdesc:a079bc3189a7c6c663c56fcf30675eda1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Draw an animation frame.  <br /></td></tr>
+<tr class="memitem:a7fc38473201662ae5029199f3964df77" id="r_a7fc38473201662ae5029199f3964df77"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7fc38473201662ae5029199f3964df77">get_frame_extent</a> (size_t iFrame, const <a class="el" href="structlayers.html">::layers</a> &amp;oLayers, <a class="el" href="structvec2.html">vec2</a>&lt; int &gt; *pMin, <a class="el" href="structvec2.html">vec2</a>&lt; int &gt; *pMax, uint32_t iFlags) const</td></tr>
 <tr class="memitem:a16f8e572a2b0e6ec8472f09707b83262" id="r_a16f8e572a2b0e6ec8472f09707b83262"><td class="memItemLeft" align="right" valign="top">size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a16f8e572a2b0e6ec8472f09707b83262">get_frame_sound</a> (size_t iFrame)</td></tr>
-<tr class="memitem:a682cff6fdfe2629bd33e1de48ff051ce" id="r_a682cff6fdfe2629bd33e1de48ff051ce"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a682cff6fdfe2629bd33e1de48ff051ce">hit_test</a> (size_t iFrame, const <a class="el" href="structlayers.html">::layers</a> &amp;oLayers, int iX, int iY, uint32_t iFlags, int iTestX, int iTestY) const</td></tr>
-<tr class="memitem:aa160f6c662df39c28a6aceffc3568bd7" id="r_aa160f6c662df39c28a6aceffc3568bd7"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa160f6c662df39c28a6aceffc3568bd7">set_frame_primary_marker</a> (size_t iFrame, int iX, int iY)</td></tr>
-<tr class="memitem:a4298481203ff99f6d3439dca4d9eec07" id="r_a4298481203ff99f6d3439dca4d9eec07"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4298481203ff99f6d3439dca4d9eec07">set_frame_secondary_marker</a> (size_t iFrame, int iX, int iY)</td></tr>
-<tr class="memitem:a77387be4a20a96a0aec6c027c9f0e611" id="r_a77387be4a20a96a0aec6c027c9f0e611"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a77387be4a20a96a0aec6c027c9f0e611">get_frame_primary_marker</a> (size_t iFrame, int *pX, int *pY)</td></tr>
-<tr class="memitem:aa00ed9e4dc72617a86f9071a757f3f11" id="r_aa00ed9e4dc72617a86f9071a757f3f11"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa00ed9e4dc72617a86f9071a757f3f11">get_frame_secondary_marker</a> (size_t iFrame, int *pX, int *pY)</td></tr>
+<tr class="memitem:a0396b641907415471e79f1a9bc1178f1" id="r_a0396b641907415471e79f1a9bc1178f1"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0396b641907415471e79f1a9bc1178f1">hit_test</a> (size_t iFrame, const <a class="el" href="structlayers.html">::layers</a> &amp;oLayers, <a class="el" href="structvec2.html">vec2</a>&lt; int &gt; pos, uint32_t iFlags, <a class="el" href="structvec2.html">vec2</a>&lt; int &gt; test_pos) const</td></tr>
+<tr class="memitem:a741773b8e037e8f32cacc80923d5df15" id="r_a741773b8e037e8f32cacc80923d5df15"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a741773b8e037e8f32cacc80923d5df15">set_frame_primary_marker</a> (size_t iFrame, <a class="el" href="structvec2.html">vec2</a>&lt; int &gt; pos)</td></tr>
+<tr class="memitem:adab3bc100a9e881027d07b57c6e9e44c" id="r_adab3bc100a9e881027d07b57c6e9e44c"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#adab3bc100a9e881027d07b57c6e9e44c">set_frame_secondary_marker</a> (size_t iFrame, <a class="el" href="structvec2.html">vec2</a>&lt; int &gt; pos)</td></tr>
+<tr class="memitem:a5b74afa51694f48545498330e511c51c" id="r_a5b74afa51694f48545498330e511c51c"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5b74afa51694f48545498330e511c51c">get_frame_primary_marker</a> (size_t iFrame, <a class="el" href="structvec2.html">vec2</a>&lt; int &gt; *pPos)</td></tr>
+<tr class="memitem:aad3ad628c978db34908d680c7fb2f233" id="r_aad3ad628c978db34908d680c7fb2f233"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aad3ad628c978db34908d680c7fb2f233">get_frame_secondary_marker</a> (size_t iFrame, <a class="el" href="structvec2.html">vec2</a>&lt; int &gt; *pPos)</td></tr>
 <tr class="memitem:ac476d589f67d340728f1c17991fd9bbf" id="r_ac476d589f67d340728f1c17991fd9bbf"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="structanimation__start__frames.html">animation_start_frames</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac476d589f67d340728f1c17991fd9bbf">get_named_animations</a> (std::string_view sName, int iTilesize) const</td></tr>
 <tr class="memdesc:ac476d589f67d340728f1c17991fd9bbf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retrieve a custom animation by name and tile size.  <br /></td></tr>
 <tr class="memitem:a8abe0e00f7fa5d61b757d4dd77e57123" id="r_a8abe0e00f7fa5d61b757d4dd77e57123"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8abe0e00f7fa5d61b757d4dd77e57123">tick</a> ()</td></tr>
@@ -162,8 +162,8 @@ Public Member Functions</h2></td></tr>
 </div>
 </div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
-<a id="a22dc3ea5e945ac326bbb5f63bfd272ad" name="a22dc3ea5e945ac326bbb5f63bfd272ad"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a22dc3ea5e945ac326bbb5f63bfd272ad">&#9670;&#160;</a></span>draw_frame()</h2>
+<a id="a079bc3189a7c6c663c56fcf30675eda1" name="a079bc3189a7c6c663c56fcf30675eda1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a079bc3189a7c6c663c56fcf30675eda1">&#9670;&#160;</a></span>draw_frame()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -186,12 +186,7 @@ Public Member Functions</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>iX</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>iY</em></span>, </td>
+          <td class="paramtype"><a class="el" href="structvec2.html">vec2</a>&lt; float &gt;</td>          <td class="paramname"><span class="paramname"><em>pos</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -222,8 +217,7 @@ Public Member Functions</h2></td></tr>
     <tr><td class="paramname">pCanvas</td><td>The render target to draw onto. </td></tr>
     <tr><td class="paramname">iFrame</td><td>The frame index to draw (should be in range [0, getFrameCount() - 1]) </td></tr>
     <tr><td class="paramname">oLayers</td><td>Information to decide what to draw on each layer. An animation is comprised of up to thirteen layers, numbered 0 through 12. Some animations will have different options for what to render on each layer. For example, patient animations generally have the different options on layer 1 as different clothes, so if layer 1 is set to the value 0, they may have their default clothes, and if set to the value 2 or 4 or 6, they may have other clothes. Play with the AnimView tool for a better understanding of layers, though note that while it can draw more than one option on each layer, this class can only draw a single option for each layer. </td></tr>
-    <tr><td class="paramname">iX</td><td>The screen position to use as the animation X origin. </td></tr>
-    <tr><td class="paramname">iY</td><td>The screen position to use as the animation Y origin. </td></tr>
+    <tr><td class="paramname">pos</td><td>The screen position to use as the animation origin. </td></tr>
     <tr><td class="paramname">iFlags</td><td>Zero or more THDrawFlags flags. </td></tr>
     <tr><td class="paramname">patient_effect</td><td>The animation effect to apply to the patient. </td></tr>
     <tr><td class="paramname">patient_effect_offset</td><td>The number of ticks to offset the effect animation by. </td></tr>
@@ -291,8 +285,8 @@ Public Member Functions</h2></td></tr>
 
 </div>
 </div>
-<a id="a55d2c9ac9a24f76228fa8acd37c44c13" name="a55d2c9ac9a24f76228fa8acd37c44c13"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a55d2c9ac9a24f76228fa8acd37c44c13">&#9670;&#160;</a></span>get_frame_extent()</h2>
+<a id="a7fc38473201662ae5029199f3964df77" name="a7fc38473201662ae5029199f3964df77"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7fc38473201662ae5029199f3964df77">&#9670;&#160;</a></span>get_frame_extent()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -310,22 +304,12 @@ Public Member Functions</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">int *</td>          <td class="paramname"><span class="paramname"><em>pMinX</em></span>, </td>
+          <td class="paramtype"><a class="el" href="structvec2.html">vec2</a>&lt; int &gt; *</td>          <td class="paramname"><span class="paramname"><em>pMin</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">int *</td>          <td class="paramname"><span class="paramname"><em>pMaxX</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">int *</td>          <td class="paramname"><span class="paramname"><em>pMinY</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">int *</td>          <td class="paramname"><span class="paramname"><em>pMaxY</em></span>, </td>
+          <td class="paramtype"><a class="el" href="structvec2.html">vec2</a>&lt; int &gt; *</td>          <td class="paramname"><span class="paramname"><em>pMax</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -337,8 +321,8 @@ Public Member Functions</h2></td></tr>
 
 </div>
 </div>
-<a id="a77387be4a20a96a0aec6c027c9f0e611" name="a77387be4a20a96a0aec6c027c9f0e611"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a77387be4a20a96a0aec6c027c9f0e611">&#9670;&#160;</a></span>get_frame_primary_marker()</h2>
+<a id="a5b74afa51694f48545498330e511c51c" name="a5b74afa51694f48545498330e511c51c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5b74afa51694f48545498330e511c51c">&#9670;&#160;</a></span>get_frame_primary_marker()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -351,20 +335,15 @@ Public Member Functions</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">int *</td>          <td class="paramname"><span class="paramname"><em>pX</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">int *</td>          <td class="paramname"><span class="paramname"><em>pY</em></span>&#160;)</td>
+          <td class="paramtype"><a class="el" href="structvec2.html">vec2</a>&lt; int &gt; *</td>          <td class="paramname"><span class="paramname"><em>pPos</em></span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
 </div>
 </div>
-<a id="aa00ed9e4dc72617a86f9071a757f3f11" name="aa00ed9e4dc72617a86f9071a757f3f11"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aa00ed9e4dc72617a86f9071a757f3f11">&#9670;&#160;</a></span>get_frame_secondary_marker()</h2>
+<a id="aad3ad628c978db34908d680c7fb2f233" name="aad3ad628c978db34908d680c7fb2f233"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aad3ad628c978db34908d680c7fb2f233">&#9670;&#160;</a></span>get_frame_secondary_marker()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -377,12 +356,7 @@ Public Member Functions</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">int *</td>          <td class="paramname"><span class="paramname"><em>pX</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">int *</td>          <td class="paramname"><span class="paramname"><em>pY</em></span>&#160;)</td>
+          <td class="paramtype"><a class="el" href="structvec2.html">vec2</a>&lt; int &gt; *</td>          <td class="paramname"><span class="paramname"><em>pPos</em></span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -457,8 +431,8 @@ Public Member Functions</h2></td></tr>
 
 </div>
 </div>
-<a id="a682cff6fdfe2629bd33e1de48ff051ce" name="a682cff6fdfe2629bd33e1de48ff051ce"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a682cff6fdfe2629bd33e1de48ff051ce">&#9670;&#160;</a></span>hit_test()</h2>
+<a id="a0396b641907415471e79f1a9bc1178f1" name="a0396b641907415471e79f1a9bc1178f1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0396b641907415471e79f1a9bc1178f1">&#9670;&#160;</a></span>hit_test()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -476,12 +450,7 @@ Public Member Functions</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>iX</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>iY</em></span>, </td>
+          <td class="paramtype"><a class="el" href="structvec2.html">vec2</a>&lt; int &gt;</td>          <td class="paramname"><span class="paramname"><em>pos</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -491,12 +460,7 @@ Public Member Functions</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>iTestX</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>iTestY</em></span>&#160;) const</td>
+          <td class="paramtype"><a class="el" href="structvec2.html">vec2</a>&lt; int &gt;</td>          <td class="paramname"><span class="paramname"><em>test_pos</em></span>&#160;) const</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -655,8 +619,8 @@ Public Member Functions</h2></td></tr>
 
 </div>
 </div>
-<a id="aa160f6c662df39c28a6aceffc3568bd7" name="aa160f6c662df39c28a6aceffc3568bd7"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aa160f6c662df39c28a6aceffc3568bd7">&#9670;&#160;</a></span>set_frame_primary_marker()</h2>
+<a id="a741773b8e037e8f32cacc80923d5df15" name="a741773b8e037e8f32cacc80923d5df15"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a741773b8e037e8f32cacc80923d5df15">&#9670;&#160;</a></span>set_frame_primary_marker()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -669,20 +633,15 @@ Public Member Functions</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>iX</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>iY</em></span>&#160;)</td>
+          <td class="paramtype"><a class="el" href="structvec2.html">vec2</a>&lt; int &gt;</td>          <td class="paramname"><span class="paramname"><em>pos</em></span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
 </div>
 </div>
-<a id="a4298481203ff99f6d3439dca4d9eec07" name="a4298481203ff99f6d3439dca4d9eec07"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a4298481203ff99f6d3439dca4d9eec07">&#9670;&#160;</a></span>set_frame_secondary_marker()</h2>
+<a id="adab3bc100a9e881027d07b57c6e9e44c" name="adab3bc100a9e881027d07b57c6e9e44c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adab3bc100a9e881027d07b57c6e9e44c">&#9670;&#160;</a></span>set_frame_secondary_marker()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -695,12 +654,7 @@ Public Member Functions</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>iX</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>iY</em></span>&#160;)</td>
+          <td class="paramtype"><a class="el" href="structvec2.html">vec2</a>&lt; int &gt;</td>          <td class="paramname"><span class="paramname"><em>pos</em></span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">

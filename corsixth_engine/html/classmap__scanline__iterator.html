@@ -97,20 +97,51 @@ $(function(){initNavTree('classmap__scanline__iterator.html','','classmap__scanl
  <a href="#details">More...</a></p>
 
 <p><code>#include &lt;<a class="el" href="th__map_8h_source.html">th_map.h</a>&gt;</code></p>
+<div class="dynheader">
+Inheritance diagram for map_scanline_iterator:</div>
+<div class="dyncontent">
+ <div class="center">
+  <img src="classmap__scanline__iterator.png" usemap="#map_5Fscanline_5Fiterator_map" alt=""/>
+  <map id="map_5Fscanline_5Fiterator_map" name="map_5Fscanline_5Fiterator_map">
+<area href="structvec2.html" alt="vec2&lt; int &gt;" shape="rect" coords="0,0,136,24"/>
+  </map>
+</div></div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a80f70e2913609809c46a9f4fd2621969" id="r_a80f70e2913609809c46a9f4fd2621969"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a80f70e2913609809c46a9f4fd2621969">map_scanline_iterator</a> ()</td></tr>
-<tr class="memitem:a1af7e9b26cf271efc2324322b3091406" id="r_a1af7e9b26cf271efc2324322b3091406"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1af7e9b26cf271efc2324322b3091406">map_scanline_iterator</a> (const <a class="el" href="classmap__tile__iterator.html">map_tile_iterator</a> &amp;itrNodes, <a class="el" href="th__map_8h.html#a4e429f38fce9a6053f296c4ce76c7733">map_scanline_iterator_direction</a> eDirection, int iXOffset=0, int iYOffset=0)</td></tr>
+<tr class="memitem:a2cd2730ee54b3e76a52d1d876e996856" id="r_a2cd2730ee54b3e76a52d1d876e996856"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2cd2730ee54b3e76a52d1d876e996856">map_scanline_iterator</a> (const <a class="el" href="classmap__tile__iterator.html">map_tile_iterator</a> &amp;itrNodes, <a class="el" href="th__map_8h.html#a4e429f38fce9a6053f296c4ce76c7733">map_scanline_iterator_direction</a> eDirection, <a class="el" href="structvec2.html">vec2</a>&lt; int &gt; offset={})</td></tr>
 <tr class="memitem:a2fcce0ea25b2d040ecc95702899d593e" id="r_a2fcce0ea25b2d040ecc95702899d593e"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2fcce0ea25b2d040ecc95702899d593e">operator bool</a> () const</td></tr>
 <tr class="memitem:a4b40ba78fcaeb216d76579ce8f5cdc79" id="r_a4b40ba78fcaeb216d76579ce8f5cdc79"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classmap__scanline__iterator.html">map_scanline_iterator</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4b40ba78fcaeb216d76579ce8f5cdc79">operator++</a> ()</td></tr>
 <tr class="memitem:af003d45d739fef3d8661e09a33c5f52a" id="r_af003d45d739fef3d8661e09a33c5f52a"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="structmap__tile.html">map_tile</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af003d45d739fef3d8661e09a33c5f52a">operator-&gt;</a> () const</td></tr>
-<tr class="memitem:a0d943d1d0910e9c3e426625897f7153f" id="r_a0d943d1d0910e9c3e426625897f7153f"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0d943d1d0910e9c3e426625897f7153f">x</a> () const</td></tr>
-<tr class="memitem:a69fa349a16d76a48be76455beaf6a719" id="r_a69fa349a16d76a48be76455beaf6a719"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a69fa349a16d76a48be76455beaf6a719">y</a> () const</td></tr>
 <tr class="memitem:a20f9684dc8f9fe279d658e31a1e1d1f6" id="r_a20f9684dc8f9fe279d658e31a1e1d1f6"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="structmap__tile.html">map_tile</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a20f9684dc8f9fe279d658e31a1e1d1f6">get_next_tile</a> ()</td></tr>
 <tr class="memitem:af4c5849aac723d2b9e1d705331f4ca7b" id="r_af4c5849aac723d2b9e1d705331f4ca7b"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="structmap__tile.html">map_tile</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af4c5849aac723d2b9e1d705331f4ca7b">get_previous_tile</a> ()</td></tr>
 <tr class="memitem:a30e05231015ddbaba81f34b8e7461bbb" id="r_a30e05231015ddbaba81f34b8e7461bbb"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classmap__scanline__iterator.html">map_scanline_iterator</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a30e05231015ddbaba81f34b8e7461bbb">operator=</a> (const <a class="el" href="classmap__scanline__iterator.html">map_scanline_iterator</a> &amp;iterator)</td></tr>
 <tr class="memitem:ab668b3c2a360802e3b3195079629b0e5" id="r_ab668b3c2a360802e3b3195079629b0e5"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="structmap__tile.html">map_tile</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab668b3c2a360802e3b3195079629b0e5">get_tile</a> ()</td></tr>
+<tr class="inherit_header pub_methods_structvec2"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pub_methods_structvec2')"><span class="dynarrow"><span class="arrowhead closed"></span></span>Public Member Functions inherited from <a class="el" href="structvec2.html">vec2&lt; int &gt;</a></td></tr>
+<tr class="memitem:a130ef7d7fb864ac48a44ee6fea148038 inherit pub_methods_structvec2" id="r_a130ef7d7fb864ac48a44ee6fea148038"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structvec2.html#a130ef7d7fb864ac48a44ee6fea148038">operator vec2&lt; U &gt;</a> () const</td></tr>
+<tr class="memitem:a2d1d24df110ccbbcf002f5e9b6ff4919 inherit pub_methods_structvec2" id="r_a2d1d24df110ccbbcf002f5e9b6ff4919"><td class="memItemLeft" align="right" valign="top">constexpr <a class="el" href="structvec2.html">vec2</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structvec2.html#a2d1d24df110ccbbcf002f5e9b6ff4919">operator-</a> () const</td></tr>
+<tr class="memitem:ac5722af82e512a2fe28c2aeefa453ac5 inherit pub_methods_structvec2" id="r_ac5722af82e512a2fe28c2aeefa453ac5"><td class="memItemLeft" align="right" valign="top">constexpr auto&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structvec2.html#ac5722af82e512a2fe28c2aeefa453ac5">operator+</a> (const U &amp;o) const -&gt; <a class="el" href="structvec2.html">vec2</a>&lt; decltype(<a class="el" href="structvec2.html#acbedc70458fbe177e24770b64267f07d">x</a>+o.x)&gt;</td></tr>
+<tr class="memitem:a0950db8e60c7c939f305866d75c7a476 inherit pub_methods_structvec2" id="r_a0950db8e60c7c939f305866d75c7a476"><td class="memItemLeft" align="right" valign="top">constexpr auto&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structvec2.html#a0950db8e60c7c939f305866d75c7a476">operator*</a> (const U &amp;s) const -&gt; <a class="el" href="structvec2.html">vec2</a>&lt; decltype(<a class="el" href="structvec2.html#acbedc70458fbe177e24770b64267f07d">x</a> *s)&gt;</td></tr>
+<tr class="memitem:a032d82ff655f7c8f6a248eeaced96c0c inherit pub_methods_structvec2" id="r_a032d82ff655f7c8f6a248eeaced96c0c"><td class="memItemLeft" align="right" valign="top">constexpr auto&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structvec2.html#a032d82ff655f7c8f6a248eeaced96c0c">operator/</a> (const U &amp;s) const -&gt; <a class="el" href="structvec2.html">vec2</a>&lt; decltype(<a class="el" href="structvec2.html#acbedc70458fbe177e24770b64267f07d">x</a>/s)&gt;</td></tr>
+<tr class="memitem:aed81a061a26286b8d27a3c42b5402bc7 inherit pub_methods_structvec2" id="r_aed81a061a26286b8d27a3c42b5402bc7"><td class="memItemLeft" align="right" valign="top">constexpr auto&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structvec2.html#aed81a061a26286b8d27a3c42b5402bc7">operator&gt;&gt;</a> (const U &amp;s) const -&gt; <a class="el" href="structvec2.html">vec2</a>&lt; decltype(<a class="el" href="structvec2.html#acbedc70458fbe177e24770b64267f07d">x</a> &gt; &gt; s)&gt;</td></tr>
+<tr class="memitem:a6dfe860e4b75f9b234060dad917ad37b inherit pub_methods_structvec2" id="r_a6dfe860e4b75f9b234060dad917ad37b"><td class="memItemLeft" align="right" valign="top">constexpr auto&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structvec2.html#a6dfe860e4b75f9b234060dad917ad37b">operator&lt;&lt;</a> (const U &amp;s) const -&gt; <a class="el" href="structvec2.html">vec2</a>&lt; decltype(<a class="el" href="structvec2.html#acbedc70458fbe177e24770b64267f07d">x</a>&lt;&lt; s)&gt;</td></tr>
+<tr class="memitem:a1a180e9e02c3d69bd271ebac4537c987 inherit pub_methods_structvec2" id="r_a1a180e9e02c3d69bd271ebac4537c987"><td class="memItemLeft" align="right" valign="top">constexpr int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structvec2.html#a1a180e9e02c3d69bd271ebac4537c987">area</a> () const</td></tr>
+<tr class="memitem:a2fb68eb89bfcf72684d8d5723f4c1c63 inherit pub_methods_structvec2" id="r_a2fb68eb89bfcf72684d8d5723f4c1c63"><td class="memItemLeft" align="right" valign="top">constexpr int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structvec2.html#a2fb68eb89bfcf72684d8d5723f4c1c63">lengthSquared</a> () const</td></tr>
+<tr class="memitem:a8ca98baf0c47b218df7b731cc6617ee4 inherit pub_methods_structvec2" id="r_a8ca98baf0c47b218df7b731cc6617ee4"><td class="memItemLeft" align="right" valign="top">constexpr double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structvec2.html#a8ca98baf0c47b218df7b731cc6617ee4">length</a> () const</td></tr>
+<tr class="memitem:ac76f7035e7f06c6ec4247740235716b6 inherit pub_methods_structvec2" id="r_ac76f7035e7f06c6ec4247740235716b6"><td class="memItemLeft" align="right" valign="top">constexpr int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structvec2.html#ac76f7035e7f06c6ec4247740235716b6">manhattan</a> () const</td></tr>
+<tr class="memitem:a516e9423d36bd268cc2473b817b6fd82 inherit pub_methods_structvec2" id="r_a516e9423d36bd268cc2473b817b6fd82"><td class="memItemLeft" align="right" valign="top">constexpr <a class="el" href="structvec2.html">vec2</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structvec2.html#a516e9423d36bd268cc2473b817b6fd82">operator+=</a> (const U &amp;o)</td></tr>
+<tr class="memitem:aa97dbf1465276a9cab7ed788623d3055 inherit pub_methods_structvec2" id="r_aa97dbf1465276a9cab7ed788623d3055"><td class="memItemLeft" align="right" valign="top">constexpr <a class="el" href="structvec2.html">vec2</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structvec2.html#aa97dbf1465276a9cab7ed788623d3055">operator-=</a> (const U &amp;o)</td></tr>
+<tr class="memitem:a3c2d3b8fee9e69a1e2533f9bdfff2d40 inherit pub_methods_structvec2" id="r_a3c2d3b8fee9e69a1e2533f9bdfff2d40"><td class="memItemLeft" align="right" valign="top">constexpr <a class="el" href="structvec2.html">vec2</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structvec2.html#a3c2d3b8fee9e69a1e2533f9bdfff2d40">operator*=</a> (const U &amp;s)</td></tr>
+<tr class="memitem:afe12fbe215f13799d89da392e35ff208 inherit pub_methods_structvec2" id="r_afe12fbe215f13799d89da392e35ff208"><td class="memItemLeft" align="right" valign="top">constexpr <a class="el" href="structvec2.html">vec2</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structvec2.html#afe12fbe215f13799d89da392e35ff208">operator/=</a> (const U &amp;s)</td></tr>
+<tr class="memitem:a952b88d3437be18f5bd1c4a73d1523ad inherit pub_methods_structvec2" id="r_a952b88d3437be18f5bd1c4a73d1523ad"><td class="memItemLeft" align="right" valign="top">constexpr <a class="el" href="structvec2.html">vec2</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structvec2.html#a952b88d3437be18f5bd1c4a73d1523ad">operator&gt;&gt;=</a> (const U &amp;s)</td></tr>
+<tr class="memitem:a80a32598aa1bd4705139ece5ab8103bf inherit pub_methods_structvec2" id="r_a80a32598aa1bd4705139ece5ab8103bf"><td class="memItemLeft" align="right" valign="top">constexpr <a class="el" href="structvec2.html">vec2</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structvec2.html#a80a32598aa1bd4705139ece5ab8103bf">operator&lt;&lt;=</a> (const U &amp;s)</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-inherited" class="groupheader"><a id="inherited" name="inherited"></a>
+Additional Inherited Members</h2></td></tr>
+<tr class="inherit_header pub_attribs_structvec2"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pub_attribs_structvec2')"><span class="dynarrow"><span class="arrowhead closed"></span></span>Public Attributes inherited from <a class="el" href="structvec2.html">vec2&lt; int &gt;</a></td></tr>
+<tr class="memitem:acbedc70458fbe177e24770b64267f07d inherit pub_attribs_structvec2" id="r_acbedc70458fbe177e24770b64267f07d"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structvec2.html#acbedc70458fbe177e24770b64267f07d">x</a></td></tr>
+<tr class="memitem:a74bc54c64e2e47307e3807b2f1c6436b inherit pub_attribs_structvec2" id="r_a74bc54c64e2e47307e3807b2f1c6436b"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structvec2.html#a74bc54c64e2e47307e3807b2f1c6436b">y</a></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Utility class for re-iterating a scanline visited by a <a class="el" href="classmap__tile__iterator.html" title="Utility class for iterating over map tiles within a screen rectangle.">map_tile_iterator</a>. </p>
@@ -132,8 +163,8 @@ Public Member Functions</h2></td></tr>
 
 </div>
 </div>
-<a id="a1af7e9b26cf271efc2324322b3091406" name="a1af7e9b26cf271efc2324322b3091406"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a1af7e9b26cf271efc2324322b3091406">&#9670;&#160;</a></span>map_scanline_iterator() <span class="overload">[2/2]</span></h2>
+<a id="a2cd2730ee54b3e76a52d1d876e996856" name="a2cd2730ee54b3e76a52d1d876e996856"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2cd2730ee54b3e76a52d1d876e996856">&#9670;&#160;</a></span>map_scanline_iterator() <span class="overload">[2/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -151,20 +182,14 @@ Public Member Functions</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>iXOffset</em></span><span class="paramdefsep"> = </span><span class="paramdefval">0</span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>iYOffset</em></span><span class="paramdefsep"> = </span><span class="paramdefval">0</span>&#160;)</td>
+          <td class="paramtype"><a class="el" href="structvec2.html">vec2</a>&lt; int &gt;</td>          <td class="paramname"><span class="paramname"><em>offset</em></span><span class="paramdefsep"> = </span><span class="paramdefval">{}</span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
 <ul>
 <li>itrNodes A tile iterator which has reached the end of a scanline </li>
 <li>eDirection The direction in which to iterate the scanline; forward for left-to-right, backward for right-to-left. </li>
-<li>iXOffset If given, values returned by <a class="el" href="#a0d943d1d0910e9c3e426625897f7153f">x()</a> will be offset by this. </li>
-<li>iYOffset If given, values returned by <a class="el" href="#a69fa349a16d76a48be76455beaf6a719">y()</a> will be offset by this. </li>
+<li>offset If given, the x and y coordinates will be offset by this. </li>
 </ul>
 
 </div>
@@ -333,56 +358,6 @@ Public Member Functions</h2></td></tr>
           <td></td>
         </tr>
       </table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<a id="a0d943d1d0910e9c3e426625897f7153f" name="a0d943d1d0910e9c3e426625897f7153f"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a0d943d1d0910e9c3e426625897f7153f">&#9670;&#160;</a></span>x()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">int map_scanline_iterator::x </td>
-          <td>(</td>
-          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td> const</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<a id="a69fa349a16d76a48be76455beaf6a719" name="a69fa349a16d76a48be76455beaf6a719"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a69fa349a16d76a48be76455beaf6a719">&#9670;&#160;</a></span>y()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">int map_scanline_iterator::y </td>
-          <td>(</td>
-          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td> const</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
-  </tr>
-</table>
 </div><div class="memdoc">
 
 </div>

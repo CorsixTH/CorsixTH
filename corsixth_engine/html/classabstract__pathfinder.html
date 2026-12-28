@@ -111,8 +111,8 @@ Inheritance diagram for abstract_pathfinder:</div>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a1fc8e0082b14b07039a2435d29b9cf91" id="r_a1fc8e0082b14b07039a2435d29b9cf91"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1fc8e0082b14b07039a2435d29b9cf91">abstract_pathfinder</a> (<a class="el" href="classpathfinder.html">pathfinder</a> *pf)</td></tr>
 <tr class="memitem:a455de665ce5cc599d829a152fd7f5e27" id="r_a455de665ce5cc599d829a152fd7f5e27"><td class="memItemLeft" align="right" valign="top">virtual&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a455de665ce5cc599d829a152fd7f5e27">~abstract_pathfinder</a> ()=default</td></tr>
-<tr class="memitem:a5486c7697943a6390d06d0db3c8643e8" id="r_a5486c7697943a6390d06d0db3c8643e8"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structpath__node.html">path_node</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5486c7697943a6390d06d0db3c8643e8">init</a> (const <a class="el" href="classlevel__map.html">level_map</a> *pMap, int iStartX, int iStarty)</td></tr>
-<tr class="memdesc:a5486c7697943a6390d06d0db3c8643e8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initialize the path finder.  <br /></td></tr>
+<tr class="memitem:aef71ac8f1a242f3a7280d88d2792aee6" id="r_aef71ac8f1a242f3a7280d88d2792aee6"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structpath__node.html">path_node</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aef71ac8f1a242f3a7280d88d2792aee6">init</a> (const <a class="el" href="classlevel__map.html">level_map</a> *pMap, <a class="el" href="structvec2.html">vec2</a>&lt; int &gt; start)</td></tr>
+<tr class="memdesc:aef71ac8f1a242f3a7280d88d2792aee6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initialize the path finder.  <br /></td></tr>
 <tr class="memitem:a61b7bf41d705d9461d4d772fe341acef" id="r_a61b7bf41d705d9461d4d772fe341acef"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a61b7bf41d705d9461d4d772fe341acef">search_neighbours</a> (<a class="el" href="structpath__node.html">path_node</a> *pNode, <a class="el" href="structmap__tile__flags.html">map_tile_flags</a> flags, int iWidth)</td></tr>
 <tr class="memdesc:a61b7bf41d705d9461d4d772fe341acef"><td class="mdescLeft">&#160;</td><td class="mdescRight">Expand the <em class="arg">pNode</em> to its neighbours.  <br /></td></tr>
 <tr class="memitem:a13a2c4694326f7578c498e269dd6394b" id="r_a13a2c4694326f7578c498e269dd6394b"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a13a2c4694326f7578c498e269dd6394b">record_neighbour_if_passable</a> (<a class="el" href="structpath__node.html">path_node</a> *pNode, <a class="el" href="structmap__tile__flags.html">map_tile_flags</a> neighbour_flags, <a class="el" href="structpath__node.html">path_node</a> *pNeighbour)</td></tr>
@@ -210,8 +210,8 @@ Protected Attributes</h2></td></tr>
 
 </div>
 </div>
-<a id="a5486c7697943a6390d06d0db3c8643e8" name="a5486c7697943a6390d06d0db3c8643e8"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a5486c7697943a6390d06d0db3c8643e8">&#9670;&#160;</a></span>init()</h2>
+<a id="aef71ac8f1a242f3a7280d88d2792aee6" name="aef71ac8f1a242f3a7280d88d2792aee6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aef71ac8f1a242f3a7280d88d2792aee6">&#9670;&#160;</a></span>init()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -224,12 +224,7 @@ Protected Attributes</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>iStartX</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>iStarty</em></span>&#160;)</td>
+          <td class="paramtype"><a class="el" href="structvec2.html">vec2</a>&lt; int &gt;</td>          <td class="paramname"><span class="paramname"><em>start</em></span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -238,8 +233,7 @@ Protected Attributes</h2></td></tr>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">pMap</td><td>Map to search on. </td></tr>
-    <tr><td class="paramname">iStartX</td><td>X coordinate of the start position. </td></tr>
-    <tr><td class="paramname">iStarty</td><td>Y coordinate of the start position. </td></tr>
+    <tr><td class="paramname">start</td><td>Coordinates of the start position. </td></tr>
   </table>
   </dd>
 </dl>

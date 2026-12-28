@@ -110,7 +110,7 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:ac08c1248613b74c75c01e0f6fe61fbe8" id="r_ac08c1248613b74c75c01e0f6fe61fbe8"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac08c1248613b74c75c01e0f6fe61fbe8">~map_overlay_pair</a> () override</td></tr>
 <tr class="memitem:abaac9fea16aa1de2f0ac380edd40487a" id="r_abaac9fea16aa1de2f0ac380edd40487a"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abaac9fea16aa1de2f0ac380edd40487a">set_first</a> (<a class="el" href="classmap__overlay.html">map_overlay</a> *pOverlay, bool bTakeOwnership)</td></tr>
 <tr class="memitem:a7ea967ffa9d0c0f777d7c9d499fe7af4" id="r_a7ea967ffa9d0c0f777d7c9d499fe7af4"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7ea967ffa9d0c0f777d7c9d499fe7af4">set_second</a> (<a class="el" href="classmap__overlay.html">map_overlay</a> *pOverlay, bool bTakeOwnership)</td></tr>
-<tr class="memitem:ae1349aafb497d5df1f749013fe7b0d86" id="r_ae1349aafb497d5df1f749013fe7b0d86"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae1349aafb497d5df1f749013fe7b0d86">draw_cell</a> (<a class="el" href="classrender__target.html">render_target</a> *pCanvas, float iCanvasX, float iCanvasY, const <a class="el" href="classlevel__map.html">level_map</a> *pMap, int iNodeX, int iNodeY) override</td></tr>
+<tr class="memitem:ab1d50784b001be7bc98f09e5c7946c08" id="r_ab1d50784b001be7bc98f09e5c7946c08"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab1d50784b001be7bc98f09e5c7946c08">draw_cell</a> (<a class="el" href="classrender__target.html">render_target</a> *pCanvas, <a class="el" href="structvec2.html">vec2</a>&lt; float &gt; canvas_pos, const <a class="el" href="classlevel__map.html">level_map</a> *pMap, <a class="el" href="structvec2.html">vec2</a>&lt; int &gt; node) override</td></tr>
 <tr class="inherit_header pub_methods_classmap__overlay"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pub_methods_classmap__overlay')"><span class="dynarrow"><span class="arrowhead closed"></span></span>Public Member Functions inherited from <a class="el" href="classmap__overlay.html">map_overlay</a></td></tr>
 <tr class="memitem:ab3428e805e6ac5e84f7cd5370cd00b61 inherit pub_methods_classmap__overlay" id="r_ab3428e805e6ac5e84f7cd5370cd00b61"><td class="memItemLeft" align="right" valign="top">virtual&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classmap__overlay.html#ab3428e805e6ac5e84f7cd5370cd00b61">~map_overlay</a> ()=default</td></tr>
 </table>
@@ -166,8 +166,8 @@ Public Member Functions</h2></td></tr>
 </div>
 </div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
-<a id="ae1349aafb497d5df1f749013fe7b0d86" name="ae1349aafb497d5df1f749013fe7b0d86"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ae1349aafb497d5df1f749013fe7b0d86">&#9670;&#160;</a></span>draw_cell()</h2>
+<a id="ab1d50784b001be7bc98f09e5c7946c08" name="ab1d50784b001be7bc98f09e5c7946c08"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab1d50784b001be7bc98f09e5c7946c08">&#9670;&#160;</a></span>draw_cell()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -183,12 +183,7 @@ Public Member Functions</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>iCanvasX</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>iCanvasY</em></span>, </td>
+          <td class="paramtype"><a class="el" href="structvec2.html">vec2</a>&lt; float &gt;</td>          <td class="paramname"><span class="paramname"><em>canvas_pos</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -198,12 +193,7 @@ Public Member Functions</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>iNodeX</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>iNodeY</em></span>&#160;)</td>
+          <td class="paramtype"><a class="el" href="structvec2.html">vec2</a>&lt; int &gt;</td>          <td class="paramname"><span class="paramname"><em>node</em></span>&#160;)</td>
         </tr>
       </table>
   </td>
@@ -213,7 +203,7 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Implements <a class="el" href="classmap__overlay.html#adcb121010026a42ef64b03f643b382b4">map_overlay</a>.</p>
+<p>Implements <a class="el" href="classmap__overlay.html#a3798e0dba3143d7a7893b9bc6f1c799e">map_overlay</a>.</p>
 
 </div>
 </div>

@@ -99,13 +99,13 @@ $(function(){initNavTree('classcursor.html','','classcursor-members'); });
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a11e92dc451433dc687e949b2985aa540" id="r_a11e92dc451433dc687e949b2985aa540"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a11e92dc451433dc687e949b2985aa540">cursor</a> ()=default</td></tr>
 <tr class="memitem:a2d2ca937b735f646e2b6f5e7340f4af8" id="r_a2d2ca937b735f646e2b6f5e7340f4af8"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2d2ca937b735f646e2b6f5e7340f4af8">~cursor</a> ()</td></tr>
-<tr class="memitem:a31ea9390f5dbfcb2806bf42094e2ea74" id="r_a31ea9390f5dbfcb2806bf42094e2ea74"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a31ea9390f5dbfcb2806bf42094e2ea74">create_from_sprite</a> (<a class="el" href="classsprite__sheet.html">sprite_sheet</a> *pSheet, size_t iSprite, int iHotspotX=0, int iHotspotY=0)</td></tr>
+<tr class="memitem:a54e319638f4705e88c314fb84187201c" id="r_a54e319638f4705e88c314fb84187201c"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a54e319638f4705e88c314fb84187201c">create_from_sprite</a> (<a class="el" href="classsprite__sheet.html">sprite_sheet</a> *pSheet, size_t iSprite, <a class="el" href="structvec2.html">vec2</a>&lt; int &gt; hotspot={})</td></tr>
 <tr class="memitem:a70068691a59d6ec5199da556be934239" id="r_a70068691a59d6ec5199da556be934239"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a70068691a59d6ec5199da556be934239">use</a> (<a class="el" href="classrender__target.html">render_target</a> *pTarget)</td></tr>
-<tr class="memitem:a11eb796a2439c5e60219eb34020429cc" id="r_a11eb796a2439c5e60219eb34020429cc"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a11eb796a2439c5e60219eb34020429cc">draw</a> (<a class="el" href="classrender__target.html">render_target</a> *pCanvas, int iX, int iY)</td></tr>
+<tr class="memitem:a8aaa2062452d9781c85f0d49cfd852ac" id="r_a8aaa2062452d9781c85f0d49cfd852ac"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8aaa2062452d9781c85f0d49cfd852ac">draw</a> (<a class="el" href="classrender__target.html">render_target</a> *pCanvas, <a class="el" href="structvec2.html">vec2</a>&lt; int &gt; pos)</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-static-methods" class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
 Static Public Member Functions</h2></td></tr>
-<tr class="memitem:a23436c7dc3d4e5d6e0b53dbfe9cfcd5e" id="r_a23436c7dc3d4e5d6e0b53dbfe9cfcd5e"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a23436c7dc3d4e5d6e0b53dbfe9cfcd5e">set_position</a> (<a class="el" href="classrender__target.html">render_target</a> *pTarget, float iX, float iY)</td></tr>
+<tr class="memitem:aeba2ec2667930deee1f7b74bb042d12c" id="r_aeba2ec2667930deee1f7b74bb042d12c"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aeba2ec2667930deee1f7b74bb042d12c">set_position</a> (<a class="el" href="classrender__target.html">render_target</a> *pTarget, <a class="el" href="structvec2.html">vec2</a>&lt; float &gt; pos)</td></tr>
 </table>
 <a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a11e92dc451433dc687e949b2985aa540" name="a11e92dc451433dc687e949b2985aa540"></a>
@@ -151,8 +151,8 @@ Static Public Member Functions</h2></td></tr>
 </div>
 </div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
-<a id="a31ea9390f5dbfcb2806bf42094e2ea74" name="a31ea9390f5dbfcb2806bf42094e2ea74"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a31ea9390f5dbfcb2806bf42094e2ea74">&#9670;&#160;</a></span>create_from_sprite()</h2>
+<a id="a54e319638f4705e88c314fb84187201c" name="a54e319638f4705e88c314fb84187201c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a54e319638f4705e88c314fb84187201c">&#9670;&#160;</a></span>create_from_sprite()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -170,20 +170,15 @@ Static Public Member Functions</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>iHotspotX</em></span><span class="paramdefsep"> = </span><span class="paramdefval">0</span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>iHotspotY</em></span><span class="paramdefsep"> = </span><span class="paramdefval">0</span>&#160;)</td>
+          <td class="paramtype"><a class="el" href="structvec2.html">vec2</a>&lt; int &gt;</td>          <td class="paramname"><span class="paramname"><em>hotspot</em></span><span class="paramdefsep"> = </span><span class="paramdefval">{}</span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
 </div>
 </div>
-<a id="a11eb796a2439c5e60219eb34020429cc" name="a11eb796a2439c5e60219eb34020429cc"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a11eb796a2439c5e60219eb34020429cc">&#9670;&#160;</a></span>draw()</h2>
+<a id="a8aaa2062452d9781c85f0d49cfd852ac" name="a8aaa2062452d9781c85f0d49cfd852ac"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8aaa2062452d9781c85f0d49cfd852ac">&#9670;&#160;</a></span>draw()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -196,20 +191,15 @@ Static Public Member Functions</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>iX</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>iY</em></span>&#160;)</td>
+          <td class="paramtype"><a class="el" href="structvec2.html">vec2</a>&lt; int &gt;</td>          <td class="paramname"><span class="paramname"><em>pos</em></span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
 </div>
 </div>
-<a id="a23436c7dc3d4e5d6e0b53dbfe9cfcd5e" name="a23436c7dc3d4e5d6e0b53dbfe9cfcd5e"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a23436c7dc3d4e5d6e0b53dbfe9cfcd5e">&#9670;&#160;</a></span>set_position()</h2>
+<a id="aeba2ec2667930deee1f7b74bb042d12c" name="aeba2ec2667930deee1f7b74bb042d12c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aeba2ec2667930deee1f7b74bb042d12c">&#9670;&#160;</a></span>set_position()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -225,12 +215,7 @@ Static Public Member Functions</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>iX</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>iY</em></span>&#160;)</td>
+          <td class="paramtype"><a class="el" href="structvec2.html">vec2</a>&lt; float &gt;</td>          <td class="paramname"><span class="paramname"><em>pos</em></span>&#160;)</td>
         </tr>
       </table>
   </td>

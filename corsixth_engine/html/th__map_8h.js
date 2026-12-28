@@ -5,7 +5,7 @@ var th__map_8h =
     [ "level_map", "classlevel__map.html", "classlevel__map" ],
     [ "map_tile_iterator", "classmap__tile__iterator.html", "classmap__tile__iterator" ],
     [ "map_scanline_iterator", "classmap__scanline__iterator.html", "classmap__scanline__iterator" ],
-    [ "map_load_object_callback_fn", "th__map_8h.html#a86afb8e263c88609aa5760975d3a297b", null ],
+    [ "map_load_object_callback_fn", "th__map_8h.html#a8e0bc43d8e0849aa23bd33c880436e7b", null ],
     [ "map_scanline_iterator_direction", "th__map_8h.html#a4e429f38fce9a6053f296c4ce76c7733", [
       [ "forward", "th__map_8h.html#a4e429f38fce9a6053f296c4ce76c7733a965dbaac085fc891bfbbd4f9d145bbc8", null ],
       [ "backward", "th__map_8h.html#a4e429f38fce9a6053f296c4ce76c7733a195fe59b6f103787a914aead0f3db502", null ]
