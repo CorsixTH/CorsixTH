@@ -735,17 +735,4 @@ function hotkey_value_label(hotkey_name, hotkeys)
 end
 u.hotkey_value_label = hotkey_value_label
 
--- Tracy Profiler stubs
-if not tracy then
-  local function noop() end
-  tracy = {
-    ZoneBegin = noop,
-    ZoneBeginN = noop,
-    ZoneBeginS = noop,
-    ZoneBeginNS = noop,
-    ZoneEnd = noop,
-    Message = function(message) end
-  }
-end
-
 return u

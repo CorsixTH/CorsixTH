@@ -77,6 +77,19 @@ end
 ---@diagnostic disable-next-line: lowercase-global
 cth_require = corsixth.require
 
+-- Tracy Profiler stubs
+if not tracy then
+  local function noop() end
+  tracy = {
+    ZoneBegin = noop,
+    ZoneBeginN = noop,
+    ZoneBeginS = noop,
+    ZoneBeginNS = noop,
+    ZoneEnd = noop,
+    Message = function(message) end
+  }
+end
+
 -- Load standard library extensions
 cth_require("utility")
 
