@@ -185,6 +185,10 @@ function UIBottomPanel:_initFonts(gfx)
   local pause_label_color = { red = 35, green = 138, blue = 173 }
   self.panel_sprites = gfx:loadSpriteTable("Data", "Panel02V", true)
   self.money_font = gfx:loadFontAndSpriteTable("QData", "Font05V", nil, nil, { apply_ui_scale = true })
+  self.money_suffixes = {
+    gfx:loadPNG("money_k", 13, 16, nil, { flags = DrawFlags.Nearest }),
+    gfx:loadPNG("money_M", 13, 16, nil, { flags = DrawFlags.Nearest }),
+  }
   self.date_font = gfx:loadFontAndSpriteTable("QData", "Font16V", nil, nil, {ttf_color = date_label_color, apply_ui_scale = true})
   self.white_font = gfx:loadFontAndSpriteTable("QData", "Font01V", nil, nil, {y_sep = -2, apply_ui_scale = true})
   self.pause_font = gfx:loadFontAndSpriteTable("QData", "Font124V", nil, nil, {ttf_color = pause_label_color, apply_ui_scale = true})
@@ -268,21 +272,47 @@ function UIBottomPanel:quit()
   self.ui:quit()
 end
 
+local suffixes_count = 2
+
+local function shortenNumber(number)
+  number = math.floor(number)
+  local value = number < 0 and -number or number
+  local max_value = number < 0 and 1000000 or 10000000
+  if value < max_value then
+    return ("%i"):format(number)
+  end
+
+  local power3 = 0
+  max_value = number < 0 and 100000 or 1000000
+  while value >= max_value and power3 < suffixes_count do
+    value = math.floor(value / 1000)
+    power3 = power3 + 1
+  end
+
+  local digits = ("%i"):format(value)
+  return number < 0 and "-" .. digits or digits, power3
+end
+
 function UIBottomPanel:draw(canvas, x, y)
   Window.draw(self, canvas, x, y)
 
   -- Hospital balance
   local s = TheApp.gfx:getUIScale()
   x, y = x + self.x * s, y + self.y * s
-
-  local balance = math.floor(self.ui.hospital.balance)
-  local i = 7 - tostring(balance):len() -- Indent balances under 100k
+  local balance, suffix = shortenNumber(self.ui.hospital.balance)
+  -- Indent numbers shorter than 7 chars, reserving the last cell for the suffix
+  local i = 7 - balance:len() - (suffix and 1 or 0)
   local balance_start_x, balance_start_y, digit_pos_x =
       44 * s, 9 * s, 13 * s
-  for digit in ("%7i"):format(balance):gmatch("[-0-9]") do
+  for digit in balance:gmatch(".") do
     self.money_font:draw(canvas, digit,
         x + balance_start_x + i * digit_pos_x, y + balance_start_y)
     i = i + 1
+  end
+  if suffix then
+    self.money_suffixes[suffix]:draw(canvas,
+        x + balance_start_x + i * digit_pos_x, y + balance_start_y,
+        0, 0, 13, 16, s)
   end
   local game_date = self.world:date()
   local month, day = game_date:monthOfYear(), game_date:dayOfMonth()
