@@ -169,7 +169,7 @@ function UIDropdown:onMouseWheel(x, y)
   if y == 0 then return false end -- Do nothing on x only scroll
   local bar = self.scrollbar
 
-  if not self:hitTest(self.cursor_x, self.cursor_y) or not (bar and bar.enabled) then
+  if not (bar and bar.enabled) then
     return false
   end
 
