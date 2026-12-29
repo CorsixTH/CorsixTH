@@ -1228,6 +1228,7 @@ end
 --- These include strings that may be shown in the Annual Report
 --- Reputation and money are given after the report is closed.
 function Hospital:collectTrophies()
+  if not self:isPlayerHospital() then return end -- Remove this for AI hospitals
   self.trophy_won_amount = 0 -- Money
   self.award_won_amount = 0 -- Money
   self.rep_amount = 0 -- Reputation
@@ -1464,6 +1465,7 @@ end
 
 --! After the Annual Report is closed, apply the won/lost values.
 function Hospital:applyTrophies()
+  if not self:isPlayerHospital() then return end -- Remove this for AI hospitals
   if self.trophy_won_amount ~= 0 then
     self:receiveMoney(self.trophy_won_amount, _S.transactions.eoy_trophy_bonus)
   end
