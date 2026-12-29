@@ -26,6 +26,9 @@ SOFTWARE.
 #include <cstdio>
 
 std::set<Sprite> g_oSprites;
+
+/* Scratch storage for the sprite being assembled by the grammar. */
+static Sprite g_oScratchSprite;
 %}
 
 
@@ -45,7 +48,7 @@ std::set<Sprite> g_oSprites;
 Program : /* empty */
           { g_oSprites.clear(); }
         | Program Sprite
-          { g_oSprites.insert(*$2); delete $2; }
+          { g_oSprites.insert(*$2); }
         ;
 
 Sprite : SPRITEKW NUMBER CURLY_OPEN SpriteSettings CURLY_CLOSE
@@ -53,7 +56,7 @@ Sprite : SPRITEKW NUMBER CURLY_OPEN SpriteSettings CURLY_CLOSE
        ;
 
 SpriteSettings : /* empty */
-                 { $$ = new Sprite; }
+                 { g_oScratchSprite = Sprite(); $$ = &g_oScratchSprite; }
                | SpriteSettings LEFTKW EQUAL NUMBER SEMICOL
                  { $$ = $1; $$->m_iLeft = $4; }
                | SpriteSettings TOPKW EQUAL NUMBER SEMICOL

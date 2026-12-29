@@ -23,33 +23,35 @@ SOFTWARE.
 #ifndef IMAGE_H
 #define IMAGE_H
 
+#include <vector>
+
 typedef unsigned char uint8;
 typedef unsigned int uint32;
 
 class Image32bpp
 {
 public:
+    Image32bpp() = default;
     Image32bpp(int iWidth, int iHeight);
-    ~Image32bpp();
 
     uint32 Get(int offset) const;
 
-    int iWidth;
-    int iHeight;
-    uint32 *pData;
+    int iWidth{};
+    int iHeight{};
+    std::vector<uint32> data;
 };
 
 class Image8bpp
 {
 public:
+    Image8bpp() = default;
     Image8bpp(int iWidth, int iHeight);
-    ~Image8bpp();
 
     unsigned char Get(int offset) const;
 
-    int iWidth;
-    int iHeight;
-    uint8 *pData;
+    int iWidth{};
+    int iHeight{};
+    std::vector<uint8> data;
 };
 
 uint8 GetR(uint32 rgba);
@@ -57,8 +59,8 @@ uint8 GetG(uint32 rgba);
 uint8 GetB(uint32 rgba);
 uint8 GetA(uint32 rgba);
 
-Image32bpp *Load32Bpp(const std::string &sFilename, int line, int left, int width, int top, int height);
-Image8bpp *Load8Bpp(const std::string &sFilename, int line, int left, int width, int top, int height);
+Image32bpp Load32Bpp(const std::string &sFilename, int line, int left, int width, int top, int height);
+Image8bpp Load8Bpp(const std::string &sFilename, int line, int left, int width, int top, int height);
 
 #endif
 

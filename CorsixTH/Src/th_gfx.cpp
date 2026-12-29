@@ -655,21 +655,16 @@ bool animation_manager::load_custom_animations(const uint8_t* pData,
       }
 
       // Load data.
-      uint8_t* pData = new (std::nothrow) uint8_t[iSize];
-      if (pData == nullptr) {
-        return false;
-      }
-
       if (!input.are_bytes_available(iSize)) {
-        delete[] pData;
         return false;
       }
 
+      std::vector<uint8_t> data(iSize);
       for (uint32_t i = 0; i < iSize; i++) {
-        pData[i] = input.read_uint8();
+        data[i] = input.read_uint8();
       }
 
-      if (!pSheet.set_sprite_data(iLoadedSprites, pData, true, iSize, iWidth,
+      if (!pSheet.set_sprite_data(iLoadedSprites, std::move(data), iWidth,
                                   iHeight)) {
         return false;
       }

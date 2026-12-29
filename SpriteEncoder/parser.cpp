@@ -71,6 +71,9 @@
 
 std::set<Sprite> g_oSprites;
 
+/* Scratch storage for the sprite being assembled by the grammar. */
+static Sprite g_oScratchSprite;
+
 /* Line 358 of yacc.c  */
 #line 76 "parser.cpp"
 
@@ -1399,7 +1402,7 @@ yyreduce:
   case 3:
 /* Line 1813 of yacc.c  */
 #line 48 "parser.y"
-    { g_oSprites.insert(*(yyvsp[(2) - (2)].m_pSprite)); delete (yyvsp[(2) - (2)].m_pSprite); }
+    { g_oSprites.insert(*(yyvsp[(2) - (2)].m_pSprite)); }
     break;
 
   case 4:
@@ -1411,7 +1414,7 @@ yyreduce:
   case 5:
 /* Line 1813 of yacc.c  */
 #line 56 "parser.y"
-    { (yyval.m_pSprite) = new Sprite; }
+    { g_oScratchSprite = Sprite(); (yyval.m_pSprite) = &g_oScratchSprite; }
     break;
 
   case 6:

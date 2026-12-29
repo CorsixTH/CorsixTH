@@ -254,9 +254,6 @@ typedef void (*map_load_object_callback_fn)(void*, vec2<int>, object_type,
 
 class level_map {
  public:
-  level_map() = default;
-  ~level_map();
-
   bool set_size(int iWidth, int iHeight);
   bool load_blank();
   bool load_from_th_file(const uint8_t* pData, size_t iDataLength,
@@ -445,11 +442,12 @@ class level_map {
 
   int count_parcel_tiles(int iParcelId) const;
 
-  map_tile* cells{};
-  map_tile* original_cells{};  // Cells at map load time, before any changes
+  std::vector<map_tile> cells;
+  // Cells at map load time, before any changes
+  std::vector<map_tile> original_cells;
   sprite_sheet* wall_blocks{};
   map_overlay* overlay{};
-  int* plot_owner{};  // 0 for unowned, 1 for player 1, etc.
+  std::vector<int> plot_owner;  // 0 for unowned, 1 for player 1, etc.
   int width{};
   int height{};
   int player_count{};
@@ -458,14 +456,14 @@ class level_map {
   int parcel_count{};
   int current_temperature_index{};
   temperature_theme current_temperature_theme{temperature_theme::red};
-  int* parcel_tile_counts{};
+  std::vector<int> parcel_tile_counts;
 
   // 2D symmetric array giving true if there is a path between two parcels
   // which doesn't go into any other parcels.
-  bool* parcel_adjacency_matrix{};
+  std::vector<bool> parcel_adjacency_matrix;
 
   // 4 by N matrix giving true if player can purchase parcel.
-  bool* purchasable_matrix{};
+  std::vector<bool> purchasable_matrix;
 };
 
 enum class map_scanline_iterator_direction {

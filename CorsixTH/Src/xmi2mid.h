@@ -86,7 +86,9 @@ using midi_token_list = std::vector<midi_token>;
 midi_token_list xmi_to_midi_token_list(const unsigned char* xmi_data,
                                        size_t xmi_length, uint32_t& iTempo);
 
-uint8_t* transcode_xmi_to_midi(const unsigned char* xmi_data, size_t xmi_length,
-                               size_t* midi_length);
+//! Transcode XMI data to single track type 0 SMF (MIDI) data.
+//! Returns an empty vector if the data cannot be transcoded.
+std::vector<uint8_t> transcode_xmi_to_midi(const unsigned char* xmi_data,
+                                           size_t xmi_length);
 
 #endif  // CORSIX_TH_XMI2MID_H_

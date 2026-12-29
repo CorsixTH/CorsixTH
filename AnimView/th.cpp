@@ -50,23 +50,17 @@ constexpr unsigned char palette_upscale_map[0x40] = {
 class ChunkRenderer {
  public:
   ChunkRenderer(int width, int height)
-      : m_x(0), m_y(0), m_width(width), m_height(height), m_skip_eol(false) {
-    m_data = new unsigned char[width * height];
-    m_ptr = m_data;
-    m_end = m_data + width * height;
-  }
+      : m_x(0),
+        m_y(0),
+        m_width(width),
+        m_height(height),
+        m_skip_eol(false),
+        m_data(width * height),
+        m_ptr(m_data.begin()) {}
 
-  ~ChunkRenderer() { delete[] m_data; }
+  bool isDone() const { return m_ptr == m_data.end(); }
 
-  bool isDone() const { return m_ptr == m_end; }
-
-  unsigned char* takeData() {
-    unsigned char* buffer = m_data;
-    m_data = nullptr;
-    return buffer;
-  }
-
-  const unsigned char* getData() const { return m_data; }
+  const unsigned char* getData() const { return m_data.data(); }
 
   void chunkFillToEndOfLine(unsigned char value) {
     if (m_x != 0 || !m_skip_eol) {
@@ -76,13 +70,13 @@ class ChunkRenderer {
   }
 
   void chunkFinish(unsigned char value) {
-    chunkFill(static_cast<int>(m_end - m_ptr), value);
+    chunkFill(static_cast<int>(m_data.end() - m_ptr), value);
   }
 
   void chunkFill(int npixels, unsigned char value) {
     _fixNpixels(npixels);
     if (npixels > 0) {
-      memset(m_ptr, value, npixels);
+      memset(m_ptr.base(), value, npixels);
       _incrementPosition(npixels);
     }
   }
@@ -90,15 +84,15 @@ class ChunkRenderer {
   void chunkCopy(int npixels, const unsigned char* data) {
     _fixNpixels(npixels);
     if (npixels > 0) {
-      memcpy(m_ptr, data, npixels);
+      memcpy(m_ptr.base(), data, npixels);
       _incrementPosition(npixels);
     }
   }
 
  protected:
   inline void _fixNpixels(int& npixels) const {
-    if (m_ptr + npixels > m_end) {
-      npixels = static_cast<int>(m_end - m_ptr);
+    if (m_ptr + npixels > m_data.end()) {
+      npixels = static_cast<int>(m_data.end() - m_ptr);
     }
   }
 
@@ -110,9 +104,8 @@ class ChunkRenderer {
     m_skip_eol = true;
   }
 
-  unsigned char* m_data;
-  unsigned char* m_ptr;
-  unsigned char* m_end;
+  std::vector<unsigned char> m_data;
+  std::vector<unsigned char>::iterator m_ptr;
   int m_x, m_y, m_width, m_height;
   bool m_skip_eol;
 };
@@ -404,29 +397,20 @@ th_element_t* THAnimations::_getElement(uint32_t iListIndex) {
   return &(elements.at(iElementIndex));
 }
 
-unsigned char* THAnimations::Decompress(unsigned char* pData, size_t& iLength) {
-  if (rnc_input_size(pData) != iLength) {
+std::vector<unsigned char> THAnimations::Decompress(
+    const std::vector<unsigned char>& data) {
+  if (rnc_input_size(data.data()) != data.size()) {
     throw std::length_error("rnc data does not match the expected length");
   }
 
-  unsigned long outlen = rnc_output_size(pData);
-  unsigned char* outbuf = new unsigned char[outlen];
+  unsigned long outlen = rnc_output_size(data.data());
+  std::vector<unsigned char> outbuf(outlen);
 
-  if (rnc_unpack(pData, outbuf) == rnc_status::ok) {
-    delete[] pData;
-    iLength = outlen;
+  if (rnc_unpack(data.data(), outbuf.data()) == rnc_status::ok) {
     return outbuf;
-  } else {
-    delete[] pData;
-    delete[] outbuf;
-    iLength = 0;
-    return nullptr;
   }
+  return {};
 }
-
-Bitmap::Bitmap() : m_iWidth(0), m_iHeight(0), m_pData(nullptr) {}
-
-Bitmap::~Bitmap() { delete[] m_pData; }
 
 void Bitmap::create(int iWidth, int iHeight) {
   if (iWidth < 0 || iHeight < 0) {
@@ -439,11 +423,9 @@ void Bitmap::create(int iWidth, int iHeight) {
   }
   const size_t pixelCount = width * height;
 
-  delete[] m_pData;
-  m_pData = new uint8_t[pixelCount];
+  m_pData.assign(pixelCount, 0xFF);
   m_iWidth = iWidth;
   m_iHeight = iHeight;
-  memset(m_pData, 0xFF, pixelCount);
 }
 
 void Bitmap::create(int iWidth, int iHeight, const uint8_t* pData) {
@@ -457,11 +439,9 @@ void Bitmap::create(int iWidth, int iHeight, const uint8_t* pData) {
   }
   const size_t pixelCount = width * height;
 
-  delete[] m_pData;
-  m_pData = new uint8_t[pixelCount];
+  m_pData.assign(pData, pData + pixelCount);
   m_iWidth = iWidth;
   m_iHeight = iHeight;
-  memcpy(m_pData, pData, pixelCount);
 }
 
 void Bitmap::blit(Bitmap& bmpCanvas, int iX, int iY, int iFlags) const {

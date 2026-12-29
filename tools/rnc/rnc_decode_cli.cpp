@@ -24,11 +24,13 @@ SOFTWARE.
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
+#include <vector>
 
 #include "rnc.h"
 
-static std::uint8_t* decompress(const std::uint8_t* in, std::size_t inlen,
-                                std::size_t* outlen) {
+static std::vector<std::uint8_t> decompress(const std::uint8_t* in,
+                                            std::size_t inlen,
+                                            std::size_t* outlen) {
   if (inlen < rnc_header_size) {
     fprintf(stderr, "Input is not RNC compressed data\n");
     exit(2);
@@ -39,13 +41,9 @@ static std::uint8_t* decompress(const std::uint8_t* in, std::size_t inlen,
     fprintf(stderr, "Output file too long (> 16MB).\n");
     exit(1);
   }
-  std::uint8_t* outbuf = new std::uint8_t[*outlen];
-  if (outbuf == nullptr) {
-    fprintf(stderr, "Cannot allocate memory for output file.\n");
-    exit(1);
-  }
+  std::vector<std::uint8_t> outbuf(*outlen);
 
-  switch (rnc_unpack(in, outbuf)) {
+  switch (rnc_unpack(in, outbuf.data())) {
     case rnc_status::ok:
       return outbuf;
 
@@ -98,13 +96,8 @@ int main(int argc, char* argv[]) {
   fseek(inhandle, 0, SEEK_SET);
   printf("Input file is %lu bytes.\n", insize);
 
-  std::uint8_t* indata = new std::uint8_t[insize];
-  if (indata == nullptr) {
-    fprintf(stderr, "Cannot allocate memory for input file.\n");
-    exit(1);
-  }
-
-  std::size_t count = fread(indata, 1, insize, inhandle);
+  std::vector<std::uint8_t> indata(insize);
+  std::size_t count = fread(indata.data(), 1, insize, inhandle);
   if (count != insize) {
     fprintf(stderr, "Cannot read input file.\n");
     exit(1);
@@ -112,14 +105,15 @@ int main(int argc, char* argv[]) {
   fclose(inhandle);
 
   std::size_t outlen;
-  std::uint8_t* outdata = decompress(indata, insize, &outlen);
+  std::vector<std::uint8_t> outdata =
+      decompress(indata.data(), insize, &outlen);
 
   FILE* outhandle = fopen(argv[2], "wb");
   if (outhandle == nullptr) {
     fprintf(stderr, "Cannot open output file.\n");
     exit(1);
   }
-  count = fwrite(outdata, 1, outlen, outhandle);
+  count = fwrite(outdata.data(), 1, outlen, outhandle);
   if (count != outlen) {
     fprintf(stderr, "Cannot write output file.\n");
     exit(1);
@@ -127,6 +121,5 @@ int main(int argc, char* argv[]) {
   fclose(outhandle);
   printf("Wrote %lu bytes output file.\n", outlen);
 
-  delete[] outdata;
   return 0;
 }

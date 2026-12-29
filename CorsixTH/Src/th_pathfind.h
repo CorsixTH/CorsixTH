@@ -244,7 +244,6 @@ class object_visitor : public abstract_pathfinder {
 class pathfinder {
  public:
   pathfinder();
-  ~pathfinder();
 
   void set_default_map(const level_map* pMap);
 
@@ -292,11 +291,7 @@ class pathfinder {
   std::vector<path_node> nodes;
 
   //! Array of "dirty" nodes which need to be reset before the next path find
-  /*!
-      This array is always large enough to hold every single node, and
-      #dirty_node_count holds the number of items currently in the array.
-  */
-  path_node** dirty_node_list;
+  std::vector<path_node*> dirty_node_list;
 
   //! Heap of not yet evaluated nodes as a 0-based array
   /*!
@@ -310,7 +305,6 @@ class pathfinder {
   path_node* destination;
   int node_cache_width;
   int node_cache_height;
-  int dirty_node_count;
 
  private:
   ::basic_pathfinder basic_pathfinder;

@@ -123,9 +123,6 @@ class THLayerMask {
 
 class Bitmap {
  public:
-  Bitmap();
-  ~Bitmap();
-
   void create(int iWidth, int iHeight);
   void create(int iWidth, int iHeight, const uint8_t* pData);
 
@@ -142,12 +139,12 @@ class Bitmap {
             const unsigned char* pColourTranslate, const th_colour_t* pPalette,
             int iFlags = 0) const;
 
-  bool IsOk() { return m_pData != nullptr; }
+  bool IsOk() { return !m_pData.empty(); }
 
  protected:
-  int m_iWidth;
-  int m_iHeight;
-  uint8_t* m_pData;
+  int m_iWidth{};
+  int m_iHeight{};
+  std::vector<uint8_t> m_pData;
 };
 
 class THAnimations {
@@ -206,7 +203,9 @@ class THAnimations {
   void copySpriteToCanvas(wxString spriteFile, int iSpriteIndex,
                           wxImage& imgCanvas, int iX, int iY, int iFlags = 0);
 
-  static unsigned char* Decompress(unsigned char* pData, size_t& iLength);
+  //! Decompress RNC data. Returns an empty vector on failure.
+  static std::vector<unsigned char> Decompress(
+      const std::vector<unsigned char>& data);
 
  protected:
   template <class T>
@@ -217,17 +216,18 @@ class THAnimations {
     if (!oFile.IsOpened()) return false;
 
     size_t iLen = static_cast<size_t>(oFile.Length());
-    unsigned char* pBuffer = new unsigned char[iLen];
-    oFile.Read(pBuffer, iLen);
-    if (memcmp(pBuffer, "RNC\001", 4) == 0) {
-      pBuffer = Decompress(pBuffer, iLen);
-      if (!pBuffer) {
+    std::vector<unsigned char> buf(iLen);
+    oFile.Read(buf.data(), iLen);
+    if (iLen >= 4 && memcmp(buf.data(), "RNC\001", 4) == 0) {
+      buf = Decompress(buf);
+      if (buf.empty()) {
         return false;
       }
+      iLen = buf.size();
     }
 
     for (int offset = 0; offset < iLen; offset += sizeof(T)) {
-      vector.push_back(*(reinterpret_cast<T*>(pBuffer + offset)));
+      vector.push_back(*(reinterpret_cast<T*>(buf.data() + offset)));
     }
 
     return true;

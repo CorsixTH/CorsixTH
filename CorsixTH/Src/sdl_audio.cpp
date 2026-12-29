@@ -279,15 +279,14 @@ int l_transcode_xmi(lua_State* L) {
   const uint8_t* pData = luaT_checkfile(L, 1, &iLength);
 
   try {
-    size_t iMidLength;
-    uint8_t* pMidData = transcode_xmi_to_midi(pData, iLength, &iMidLength);
-    if (pMidData == nullptr) {
+    std::vector<uint8_t> mid_data = transcode_xmi_to_midi(pData, iLength);
+    if (mid_data.empty()) {
       lua_pushnil(L);
       lua_pushliteral(L, "Unable to transcode XMI to MIDI");
       return 2;
     }
-    lua_pushlstring(L, reinterpret_cast<char*>(pMidData), iMidLength);
-    delete[] pMidData;
+    lua_pushlstring(L, reinterpret_cast<const char*>(mid_data.data()),
+                    mid_data.size());
   } catch (const std::exception& e) {
     luaL_error(L, "transcode_xmi exception: %s", e.what());
   }

@@ -107,15 +107,13 @@ void fluid_player::play_xmi(const unsigned char* xmi_data, size_t xmi_length) {
     stop();
   }
 
-  size_t midi_length;
-  const std::unique_ptr<uint8_t[]> midi_data{
-      transcode_xmi_to_midi(xmi_data, xmi_length, &midi_length)};
-  if (midi_data == nullptr) {
+  std::vector<uint8_t> midi_data = transcode_xmi_to_midi(xmi_data, xmi_length);
+  if (midi_data.empty()) {
     throw std::runtime_error("Unable to transcode XMI data");
   }
 
   player = new_fluid_player(synth);
-  fluid_player_add_mem(player, midi_data.get(), midi_length);
+  fluid_player_add_mem(player, midi_data.data(), midi_data.size());
   fluid_player_seek(player, 0);
   fluid_player_play(player);
   SDL_ResumeAudioStreamDevice(audio_stream);

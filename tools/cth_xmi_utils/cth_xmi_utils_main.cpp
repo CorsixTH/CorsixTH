@@ -33,18 +33,16 @@ int xmi2mid(const char* input, const char* output) {
 
   auto* xmi = reinterpret_cast<unsigned char*>(xmi_buf.data());
 
-  std::size_t midi_len;
-  uint8_t* midi_data = transcode_xmi_to_midi(xmi, xmi_buf.size(), &midi_len);
-  if (midi_data == nullptr) {
+  std::vector<uint8_t> midi_data = transcode_xmi_to_midi(xmi, xmi_buf.size());
+  if (midi_data.empty()) {
     std::fprintf(stderr, "Could not translate midi file\n");
     return -1;
   }
 
   std::ofstream out_file(output, std::ios::out | std::ios::binary);
-  out_file.write(reinterpret_cast<char*>(midi_data),
-                 static_cast<std::streamsize>(midi_len));
+  out_file.write(reinterpret_cast<const char*>(midi_data.data()),
+                 static_cast<std::streamsize>(midi_data.size()));
   out_file.close();
-  delete[] midi_data;
 
   return 0;
 }
