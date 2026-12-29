@@ -97,8 +97,7 @@ $(function(){initNavTree('classmemory__buffer.html','','classmemory__buffer-memb
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a1c784e5ce690816642856e079f8e0a0a" id="r_a1c784e5ce690816642856e079f8e0a0a"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1c784e5ce690816642856e079f8e0a0a">memory_buffer</a> ()</td></tr>
 <tr class="memitem:a7c4b0ba0dbad3cfb600bdebb4d390cf0" id="r_a7c4b0ba0dbad3cfb600bdebb4d390cf0"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7c4b0ba0dbad3cfb600bdebb4d390cf0">memory_buffer</a> (const uint8_t *pData, size_t iLength)</td></tr>
-<tr class="memitem:a5afdcc7b4be8a669caa9b90632af9948" id="r_a5afdcc7b4be8a669caa9b90632af9948"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5afdcc7b4be8a669caa9b90632af9948">~memory_buffer</a> ()</td></tr>
-<tr class="memitem:ac70ee7abef95c4c716e9cc85bdc8c4c5" id="r_ac70ee7abef95c4c716e9cc85bdc8c4c5"><td class="memItemLeft" align="right" valign="top">uint8_t *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac70ee7abef95c4c716e9cc85bdc8c4c5">take_data</a> (size_t *pLength)</td></tr>
+<tr class="memitem:a75bb54f1ad172dbf37e6d360b513e73c" id="r_a75bb54f1ad172dbf37e6d360b513e73c"><td class="memItemLeft" align="right" valign="top">std::vector&lt; uint8_t &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a75bb54f1ad172dbf37e6d360b513e73c">take_data</a> ()</td></tr>
 <tr class="memitem:aaf40b726b2cc796bb859c07e0e5ca4f5" id="r_aaf40b726b2cc796bb859c07e0e5ca4f5"><td class="memItemLeft" align="right" valign="top">size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aaf40b726b2cc796bb859c07e0e5ca4f5">tell</a> () const</td></tr>
 <tr class="memitem:a475128ddb40ec2ed7b7aee80b814c2bc" id="r_a475128ddb40ec2ed7b7aee80b814c2bc"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a475128ddb40ec2ed7b7aee80b814c2bc">seek</a> (size_t position)</td></tr>
 <tr class="memitem:a7a48b757badf81c6bcc863517821174c" id="r_a7a48b757badf81c6bcc863517821174c"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7a48b757badf81c6bcc863517821174c">skip</a> (std::ptrdiff_t distance)</td></tr>
@@ -165,31 +164,6 @@ Public Member Functions</h2></td></tr>
           <td class="paramkey"></td>
           <td></td>
           <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>iLength</em></span>&#160;)</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<a id="a5afdcc7b4be8a669caa9b90632af9948" name="a5afdcc7b4be8a669caa9b90632af9948"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a5afdcc7b4be8a669caa9b90632af9948">&#9670;&#160;</a></span>~memory_buffer()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">memory_buffer::~memory_buffer </td>
-          <td>(</td>
-          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td></td>
         </tr>
       </table>
   </td>
@@ -439,8 +413,8 @@ template&lt;class T&gt; </div>
 
 </div>
 </div>
-<a id="ac70ee7abef95c4c716e9cc85bdc8c4c5" name="ac70ee7abef95c4c716e9cc85bdc8c4c5"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ac70ee7abef95c4c716e9cc85bdc8c4c5">&#9670;&#160;</a></span>take_data()</h2>
+<a id="a75bb54f1ad172dbf37e6d360b513e73c" name="a75bb54f1ad172dbf37e6d360b513e73c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a75bb54f1ad172dbf37e6d360b513e73c">&#9670;&#160;</a></span>take_data()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -449,9 +423,9 @@ template&lt;class T&gt; </div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">uint8_t * memory_buffer::take_data </td>
+          <td class="memname">std::vector&lt; uint8_t &gt; memory_buffer::take_data </td>
           <td>(</td>
-          <td class="paramtype">size_t *</td>          <td class="paramname"><span class="paramname"><em>pLength</em></span></td><td>)</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>

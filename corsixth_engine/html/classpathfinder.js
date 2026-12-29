@@ -1,7 +1,6 @@
 var classpathfinder =
 [
     [ "pathfinder", "classpathfinder.html#ab8de3eb43e17ada1c4bb1bfe97bae498", null ],
-    [ "~pathfinder", "classpathfinder.html#a24ef413c5d8fd1ece183845fa9c82717", null ],
     [ "allocate_node_cache", "classpathfinder.html#ae1104b22cf116ca42bc4c555fdab0d6b", null ],
     [ "depersist", "classpathfinder.html#a58532e4f9ff2370aac72df556e4942ed", null ],
     [ "find_idle_tile", "classpathfinder.html#a38af2f4b26cf1bd600e78771e8efdaac", null ],
@@ -18,8 +17,7 @@ var classpathfinder =
     [ "visit_objects", "classpathfinder.html#a33e94d5e006b2a64866de203f1f53241", null ],
     [ "default_map", "classpathfinder.html#a57d0bef4267f63214c317681e81375fc", null ],
     [ "destination", "classpathfinder.html#ab76644694d6dcab0d6181c5def355ac0", null ],
-    [ "dirty_node_count", "classpathfinder.html#a0489c726b55e2b194ea09d2fbca5e6c1", null ],
-    [ "dirty_node_list", "classpathfinder.html#a34891aeb0f04535c483118383790ff53", null ],
+    [ "dirty_node_list", "classpathfinder.html#a5072391c0e3ecb52c48a4cfa360a19c6", null ],
     [ "node_cache_height", "classpathfinder.html#a21c268646f9e04b4d8973f5b08a47e08", null ],
     [ "node_cache_width", "classpathfinder.html#a4901f6202bb6c0df789e966cd02ba7bc", null ],
     [ "nodes", "classpathfinder.html#a2aaa22b5c1de58d9f111779f3ead87eb", null ],

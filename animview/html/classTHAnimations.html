@@ -126,7 +126,8 @@ Public Member Functions</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-static-methods" class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
 Static Public Member Functions</h2></td></tr>
-<tr class="memitem:ab5ee1f1dbd4e14cf3055b2a56f341f92" id="r_ab5ee1f1dbd4e14cf3055b2a56f341f92"><td class="memItemLeft" align="right" valign="top">static unsigned char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab5ee1f1dbd4e14cf3055b2a56f341f92">Decompress</a> (unsigned char *pData, size_t &amp;iLength)</td></tr>
+<tr class="memitem:a4b668aecc304ed96f022db05c2aff06e" id="r_a4b668aecc304ed96f022db05c2aff06e"><td class="memItemLeft" align="right" valign="top">static std::vector&lt; unsigned char &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4b668aecc304ed96f022db05c2aff06e">Decompress</a> (const std::vector&lt; unsigned char &gt; &amp;data)</td></tr>
+<tr class="memdesc:a4b668aecc304ed96f022db05c2aff06e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Decompress RNC data. Returns an empty vector on failure.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pro-methods" class="groupheader"><a id="pro-methods" name="pro-methods"></a>
 Protected Member Functions</h2></td></tr>
@@ -258,8 +259,8 @@ Protected Attributes</h2></td></tr>
 
 </div>
 </div>
-<a id="ab5ee1f1dbd4e14cf3055b2a56f341f92" name="ab5ee1f1dbd4e14cf3055b2a56f341f92"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ab5ee1f1dbd4e14cf3055b2a56f341f92">&#9670;&#160;</a></span>Decompress()</h2>
+<a id="a4b668aecc304ed96f022db05c2aff06e" name="a4b668aecc304ed96f022db05c2aff06e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4b668aecc304ed96f022db05c2aff06e">&#9670;&#160;</a></span>Decompress()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -268,14 +269,10 @@ Protected Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">unsigned char * THAnimations::Decompress </td>
+          <td class="memname">std::vector&lt; unsigned char &gt; THAnimations::Decompress </td>
           <td>(</td>
-          <td class="paramtype">unsigned char *</td>          <td class="paramname"><span class="paramname"><em>pData</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
+          <td class="paramtype">const std::vector&lt; unsigned char &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>data</em></span></td><td>)</td>
           <td></td>
-          <td class="paramtype">size_t &amp;</td>          <td class="paramname"><span class="paramname"><em>iLength</em></span>&#160;)</td>
         </tr>
       </table>
   </td>
@@ -284,6 +281,8 @@ Protected Attributes</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
+<p>Decompress RNC data. Returns an empty vector on failure. </p>
 
 </div>
 </div>

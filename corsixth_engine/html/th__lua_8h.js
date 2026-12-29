@@ -51,7 +51,6 @@ var th__lua_8h =
     [ "luaT_pushcfunction", "th__lua_8h.html#afcd1965f9410e3966ad55c172c8c3895", null ],
     [ "luaT_pushtablebool", "th__lua_8h.html#ae5a0a90e07979f7b205ab61a33f316e5", null ],
     [ "luaT_register", "th__lua_8h.html#ac3dd4d4437f274343d1f3ce91ee94aa2", null ],
-    [ "luaT_resume", "th__lua_8h.html#a25fa55c73b2a161bb44c33fe1e6b8dbb", null ],
     [ "luaT_rotate", "th__lua_8h.html#a0752f82cd5032fd990b02e73257f67af", null ],
     [ "luaT_setenvfield", "th__lua_8h.html#aa4e5d7218b21d3a3fee0b32128196937", null ],
     [ "luaT_setfuncs", "th__lua_8h.html#adb238d5bf1eee7c287614431b4761eff", null ],

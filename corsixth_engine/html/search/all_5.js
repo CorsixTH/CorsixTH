@@ -23,7 +23,7 @@ var searchData=
   ['frame_5fsize_20',['frame_size',['../namespaceth_1_1fluid.html#aef2802f78973c9c816c9f9240732cfe4',1,'th::fluid']]],
   ['framemark_21',['FrameMark',['../config_8h.html#a7f84b40e16ee1de3cd866abb6c423a12',1,'config.h']]],
   ['frect_5foverdraw_22',['frect_overdraw',['../th__gfx__sdl_8cpp.html#a88d429757843e651ae3815d6403cef24',1,'th_gfx_sdl.cpp']]],
-  ['freetype_5ffont_23',['freetype_font',['../classfreetype__font.html',1,'freetype_font'],['../classfreetype__font.html#a459f3d18d684c66e531e8d32c7d82355',1,'freetype_font::freetype_font()'],['../th__lua__internal_8h.html#a66e31721c92137f9434eedde656e52a4a6762a2126ff46d8620a710955a674bce',1,'freetype_font:&#160;th_lua_internal.h']]],
+  ['freetype_5ffont_23',['freetype_font',['../classfreetype__font.html',1,'freetype_font'],['../th__lua__internal_8h.html#a66e31721c92137f9434eedde656e52a4a6762a2126ff46d8620a710955a674bce',1,'freetype_font:&#160;th_lua_internal.h']]],
   ['ft_5ferror_5fend_5flist_24',['FT_ERROR_END_LIST',['../th__lua__gfx_8cpp.html#af38c09f62b94bff3bd2dd0ec17d280a0',1,'th_lua_gfx.cpp']]],
   ['ft_5ferror_5fstart_5flist_25',['FT_ERROR_START_LIST',['../th__lua__gfx_8cpp.html#acdd2abea75f6319f8197e3f2675358ae',1,'th_lua_gfx.cpp']]],
   ['ft_5ferrordef_26',['FT_ERRORDEF',['../th__lua__gfx_8cpp.html#a65a03bdb331ae978e63eeae1f1922e65',1,'th_lua_gfx.cpp']]],

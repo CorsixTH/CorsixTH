@@ -7,7 +7,6 @@ var th__gfx__sdl_8h =
     [ "palette", "classpalette.html", "classpalette" ],
     [ "full_colour_renderer", "classfull__colour__renderer.html", "classfull__colour__renderer" ],
     [ "full_colour_storing", "classfull__colour__storing.html", "classfull__colour__storing" ],
-    [ "wx_storing", "classwx__storing.html", "classwx__storing" ],
     [ "render_target", "classrender__target.html", "classrender__target" ],
     [ "render_target::scoped_clip", "classrender__target_1_1scoped__clip.html", "classrender__target_1_1scoped__clip" ],
     [ "render_target::scoped_buffer", "classrender__target_1_1scoped__buffer.html", "classrender__target_1_1scoped__buffer" ],

@@ -101,7 +101,6 @@ $(function(){initNavTree('classpathfinder.html','','classpathfinder-members'); }
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:ab8de3eb43e17ada1c4bb1bfe97bae498" id="r_ab8de3eb43e17ada1c4bb1bfe97bae498"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab8de3eb43e17ada1c4bb1bfe97bae498">pathfinder</a> ()</td></tr>
-<tr class="memitem:a24ef413c5d8fd1ece183845fa9c82717" id="r_a24ef413c5d8fd1ece183845fa9c82717"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a24ef413c5d8fd1ece183845fa9c82717">~pathfinder</a> ()</td></tr>
 <tr class="memitem:ab785af8286b19cb0185be21978dec868" id="r_ab785af8286b19cb0185be21978dec868"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab785af8286b19cb0185be21978dec868">set_default_map</a> (const <a class="el" href="classlevel__map.html">level_map</a> *pMap)</td></tr>
 <tr class="memitem:aa43ced7baf0c122fb0a9f96cc05e8b0c" id="r_aa43ced7baf0c122fb0a9f96cc05e8b0c"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa43ced7baf0c122fb0a9f96cc05e8b0c">find_path</a> (const <a class="el" href="classlevel__map.html">level_map</a> *pMap, <a class="el" href="structvec2.html">vec2</a>&lt; int &gt; start, <a class="el" href="structvec2.html">vec2</a>&lt; int &gt; end)</td></tr>
 <tr class="memitem:a38af2f4b26cf1bd600e78771e8efdaac" id="r_a38af2f4b26cf1bd600e78771e8efdaac"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a38af2f4b26cf1bd600e78771e8efdaac">find_idle_tile</a> (const <a class="el" href="classlevel__map.html">level_map</a> *pMap, <a class="el" href="structvec2.html">vec2</a>&lt; int &gt; start, int iN, int parcelId)</td></tr>
@@ -123,14 +122,13 @@ Public Attributes</h2></td></tr>
 <tr class="memitem:a57d0bef4267f63214c317681e81375fc" id="r_a57d0bef4267f63214c317681e81375fc"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="classlevel__map.html">level_map</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a57d0bef4267f63214c317681e81375fc">default_map</a></td></tr>
 <tr class="memitem:a2aaa22b5c1de58d9f111779f3ead87eb" id="r_a2aaa22b5c1de58d9f111779f3ead87eb"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="structpath__node.html">path_node</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2aaa22b5c1de58d9f111779f3ead87eb">nodes</a></td></tr>
 <tr class="memdesc:a2aaa22b5c1de58d9f111779f3ead87eb"><td class="mdescLeft">&#160;</td><td class="mdescRight">2D array of nodes, one for each map cell  <br /></td></tr>
-<tr class="memitem:a34891aeb0f04535c483118383790ff53" id="r_a34891aeb0f04535c483118383790ff53"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structpath__node.html">path_node</a> **&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a34891aeb0f04535c483118383790ff53">dirty_node_list</a></td></tr>
-<tr class="memdesc:a34891aeb0f04535c483118383790ff53"><td class="mdescLeft">&#160;</td><td class="mdescRight">Array of "dirty" nodes which need to be reset before the next path find.  <br /></td></tr>
+<tr class="memitem:a5072391c0e3ecb52c48a4cfa360a19c6" id="r_a5072391c0e3ecb52c48a4cfa360a19c6"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="structpath__node.html">path_node</a> * &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5072391c0e3ecb52c48a4cfa360a19c6">dirty_node_list</a></td></tr>
+<tr class="memdesc:a5072391c0e3ecb52c48a4cfa360a19c6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Array of "dirty" nodes which need to be reset before the next path find.  <br /></td></tr>
 <tr class="memitem:a2a90dfe5df6e473c6622674b30ae4897" id="r_a2a90dfe5df6e473c6622674b30ae4897"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="structpath__node.html">path_node</a> * &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2a90dfe5df6e473c6622674b30ae4897">open_heap</a></td></tr>
 <tr class="memdesc:a2a90dfe5df6e473c6622674b30ae4897"><td class="mdescLeft">&#160;</td><td class="mdescRight">Heap of not yet evaluated nodes as a 0-based array.  <br /></td></tr>
 <tr class="memitem:ab76644694d6dcab0d6181c5def355ac0" id="r_ab76644694d6dcab0d6181c5def355ac0"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structpath__node.html">path_node</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab76644694d6dcab0d6181c5def355ac0">destination</a></td></tr>
 <tr class="memitem:a4901f6202bb6c0df789e966cd02ba7bc" id="r_a4901f6202bb6c0df789e966cd02ba7bc"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4901f6202bb6c0df789e966cd02ba7bc">node_cache_width</a></td></tr>
 <tr class="memitem:a21c268646f9e04b4d8973f5b08a47e08" id="r_a21c268646f9e04b4d8973f5b08a47e08"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a21c268646f9e04b4d8973f5b08a47e08">node_cache_height</a></td></tr>
-<tr class="memitem:a0489c726b55e2b194ea09d2fbca5e6c1" id="r_a0489c726b55e2b194ea09d2fbca5e6c1"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0489c726b55e2b194ea09d2fbca5e6c1">dirty_node_count</a></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Finds paths through maps. </p>
@@ -145,23 +143,6 @@ Public Attributes</h2></td></tr>
       <table class="memname">
         <tr>
           <td class="memname">pathfinder::pathfinder </td>
-          <td>(</td>
-          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<a id="a24ef413c5d8fd1ece183845fa9c82717" name="a24ef413c5d8fd1ece183845fa9c82717"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a24ef413c5d8fd1ece183845fa9c82717">&#9670;&#160;</a></span>~pathfinder()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">pathfinder::~pathfinder </td>
           <td>(</td>
           <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td></td>
@@ -540,34 +521,19 @@ Public Attributes</h2></td></tr>
 
 </div>
 </div>
-<a id="a0489c726b55e2b194ea09d2fbca5e6c1" name="a0489c726b55e2b194ea09d2fbca5e6c1"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a0489c726b55e2b194ea09d2fbca5e6c1">&#9670;&#160;</a></span>dirty_node_count</h2>
+<a id="a5072391c0e3ecb52c48a4cfa360a19c6" name="a5072391c0e3ecb52c48a4cfa360a19c6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5072391c0e3ecb52c48a4cfa360a19c6">&#9670;&#160;</a></span>dirty_node_list</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">int pathfinder::dirty_node_count</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<a id="a34891aeb0f04535c483118383790ff53" name="a34891aeb0f04535c483118383790ff53"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a34891aeb0f04535c483118383790ff53">&#9670;&#160;</a></span>dirty_node_list</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname"><a class="el" href="structpath__node.html">path_node</a>** pathfinder::dirty_node_list</td>
+          <td class="memname">std::vector&lt;<a class="el" href="structpath__node.html">path_node</a>*&gt; pathfinder::dirty_node_list</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
 <p>Array of "dirty" nodes which need to be reset before the next path find. </p>
-<p>This array is always large enough to hold every single node, and <a class="el" href="#a0489c726b55e2b194ea09d2fbca5e6c1">dirty_node_count</a> holds the number of items currently in the array. </p>
 
 </div>
 </div>

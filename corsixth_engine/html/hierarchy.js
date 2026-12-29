@@ -19,8 +19,7 @@ var hierarchy =
     ] ],
     [ "font_shadow_options", "structfont__shadow__options.html", null ],
     [ "full_colour_renderer", "classfull__colour__renderer.html", [
-      [ "full_colour_storing", "classfull__colour__storing.html", null ],
-      [ "wx_storing", "classwx__storing.html", null ]
+      [ "full_colour_storing", "classfull__colour__storing.html", null ]
     ] ],
     [ "glyph_pos", "structglyph__pos.html", null ],
     [ "glyph_run", "structglyph__run.html", null ],

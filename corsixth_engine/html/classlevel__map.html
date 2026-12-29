@@ -97,8 +97,6 @@ $(function(){initNavTree('classlevel__map.html','','classlevel__map-members'); }
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr class="memitem:a2997b131838d93dcec49065353ad9b10" id="r_a2997b131838d93dcec49065353ad9b10"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2997b131838d93dcec49065353ad9b10">level_map</a> ()=default</td></tr>
-<tr class="memitem:a0a73a397abf022e61a0e3ffe328f6a6a" id="r_a0a73a397abf022e61a0e3ffe328f6a6a"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0a73a397abf022e61a0e3ffe328f6a6a">~level_map</a> ()</td></tr>
 <tr class="memitem:a256a2894a35a56b603eab1c5648aef59" id="r_a256a2894a35a56b603eab1c5648aef59"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a256a2894a35a56b603eab1c5648aef59">set_size</a> (int iWidth, int iHeight)</td></tr>
 <tr class="memitem:a71ad38ff62d1b61ecb87964ec6abe771" id="r_a71ad38ff62d1b61ecb87964ec6abe771"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a71ad38ff62d1b61ecb87964ec6abe771">load_blank</a> ()</td></tr>
 <tr class="memitem:a2bd86ade69e5e3b65e5f4329236b0a53" id="r_a2bd86ade69e5e3b65e5f4329236b0a53"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2bd86ade69e5e3b65e5f4329236b0a53">load_from_th_file</a> (const uint8_t *pData, size_t iDataLength, <a class="el" href="th__map_8h.html#a8e0bc43d8e0849aa23bd33c880436e7b">map_load_object_callback_fn</a> fnObjectCallback, void *pCallbackToken)</td></tr>
@@ -148,7 +146,6 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a85a506c1c1505b4001c8f2293411a819" id="r_a85a506c1c1505b4001c8f2293411a819"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a85a506c1c1505b4001c8f2293411a819">get_tile_owner</a> (const <a class="el" href="structmap__tile.html">map_tile</a> *pNode) const</td></tr>
 <tr class="memitem:acdf8bda99c9af36a8181f2044d37a63a" id="r_acdf8bda99c9af36a8181f2044d37a63a"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#acdf8bda99c9af36a8181f2044d37a63a">persist</a> (<a class="el" href="classlua__persist__writer.html">lua_persist_writer</a> *pWriter) const</td></tr>
 <tr class="memitem:ab69c8eb1eaa2d60c6f222b8351584222" id="r_ab69c8eb1eaa2d60c6f222b8351584222"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab69c8eb1eaa2d60c6f222b8351584222">depersist</a> (<a class="el" href="classlua__persist__reader.html">lua_persist_reader</a> *pReader)</td></tr>
-<tr class="memitem:ad1b5c9f5127e8c14a17783504020836a" id="r_ad1b5c9f5127e8c14a17783504020836a"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad1b5c9f5127e8c14a17783504020836a">set_overlay</a> (<a class="el" href="classmap__overlay.html">map_overlay</a> *pOverlay, bool bTakeOwnership)</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-static-methods" class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
 Static Public Member Functions</h2></td></tr>
@@ -159,49 +156,6 @@ Static Public Member Functions</h2></td></tr>
 <tr class="memitem:a9765839ccbf349a88ec65fc3c894a9fd template"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="structvec2.html">vec2</a>&lt; T &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9765839ccbf349a88ec65fc3c894a9fd">screen_to_world</a> (const <a class="el" href="structvec2.html">vec2</a>&lt; T &gt; &amp;coord)</td></tr>
 <tr class="memdesc:a9765839ccbf349a88ec65fc3c894a9fd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Convert absolute screen coordinates to world (tile) coordinates.  <br /></td></tr>
 </table>
-<a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
-<a id="a2997b131838d93dcec49065353ad9b10" name="a2997b131838d93dcec49065353ad9b10"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a2997b131838d93dcec49065353ad9b10">&#9670;&#160;</a></span>level_map()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">level_map::level_map </td>
-          <td>(</td>
-          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel default">default</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<a id="a0a73a397abf022e61a0e3ffe328f6a6a" name="a0a73a397abf022e61a0e3ffe328f6a6a"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a0a73a397abf022e61a0e3ffe328f6a6a">&#9670;&#160;</a></span>~level_map()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">level_map::~level_map </td>
-          <td>(</td>
-          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-</div>
-</div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
 <a id="a3200a67d20b2a15786a59b6a15ff389b" name="a3200a67d20b2a15786a59b6a15ff389b"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a3200a67d20b2a15786a59b6a15ff389b">&#9670;&#160;</a></span>are_parcels_adjacent()</h2>
@@ -843,27 +797,6 @@ template&lt;typename T&gt; </div>
 
 <p>Set the sprite sheet to be used for drawing the map. </p>
 <p>The sprites for map floor tiles, wall tiles, and map decorators all come from the given sheet. </p>
-
-</div>
-</div>
-<a id="ad1b5c9f5127e8c14a17783504020836a" name="ad1b5c9f5127e8c14a17783504020836a"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ad1b5c9f5127e8c14a17783504020836a">&#9670;&#160;</a></span>set_overlay()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">void level_map::set_overlay </td>
-          <td>(</td>
-          <td class="paramtype"><a class="el" href="classmap__overlay.html">map_overlay</a> *</td>          <td class="paramname"><span class="paramname"><em>pOverlay</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>bTakeOwnership</em></span>&#160;)</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
 
 </div>
 </div>

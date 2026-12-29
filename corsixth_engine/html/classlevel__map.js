@@ -1,7 +1,5 @@
 var classlevel__map =
 [
-    [ "level_map", "classlevel__map.html#a2997b131838d93dcec49065353ad9b10", null ],
-    [ "~level_map", "classlevel__map.html#a0a73a397abf022e61a0e3ffe328f6a6a", null ],
     [ "are_parcels_adjacent", "classlevel__map.html#a3200a67d20b2a15786a59b6a15ff389b", null ],
     [ "depersist", "classlevel__map.html#ab69c8eb1eaa2d60c6f222b8351584222", null ],
     [ "draw", "classlevel__map.html#aa5f7b809370d1bb83be1f4d6f3fc6155", null ],
@@ -30,7 +28,6 @@ var classlevel__map =
     [ "save", "classlevel__map.html#aa41ce1b3cb7e79ed0fc517e47fb51617", null ],
     [ "set_all_wall_draw_flags", "classlevel__map.html#a852726d194fb212375c58ca8cae10553", null ],
     [ "set_block_sheet", "classlevel__map.html#a96727ff9b144107d0e4776c7b8c81bf7", null ],
-    [ "set_overlay", "classlevel__map.html#ad1b5c9f5127e8c14a17783504020836a", null ],
     [ "set_parcel_owner", "classlevel__map.html#aec6490f59f1d801e1ad549403a3b1f91", null ],
     [ "set_player_camera_tile", "classlevel__map.html#a16282962457d761d11ec70b909b51906", null ],
     [ "set_player_count", "classlevel__map.html#a3790bed54b0311d56e3d0d9a79101f6e", null ],

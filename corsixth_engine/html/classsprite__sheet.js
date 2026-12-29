@@ -13,7 +13,6 @@ var classsprite__sheet =
     [ "set_palette", "classsprite__sheet.html#af2da346d7a539008764bb015f45dfb28", null ],
     [ "set_sprite_alt_palette_map", "classsprite__sheet.html#a65aee32d8ab1e0559ba78448c9953bdd", null ],
     [ "set_sprite_count", "classsprite__sheet.html#ab90337a3160ffd895025560c5d99ae0a", null ],
-    [ "set_sprite_data", "classsprite__sheet.html#a3cc5d60b0f91cd551daae25557ace389", null ],
-    [ "wx_draw_sprite", "classsprite__sheet.html#af4d52e255cda53ca2dddde9c46f6cfad", null ],
+    [ "set_sprite_data", "classsprite__sheet.html#a5e5947cd4c6d9c682dc0f3ce9d98fdbc", null ],
     [ "cursor", "classsprite__sheet.html#a2b9fbf16302036cf7138a173a7f162cd", null ]
 ];

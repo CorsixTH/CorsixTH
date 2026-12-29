@@ -109,7 +109,6 @@ Inheritance diagram for freetype_font:</div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr class="memitem:a459f3d18d684c66e531e8d32c7d82355" id="r_a459f3d18d684c66e531e8d32c7d82355"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a459f3d18d684c66e531e8d32c7d82355">freetype_font</a> ()</td></tr>
 <tr class="memitem:a696cc091169336d03f3b4cea9ea8c652" id="r_a696cc091169336d03f3b4cea9ea8c652"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a696cc091169336d03f3b4cea9ea8c652">~freetype_font</a> () override</td></tr>
 <tr class="memitem:a995a57c17a9f95c78f50a39ceee07759" id="r_a995a57c17a9f95c78f50a39ceee07759"><td class="memItemLeft" align="right" valign="top">FT_Error&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a995a57c17a9f95c78f50a39ceee07759">initialise</a> ()</td></tr>
 <tr class="memdesc:a995a57c17a9f95c78f50a39ceee07759"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initialise the FreeType2 library.  <br /></td></tr>
@@ -156,23 +155,6 @@ Additional Inherited Members</h2></td></tr>
 <p>Due to the relatively high cost of rendering a message with FreeType, this class implements internal caching of messages, so rendering a message once will be quite expensive, but subsequently rendering the same message again will be quite cheap (provided that it hasn't fallen out of the cache).</p>
 <p>Unlike THBitmapFont which sits entirely on top of existing interfaces, some of the internal methods of this class are implemented by each individual rendering engine (said methods are roughly for the equivalent of the THRawBitmap class, but with an alpha channel, and a single colour rather than a palette). </p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
-<a id="a459f3d18d684c66e531e8d32c7d82355" name="a459f3d18d684c66e531e8d32c7d82355"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a459f3d18d684c66e531e8d32c7d82355">&#9670;&#160;</a></span>freetype_font()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">freetype_font::freetype_font </td>
-          <td>(</td>
-          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-</div>
-</div>
 <a id="a696cc091169336d03f3b4cea9ea8c652" name="a696cc091169336d03f3b4cea9ea8c652"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a696cc091169336d03f3b4cea9ea8c652">&#9670;&#160;</a></span>~freetype_font()</h2>
 

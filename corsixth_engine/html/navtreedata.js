@@ -65,11 +65,11 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "annotated.html",
-"classlink__list.html",
-"classrender__target.html#a4c2f14e315c131eae08fe0f85a2eca49",
-"globals_m.html",
-"structmidi__token.html",
-"th__lua__internal_8h.html#a66e31721c92137f9434eedde656e52a4a69ee82389230df0b417022523e293bf7"
+"classlink__list.html#ae37b806d12255934c8fa9e3f98914ad0",
+"classrender__target.html#aaec844843dbd4ca7fc31730ff0e6c466",
+"lua_8hpp_source.html",
+"structrender__target__creation__params.html#a3eb466397d1dc44f0c28ddd1ccc5f65e",
+"th__lua__midi_8cpp.html#aa026e370ff7d0070f3fb0d41c6c82a76"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronization';

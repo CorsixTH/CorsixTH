@@ -97,7 +97,6 @@ $(function(){initNavTree('xmi2mid_8cpp.html','',''); });
 <code>#include &lt;algorithm&gt;</code><br />
 <code>#include &lt;cmath&gt;</code><br />
 <code>#include &lt;cstring&gt;</code><br />
-<code>#include &lt;new&gt;</code><br />
 <code>#include &lt;stdexcept&gt;</code><br />
 <code>#include &lt;vector&gt;</code><br />
 </div><table class="memberdecls">
@@ -111,7 +110,7 @@ Functions</h2></td></tr>
 <tr class="memitem:a3f24ed1197d2d22d2ea8d6497f817abd" id="r_a3f24ed1197d2d22d2ea8d6497f817abd"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3f24ed1197d2d22d2ea8d6497f817abd">operator&lt;</a> (const <a class="el" href="structmidi__token.html">midi_token</a> &amp;oLeft, const <a class="el" href="structmidi__token.html">midi_token</a> &amp;oRight)</td></tr>
 <tr class="memitem:a534002bb751bcb57dda1bf3a7e61a808" id="r_a534002bb751bcb57dda1bf3a7e61a808"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a534002bb751bcb57dda1bf3a7e61a808">early_eof</a> ()</td></tr>
 <tr class="memitem:acfc64fdf6d3ff9d3ddf2e2b355ccf159" id="r_acfc64fdf6d3ff9d3ddf2e2b355ccf159"><td class="memItemLeft" align="right" valign="top"><a class="el" href="xmi2mid_8h.html#a3ce2bb77118b5ee213650b45582c049f">midi_token_list</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#acfc64fdf6d3ff9d3ddf2e2b355ccf159">xmi_to_midi_token_list</a> (const unsigned char *xmi_data, size_t xmi_length, uint32_t &amp;iTempo)</td></tr>
-<tr class="memitem:aa7b66b866f8af87e72fc03aa0105b0d7" id="r_aa7b66b866f8af87e72fc03aa0105b0d7"><td class="memItemLeft" align="right" valign="top">uint8_t *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa7b66b866f8af87e72fc03aa0105b0d7">transcode_xmi_to_midi</a> (const unsigned char *xmi_data, size_t xmi_length, size_t *midi_length)</td></tr>
+<tr class="memitem:ad076529995e2bb8cb70d1d51ed45f938" id="r_ad076529995e2bb8cb70d1d51ed45f938"><td class="memItemLeft" align="right" valign="top">std::vector&lt; uint8_t &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad076529995e2bb8cb70d1d51ed45f938">transcode_xmi_to_midi</a> (const unsigned char *xmi_data, size_t xmi_length)</td></tr>
 </table>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
 <a id="a534002bb751bcb57dda1bf3a7e61a808" name="a534002bb751bcb57dda1bf3a7e61a808"></a>
@@ -170,29 +169,25 @@ Functions</h2></td></tr>
 
 </div>
 </div>
-<a id="aa7b66b866f8af87e72fc03aa0105b0d7" name="aa7b66b866f8af87e72fc03aa0105b0d7"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aa7b66b866f8af87e72fc03aa0105b0d7">&#9670;&#160;</a></span>transcode_xmi_to_midi()</h2>
+<a id="ad076529995e2bb8cb70d1d51ed45f938" name="ad076529995e2bb8cb70d1d51ed45f938"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad076529995e2bb8cb70d1d51ed45f938">&#9670;&#160;</a></span>transcode_xmi_to_midi()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">uint8_t * transcode_xmi_to_midi </td>
+          <td class="memname">std::vector&lt; uint8_t &gt; transcode_xmi_to_midi </td>
           <td>(</td>
           <td class="paramtype">const unsigned char *</td>          <td class="paramname"><span class="paramname"><em>xmi_data</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>xmi_length</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">size_t *</td>          <td class="paramname"><span class="paramname"><em>midi_length</em></span>&#160;)</td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>xmi_length</em></span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
+<p>Transcode XMI data to single track type 0 SMF (MIDI) data. Returns an empty vector if the data cannot be transcoded. </p>
 
 </div>
 </div>

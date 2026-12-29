@@ -105,8 +105,8 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:af2da346d7a539008764bb015f45dfb28" id="r_af2da346d7a539008764bb015f45dfb28"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af2da346d7a539008764bb015f45dfb28">set_palette</a> (const ::palette *pPalette)</td></tr>
 <tr class="memdesc:af2da346d7a539008764bb015f45dfb28"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the palette to use for the sprites in the sheet.  <br /></td></tr>
 <tr class="memitem:a5b847e270c935a097c9b404cc88bf2ea" id="r_a5b847e270c935a097c9b404cc88bf2ea"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5b847e270c935a097c9b404cc88bf2ea">load_from_th_file</a> (const uint8_t *pTableData, size_t iTableDataLength, const uint8_t *pChunkData, size_t iChunkDataLength, bool bComplexChunks, <a class="el" href="classrender__target.html">render_target</a> *pEventualCanvas)</td></tr>
-<tr class="memitem:a3cc5d60b0f91cd551daae25557ace389" id="r_a3cc5d60b0f91cd551daae25557ace389"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3cc5d60b0f91cd551daae25557ace389">set_sprite_data</a> (size_t iSprite, const uint8_t *pData, bool bTakeData, size_t iDataLength, int iWidth, int iHeight)</td></tr>
-<tr class="memdesc:a3cc5d60b0f91cd551daae25557ace389"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the data of a sprite.  <br /></td></tr>
+<tr class="memitem:a5e5947cd4c6d9c682dc0f3ce9d98fdbc" id="r_a5e5947cd4c6d9c682dc0f3ce9d98fdbc"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5e5947cd4c6d9c682dc0f3ce9d98fdbc">set_sprite_data</a> (size_t index, std::vector&lt; uint8_t &gt; data, int width, int height)</td></tr>
+<tr class="memdesc:a5e5947cd4c6d9c682dc0f3ce9d98fdbc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the data of a sprite.  <br /></td></tr>
 <tr class="memitem:a65aee32d8ab1e0559ba78448c9953bdd" id="r_a65aee32d8ab1e0559ba78448c9953bdd"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a65aee32d8ab1e0559ba78448c9953bdd">set_sprite_alt_palette_map</a> (size_t iSprite, const uint8_t *pMap, uint32_t iAlt32)</td></tr>
 <tr class="memdesc:a65aee32d8ab1e0559ba78448c9953bdd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Supply a new mapped palette to a sprite.  <br /></td></tr>
 <tr class="memitem:aff3b34f49f3717125c7614add8777d22" id="r_aff3b34f49f3717125c7614add8777d22"><td class="memItemLeft" align="right" valign="top">size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aff3b34f49f3717125c7614add8777d22">get_sprite_count</a> () const</td></tr>
@@ -125,8 +125,6 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:a164edd3fe1fb2ebf5dffb00568e2c1f5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Draw a sprite onto the canvas.  <br /></td></tr>
 <tr class="memitem:a3f17a233111da7f65867dab71595b26e" id="r_a3f17a233111da7f65867dab71595b26e"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3f17a233111da7f65867dab71595b26e">hit_test_sprite</a> (size_t iSprite, <a class="el" href="structvec2.html">vec2</a>&lt; int &gt; pos, uint32_t iFlags) const</td></tr>
 <tr class="memdesc:a3f17a233111da7f65867dab71595b26e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Test whether a sprite was hit.  <br /></td></tr>
-<tr class="memitem:af4d52e255cda53ca2dddde9c46f6cfad" id="r_af4d52e255cda53ca2dddde9c46f6cfad"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af4d52e255cda53ca2dddde9c46f6cfad">wx_draw_sprite</a> (size_t iSprite, uint8_t *pRGBData, uint8_t *pAData)</td></tr>
-<tr class="memdesc:af4d52e255cda53ca2dddde9c46f6cfad"><td class="mdescLeft">&#160;</td><td class="mdescRight">Draw a sprite into wxImage data arrays (for the Map Editor).  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-friends" class="groupheader"><a id="friends" name="friends"></a>
 Friends</h2></td></tr>
@@ -565,8 +563,8 @@ Friends</h2></td></tr>
 
 </div>
 </div>
-<a id="a3cc5d60b0f91cd551daae25557ace389" name="a3cc5d60b0f91cd551daae25557ace389"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a3cc5d60b0f91cd551daae25557ace389">&#9670;&#160;</a></span>set_sprite_data()</h2>
+<a id="a5e5947cd4c6d9c682dc0f3ce9d98fdbc" name="a5e5947cd4c6d9c682dc0f3ce9d98fdbc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5e5947cd4c6d9c682dc0f3ce9d98fdbc">&#9670;&#160;</a></span>set_sprite_data()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -574,32 +572,22 @@ Friends</h2></td></tr>
         <tr>
           <td class="memname">bool sprite_sheet::set_sprite_data </td>
           <td>(</td>
-          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>iSprite</em></span>, </td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>index</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">const uint8_t *</td>          <td class="paramname"><span class="paramname"><em>pData</em></span>, </td>
+          <td class="paramtype">std::vector&lt; uint8_t &gt;</td>          <td class="paramname"><span class="paramname"><em>data</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>bTakeData</em></span>, </td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>width</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>iDataLength</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>iWidth</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>iHeight</em></span>&#160;)</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>height</em></span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -607,52 +595,14 @@ Friends</h2></td></tr>
 <p>Set the data of a sprite. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">iSprite</td><td>Number of the sprite to set. </td></tr>
-    <tr><td class="paramname">pData</td><td>Data of the sprite. </td></tr>
-    <tr><td class="paramname">bTakeData</td><td>Whether the data block may be taken (must be new[] then). </td></tr>
-    <tr><td class="paramname">iDataLength</td><td>Length of the data. </td></tr>
-    <tr><td class="paramname">iWidth</td><td>Width of the sprite. </td></tr>
-    <tr><td class="paramname">iHeight</td><td>Height of the sprite. </td></tr>
+    <tr><td class="paramname">index</td><td>Number of the sprite to set. </td></tr>
+    <tr><td class="paramname">data</td><td>Data of the sprite. The data block will be taken. </td></tr>
+    <tr><td class="paramname">width</td><td>Width of the sprite. </td></tr>
+    <tr><td class="paramname">height</td><td>Height of the sprite. </td></tr>
   </table>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Setting the sprite succeeded. </dd></dl>
-
-</div>
-</div>
-<a id="af4d52e255cda53ca2dddde9c46f6cfad" name="af4d52e255cda53ca2dddde9c46f6cfad"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#af4d52e255cda53ca2dddde9c46f6cfad">&#9670;&#160;</a></span>wx_draw_sprite()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">void sprite_sheet::wx_draw_sprite </td>
-          <td>(</td>
-          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>iSprite</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">uint8_t *</td>          <td class="paramname"><span class="paramname"><em>pRGBData</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">uint8_t *</td>          <td class="paramname"><span class="paramname"><em>pAData</em></span>&#160;)</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Draw a sprite into wxImage data arrays (for the Map Editor). </p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">iSprite</td><td>Sprite number to draw. </td></tr>
-    <tr><td class="paramname">pRGBData</td><td>Output RGB data array. </td></tr>
-    <tr><td class="paramname">pAData</td><td>Output Alpha channel array. </td></tr>
-  </table>
-  </dd>
-</dl>
 
 </div>
 </div>

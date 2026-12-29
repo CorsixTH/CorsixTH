@@ -20,7 +20,7 @@ var searchData=
   ['m_5fmsklayers_17',['m_mskLayers',['../classfrmMain.html#a650e8434d63c64056f5ee8634d8d1b97',1,'frmMain']]],
   ['m_5foanims_18',['m_oAnims',['../classfrmMain.html#a88059e3be6a4a33810e0e0379795d765',1,'frmMain::m_oAnims'],['../classfrmSprites.html#a3ffca0556051a654688f92ac3cfb8403',1,'frmSprites::m_oAnims']]],
   ['m_5fpanframe_19',['m_panFrame',['../classfrmMain.html#ad7f771195b284025d8a72e0348ff1d76',1,'frmMain::m_panFrame'],['../classfrmSprites.html#a8721a800b527cd25a1af7a9c1923c456',1,'frmSprites::m_panFrame']]],
-  ['m_5fpdata_20',['m_pData',['../classBitmap.html#a6133849c6b01fa6fbd04d3699ba98e33',1,'Bitmap']]],
+  ['m_5fpdata_20',['m_pData',['../classBitmap.html#adb36310b032c385012babb2131ed9c7b',1,'Bitmap']]],
   ['m_5fsspritepath_21',['m_sSpritePath',['../classTHAnimations.html#a1f49989dd2b9a3a08e1dd8f9d54a8aa6',1,'THAnimations']]],
   ['m_5ftmranimate_22',['m_tmrAnimate',['../classfrmMain.html#a38344030885ba2d1b6dc127020e14a4c',1,'frmMain']]],
   ['m_5ftxtanimcount_23',['m_txtAnimCount',['../classfrmMain.html#ad9656199f74b3b941a2177fb3a9387da',1,'frmMain']]],

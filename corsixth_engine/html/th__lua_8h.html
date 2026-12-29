@@ -157,7 +157,6 @@ Functions</h2></td></tr>
 <tr class="memitem:afcd1965f9410e3966ad55c172c8c3895" id="r_afcd1965f9410e3966ad55c172c8c3895"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afcd1965f9410e3966ad55c172c8c3895">luaT_pushcfunction</a> (lua_State *L, lua_CFunction f)</td></tr>
 <tr class="memitem:a73317b0eacc2e1efade5d870f0193326" id="r_a73317b0eacc2e1efade5d870f0193326"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a73317b0eacc2e1efade5d870f0193326">luaT_cpcall</a> (lua_State *L, lua_CFunction f, void *u)</td></tr>
 <tr class="memitem:a63aa3ffca2a87b931f969b11df3178bf" id="r_a63aa3ffca2a87b931f969b11df3178bf"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a63aa3ffca2a87b931f969b11df3178bf">luaT_load</a> (lua_State *L, lua_Reader r, void *d, const char *s, const char *m)</td></tr>
-<tr class="memitem:a25fa55c73b2a161bb44c33fe1e6b8dbb" id="r_a25fa55c73b2a161bb44c33fe1e6b8dbb"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a25fa55c73b2a161bb44c33fe1e6b8dbb">luaT_resume</a> (lua_State *L, lua_State *f, int n, int *nresults)</td></tr>
 <tr class="memitem:a72c09c11bd56148401ce13a6db6e4193" id="r_a72c09c11bd56148401ce13a6db6e4193"><td class="memTemplParams" colspan="2">template&lt;typename T, typename... Ts&gt; </td></tr>
 <tr class="memitem:a72c09c11bd56148401ce13a6db6e4193 template"><td class="memItemLeft" align="right" valign="top">T *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a72c09c11bd56148401ce13a6db6e4193">luaT_new</a> (lua_State *L, Ts... args)</td></tr>
 <tr class="memdesc:a72c09c11bd56148401ce13a6db6e4193"><td class="mdescLeft">&#160;</td><td class="mdescRight">Version of operator new which allocates into a Lua userdata.  <br /></td></tr>
@@ -891,45 +890,6 @@ template&lt;class Collection&gt; </div>
   </dd>
 </dl>
 <dl class="section see"><dt>See also</dt><dd><a href="https://www.lua.org/manual/5.1/manual.html#luaL_register">https://www.lua.org/manual/5.1/manual.html#luaL_register</a> </dd></dl>
-
-</div>
-</div>
-<a id="a25fa55c73b2a161bb44c33fe1e6b8dbb" name="a25fa55c73b2a161bb44c33fe1e6b8dbb"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a25fa55c73b2a161bb44c33fe1e6b8dbb">&#9670;&#160;</a></span>luaT_resume()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">int luaT_resume </td>
-          <td>(</td>
-          <td class="paramtype">lua_State *</td>          <td class="paramname"><span class="paramname"><em>L</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">lua_State *</td>          <td class="paramname"><span class="paramname"><em>f</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>n</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">int *</td>          <td class="paramname"><span class="paramname"><em>nresults</em></span>&#160;)</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
 
 </div>
 </div>

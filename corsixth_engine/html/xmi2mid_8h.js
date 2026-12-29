@@ -3,7 +3,7 @@ var xmi2mid_8h =
     [ "midi_token", "structmidi__token.html", "structmidi__token" ],
     [ "midi_token_list", "xmi2mid_8h.html#a3ce2bb77118b5ee213650b45582c049f", null ],
     [ "operator<", "xmi2mid_8h.html#a3f24ed1197d2d22d2ea8d6497f817abd", null ],
-    [ "transcode_xmi_to_midi", "xmi2mid_8h.html#aa7b66b866f8af87e72fc03aa0105b0d7", null ],
+    [ "transcode_xmi_to_midi", "xmi2mid_8h.html#ad076529995e2bb8cb70d1d51ed45f938", null ],
     [ "xmi_to_midi_token_list", "xmi2mid_8h.html#acfc64fdf6d3ff9d3ddf2e2b355ccf159", null ],
     [ "midi_channel_code_all_notes_off", "xmi2mid_8h.html#a999b915d826bf826c5c791c34f52c300", null ],
     [ "midi_channel_code_all_sound_off", "xmi2mid_8h.html#a2303911802665a747076110ef02c5fdd", null ],
