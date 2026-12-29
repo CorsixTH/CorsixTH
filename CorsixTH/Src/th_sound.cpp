@@ -41,37 +41,32 @@ namespace th::sound {
 static mixer_ptr mixer{};
 
 sdl_mixer::sdl_mixer() {
-  mixer = MIX_CreateMixerDevice(SDL_AUDIO_DEVICE_DEFAULT_PLAYBACK, nullptr);
+  mixer.reset(
+      MIX_CreateMixerDevice(SDL_AUDIO_DEVICE_DEFAULT_PLAYBACK, nullptr));
   if (!mixer) {
     throw std::runtime_error(SDL_GetError());
   }
 
-  music_track = MIX_CreateTrack(mixer);
+  music_track.reset(MIX_CreateTrack(mixer.get()));
   if (!music_track) {
     throw std::runtime_error(SDL_GetError());
   }
 
-  fx_channels = {};
   for (auto& track : fx_channels) {
-    track = MIX_CreateTrack(mixer);
+    track.reset(MIX_CreateTrack(mixer.get()));
     if (!track) {
       throw std::runtime_error(SDL_GetError());
     }
   }
 }
 
-sdl_mixer::~sdl_mixer() {
-  // Destroying a mixer also destroys all it's tracks
-  MIX_DestroyMixer(mixer);
-}
-
 MIX_Track* sdl_mixer::get_fx_track(int channel) const {
-  return fx_channels.at(channel);
+  return fx_channels.at(channel).get();
 }
 
-MIX_Track* sdl_mixer::get_music_track() const { return music_track; }
+MIX_Track* sdl_mixer::get_music_track() const { return music_track.get(); }
 
-MIX_Mixer* sdl_mixer::get_mixer() const { return mixer; }
+MIX_Mixer* sdl_mixer::get_mixer() const { return mixer.get(); }
 
 bool init() {
   try {
@@ -299,19 +294,15 @@ void sound_player::on_channel_finished(void* userdata, MIX_Track*) {
 sound_player* sound_player::get_singleton() { return singleton; }
 
 void sound_player::populate_from(sound_archive* pArchive) {
-  for (auto* audio : sounds) {
-    MIX_DestroyAudio(audio);
-  }
   sounds.clear();
 
   if (pArchive == nullptr) return;
 
   sounds.resize(pArchive->get_number_of_sounds());
   for (size_t i = 0; i < sounds.size(); ++i) {
-    sounds[i] = nullptr;
     if (SDL_IOStream* pRwop = pArchive->load_sound(i)) {
-      sounds[i] = MIX_LoadAudio_IO(th::sound::get_mixer()->get_mixer(), pRwop,
-                                   true, true);
+      sounds[i].reset(MIX_LoadAudio_IO(th::sound::get_mixer()->get_mixer(),
+                                       pRwop, true, true));
     }
   }
 }
@@ -419,7 +410,7 @@ uint32_t sound_player::play_raw(size_t iIndex, float volume, int loops,
   bool success = true;
 
   volume = th::sound::linear_to_logarithmic_volume(volume);
-  success &= MIX_SetTrackAudio(track, sounds[iIndex]);
+  success &= MIX_SetTrackAudio(track, sounds[iIndex].get());
   success &= MIX_SetTrackGain(track, volume);
   success &= MIX_SetTrackFrequencyRatio(track, pitch);
 

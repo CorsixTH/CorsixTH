@@ -511,7 +511,6 @@ bool animation_manager::load_custom_animations(const uint8_t* pData,
   // Construct a sprite sheet for the sprites to be loaded.
   sprite_sheet pSheet;
   pSheet.set_sprite_count(iSpriteCount, canvas);
-  custom_sheets.push_back(pSheet);
 
   size_t iLoadedFrames = 0;
   size_t iLoadedListElements = 0;

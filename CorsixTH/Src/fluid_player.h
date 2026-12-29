@@ -27,8 +27,34 @@ SOFTWARE.
 
 #include <array>
 #include <atomic>
+#include <memory>
 #include <string>
 #include <thread>
+
+#include "th_sound.h"
+
+class fluid_player_deleter {
+ public:
+  void operator()(fluid_player_t* player) const { delete_fluid_player(player); }
+};
+using fluid_player_unique_ptr =
+    std::unique_ptr<fluid_player_t, fluid_player_deleter>;
+
+class fluid_settings_deleter {
+ public:
+  void operator()(fluid_settings_t* settings) const {
+    delete_fluid_settings(settings);
+  }
+};
+using fluid_settings_unique_ptr =
+    std::unique_ptr<fluid_settings_t, fluid_settings_deleter>;
+
+class fluid_synth_deleter {
+ public:
+  void operator()(fluid_synth_t* synth) const { delete_fluid_synth(synth); }
+};
+using fluid_synth_unique_ptr =
+    std::unique_ptr<fluid_synth_t, fluid_synth_deleter>;
 
 namespace th::fluid {
 constexpr SDL_AudioFormat audio_format = SDL_AUDIO_F32;
@@ -79,11 +105,14 @@ class fluid_player {
   static void audio_stream_callback(void* userdata, SDL_AudioStream* stream,
                                     int additional_amount, int total_amount);
 
-  fluid_settings_t* settings;
-  fluid_synth_t* synth;
-  fluid_player_t* player{nullptr};
+  fluid_settings_unique_ptr settings;
+  //! Must be destroyed before the settings.
+  fluid_synth_unique_ptr synth;
+  //! Must be destroyed before the synth.
+  fluid_player_unique_ptr player;
   int soundfont_id;
-  SDL_AudioStream* audio_stream;
+  //! Must be destroyed before the synth.
+  SDL_AudioStream_unique_ptr audio_stream;
   std::array<float, th::fluid::audio_channels * th::fluid::period_size>
       buffer{};
   std::thread wait_for_track_thread{};

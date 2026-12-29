@@ -42,6 +42,25 @@ SOFTWARE.
 #include FT_IMAGE_H
 #include FT_TYPES_H
 
+class FT_Face_deleter {
+ public:
+  void operator()(FT_Face face) const { FT_Done_Face(face); }
+};
+using FT_Face_unique_ptr = std::unique_ptr<FT_FaceRec_, FT_Face_deleter>;
+
+class FT_Glyph_deleter {
+ public:
+  void operator()(FT_Glyph glyph) const { FT_Done_Glyph(glyph); }
+};
+using FT_Glyph_unique_ptr = std::unique_ptr<FT_GlyphRec_, FT_Glyph_deleter>;
+
+class FT_Library_deleter {
+ public:
+  void operator()(FT_Library lib) const { FT_Done_FreeType(lib); }
+};
+using FT_Library_shared_ptr = std::shared_ptr<FT_LibraryRec_>;
+using FT_Library_weak_ptr = std::weak_ptr<FT_LibraryRec_>;
+
 //! 1 unit = 1/64 pixel
 constexpr int ft_metric = 64;
 constexpr int ft_max_width = INT_MAX / ft_metric;
@@ -220,8 +239,6 @@ class bitmap_font final : public font {
 */
 class freetype_font final : public font {
  public:
-  ~freetype_font() override;
-
   //! Get the copyright notice which should be displayed for FreeType2.
   /*!
       To comply with the FreeType2 license, the string returned by this
@@ -279,7 +296,7 @@ class freetype_font final : public font {
   unsigned int get_glyph(unsigned int cp) const override;
 
   //! Get the FreeType face of the font.
-  FT_Face get_face() const { return font_face; }
+  FT_Face get_face() const { return font_face.get(); }
 
   //! Query if 1-bit monochrome or 8-bit grayscale rendering should be used.
   /*!
@@ -297,17 +314,8 @@ class freetype_font final : public font {
  private:
   class cached_glyph {
    public:
-    FT_Glyph glyph{nullptr};
+    FT_Glyph_unique_ptr glyph;
     FT_Glyph_Metrics metrics;
-
-    cached_glyph() = default;
-    cached_glyph(const cached_glyph&) = delete;
-    cached_glyph(cached_glyph&& o) noexcept;
-
-    ~cached_glyph();
-
-    cached_glyph& operator=(const cached_glyph&) = delete;
-    cached_glyph& operator=(cached_glyph&& o) noexcept;
   };
 
   struct cached_text {
@@ -318,7 +326,7 @@ class freetype_font final : public font {
     std::vector<uint8_t> data;
 
     //! Generated texture ready to be rendered
-    SDL_Texture* texture;
+    SDL_Texture_unique_ptr texture;
 
     //! Width of the image to draw
     int width;
@@ -350,13 +358,12 @@ class freetype_font final : public font {
   void render_gray(cached_text* pCacheEntry, FT_Bitmap* pBitmap,
                    vec2<FT_Pos> pos) const;
 
-  static FT_Library freetype_library;
-  static int freetype_init_count;
   static constexpr int cache_size_log2{10};
-  FT_Face font_face{nullptr};
+  FT_Library_shared_ptr freetype_library;
+  FT_Face_unique_ptr font_face;
   argb_colour font_color{0};
   font_shadow_options shadow_opts{};
-  bool is_done_freetype_init{false};
+  //! Must be destroyed before font_face.
   mutable std::unordered_map<FT_UInt, cached_glyph> glyph_cache;
   mutable cached_text cache[1 << cache_size_log2]{};
 
@@ -379,15 +386,6 @@ class freetype_font final : public font {
   static void copy_pixel_data(const cached_text* cacheEntry, argb_colour color,
                               vec2<int> offset,
                               std::vector<argb_colour>::iterator outIter);
-
-  //! Free a previously-made texture of a cache entry.
-  /*!
-      This call should free all the resources previously allocated by a call
-      to _makeTexture() and set the texture field to indicate no texture.
-
-      @param pCacheEntry A cache entry previously passed to _makeTexture().
-  */
-  void free_texture(cached_text* pCacheEntry) const;
 
   //! Render a previously-made texture of a cache entry.
   /*!

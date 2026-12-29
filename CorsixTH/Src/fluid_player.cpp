@@ -52,37 +52,39 @@ fluid_player::fluid_player(const std::string& soundfont) {
   spec.channels = th::fluid::audio_channels;
   spec.freq = th::fluid::audio_freq;
 
-  audio_stream = SDL_OpenAudioDeviceStream(SDL_AUDIO_DEVICE_DEFAULT_PLAYBACK,
-                                           &spec, audio_stream_callback, this);
+  audio_stream.reset(SDL_OpenAudioDeviceStream(
+      SDL_AUDIO_DEVICE_DEFAULT_PLAYBACK, &spec, audio_stream_callback, this));
 
-  settings = new_fluid_settings();
+  settings.reset(new_fluid_settings());
 
   // match SDL audio settings
-  fluid_settings_setint(settings, "audio.period-size", th::fluid::period_size);
-  fluid_settings_setstr(settings, "audio.sample-format", "float");
-  fluid_settings_setint(settings, "synth.audio-channels", 1);
-  fluid_settings_setint(settings, "synth.audio-groups", 1);
-  fluid_settings_setnum(settings, "synth.sample-rate", th::fluid::audio_freq);
+  fluid_settings_setint(settings.get(), "audio.period-size",
+                        th::fluid::period_size);
+  fluid_settings_setstr(settings.get(), "audio.sample-format", "float");
+  fluid_settings_setint(settings.get(), "synth.audio-channels", 1);
+  fluid_settings_setint(settings.get(), "synth.audio-groups", 1);
+  fluid_settings_setnum(settings.get(), "synth.sample-rate",
+                        th::fluid::audio_freq);
 
   // Let SDL3 manage the volume
-  fluid_settings_setnum(settings, "synth.gain", 1.0);
+  fluid_settings_setnum(settings.get(), "synth.gain", 1.0);
 
   // sound settings, matching defaults from fluidsynth 2.6
   // older defaults were not ideal.
-  fluid_settings_setnum(settings, "synth.chorus.depth", 4.25);
-  fluid_settings_setnum(settings, "synth.chorus.level", 0.6);
-  fluid_settings_setint(settings, "synth.chorus.nr", 3);
-  fluid_settings_setnum(settings, "synth.chorus.speed", 0.2);
-  fluid_settings_setnum(settings, "synth.reverb.damp", 0.3);
-  fluid_settings_setnum(settings, "synth.reverb.level", 0.7);
-  fluid_settings_setnum(settings, "synth.reverb.room-size", 0.5);
-  fluid_settings_setnum(settings, "synth.reverb.width", 0.8);
+  fluid_settings_setnum(settings.get(), "synth.chorus.depth", 4.25);
+  fluid_settings_setnum(settings.get(), "synth.chorus.level", 0.6);
+  fluid_settings_setint(settings.get(), "synth.chorus.nr", 3);
+  fluid_settings_setnum(settings.get(), "synth.chorus.speed", 0.2);
+  fluid_settings_setnum(settings.get(), "synth.reverb.damp", 0.3);
+  fluid_settings_setnum(settings.get(), "synth.reverb.level", 0.7);
+  fluid_settings_setnum(settings.get(), "synth.reverb.room-size", 0.5);
+  fluid_settings_setnum(settings.get(), "synth.reverb.width", 0.8);
 
   // xmi / TH music settings
-  fluid_settings_setstr(settings, "synth.midi-bank-select", "gm");
+  fluid_settings_setstr(settings.get(), "synth.midi-bank-select", "gm");
 
-  synth = new_fluid_synth(settings);
-  soundfont_id = fluid_synth_sfload(synth, soundfont.c_str(), true);
+  synth.reset(new_fluid_synth(settings.get()));
+  soundfont_id = fluid_synth_sfload(synth.get(), soundfont.c_str(), true);
   if (soundfont_id == FLUID_FAILED) {
     std::fprintf(stderr, "Failed to load soundfont: %s\n", soundfont.c_str());
   }
@@ -90,16 +92,13 @@ fluid_player::fluid_player(const std::string& soundfont) {
 
 fluid_player::~fluid_player() {
   stop();
-  SDL_PauseAudioStreamDevice(audio_stream);
-  SDL_DestroyAudioStream(audio_stream);
-  delete_fluid_synth(synth);
-  delete_fluid_settings(settings);
+  SDL_PauseAudioStreamDevice(audio_stream.get());
 }
 
 void fluid_player::set_volume(double volume) {
   float adj_vol =
       th::sound::linear_to_logarithmic_volume(static_cast<float>(volume));
-  SDL_SetAudioStreamGain(audio_stream, adj_vol);
+  SDL_SetAudioStreamGain(audio_stream.get(), adj_vol);
 }
 
 void fluid_player::play_xmi(const unsigned char* xmi_data, size_t xmi_length) {
@@ -112,55 +111,54 @@ void fluid_player::play_xmi(const unsigned char* xmi_data, size_t xmi_length) {
     throw std::runtime_error("Unable to transcode XMI data");
   }
 
-  player = new_fluid_player(synth);
-  fluid_player_add_mem(player, midi_data.data(), midi_data.size());
-  fluid_player_seek(player, 0);
-  fluid_player_play(player);
-  SDL_ResumeAudioStreamDevice(audio_stream);
+  player.reset(new_fluid_player(synth.get()));
+  fluid_player_add_mem(player.get(), midi_data.data(), midi_data.size());
+  fluid_player_seek(player.get(), 0);
+  fluid_player_play(player.get());
+  SDL_ResumeAudioStreamDevice(audio_stream.get());
   stopped_manually.clear();
-  wait_for_track_thread =
-      std::thread(wait_for_end_of_track, player, std::ref(stopped_manually));
+  wait_for_track_thread = std::thread(wait_for_end_of_track, player.get(),
+                                      std::ref(stopped_manually));
 }
 
 void fluid_player::pause() {
-  if (player == nullptr) {
+  if (!player) {
     return;
   }
   stopped_manually.test_and_set();
-  fluid_player_stop(player);
+  fluid_player_stop(player.get());
   if (wait_for_track_thread.joinable()) {
     wait_for_track_thread.join();
   }
 }
 
 void fluid_player::resume() {
-  if (player == nullptr) {
+  if (!player) {
     return;
   }
   // defensive, we expect the thread to have been joined by pause.
   if (wait_for_track_thread.joinable()) {
     wait_for_track_thread.join();
   }
-  fluid_player_play(player);
+  fluid_player_play(player.get());
   stopped_manually.clear();
-  wait_for_track_thread =
-      std::thread(wait_for_end_of_track, player, std::ref(stopped_manually));
+  wait_for_track_thread = std::thread(wait_for_end_of_track, player.get(),
+                                      std::ref(stopped_manually));
 }
 
 void fluid_player::stop() {
-  if (player == nullptr) {
+  if (!player) {
     return;
   }
 
   stopped_manually.test_and_set();
-  fluid_player_stop(player);
+  fluid_player_stop(player.get());
   if (wait_for_track_thread.joinable()) {
     wait_for_track_thread.join();
   }
-  fluid_synth_all_notes_off(synth, -1);
-  delete_fluid_player(player);
-  SDL_PauseAudioStreamDevice(audio_stream);
-  player = nullptr;
+  fluid_synth_all_notes_off(synth.get(), -1);
+  player.reset();
+  SDL_PauseAudioStreamDevice(audio_stream.get());
 }
 
 void fluid_player::audio_stream_callback(void* userdata,
@@ -173,7 +171,8 @@ void fluid_player::audio_stream_callback(void* userdata,
     int buffer_size =
         std::min(additional_amount,
                  static_cast<int>(plr->buffer.size() * sizeof(float)));
-    fluid_synth_write_float(plr->synth, buffer_size / th::fluid::frame_size,
+    fluid_synth_write_float(plr->synth.get(),
+                            buffer_size / th::fluid::frame_size,
                             plr->buffer.data(), 0, 2, plr->buffer.data(), 1, 2);
     SDL_PutAudioStreamData(stream, plr->buffer.data(), buffer_size);
     additional_amount -= buffer_size;

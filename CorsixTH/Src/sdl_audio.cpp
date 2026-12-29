@@ -36,18 +36,11 @@ SOFTWARE.
 #include "th_sound.h"
 #include "xmi2mid.h"
 
-class music {
- public:
-  MIX_Audio* pMusic{nullptr};
+using music = MIX_Audio_unique_ptr;
 
-  music() = default;
-
-  ~music() {
-    if (pMusic) {
-      MIX_DestroyAudio(pMusic);
-      pMusic = nullptr;
-    }
-  }
+template <>
+struct luaT_classinfo<music> {
+  static inline const char* name() { return "Music"; }
 };
 
 namespace {
@@ -185,7 +178,7 @@ int l_load_music(lua_State* L) {
     return 2;
   }
   music* pLMusic = luaT_stdnew<music>(L, luaT_environindex, true);
-  pLMusic->pMusic = pMusic;
+  pLMusic->reset(pMusic);
   lua_pushvalue(L, 1);
   luaT_setenvfield(L, -2, "data");
   return 1;
@@ -221,7 +214,7 @@ int l_play_music(lua_State* L) {
   }
   MIX_Track* track = mixer->get_music_track();
 
-  bool success = MIX_SetTrackAudio(track, pLMusic->pMusic);
+  bool success = MIX_SetTrackAudio(track, pLMusic->get());
   SDL_PropertiesID playProps = SDL_CreateProperties();
   SDL_SetNumberProperty(playProps, MIX_PROP_PLAY_LOOPS_NUMBER, loops);
   success = success && MIX_PlayTrack(track, playProps);
@@ -344,7 +337,7 @@ int l_load_music_async_callback(lua_State* L) {
   } else {
     lua_rawgeti(L, 2, 2);
     music* pLMusic = (music*)lua_touserdata(L, -1);
-    pLMusic->pMusic = async->music;
+    pLMusic->reset(async->music);
     async->music = nullptr;
   }
 

@@ -191,39 +191,24 @@ text_layout bitmap_font::draw_text(render_target* pCanvas, std::string_view msg,
   return oDrawArea;
 }
 
-FT_Library freetype_font::freetype_library = nullptr;
-int freetype_font::freetype_init_count = 0;
-
-freetype_font::~freetype_font() {
-  // Must be destroyed before FT_Done_FreeType.
-  glyph_cache.clear();
-
-  for (cached_text* pEntry = cache; pEntry != cache + (1 << cache_size_log2);
-       ++pEntry) {
-    free_texture(pEntry);
-  }
-  if (font_face != nullptr) FT_Done_Face(font_face);
-  if (is_done_freetype_init) {
-    if (--freetype_init_count == 0) {
-      FT_Done_FreeType(freetype_library);
-      freetype_library = nullptr;
-    }
-  }
-}
-
 const char* freetype_font::get_copyright_notice() {
   return "Portions of this software are copyright \xC2\xA9 2010 "
          "The FreeType Project (www.freetype.org).  All rights reserved.";
 }
 
 FT_Error freetype_font::initialise() {
-  if (is_done_freetype_init) return FT_Err_Ok;
-  if (freetype_init_count == 0) {
-    int iError = FT_Init_FreeType(&freetype_library);
-    if (iError != FT_Err_Ok) return iError;
+  static FT_Library_weak_ptr shared_freetype_library{};
+
+  if (!freetype_library) {
+    freetype_library = shared_freetype_library.lock();
+    if (!freetype_library) {
+      FT_Library library;
+      int iError = FT_Init_FreeType(&library);
+      if (iError != FT_Err_Ok) return iError;
+      freetype_library.reset(library, FT_Library_deleter());
+      shared_freetype_library = freetype_library;
+    }
   }
-  ++freetype_init_count;
-  is_done_freetype_init = true;
   return FT_Err_Ok;
 }
 
@@ -231,24 +216,23 @@ void freetype_font::clear_cache() {
   for (cached_text* pEntry = cache; pEntry != cache + (1 << cache_size_log2);
        ++pEntry) {
     pEntry->is_valid = false;
-    free_texture(pEntry);
+    pEntry->texture.reset();
   }
   glyph_cache.clear();
 }
 
 FT_Error freetype_font::set_face(const uint8_t* pData, size_t iLength) {
   int iError;
-  if (freetype_library == nullptr) {
-    iError = initialise();
-    if (iError != FT_Err_Ok) return iError;
+
+  iError = initialise();
+  if (iError != FT_Err_Ok) {
+    return iError;
   }
-  if (font_face) {
-    iError = FT_Done_Face(font_face);
-    if (iError != FT_Err_Ok) return iError;
-    font_face = nullptr;
-  }
-  iError = FT_New_Memory_Face(freetype_library, pData,
-                              static_cast<FT_Long>(iLength), 0, &font_face);
+
+  FT_Face face = nullptr;
+  iError = FT_New_Memory_Face(freetype_library.get(), pData,
+                              static_cast<FT_Long>(iLength), 0, &face);
+  font_face.reset(face);
   return iError;
 }
 
@@ -290,7 +274,7 @@ FT_Error freetype_font::match_bitmap_font(sprite_sheet* font_spritesheet,
 }
 
 FT_Error freetype_font::set_ideal_character_size(int iWidth, int iHeight) {
-  if (font_face == nullptr) return FT_Err_Invalid_Face_Handle;
+  if (!font_face) return FT_Err_Invalid_Face_Handle;
 
   if (is_monochrome() || iHeight <= 14 || iWidth <= 9) {
     // Look for a bitmap strike of a similar size
@@ -309,7 +293,7 @@ FT_Error freetype_font::set_ideal_character_size(int iWidth, int iHeight) {
 
     // Select the bitmap strike, if there was one
     if (iBestBitmapIndex != -1)
-      return FT_Select_Size(font_face, iBestBitmapIndex);
+      return FT_Select_Size(font_face.get(), iBestBitmapIndex);
   }
 
   // Go with the original size request if there was no bitmap strike, unless
@@ -323,7 +307,7 @@ FT_Error freetype_font::set_ideal_character_size(int iWidth, int iHeight) {
     iHeight = iHeight * 9 / iWidth;
     iWidth = 9;
   }
-  return FT_Set_Pixel_Sizes(font_face, iWidth, iHeight);
+  return FT_Set_Pixel_Sizes(font_face.get(), iWidth, iHeight);
 }
 
 void freetype_font::set_font_color(argb_colour color) { font_color = color; }
@@ -343,25 +327,6 @@ void freetype_font::set_language(const char* lang) {
   clear_cache();
 }
 
-freetype_font::cached_glyph::cached_glyph(cached_glyph&& o) noexcept
-    : glyph(o.glyph), metrics(o.metrics) {
-  o.glyph = nullptr;
-}
-
-freetype_font::cached_glyph::~cached_glyph() {
-  if (glyph != nullptr) {
-    FT_Done_Glyph(glyph);
-  }
-}
-
-freetype_font::cached_glyph& freetype_font::cached_glyph::operator=(
-    cached_glyph&& o) noexcept {
-  glyph = o.glyph;
-  metrics = o.metrics;
-  o.glyph = nullptr;
-  return *this;
-}
-
 const freetype_font::cached_glyph& freetype_font::get_cached_glyph(
     FT_UInt index) const {
   auto it = glyph_cache.find(index);
@@ -371,28 +336,30 @@ const freetype_font::cached_glyph& freetype_font::get_cached_glyph(
 
   static const cached_glyph no_glyph{};
   FT_Error ft_err;
-  ft_err = FT_Load_Glyph(font_face, index, FT_LOAD_DEFAULT);
+  ft_err = FT_Load_Glyph(font_face.get(), index, FT_LOAD_DEFAULT);
   if (ft_err != FT_Err_Ok) {
     return no_glyph;
   }
 
-  cached_glyph glyph;
-  ft_err = FT_Get_Glyph(font_face->glyph, &glyph.glyph);
+  FT_Glyph raw_glyph{};
+  ft_err = FT_Get_Glyph(font_face->glyph, &raw_glyph);
   if (ft_err != FT_Err_Ok) {
     return no_glyph;
   }
-  glyph.metrics = font_face->glyph->metrics;
 
   // Get a bitmap for each glyph.
   FT_Render_Mode mode =
       is_monochrome() ? FT_RENDER_MODE_MONO : FT_RENDER_MODE_NORMAL;
-  FT_Glyph_To_Bitmap(&glyph.glyph, mode, nullptr, 1);
+  FT_Glyph_To_Bitmap(&raw_glyph, mode, nullptr, 1);
 
-  return glyph_cache.emplace(index, std::move(glyph)).first->second;
+  return glyph_cache
+      .emplace(index, cached_glyph{FT_Glyph_unique_ptr{raw_glyph},
+                                   font_face->glyph->metrics})
+      .first->second;
 }
 
 unsigned int freetype_font::get_glyph(unsigned int cp) const {
-  FT_UInt index = FT_Get_Char_Index(font_face, cp);
+  FT_UInt index = FT_Get_Char_Index(font_face.get(), cp);
   return static_cast<unsigned int>(index);
 }
 
@@ -433,7 +400,7 @@ text_layout freetype_font::draw_text(render_target* pCanvas,
       std::memcmp(pEntry->message.data(), sMessage, iMessageLength) != 0) {
     // Cache entry does not match the message being drawn, so discard the
     // cache entry.
-    free_texture(pEntry);
+    pEntry->texture.reset();
     pEntry->is_valid = false;
 
     // Convert to FreeType metrics
@@ -460,7 +427,7 @@ text_layout freetype_font::draw_text(render_target* pCanvas,
     FT_Pos iLineWidth = 0, iAlignDelta = 0, iWidestLine = 0;
     const FT_Pos iLineSpacing = 2 << 6;
     const cached_glyph& oGlyph =
-        get_cached_glyph(FT_Get_Char_Index(font_face, 'l'));
+        get_cached_glyph(FT_Get_Char_Index(font_face.get(), 'l'));
     FT_Pos iBearingY = oGlyph.metrics.horiBearingY;
     FT_Pos iNormalLineHeight = oGlyph.metrics.height - iBearingY;
 
@@ -542,7 +509,7 @@ text_layout freetype_font::draw_text(render_target* pCanvas,
         for (const auto& oGlyphPos : oRun.glyphs) {
           const auto& oGlyphData = get_cached_glyph(oGlyphPos.index);
           FT_BitmapGlyph pGlyph =
-              reinterpret_cast<FT_BitmapGlyph>(oGlyphData.glyph);
+              reinterpret_cast<FT_BitmapGlyph>(oGlyphData.glyph.get());
           vec2<FT_Pos> topleft = {
               pGlyph->left + (oOffset.x + iRunX + oGlyphPos.pos.x) / ft_metric,
               (oOffset.y + oGlyphPos.pos.y) / ft_metric - pGlyph->top};
@@ -565,7 +532,7 @@ text_layout freetype_font::draw_text(render_target* pCanvas,
   }
 
   if (pCanvas != nullptr) {
-    if (pEntry->texture == nullptr) {
+    if (!pEntry->texture) {
       make_texture(pCanvas, pEntry);
     }
     draw_texture(pCanvas, pEntry, pos);
