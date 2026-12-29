@@ -1,5 +1,7 @@
 var NAVTREEINDEX5 =
 {
+"th__lua__internal_8h.html#a66e31721c92137f9434eedde656e52a4a290484452a5fa7f1738b82137928e86a":[2,0,1,0,41,2,20],
+"th__lua__internal_8h.html#a66e31721c92137f9434eedde656e52a4a294811d9f93adaf20cdca4da01af1692":[2,0,1,0,41,2,18],
 "th__lua__internal_8h.html#a66e31721c92137f9434eedde656e52a4a39977da677de464360d3b251ac1ec44f":[2,0,1,0,41,2,8],
 "th__lua__internal_8h.html#a66e31721c92137f9434eedde656e52a4a434eacf4e7218960634e467fd262bdac":[2,0,1,0,41,2,13],
 "th__lua__internal_8h.html#a66e31721c92137f9434eedde656e52a4a47a282dfe68a42d302e22c4920ed9b5e":[2,0,1,0,41,2,3],

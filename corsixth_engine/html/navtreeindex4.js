@@ -1,5 +1,7 @@
 var NAVTREEINDEX4 =
 {
+"structmap__tile__flags.html#a8ae1d2c872092769d0a5e91a5a62de18":[1,0,75,7],
+"structmap__tile__flags.html#a8d684984ccc207e7a2fa0458b18c6317":[1,0,75,26],
 "structmap__tile__flags.html#a8e6bec2ccd7a91f30bf3f22df14c5395":[1,0,75,1],
 "structmap__tile__flags.html#a986535aebccebb2dcffca4b24d2e98ea":[1,0,75,11],
 "structmap__tile__flags.html#a9efa57bc5d4815fe4b1144789f07d117":[1,0,75,14],
@@ -247,7 +249,5 @@ var NAVTREEINDEX4 =
 "th__lua__internal_8h.html#a66e31721c92137f9434eedde656e52a4a0a1c94a93334a38821da7636ef89899c":[2,0,1,0,41,2,15],
 "th__lua__internal_8h.html#a66e31721c92137f9434eedde656e52a4a1791a97a8403730ee0760489a2aeb992":[2,0,1,0,41,2,12],
 "th__lua__internal_8h.html#a66e31721c92137f9434eedde656e52a4a1b6cabdf5019389fe238de31149e0f04":[2,0,1,0,41,2,19],
-"th__lua__internal_8h.html#a66e31721c92137f9434eedde656e52a4a1d78dc8ed51214e518b5114fe24490ae":[2,0,1,0,41,2,0],
-"th__lua__internal_8h.html#a66e31721c92137f9434eedde656e52a4a290484452a5fa7f1738b82137928e86a":[2,0,1,0,41,2,20],
-"th__lua__internal_8h.html#a66e31721c92137f9434eedde656e52a4a294811d9f93adaf20cdca4da01af1692":[2,0,1,0,41,2,18]
+"th__lua__internal_8h.html#a66e31721c92137f9434eedde656e52a4a1d78dc8ed51214e518b5114fe24490ae":[2,0,1,0,41,2,0]
 };

@@ -8,6 +8,8 @@ var config_8h =
     [ "CORSIX_TH_USE_FFMPEG", "config_8h.html#ad0e175092382455e29e2d42a842ddc78", null ],
     [ "CORSIX_TH_USE_PACK_PRAGMAS", "config_8h.html#a2e880a6470c06e11ede0c462342f481b", null ],
     [ "FrameMark", "config_8h.html#a7f84b40e16ee1de3cd866abb6c423a12", null ],
+    [ "WITH_HARFBUZZ_ICU", "config_8h.html#a2778bbbe25f0a8b00b91918978343d01", null ],
+    [ "WITH_ICU_LIB", "config_8h.html#ae42bb9a9dc373003ebb9e3b1bb36f041", null ],
     [ "WITH_MIDI_DEVICE", "config_8h.html#a0aeb44bde3b637614917b620b4922437", null ],
     [ "WITH_UPDATE_CHECK", "config_8h.html#aef5845a3d50a5712cd31f2c12936d730", null ],
     [ "ZoneName", "config_8h.html#a609a60c1015c6d8265108ab8a3cf635b", null ],
