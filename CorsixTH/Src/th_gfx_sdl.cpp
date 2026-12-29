@@ -49,7 +49,8 @@ SOFTWARE.
 
 const float frect_overdraw = 0.01f;
 
-full_colour_renderer::full_colour_renderer(vec2<int> size) : span(size) {}
+full_colour_renderer::full_colour_renderer(vec2<int> size)
+    : rect{{0, size.x}, {0, size.y}} {}
 
 namespace {
 
@@ -391,10 +392,10 @@ const std::array<argb_colour, palette::color_count>& palette::get_argb_data()
 void full_colour_renderer::decode_image(const uint8_t* pImg,
                                         const palette* pPalette,
                                         uint32_t iSpriteFlags) {
-  if (span.x <= 0) {
+  if (rect.x.span <= 0) {
     throw std::logic_error("width cannot be <= 0 when decoding an image");
   }
-  if (span.y <= 0) {
+  if (rect.y.span <= 0) {
     throw std::logic_error("height cannot be <= 0 when decoding an image");
   }
 
@@ -477,9 +478,9 @@ void full_colour_renderer::decode_image(const uint8_t* pImg,
       }
     }
 
-    if (base.y >= span.y) break;
+    if (rect.y.base >= rect.y.span) break;
   }
-  if (base.y != span.y || base.x != 0) {
+  if (rect.y.base != rect.y.span || rect.x.base != 0) {
     throw std::logic_error("Image data does not match given dimensions");
   }
 }
@@ -490,15 +491,14 @@ full_colour_storing::full_colour_storing(uint32_t* pDest, vec2<int> size)
 void full_colour_storing::store_argb(uint32_t pixel) { *destination++ = pixel; }
 
 render_target::scoped_target_texture::scoped_target_texture(
-    render_target* pTarget, vec2<float> pos, vec2<int> size, bool bScale)
+    render_target* pTarget, rect2<float> r, bool bScale)
     : target(pTarget),
       previous_target(target->current_target),
-      rect({pos.x, pos.y, static_cast<float>(size.x),
-            static_cast<float>(size.y)}),
+      rect{to_SDL_FRect(r)},
       scale(bScale) {
   if (!target->supports_target_textures) return;
 
-  texture = target->acquire_target_texture(size);
+  texture = target->acquire_target_texture(r.span());
   if (!texture) return;
 
   if (!SDL_SetRenderTarget(target->renderer, texture)) {
@@ -514,7 +514,8 @@ render_target::scoped_target_texture::scoped_target_texture(
   SDL_SetRenderViewport(target->renderer, nullptr);
   SDL_SetRenderDrawColor(target->renderer, 0, 0, 0, SDL_ALPHA_TRANSPARENT);
   SDL_RenderClear(target->renderer);
-  SDL_Rect viewport = {0, 0, size.x, size.y};
+  SDL_Rect viewport = {0, 0, static_cast<int>(r.x.span),
+                       static_cast<int>(r.y.span)};
   SDL_SetRenderViewport(target->renderer, &viewport);
   target->current_target = this;
 }
@@ -728,7 +729,7 @@ bool render_target::set_scale_factor(double fScale, scaled_items eWhatToScale) {
       // Even when not using zoom textures, we need to draw to a full screen
       // texture to support linear scaling.
       zoom_buffer = std::make_unique<scoped_target_texture>(
-          this, vec2<float>{}, get_size(), /* bScale = */ true);
+          this, make_rect2(vec2<float>{}, get_size()), /* bScale = */ true);
     }
     global_scale_factor = fScale;
     return true;
@@ -742,9 +743,9 @@ bool render_target::set_scale_factor(double fScale, scaled_items eWhatToScale) {
   // Draw everything from now until the next scale to zoom_texture
   // with the appropriate virtual size, which will be copied scaled to
   // fit the window.
-  zoom_buffer = std::make_unique<scoped_target_texture>(this, vec2<float>{},
-                                                        get_size() / fScale,
-                                                        /* bScale = */ false);
+  zoom_buffer = std::make_unique<scoped_target_texture>(
+      this, make_rect2(vec2<float>{}, get_size() / fScale),
+      /* bScale = */ false);
   if (!zoom_buffer->is_target()) {
     std::cout << "Warning: Could not render to zoom texture - "
               << SDL_GetError() << "\n";
@@ -818,9 +819,8 @@ void render_target::set_window_grab(bool bActivate) {
   SDL_SetWindowMouseGrab(window, bActivate);
 }
 
-bool render_target::fill_rect(uint32_t iColour, vec2<float> pos, float iW,
-                              float iH) {
-  SDL_FRect rcDest = {pos.x, pos.y, iW, iH};
+bool render_target::fill_rect(uint32_t iColour, rect2<float> rect_) {
+  SDL_FRect rcDest = to_SDL_FRect(rect_);
   get_scale_rect(&rcDest, draw_scale(), &rcDest);
 
   Uint8 r, g, b, a;
@@ -1116,11 +1116,11 @@ void render_target::draw_line(line_sequence* pLine, vec2<float> pos) {
 }
 
 std::unique_ptr<render_target::scoped_buffer>
-render_target::begin_intermediate_drawing(vec2<int> pos, vec2<int> size) {
+render_target::begin_intermediate_drawing(rect2<int> r) {
   // We only need an intermediate drawing if there is active scaling.
   if (draw_scale() == 1.0) return nullptr;
 
-  return std::make_unique<scoped_target_texture>(this, pos, size,
+  return std::make_unique<scoped_target_texture>(this, r,
                                                  /* bScale = */ false);
 }
 

@@ -43,6 +43,14 @@ class line_sequence;
 class lua_persist_reader;
 class lua_persist_writer;
 
+inline SDL_Rect to_SDL_Rect(rect2<int> r) {
+  return {r.x.base, r.y.base, r.x.span, r.y.span};
+}
+
+inline SDL_FRect to_SDL_FRect(rect2<float> r) {
+  return {r.x.base, r.y.base, r.x.span, r.y.span};
+}
+
 struct clip_rect : public SDL_Rect {
   typedef Sint16 x_y_type;
   typedef Uint16 w_h_type;
@@ -228,26 +236,26 @@ class full_colour_renderer {
                     uint32_t iSpriteFlags);
 
  private:
-  //! Store a decoded pixel. Use x and y if necessary.
+  //! Store a decoded pixel. Use the current position if necessary.
   /*!
       @param pixel Pixel to store.
   */
   virtual void store_argb(uint32_t pixel) = 0;
 
-  const vec2<int> span;
-  vec2<int> base{};
+  //! The current position (base) and dimensions (span) of the image.
+  rect2<int> rect{};
 
   //! Push a pixel to the storage.
   /*!
-      @param iValue Pixel value to store.
+      @param value Pixel value to store.
   */
-  inline void push_pixel(uint32_t iValue) {
-    if (base.y < span.y) {
-      store_argb(iValue);
-      base.x++;
-      if (base.x >= span.x) {
-        base.x = 0;
-        base.y++;
+  inline void push_pixel(uint32_t value) {
+    if (rect.y.base < rect.y.span) {
+      store_argb(value);
+      rect.x.base++;
+      if (rect.x.base >= rect.x.span) {
+        rect.x.base = 0;
+        rect.y.base++;
       }
     } else {
       throw std::logic_error("Attempt to push_pixel past the end of the image");
@@ -304,7 +312,7 @@ class render_target {
   void set_blue_filter_active(bool bActivate);
 
   //! Fill a rectangle of the render target with a solid colour
-  bool fill_rect(uint32_t iColour, vec2<float> pos, float iW, float iH);
+  bool fill_rect(uint32_t iColour, rect2<float> rect_);
 
   class scoped_clip {
    public:
@@ -384,8 +392,7 @@ class render_target {
 
   class scoped_target_texture final : public scoped_buffer {
    public:
-    scoped_target_texture(render_target* pTarget, vec2<float> pos,
-                          vec2<int> size, bool bScale);
+    scoped_target_texture(render_target* pTarget, rect2<float> r, bool bScale);
     scoped_target_texture(scoped_target_texture&) = delete;
     scoped_target_texture& operator=(scoped_target_texture&) = delete;
     ~scoped_target_texture() override;
@@ -428,11 +435,9 @@ class render_target {
   //! location and size. The intermediate drawing will be committed once
   //! the returned scoped_buffer is destroyed.
   /*!
-      @param pos Coordinates of the top-left side of drawing rectangle.
-      @param size Size of drawing rectangle.
+      @param r Rectangle to draw to.
    */
-  std::unique_ptr<scoped_buffer> begin_intermediate_drawing(vec2<int> pos,
-                                                            vec2<int> size);
+  std::unique_ptr<scoped_buffer> begin_intermediate_drawing(rect2<int> r);
 
  private:
   friend class scoped_target_texture;

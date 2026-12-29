@@ -315,8 +315,7 @@ bool animation_manager::load_from_th_file(
 }
 
 void animation_manager::set_bounding_box(frame& oFrame) {
-  oFrame.bounding_min = {INT_MAX, INT_MAX};
-  oFrame.bounding_max = {INT_MIN, INT_MIN};
+  oFrame.bounding = {};
 
   size_t iListIndex = oFrame.list_index;
   for (;; ++iListIndex) {
@@ -332,9 +331,7 @@ void animation_manager::set_bounding_box(frame& oFrame) {
 
     vec2<int> size = oElement.element_sprite_sheet->get_sprite_size_unchecked(
         oElement.sprite);
-    oFrame.bounding_min = tensor_min(oFrame.bounding_min, oElement.offset);
-    oFrame.bounding_max = tensor_max(oFrame.bounding_max,
-                                     oElement.offset + size - vec2<int>{1, 1});
+    oFrame.bounding.expand_to(make_rect2(oElement.offset, size));
   }
 }
 
@@ -823,10 +820,7 @@ bool animation_manager::hit_test(size_t iFrame, const ::layers& oLayers,
   if (iFlags & thdf_flip_vertical) {
     bounding_pos.y = -bounding_pos.y;
   }
-  if (!(oFrame.bounding_min.x <= bounding_pos.x &&
-        bounding_pos.x <= oFrame.bounding_max.x &&
-        oFrame.bounding_min.y <= bounding_pos.y &&
-        bounding_pos.y <= oFrame.bounding_max.y)) {
+  if (!oFrame.bounding.contains(bounding_pos)) {
     return false;
   }
 
@@ -949,11 +943,10 @@ size_t animation_manager::get_frame_sound(size_t iFrame) {
   }
 }
 
-void animation_manager::get_frame_extent(size_t iFrame, const ::layers& oLayers,
-                                         vec2<int>* pMin, vec2<int>* pMax,
-                                         uint32_t iFlags) const {
-  vec2<int> extent_min{INT_MAX, INT_MAX};
-  vec2<int> extent_max{INT_MIN, INT_MIN};
+rect2<int> animation_manager::get_frame_extent(size_t iFrame,
+                                               const ::layers& oLayers,
+                                               uint32_t iFlags) const {
+  rect2<int> extent{};
   if (iFrame < frame_count) {
     size_t iListIndex = frames[iFrame].list_index;
 
@@ -976,12 +969,11 @@ void animation_manager::get_frame_extent(size_t iFrame, const ::layers& oLayers,
       if (iFlags & thdf_flip_horizontal) {
         pos.x = -(pos.x + size.x);
       }
-      extent_min = tensor_min(extent_min, pos);
-      extent_max = tensor_max(extent_max, pos + size + vec2<int>{1, 1});
+      // The extent includes one extra row and column.
+      extent.expand_to(make_rect2(pos, size + vec2<int>{1, 1}));
     }
   }
-  if (pMin) *pMin = extent_min;
-  if (pMax) *pMax = extent_max;
+  return extent;
 }
 
 chunk_renderer::chunk_renderer(const vec2<int> size,
@@ -1637,31 +1629,20 @@ bool animation::get_secondary_marker(vec2<int>* pPos) {
 
 namespace {
 
-int GetAnimationDurationAndExtent(animation_manager* pManager, size_t iFrame,
-                                  const ::layers& oLayers, int* pMinY,
-                                  int* pMaxY, uint32_t iFlags) {
-  int iMinY = INT_MAX;
-  int iMaxY = INT_MIN;
-  int iDuration = 0;
-  size_t iCurFrame = iFrame;
-  do {
-    vec2<int> frame_min;
-    vec2<int> frame_max;
-    pManager->get_frame_extent(iCurFrame, oLayers, &frame_min, &frame_max,
-                               iFlags);
-    if (frame_min.y < iMinY) iMinY = frame_min.y;
-    if (frame_max.y > iMaxY) iMaxY = frame_max.y;
-    iCurFrame = pManager->get_next_frame(iCurFrame);
-    ++iDuration;
-  } while (iCurFrame != iFrame);
+std::pair<int, interval<int>> GetAnimationDurationAndExtent(
+    animation_manager& manager, size_t index, const ::layers& layers_,
+    uint32_t flags) {
+  int duration = 0;
+  interval<int> extent_y{};
 
-  if (pMinY) {
-    *pMinY = iMinY;
-  }
-  if (pMaxY) {
-    *pMaxY = iMaxY;
-  }
-  return iDuration;
+  size_t i = index;
+  do {
+    extent_y.expand_to(manager.get_frame_extent(i, layers_, flags).y);
+    i = manager.get_next_frame(i);
+    ++duration;
+  } while (i != index);
+
+  return {duration, extent_y};
 }
 
 }  // namespace
@@ -1687,33 +1668,20 @@ void animation::set_morph_target(animation* target, int duration) {
   as it's position and speed contain other values.
   */
 
-  int iOrigMinY, iOrigMaxY;
-  int iMorphMinY, iMorphMaxY;
+  auto [orig_duration, orig_extent] =
+      GetAnimationDurationAndExtent(*manager, frame_index, layers, flags);
+  auto [morph_duration, morph_extent] = GetAnimationDurationAndExtent(
+      *morph_target->manager, morph_target->frame_index, morph_target->layers,
+      morph_target->flags);
+  morph_duration = std::min(orig_duration, morph_duration);
+  morph_duration *= duration;
 
-  int iOriginalDuration = GetAnimationDurationAndExtent(
-      manager, frame_index, layers, &iOrigMinY, &iOrigMaxY, flags);
-  int iMorphDuration = GetAnimationDurationAndExtent(
-      morph_target->manager, morph_target->frame_index, morph_target->layers,
-      &iMorphMinY, &iMorphMaxY, morph_target->flags);
-  if (iMorphDuration > iOriginalDuration) {
-    iMorphDuration = iOriginalDuration;
-  }
+  morph_extent.expand_to(orig_extent);
+  morph_target->pixel_offset.x = morph_extent.base;
+  morph_target->speed.x = morph_extent.end();
 
-  iMorphDuration *= duration;
-  if (iOrigMinY < iMorphMinY) {
-    morph_target->pixel_offset.x = iOrigMinY;
-  } else {
-    morph_target->pixel_offset.x = iMorphMinY;
-  }
-
-  if (iOrigMaxY > iMorphMaxY) {
-    morph_target->speed.x = iOrigMaxY;
-  } else {
-    morph_target->speed.x = iMorphMaxY;
-  }
-
-  int iDist = morph_target->pixel_offset.x - morph_target->speed.x;
-  morph_target->speed.y = (iDist - iMorphDuration + 1) / iMorphDuration;
+  int dist = morph_target->pixel_offset.x - morph_target->speed.x;
+  morph_target->speed.y = (dist - morph_duration + 1) / morph_duration;
   morph_target->pixel_offset.y = morph_target->speed.x;
 }
 
@@ -1735,16 +1703,14 @@ void sprite_render_list::draw(render_target* canvas, vec2<int> draw_pos) {
 
   std::unique_ptr<render_target::scoped_buffer> intermediate_buffer;
   if (use_intermediate_buffer) {
-    vec2<int> min_pos{INT_MAX, INT_MAX};
-    vec2<int> max_pos{INT_MIN, INT_MIN};
+    rect2<int> area{};
     for (const sprite& pSprite : sprites) {
-      vec2<int> sprite = pos + pSprite.pos * scale_factor;
       vec2<int> size = sheet->get_sprite_size_unchecked(pSprite.index);
-      min_pos = tensor_min(min_pos, sprite);
-      max_pos = tensor_max(max_pos, sprite + size * scale_factor);
+      area.expand_to(make_rect2(pSprite.pos, size));
     }
-    intermediate_buffer =
-        canvas->begin_intermediate_drawing(min_pos, max_pos - min_pos);
+    area *= scale_factor;
+    area += pos;
+    intermediate_buffer = canvas->begin_intermediate_drawing(area);
   }
 
   for (const sprite& pSprite : sprites) {

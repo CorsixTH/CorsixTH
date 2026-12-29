@@ -657,12 +657,12 @@ int l_font_draw_tooltip(lua_State* L) {
   text_layout area = pFont->get_text_dimensions(msg, width);
   vec2<int> pos{std::min(screen_width - area.width - 3, x),
                 std::max(y - area.end.y - 2, 0)};
+  vec2<int> size{area.width, area.end.y};
 
   uint32_t black = render_target::map_colour(0x00, 0x00, 0x00);
   uint32_t white = render_target::map_colour(0xFF, 0xFF, 0xFF);
-  pCanvas->fill_rect(black, pos, area.width + 3, area.end.y + 3);
-  pCanvas->fill_rect(white, pos + vec2<int>{1, 1}, area.width + 1,
-                     area.end.y + 1);
+  pCanvas->fill_rect(black, make_rect2(pos, size + vec2{3, 3}));
+  pCanvas->fill_rect(white, make_rect2(pos + vec2{1, 1}, size + vec2{1, 1}));
 
   pFont->draw_text(pCanvas, msg, pos + vec2<int>{2, 1}, width);
 
@@ -961,11 +961,13 @@ int l_surface_rect(lua_State* L) {
   ZoneScoped;
 
   render_target* pCanvas = luaT_testuserdata<render_target>(L);
-  if (pCanvas->fill_rect(static_cast<uint32_t>(luaL_checkinteger(L, 2)),
-                         {static_cast<float>(luaL_checknumber(L, 3)),
+  if (pCanvas->fill_rect(
+          static_cast<uint32_t>(luaL_checkinteger(L, 2)),
+          make_rect2(
+              vec2<float>{static_cast<float>(luaL_checknumber(L, 3)),
                           static_cast<float>(luaL_checknumber(L, 4))},
-                         static_cast<float>(luaL_checknumber(L, 5)),
-                         static_cast<float>(luaL_checknumber(L, 6)))) {
+              vec2<float>{static_cast<float>(luaL_checknumber(L, 5)),
+                          static_cast<float>(luaL_checknumber(L, 6))}))) {
     lua_settop(L, 1);
     return 1;
   }

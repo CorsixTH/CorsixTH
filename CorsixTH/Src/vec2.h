@@ -23,6 +23,7 @@ SOFTWARE.
 #ifndef CORSIX_TH_VEC2_H_
 #define CORSIX_TH_VEC2_H_
 
+#include <algorithm>
 #include <cmath>
 #include <iostream>
 #include <iterator>
@@ -32,13 +33,13 @@ SOFTWARE.
 /*!
     Pass it by value for primitive type T.
 */
-template <typename T>
+template <typename T_>
 struct vec2 {
-  T x;
-  T y;
+  T_ x;
+  T_ y;
 
   template <typename U>
-  operator vec2<U>() const {
+  constexpr operator vec2<U>() const {
     return {static_cast<U>(x), static_cast<U>(y)};
   }
 
@@ -84,15 +85,31 @@ struct vec2 {
     return !(*this == o);
   }
 
+  //! Whether a point lies in the rectangle.
+  template <typename U>
+  constexpr bool contains(const U& o) const {
+    return x.contains(o.x) && y.contains(o.y);
+  }
+
   constexpr bool is_zero() const { return x == 0 && y == 0; }
 
-  constexpr T area() const { return x * y; }
+  constexpr T_ area() const { return x * y; }
 
-  constexpr T lengthSquared() const { return x * x + y * y; }
+  constexpr T_ lengthSquared() const { return x * x + y * y; }
 
-  constexpr double length() const { return std::sqrt(lengthSquared()); }
+  constexpr auto length() const { return std::sqrt(lengthSquared()); }
 
-  constexpr T manhattan() const { return std::abs(x) + std::abs(y); }
+  constexpr T_ manhattan() const { return std::abs(x) + std::abs(y); }
+
+  // Component-wise projections.
+
+  constexpr auto base() const { return vec2<decltype(x.base)>{x.base, y.base}; }
+
+  constexpr auto span() const { return vec2<decltype(x.span)>{x.span, y.span}; }
+
+  constexpr auto end() const {
+    return vec2<decltype(x.end())>{x.end(), y.end()};
+  }
 
   template <typename U>
   constexpr vec2& operator+=(const U& o) {
@@ -133,6 +150,19 @@ struct vec2 {
   constexpr vec2& operator<<=(const U& s) {
     x <<= s;
     y <<= s;
+    return *this;
+  }
+
+  constexpr vec2& T() {
+    std::swap(x, y);
+    return *this;
+  }
+
+  //! Expand the rectangle to cover the incoming rectangle.
+  template <typename U_>
+  constexpr vec2& expand_to(const U_& o) {
+    x.expand_to(o.x);
+    y.expand_to(o.y);
     return *this;
   }
 };
@@ -189,6 +219,125 @@ inline constexpr T round(const T& v) {
 template <typename T>
 inline constexpr vec2<T> round(const vec2<T>& v) {
   return {round(v.x), round(v.y)};
+}
+
+//! A left-closed right-open interval [base, base+span) (span>=0).
+/*!
+    Pass it by value for primitive type T.
+*/
+template <typename T_>
+struct interval {
+  T_ base;
+  T_ span;
+
+  template <typename U_>
+  constexpr operator interval<U_>() const {
+    return {static_cast<U_>(base), static_cast<U_>(span)};
+  }
+
+  template <typename U_>
+  constexpr auto operator+(const U_& s) const -> interval<decltype(base + s)> {
+    return {base + s, span};
+  }
+
+  template <typename U_>
+  constexpr auto operator-(const U_& s) const -> interval<decltype(base - s)> {
+    return {base - s, span};
+  }
+
+  template <typename U_>
+  constexpr auto operator*(const U_& s) const -> interval<decltype(base * s)> {
+    return {base * s, span * s};
+  }
+
+  template <typename U_>
+  constexpr auto operator/(const U_& s) const -> interval<decltype(base / s)> {
+    return {base / s, span / s};
+  }
+
+  template <typename U_>
+  constexpr bool operator==(const U_& o) const {
+    return base == o.base && span == o.span;
+  }
+
+  template <typename U_>
+  constexpr bool operator!=(const U_& o) const {
+    return !(*this == o);
+  }
+
+  //! Whether a scalar lies in the interval.
+  template <typename U_>
+  constexpr bool contains(const U_& s) const {
+    return span > 0 && s >= base && s < base + span;
+  }
+
+  constexpr T_ end() const { return base + span; }
+
+  template <typename U_>
+  constexpr interval& operator+=(const U_& s) {
+    base += s;
+    return *this;
+  }
+
+  template <typename U_>
+  constexpr interval& operator-=(const U_& s) {
+    base -= s;
+    return *this;
+  }
+
+  template <typename U_>
+  constexpr interval& operator*=(const U_& s) {
+    base *= s;
+    span *= s;
+    return *this;
+  }
+
+  template <typename U_>
+  constexpr interval& operator/=(const U_& s) {
+    base /= s;
+    span /= s;
+    return *this;
+  }
+
+  //! Expand the interval to cover the incoming interval.
+  /*!
+      Empty intervals are the identity element of this operation: an empty
+      incoming interval is ignored, and an empty interval becomes the
+      incoming interval.
+  */
+  template <typename U_>
+  constexpr interval& expand_to(const U_& o) {
+    if (span == 0) {
+      base = o.base;
+      span = o.span;
+    } else if (o.span != 0) {
+      T_ end = std::max<T_>(base + span, o.base + o.span);
+      base = std::min(base, o.base);
+      span = end - base;
+    }
+    return *this;
+  }
+};
+
+template <typename T_>
+interval(const T_&, const T_&) -> interval<T_>;
+
+template <typename T_, typename U_>
+inline constexpr auto operator*(const U_& s, const interval<T_>& v)
+    -> decltype(v * s) {
+  return v * s;
+}
+
+template <typename T_>
+using rect2 = vec2<interval<T_>>;
+
+//! Construct a rectangle from a base point and a span.
+template <typename B_, typename S_>
+constexpr auto make_rect2(const B_& base, const S_& span)
+    -> rect2<decltype(base.x + span.x)> {
+  using T_ = decltype(base.x + span.x);
+  return {interval<T_>{static_cast<T_>(base.x), static_cast<T_>(span.x)},
+          interval<T_>{static_cast<T_>(base.y), static_cast<T_>(span.y)}};
 }
 
 #endif  // CORSIX_TH_VEC2_H_

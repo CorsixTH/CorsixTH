@@ -321,8 +321,8 @@ class animation_manager {
                   animation_effect patient_effect = animation_effect::none,
                   size_t patient_effect_offset = 0, int scale_factor = 1) const;
 
-  void get_frame_extent(size_t iFrame, const ::layers& oLayers, vec2<int>* pMin,
-                        vec2<int>* pMax, uint32_t iFlags) const;
+  rect2<int> get_frame_extent(size_t iFrame, const ::layers& oLayers,
+                              uint32_t iFlags) const;
   size_t get_frame_sound(size_t iFrame);
 
   bool hit_test(size_t iFrame, const ::layers& oLayers, vec2<int> pos,
@@ -355,10 +355,7 @@ class animation_manager {
 
     // Bounding rectangle is with all layers / options enabled - used as a
     // quick test prior to a full pixel perfect test.
-    vec2<int> bounding_min;  ///< Smallest x and y of the bounding rectangle of
-                             ///< this frame.
-    vec2<int> bounding_max;  ///< Largest x and y of the bounding rectangle of
-                             ///< this frame.
+    rect2<int> bounding;  ///< Bounding rectangle of this frame.
 
     // Markers are used to know where humanoids are on an frame. The
     // positions are pixels offsets from the centre of the frame's base
