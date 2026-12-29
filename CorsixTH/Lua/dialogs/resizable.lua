@@ -101,6 +101,15 @@ function UIResizable:UIResizable(ui, width, height, colour, no_borders, backgrou
   self.border_pos.left = -border_offset_x
   self.border_pos.upper = -border_offset_y
 
+  -- The border strips reach outside the window rectangle by the border
+  -- offset, so the render buffer (see Window:draw) must cover them too.
+  self.buffer_margins = {
+    left = border_offset_x,
+    upper = border_offset_y,
+    right = border_offset_x,
+    lower = border_offset_y,
+  }
+
   -- NB: intentionally calling like this to allow subclasses to extend setSize without being called from here
   UIResizable.setSize(self, width, height)
   self:setColour(colour)
@@ -142,29 +151,32 @@ function UIResizable:setColour(colour)
   self.background_panel:setColour(colour)
 end
 
-function UIResizable:draw(canvas, x, y)
+--! Draw the border strips of the resizable window. Called from
+--! Window:drawOwnContent with the window origin and scale already adapted
+--! for buffered rendering when one is active.
+--!param canvas (THRenderTarget) The canvas to draw on
+--!param ox (number) Window origin x coordinate
+--!param oy (number) Window origin y coordinate
+--!param s (number) Scale factor
+function UIResizable:drawBorders(canvas, ox, oy, s)
   local sprites = self.border_sprites
-  if sprites then
-    local s = TheApp.gfx:getUIScale()
-    local xabs = self.x * s + x
-    local yabs = self.y * s + y
-
-    for xpos = xabs + border_size_x * s, xabs + self.border_pos.corner_right * s - 1, border_size_x * s do
-      sprites:draw(canvas, 11, xpos, yabs + self.border_pos.upper * s, { scaleFactor = s }) -- upper edge
-      sprites:draw(canvas, 16, xpos, yabs + self.border_pos.lower * s, { scaleFactor = s }) -- lower edge
-    end
-    for ypos = yabs + border_size_y * s, yabs + self.border_pos.corner_lower * s - 1, border_size_y * s do
-      sprites:draw(canvas, 13, xabs + self.border_pos.left * s, ypos, { scaleFactor = s })  -- left edge
-      sprites:draw(canvas, 14, xabs + self.border_pos.right * s, ypos, { scaleFactor = s }) -- right edge
-    end
-
-    sprites:draw(canvas, 10, xabs + self.border_pos.left * s, yabs + self.border_pos.upper * s, { scaleFactor = s }) -- upper left corner
-    sprites:draw(canvas, 12, xabs + self.border_pos.corner_right * s, yabs + self.border_pos.upper * s, { scaleFactor = s }) -- upper right corner
-    sprites:draw(canvas, 15, xabs + self.border_pos.left * s, yabs + self.border_pos.corner_lower * s, { scaleFactor = s }) -- lower left corner
-    sprites:draw(canvas, 17, xabs + self.border_pos.corner_right * s, yabs + self.border_pos.corner_lower * s, { scaleFactor = s }) -- lower right corner
+  if not sprites then
+    return
   end
-  -- Draw window components
-  Window.draw(self, canvas, x, y)
+
+  for xpos = ox + border_size_x * s, ox + self.border_pos.corner_right * s - 1, border_size_x * s do
+    sprites:draw(canvas, 11, xpos, oy + self.border_pos.upper * s, { scaleFactor = s }) -- upper edge
+    sprites:draw(canvas, 16, xpos, oy + self.border_pos.lower * s, { scaleFactor = s }) -- lower edge
+  end
+  for ypos = oy + border_size_y * s, oy + self.border_pos.corner_lower * s - 1, border_size_y * s do
+    sprites:draw(canvas, 13, ox + self.border_pos.left * s, ypos, { scaleFactor = s })  -- left edge
+    sprites:draw(canvas, 14, ox + self.border_pos.right * s, ypos, { scaleFactor = s }) -- right edge
+  end
+
+  sprites:draw(canvas, 10, ox + self.border_pos.left * s, oy + self.border_pos.upper * s, { scaleFactor = s }) -- upper left corner
+  sprites:draw(canvas, 12, ox + self.border_pos.corner_right * s, oy + self.border_pos.upper * s, { scaleFactor = s }) -- upper right corner
+  sprites:draw(canvas, 15, ox + self.border_pos.left * s, oy + self.border_pos.corner_lower * s, { scaleFactor = s }) -- lower left corner
+  sprites:draw(canvas, 17, ox + self.border_pos.corner_right * s, oy + self.border_pos.corner_lower * s, { scaleFactor = s }) -- lower right corner
 end
 
 function UIResizable:onMouseDown(button, x, y)

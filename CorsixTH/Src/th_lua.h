@@ -232,10 +232,22 @@ inline T* luaT_stdnew(lua_State* L, int mt_idx = luaT_environindex,
 template <typename T>
 struct luaT_classinfo {};
 
+class draw_target;
+template <>
+struct luaT_classinfo<draw_target> {
+  static inline const char* name() { return "Drawable"; }
+};
+
 class render_target;
 template <>
 struct luaT_classinfo<render_target> {
   static inline const char* name() { return "Surface"; }
+};
+
+class th_buffer;
+template <>
+struct luaT_classinfo<th_buffer> {
+  static inline const char* name() { return "Buffer"; }
 };
 
 class level_map;

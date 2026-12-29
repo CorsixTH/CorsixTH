@@ -56,6 +56,18 @@ namespace {
 
 constexpr double pi = 3.14159265358979323846;
 
+//! Blend mode which accumulates straight-alpha sources into a premultiplied
+//! backing: colour is multiplied by the source alpha, alpha accumulates with
+//! a factor of one. Used for draws going into a premultiplied intermediate
+//! buffer (see render_target::create_intermediate_buffer()).
+SDL_BlendMode premultiplied_accumulate_blend() {
+  static SDL_BlendMode blend = SDL_ComposeCustomBlendMode(
+      SDL_BLENDFACTOR_SRC_ALPHA, SDL_BLENDFACTOR_ONE_MINUS_SRC_ALPHA,
+      SDL_BLENDOPERATION_ADD, SDL_BLENDFACTOR_ONE,
+      SDL_BLENDFACTOR_ONE_MINUS_SRC_ALPHA, SDL_BLENDOPERATION_ADD);
+  return blend;
+}
+
 //! The number of game ticks between jelly the jelly effect activating.
 constexpr int jelly_effect_period = 540;
 
@@ -517,11 +529,19 @@ void wx_storing::store_argb(uint32_t pixel) {
 render_target::scoped_target_texture::scoped_target_texture(
     render_target* pTarget, vec2<float> pos, int iWidth, int iHeight,
     bool bScale)
+    : scoped_target_texture(pTarget, pos.x, pos.y, iWidth, iHeight, bScale,
+                            0.0f, 0.0f, 0.0f) {}
+
+render_target::scoped_target_texture::scoped_target_texture(
+    render_target* pTarget, float iX, float iY, int iWidth, int iHeight,
+    bool bScale, float iExitScale, float iCompositeX, float iCompositeY)
     : target(pTarget),
       previous_target(target->current_target),
-      rect({pos.x, pos.y, static_cast<float>(iWidth),
-            static_cast<float>(iHeight)}),
-      scale(bScale) {
+      rect({iX, iY, static_cast<float>(iWidth), static_cast<float>(iHeight)}),
+      scale(bScale),
+      exit_scale(iExitScale),
+      composite_x(iCompositeX),
+      composite_y(iCompositeY) {
   if (!target->supports_target_textures) return;
 
   texture = target->acquire_target_texture(iWidth, iHeight);
@@ -556,6 +576,25 @@ double render_target::scoped_target_texture::scale_factor() const {
 
 bool render_target::scoped_target_texture::is_target() const { return texture; }
 
+void render_target::scoped_target_texture::queue_text(
+    const font* pFont, const char* sMessage, size_t iMessageLength, float iX,
+    float iY, float iWidth, int iMaxRows, int iSkipRows, int iAlign,
+    bool bWrapped) {
+  queued_text oEntry;
+  oEntry.font_ptr = pFont;
+  oEntry.message.assign(sMessage, iMessageLength);
+  oEntry.x = iX;
+  oEntry.y = iY;
+  oEntry.width = iWidth;
+  oEntry.max_rows = iMaxRows;
+  oEntry.skip_rows = iSkipRows;
+  oEntry.align = iAlign;
+  oEntry.wrapped = bWrapped;
+  text_queue.push_back(std::move(oEntry));
+}
+
+void render_target::scoped_target_texture::discard() { discarded = true; }
+
 render_target::scoped_target_texture::~scoped_target_texture() {
   if (!texture) return;
 
@@ -568,7 +607,39 @@ render_target::scoped_target_texture::~scoped_target_texture() {
   }
   SDL_SetTextureBlendMode(texture, SDL_BLENDMODE_BLEND);
   target->current_target = previous_target;
-  if (scale) {
+  if (discarded) {
+    target->release_target_texture(texture);
+    return;
+  }
+  if (exit_scale > 0.0f) {
+    // Premultiplied buffer: the backing holds premultiplied content, so
+    // composite it with the premultiplied over operator at the buffer
+    // position.
+    SDL_SetTextureBlendMode(texture, SDL_BLENDMODE_BLEND_PREMULTIPLIED);
+    SDL_FRect src_rect = {0.0f, 0.0f, rect.w, rect.h};
+    SDL_FRect dst_rect = {composite_x, composite_y, rect.w * exit_scale,
+                          rect.h * exit_scale};
+    if (!SDL_RenderTexture(target->renderer, texture, &src_rect, &dst_rect)) {
+      std::fprintf(stderr,
+                   "scoped_target_texture failed to composite buffer: %s",
+                   SDL_GetError());
+    }
+    // Replay text queued while the buffer was active. Queued positions are
+    // buffer-local at native scale; shift them by the buffer position.
+    for (const queued_text& oText : text_queue) {
+      float iX = oText.x + composite_x;
+      float iY = oText.y + composite_y;
+      if (oText.wrapped) {
+        oText.font_ptr->draw_text_wrapped(
+            target, oText.message.data(), oText.message.size(), {iX, iY},
+            static_cast<int>(oText.width), oText.max_rows, oText.skip_rows,
+            static_cast<text_alignment>(oText.align));
+      } else {
+        oText.font_ptr->draw_text(target, oText.message.data(),
+                                  oText.message.size(), {iX, iY});
+      }
+    }
+  } else if (scale) {
     // If the target texture is already scaled, skip the global scale factor
     // by drawing directly.
     SDL_FRect src_rect = {0.0f, 0.0f, rect.w, rect.h};
@@ -858,7 +929,9 @@ bool render_target::fill_rect(uint32_t iColour, vec2<float> pos, float iW,
   Uint8 r, g, b, a;
   SDL_GetRGBA(iColour, pixel_format, nullptr, &r, &g, &b, &a);
 
-  SDL_SetRenderDrawBlendMode(renderer, SDL_BLENDMODE_BLEND);
+  SDL_SetRenderDrawBlendMode(renderer, in_intermediate_buffer()
+                                           ? premultiplied_accumulate_blend()
+                                           : SDL_BLENDMODE_BLEND);
   SDL_SetRenderDrawColor(renderer, r, g, b, a);
 
   SDL_RenderFillRect(renderer, &rcDest);
@@ -1118,6 +1191,10 @@ void render_target::draw(SDL_Texture* pTexture, const SDL_Rect* prcSrcRect,
     SDL_RectToFRect(prcSrcRect, fSrcRect.get());
   }
   if (current_target) current_target->offset(scaledDstRect);
+  if (in_intermediate_buffer()) {
+    // Accumulate straight-alpha sources into the premultiplied buffer.
+    SDL_SetTextureBlendMode(pTexture, premultiplied_accumulate_blend());
+  }
   if (iSDLFlip != 0) {
     // iSDLFlip may be 3 (HORIZONTAL | VERTICAL) but there is no enum value for
     // that
@@ -1134,9 +1211,15 @@ void render_target::draw(SDL_Texture* pTexture, const SDL_Rect* prcSrcRect,
                    SDL_GetError());
     }
   }
+  if (in_intermediate_buffer()) {
+    SDL_SetTextureBlendMode(pTexture, SDL_BLENDMODE_BLEND);
+  }
 }
 
 void render_target::draw_line(line_sequence* pLine, vec2<float> pos) {
+  SDL_SetRenderDrawBlendMode(renderer, in_intermediate_buffer()
+                                           ? premultiplied_accumulate_blend()
+                                           : SDL_BLENDMODE_BLEND);
   SDL_SetRenderDrawColor(renderer, pLine->red, pLine->green, pLine->blue,
                          pLine->alpha);
 
@@ -1167,6 +1250,81 @@ render_target::begin_intermediate_drawing(vec2<int> pos, int iWidth,
   return std::make_unique<scoped_target_texture>(this, pos, iWidth, iHeight,
                                                  /* bScale = */ false);
 }
+
+std::unique_ptr<render_target::scoped_buffer>
+render_target::create_intermediate_buffer(float iX, float iY, int iWidth,
+                                          int iHeight, float iExitScale) {
+  if (!supports_target_textures || iWidth <= 0 || iHeight <= 0) {
+    return nullptr;
+  }
+
+  // The scope rectangle stays at the origin so that contained draws in
+  // buffer-local coordinates are not offset; the exit position is carried
+  // separately.
+  SDL_Texture* previous_sdl_target = SDL_GetRenderTarget(renderer);
+  auto buffer = std::make_unique<scoped_target_texture>(
+      this, 0.0f, 0.0f, iWidth, iHeight, /* bScale = */ false, iExitScale, iX,
+      iY);
+  if (!buffer->is_target()) return nullptr;
+
+  // Buffer objects do not become the persistent render target: they are
+  // drawn into through explicit buffer_draw_contexts only.
+  current_target = nullptr;
+  SDL_SetRenderTarget(renderer, previous_sdl_target);
+  return buffer;
+}
+
+void render_target::queue_intermediate_buffer_text(
+    const font* pFont, const char* sMessage, size_t iMessageLength, float iX,
+    float iY, float iWidth, int iMaxRows, int iSkipRows, int iAlign,
+    bool bWrapped) {
+  if (current_target && current_target->is_premultiplied()) {
+    current_target->queue_text(pFont, sMessage, iMessageLength, iX, iY, iWidth,
+                               iMaxRows, iSkipRows, iAlign, bWrapped);
+  }
+}
+
+render_target::buffer_draw_context::buffer_draw_context(
+    render_target* pCanvas, scoped_target_texture* pBuffer)
+    : canvas(pCanvas),
+      previous_target(canvas->current_target),
+      previous_sdl_target(SDL_GetRenderTarget(canvas->renderer)) {
+  canvas->current_target = pBuffer;
+  SDL_SetRenderTarget(canvas->renderer, pBuffer->get_texture());
+}
+
+render_target::buffer_draw_context::~buffer_draw_context() {
+  canvas->current_target = previous_target;
+  SDL_SetRenderTarget(canvas->renderer, previous_sdl_target);
+}
+
+th_buffer::th_buffer(render_target* pCanvas,
+                     render_target::scoped_buffer* pSession)
+    : canvas_ptr(pCanvas), session(pSession) {}
+
+th_buffer::~th_buffer() {
+  if (session) {
+    // Destroying the buffer without compositing discards its content.
+    static_cast<render_target::scoped_target_texture&>(*session).discard();
+    session.reset();
+  }
+}
+
+void th_buffer::composite() {
+  // Destroying the session composites it at the buffer position and replays
+  // the queued text.
+  session.reset();
+}
+
+render_target* th_buffer::begin_draw() {
+  if (!session) return canvas_ptr;
+  active_context = std::make_unique<render_target::buffer_draw_context>(
+      canvas_ptr,
+      static_cast<render_target::scoped_target_texture*>(session.get()));
+  return canvas_ptr;
+}
+
+void th_buffer::end_draw() { active_context.reset(); }
 
 double render_target::draw_scale() const {
   if (current_target) return current_target->scale_factor();
