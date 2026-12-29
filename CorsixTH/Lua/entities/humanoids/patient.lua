@@ -1042,11 +1042,14 @@ function Patient:notifyNewRoom(room)
   end
 end
 
--- Called each time the patient moves to a new tile.
-function Patient:setTile(x, y)
+--- Check if the patient is ready, able and willing to litter. They litter if
+--- both are true, or make plans to litter in the future.
+--- @param x (integer) Patient's x coordinate.
+--- @param y (integer) Patient's y coordinate.
+function Patient:_checkLitterRoutine(x, y)
   if not self.litter_countdown then
     -- If arrived at the first tile of the hospital, give patient some litter.
-    if x and self.world.map.th:getCellFlags(x, y).buildable then
+    if self.world.map.th:getCellFlags(x, y).buildable then
       -- Small hospitals are around 40-50 tiles.
       self.litter_countdown = math.random(20, 100)
     end
@@ -1054,30 +1057,30 @@ function Patient:setTile(x, y)
   elseif self.hospital and not self.going_to_die and not self.going_home then
     self.litter_countdown = self.litter_countdown - 1
 
-    -- Is the patient about to drop some litter?
+    -- Is the patient ready to drop litter, in a tile where they can do so,
+    -- and choosing not to use a nearby bin?
     if self.litter_countdown == 0 then
-      if x and not self:getRoom() and not self.world:getObjects(x, y) and
-          self.world.map.th:getCellFlags(x, y).buildable and
-          self.hospital:isInHospital(x, y) and
+      if self.world:canLitterHere(x, y) and self.hospital:isInHospital(x, y) and
           (not self.world:findObjectNear(self, "bin", 8) or math.random() < 0.05) then
         -- Drop some litter!
         local trash = math.random(1, 4)
         self.world:newLitter(trash, x, y, math.random(0, 1))
-        if not self.hospital.hospital_littered then
-          self.hospital.hospital_littered = true
-
-          -- A callout is only needed if there are no handymen employed
-          if self.hospital:countStaffOfCategory("Handyman", 1) == 0 then
-            self.hospital:giveAdvice({_A.staff_advice.need_handyman_litter})
-          end
-        end
+        self.hospital:newLitter()
       end
 
       -- Always give new litter to drop.
       self.litter_countdown = math.random(30, 150)
     end
   end
+end
 
+-- Called each time the patient moves to a new tile. X and y are nil when despawning
+---@param x (integer?) the new tile's x coordinate.
+---@param y (integer?) the new tile's y coordinate.
+function Patient:setTile(x, y)
+  if x and y then
+    self:_checkLitterRoutine(x, y)
+  end
   Humanoid.setTile(self, x, y)
 end
 
