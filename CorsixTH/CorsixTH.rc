@@ -55,6 +55,16 @@ END
 // Icon with lowest ID value placed first to ensure application icon
 // remains consistent on all systems.
 IDI_CORSIXTH            ICON                    "CorsixTH.ico"
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Application Manifest
+//
+
+#if defined(__GNUC__)
+1 24 "CorsixTH.manifest"
+#endif
+
 #endif    // English (U.K.) resources
 /////////////////////////////////////////////////////////////////////////////
 
