@@ -75,10 +75,10 @@ int l_town_map_draw(lua_State* L) {
   const map_tile* pNode = pMap->get_tile_unchecked({});
   const map_tile* pOriginalNode = pMap->get_original_tile_unchecked({});
   int iCanvasY = iCanvasYBase + 3 * scale;
-  int iMapWidth = pMap->get_width();
-  for (int iY = 0; iY < pMap->get_height(); ++iY, iCanvasY += 3 * scale) {
+  vec2<int> map_size = pMap->get_size();
+  for (int iY = 0; iY < map_size.y; ++iY, iCanvasY += 3 * scale) {
     int iCanvasX = iCanvasXBase;
-    for (int iX = 0; iX < iMapWidth;
+    for (int iX = 0; iX < map_size.x;
          ++iX, ++pNode, ++pOriginalNode, iCanvasX += 3 * scale) {
       if (pOriginalNode->flags.hospital) {
         uint32_t iColour = iColourMyHosp;
@@ -162,7 +162,7 @@ int l_town_map_draw(lua_State* L) {
                            3 * scale);
 
         // Draw entrance door
-        auto l = (pNode - iMapWidth)->objects;
+        auto l = (pNode - map_size.x)->objects;
         if (!l.empty() && l.front() == object_type::entrance_right_door) {
           if (pNode->flags.hospital) {
             pCanvas->fill_rect(

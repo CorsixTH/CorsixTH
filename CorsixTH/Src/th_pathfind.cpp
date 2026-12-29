@@ -39,10 +39,10 @@ abstract_pathfinder::abstract_pathfinder(pathfinder* pf)
     : parent(pf), map(nullptr) {}
 
 path_node* abstract_pathfinder::init(const level_map* pMap, vec2<int> start) {
-  int iWidth = pMap->get_width();
+  vec2<int> map_size = pMap->get_size();
   parent->destination = nullptr;
-  parent->allocate_node_cache(iWidth, pMap->get_height());
-  path_node* pNode = &parent->nodes.at(start.y * iWidth + start.x);
+  parent->allocate_node_cache(map_size);
+  path_node* pNode = &parent->nodes.at(start.y * map_size.x + start.x);
   pNode->prev = nullptr;
   pNode->cost = 0;
   pNode->distance = 0;
@@ -154,7 +154,7 @@ bool basic_pathfinder::find_path(const level_map* pMap, vec2<int> start,
   destination = end;
 
   path_node* pNode = init(pMap, start);
-  int iWidth = pMap->get_width();
+  int iWidth = pMap->get_size().x;
   path_node* pTarget = &parent->nodes.at(end.y * iWidth + end.x);
 
   while (true) {
@@ -203,7 +203,7 @@ bool hospital_finder::find_path_to_hospital(const level_map* pMap,
   map = pMap;
 
   path_node* pNode = init(pMap, start);
-  int iWidth = pMap->get_width();
+  int iWidth = pMap->get_size().x;
 
   while (true) {
     pNode->visited = true;
@@ -295,7 +295,7 @@ bool idle_tile_finder::find_idle_tile(const level_map* pMap, vec2<int> start,
     parcelId = 0;
 
   path_node* pNode = init(pMap, start);
-  int iWidth = pMap->get_width();
+  int iWidth = pMap->get_size().x;
   path_node* pPossibleResult = nullptr;
 
   while (true) {
@@ -434,7 +434,7 @@ bool object_visitor::visit_objects(const level_map* pMap, vec2<int> start,
   map = pMap;
 
   path_node* pNode = init(pMap, start);
-  int iWidth = pMap->get_width();
+  int iWidth = pMap->get_size().x;
 
   while (true) {
     pNode->visited = true;
@@ -456,8 +456,7 @@ bool object_visitor::visit_objects(const level_map* pMap, vec2<int> start,
 pathfinder::pathfinder()
     : default_map(nullptr),
       destination(nullptr),
-      node_cache_width(0),
-      node_cache_height(0),
+      node_cache_size{},
       basic_pathfinder(this),
       hospital_finder(this),
       idle_tile_finder(this),
@@ -465,14 +464,13 @@ pathfinder::pathfinder()
 
 void pathfinder::set_default_map(const level_map* pMap) { default_map = pMap; }
 
-void pathfinder::allocate_node_cache(int iWidth, int iHeight) {
-  if (node_cache_width != iWidth || node_cache_height != iHeight) {
-    const std::size_t node_count =
-        static_cast<std::size_t>(iWidth) * static_cast<std::size_t>(iHeight);
+void pathfinder::allocate_node_cache(vec2<int> size) {
+  if (node_cache_size != size) {
+    const std::size_t node_count = static_cast<std::size_t>(size.area());
     nodes = std::vector<path_node>(node_count);
-    for (int iY = 0; iY < iHeight; ++iY) {
-      for (int iX = 0; iX < iWidth; ++iX) {
-        path_node& node = nodes[iY * iWidth + iX];
+    for (int iY = 0; iY < size.y; ++iY) {
+      for (int iX = 0; iX < size.x; ++iX) {
+        path_node& node = nodes[iY * size.x + iX];
         node.prev = &node;
         node.pos = {iX, iY};
         node.visited = false;
@@ -481,8 +479,7 @@ void pathfinder::allocate_node_cache(int iWidth, int iHeight) {
       }
     }
     dirty_node_list.reserve(node_count);
-    node_cache_width = iWidth;
-    node_cache_height = iHeight;
+    node_cache_size = size;
   } else {
     for (auto* node : dirty_node_list) {
       node->prev = node;
@@ -615,8 +612,8 @@ void pathfinder::persist(lua_persist_writer* pWriter) const {
     return;
   }
   pWriter->write_uint(get_path_length() + 1);
-  pWriter->write_uint(node_cache_width);
-  pWriter->write_uint(node_cache_height);
+  pWriter->write_uint(node_cache_size.x);
+  pWriter->write_uint(node_cache_size.y);
   for (const path_node* pNode = destination; pNode; pNode = pNode->prev) {
     pWriter->write_uint(pNode->pos.x);
     pWriter->write_uint(pNode->pos.y);
@@ -635,7 +632,7 @@ void pathfinder::depersist(lua_persist_reader* pReader) {
   if (!pReader->read_uint(iWidth) || !pReader->read_uint(iHeight)) {
     return;
   }
-  allocate_node_cache(iWidth, iHeight);
+  allocate_node_cache({iWidth, iHeight});
   int iX, iY;
   if (!pReader->read_uint(iX) || !pReader->read_uint(iY)) {
     return;

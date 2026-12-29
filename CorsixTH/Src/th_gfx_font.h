@@ -256,11 +256,10 @@ class freetype_font final : public font {
       @param font_spritesheet The sprite sheet of the bitmap font.
       @param color [out] Colour to use for the font. Colour 0 falls back to
           deriving the colour from the sprite sheet.
-      @param width [out] Width of each character in pixels.
-      @param height [out] Height of each character in pixels.
+      @param size [out] Size of each character in pixels.
   */
   FT_Error match_bitmap_font(sprite_sheet* font_spritesheet, argb_colour* color,
-                             int* width, int* height);
+                             vec2<int>* size);
 
   //! Set the ideal character size using pixel values.
   /*!
@@ -268,7 +267,7 @@ class freetype_font final : public font {
       would result in a much nicer rendered font. This must be called after
       setFace().
   */
-  FT_Error set_ideal_character_size(int iWidth, int iHeight);
+  FT_Error set_ideal_character_size(vec2<int> size);
 
   void set_font_color(argb_colour color);
 
@@ -320,11 +319,8 @@ class freetype_font final : public font {
     //! Generated texture ready to be rendered
     SDL_Texture* texture;
 
-    //! Width of the image to draw
-    int width;
-
-    //! Height of the image to draw
-    int height;
+    //! Size of the image to draw
+    vec2<int> size;
 
     //! The width of the longest line of text in in the textbox in pixels
     int widest_line_width;

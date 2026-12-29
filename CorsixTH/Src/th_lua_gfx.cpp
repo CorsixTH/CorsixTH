@@ -160,8 +160,8 @@ int l_rawbitmap_draw(lua_State* L) {
                    static_cast<float>(luaL_checknumber(L, 4))},
                   {static_cast<int>(luaL_checkinteger(L, 5)),
                    static_cast<int>(luaL_checkinteger(L, 6))},
-                  static_cast<int>(luaL_checkinteger(L, 7)),
-                  static_cast<int>(luaL_checkinteger(L, 8)),
+                  {static_cast<int>(luaL_checkinteger(L, 7)),
+                   static_cast<int>(luaL_checkinteger(L, 8))},
                   luaL_optnumber(L, 9, 0));
   } else {
     pBitmap->draw(pCanvas, {static_cast<float>(luaL_optnumber(L, 3, 0)),
@@ -221,8 +221,8 @@ int l_spritesheet_size(lua_State* L) {
       iSprite >= static_cast<lua_Integer>(pSheet->get_sprite_count()))
     return luaL_argerror(L, 2, "Sprite index out of bounds");
 
-  vec2<int> size;
-  pSheet->get_sprite_size_unchecked(static_cast<size_t>(iSprite), &size);
+  vec2<int> size =
+      pSheet->get_sprite_size_unchecked(static_cast<size_t>(iSprite));
 
   lua_pushinteger(L, size.x);
   lua_pushinteger(L, size.y);
@@ -437,14 +437,13 @@ int l_freetype_font_set_font_options(lua_State* L) {
   ZoneScoped;
 
   // Colour 0 falls back to using the average colour of the sprite sheet.
-  int width = 0;
-  int height = 0;
+  vec2<int> size{};
   argb_colour color = 0;
 
   freetype_font* pFont = luaT_testuserdata<freetype_font>(L);
   sprite_sheet* pSheet = luaT_testuserdata<sprite_sheet>(L, 2);
 
-  pFont->match_bitmap_font(pSheet, &color, &width, &height);
+  pFont->match_bitmap_font(pSheet, &color, &size);
 
   // Optional RGB colour parameters
   lua_getfield(L, 3, "ttf_color");
@@ -453,13 +452,13 @@ int l_freetype_font_set_font_options(lua_State* L) {
 
   lua_getfield(L, 3, "ttf_width");
   if (lua_isnumber(L, -1)) {
-    width = static_cast<int>(lua_tointeger(L, -1));
+    size.x = static_cast<int>(lua_tointeger(L, -1));
   }
   lua_pop(L, 1);
 
   lua_getfield(L, 3, "ttf_height");
   if (lua_isnumber(L, -1)) {
-    height = static_cast<int>(lua_tointeger(L, -1));
+    size.y = static_cast<int>(lua_tointeger(L, -1));
   }
   lua_pop(L, 1);
 
@@ -492,15 +491,13 @@ int l_freetype_font_set_font_options(lua_State* L) {
 
   lua_getfield(L, -1, "scale_factor");
   int scale_factor = static_cast<int>(luaL_optinteger(L, -1, 1));
-  width *= scale_factor;
-  height *= scale_factor;
+  size *= scale_factor;
   shadowOptions.offset *= scale_factor;
   lua_pop(L, 1);
 
   pFont->set_font_color(color);
   pFont->set_shadow_options(shadowOptions);
-  l_freetype_throw_error_code(L,
-                              pFont->set_ideal_character_size(width, height));
+  l_freetype_throw_error_code(L, pFont->set_ideal_character_size(size));
   lua_settop(L, 1);
   return 1;
 }
@@ -655,7 +652,7 @@ int l_font_draw_tooltip(lua_State* L) {
   int x = std::round(luaL_checknumber(L, 4));
   int y = std::round(luaL_checknumber(L, 5));
   int width = static_cast<int>(luaL_optinteger(L, 6, 200)) - 4;
-  int screen_width = pCanvas->get_size().width;
+  int screen_width = pCanvas->get_size().x;
 
   text_layout area = pFont->get_text_dimensions(msg, width);
   vec2<int> pos{std::min(screen_width - area.width - 3, x),

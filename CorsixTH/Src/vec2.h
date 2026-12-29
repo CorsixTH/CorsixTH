@@ -70,6 +70,18 @@ struct vec2 {
     return {x << s, y << s};
   }
 
+  template <typename U>
+  constexpr bool operator==(const U& o) const {
+    return x == o.x && y == o.y;
+  }
+
+  template <typename U>
+  constexpr bool operator!=(const U& o) const {
+    return !(*this == o);
+  }
+
+  constexpr bool is_zero() const { return x == 0 && y == 0; }
+
   constexpr T area() const { return x * y; }
 
   constexpr T lengthSquared() const { return x * x + y * y; }
@@ -121,6 +133,9 @@ struct vec2 {
   }
 };
 
+template <typename T_>
+vec2(const T_&, const T_&) -> vec2<T_>;
+
 template <typename T>
 inline std::ostream& operator<<(std::ostream& os, const vec2<T>& v) {
   return os << "(" << v.x << ", " << v.y << ")";
@@ -130,12 +145,6 @@ template <typename T, typename U>
 inline constexpr auto operator*(const U& s, const vec2<T>& v)
     -> decltype(v * s) {
   return v * s;
-}
-
-template <typename T, typename U>
-inline constexpr auto operator/(const U& s, const vec2<T>& v)
-    -> decltype(v / s) {
-  return v / s;
 }
 
 template <typename T>

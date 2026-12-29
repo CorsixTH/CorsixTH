@@ -93,9 +93,7 @@ int bitmap_font::get_glyph_width(unsigned int index) const {
     return 0;
   }
 
-  vec2<int> size{};
-  sheet->get_sprite_size_unchecked(index - 1, &size);
-
+  vec2<int> size = sheet->get_sprite_size_unchecked(index - 1);
   return size.x * scale_factor * ft_metric;
 }
 
@@ -134,8 +132,8 @@ text_layout bitmap_font::draw_text(render_target* pCanvas, std::string_view msg,
             continue;
           }
 
-          vec2<int> size{};
-          sheet->get_sprite_size_unchecked(oGlyphPos.index - 1, &size);
+          vec2<int> size =
+              sheet->get_sprite_size_unchecked(oGlyphPos.index - 1);
           int iCharHeight = size.y * scale_factor * ft_metric;
           if (iCharHeight > iLineHeight) iLineHeight = iCharHeight;
           iLineWidth = iRunX + oGlyphPos.pos.x +
@@ -253,8 +251,7 @@ FT_Error freetype_font::set_face(const uint8_t* pData, size_t iLength) {
 }
 
 FT_Error freetype_font::match_bitmap_font(sprite_sheet* font_spritesheet,
-                                          argb_colour* color, int* width,
-                                          int* height) {
+                                          argb_colour* color, vec2<int>* size) {
   if (font_spritesheet == nullptr) return FT_Err_Invalid_Argument;
 
   // Try to take the size and colour of a standard character (em is generally
@@ -262,44 +259,41 @@ FT_Error freetype_font::match_bitmap_font(sprite_sheet* font_spritesheet,
   // seems like the next best choice).
   for (const char* sCharToTry = "M0"; *sCharToTry; ++sCharToTry) {
     unsigned int iSprite = *sCharToTry - 31;
-    if (font_spritesheet->get_sprite_size(iSprite, width, height) &&
-        font_spritesheet->get_sprite_average_colour(iSprite, color) &&
-        *width > 1 && *height > 1) {
+    vec2<int> sprite_size = font_spritesheet->get_sprite_size(iSprite);
+    if (!sprite_size.is_zero() &&
+        font_spritesheet->get_sprite_average_colour(iSprite, color)) {
+      *size = sprite_size;
       return FT_Err_Ok;
     }
   }
 
   // Take the average size of all characters, and the colour of one of them.
-  int iWidthSum = 0;
-  int iHeightSum = 0;
-  int iAverageNum = 0;
+  vec2<int> sum{};
+  int cnt = 0;
   for (size_t i = 0; i < font_spritesheet->get_sprite_count(); ++i) {
-    vec2<int> size;
-    font_spritesheet->get_sprite_size_unchecked(i, &size);
-    if (size.x <= 1 || size.y <= 1) continue;
+    vec2<int> sprite_size = font_spritesheet->get_sprite_size_unchecked(i);
+    if (sprite_size.is_zero()) continue;
     if (!font_spritesheet->get_sprite_average_colour(i, color)) continue;
-    iWidthSum += *width;
-    iHeightSum += *height;
-    ++iAverageNum;
+    sum += sprite_size;
+    ++cnt;
   }
-  if (iAverageNum == 0) return FT_Err_Divide_By_Zero;
+  if (cnt == 0) return FT_Err_Divide_By_Zero;
 
-  *width = (iWidthSum + iAverageNum / 2) / iAverageNum;
-  *height = (iHeightSum + iAverageNum / 2) / iAverageNum;
+  *size = (sum + vec2{cnt, cnt} / 2) / cnt;
   return FT_Err_Ok;
 }
 
-FT_Error freetype_font::set_ideal_character_size(int iWidth, int iHeight) {
+FT_Error freetype_font::set_ideal_character_size(vec2<int> size) {
   if (font_face == nullptr) return FT_Err_Invalid_Face_Handle;
 
-  if (is_monochrome() || iHeight <= 14 || iWidth <= 9) {
+  if (is_monochrome() || size.y <= 14 || size.x <= 9) {
     // Look for a bitmap strike of a similar size
     int iBestBitmapScore = 50;
     FT_Int iBestBitmapIndex = -1;
     for (FT_Int i = 0; i < font_face->num_fixed_sizes; ++i) {
-      if (font_face->available_sizes[i].height > iHeight) continue;
-      int iDeltaH = iHeight - font_face->available_sizes[i].height;
-      int iDeltaW = font_face->available_sizes[i].width - iWidth;
+      if (font_face->available_sizes[i].height > size.y) continue;
+      int iDeltaH = size.y - font_face->available_sizes[i].height;
+      int iDeltaW = font_face->available_sizes[i].width - size.x;
       int iScore = iDeltaH * iDeltaH * 3 + iDeltaW * iDeltaW;
       if (iScore < iBestBitmapScore) {
         iBestBitmapScore = iScore;
@@ -315,15 +309,15 @@ FT_Error freetype_font::set_ideal_character_size(int iWidth, int iHeight) {
   // Go with the original size request if there was no bitmap strike, unless
   // the size was very small, in which case scale things up, as vector fonts
   // look rather poor at small sizes.
-  if (iHeight < 14) {
-    iWidth = iWidth * 14 / iHeight;
-    iHeight = 14;
+  if (size.y < 14) {
+    size.x = size.x * 14 / size.y;
+    size.y = 14;
   }
-  if (iWidth < 9) {
-    iHeight = iHeight * 9 / iWidth;
-    iWidth = 9;
+  if (size.x < 9) {
+    size.y = size.y * 9 / size.x;
+    size.x = 9;
   }
-  return FT_Set_Pixel_Sizes(font_face, iWidth, iHeight);
+  return FT_Set_Pixel_Sizes(font_face, size.x, size.y);
 }
 
 void freetype_font::set_font_color(argb_colour color) { font_color = color; }
@@ -427,8 +421,8 @@ text_layout freetype_font::draw_text(render_target* pCanvas,
   const char* sMessage = msg.data();
   size_t iMessageLength = msg.size();
   cached_text* pEntry = cache + iHash;
-  if (pEntry->message.size() != iMessageLength || pEntry->width > iWidth ||
-      (iWidth != INT_MAX && pEntry->width < iWidth) ||
+  if (pEntry->message.size() != iMessageLength || pEntry->size.x > iWidth ||
+      (iWidth != INT_MAX && pEntry->size.x < iWidth) ||
       pEntry->alignment != eAlign || !pEntry->is_valid ||
       std::memcmp(pEntry->message.data(), sMessage, iMessageLength) != 0) {
     // Cache entry does not match the message being drawn, so discard the
@@ -446,7 +440,7 @@ text_layout freetype_font::draw_text(render_target* pCanvas,
 
     // Set the entry metadata to that of the new message.
     pEntry->message.assign(sMessage, iMessageLength);
-    pEntry->width = iWidth / ft_metric;
+    pEntry->size.x = iWidth / ft_metric;
     pEntry->alignment = eAlign;
 
     // Split the message into lines, and determine the position within the
@@ -520,18 +514,18 @@ text_layout freetype_font::draw_text(render_target* pCanvas,
       iNumRows++;
     }
     if (iPriorLinesHeight > 0) iPriorLinesHeight -= iLineSpacing;
-    pEntry->height = static_cast<int>(1 + iPriorLinesHeight / ft_metric);
+    pEntry->size.y = static_cast<int>(1 + iPriorLinesHeight / ft_metric);
     pEntry->widest_line_width = static_cast<int>(1 + iWidestLine / ft_metric);
     if (shadow_opts.enabled) {
       pEntry->widest_line_width += std::abs(shadow_opts.offset.x);
-      pEntry->height += std::abs(shadow_opts.offset.y);
+      pEntry->size.y += std::abs(shadow_opts.offset.y);
     }
-    if (iWidth == INT_MAX) pEntry->width = pEntry->widest_line_width;
+    if (iWidth == INT_MAX) pEntry->size.x = pEntry->widest_line_width;
     pEntry->row_count = iNumRows;
     pEntry->last_x = 1 + static_cast<int>(iLineWidth + iAlignDelta) / ft_metric;
 
     // Prepare a canvas for rendering.
-    pEntry->data.assign(pEntry->width * pEntry->height, 0);
+    pEntry->data.assign(pEntry->size.x * pEntry->size.y, 0);
     pEntry->data.shrink_to_fit();
 
     // Render each character to the canvas.
@@ -571,7 +565,7 @@ text_layout freetype_font::draw_text(render_target* pCanvas,
     draw_texture(pCanvas, pEntry, pos);
   }
   oDrawArea.width = pEntry->widest_line_width;
-  oDrawArea.end = pos + vec2<int>{pEntry->last_x, pEntry->height};
+  oDrawArea.end = pos + vec2{pEntry->last_x, pEntry->size.y};
   oDrawArea.row_count = pEntry->row_count;
   return oDrawArea;
 }
@@ -584,22 +578,22 @@ text_layout freetype_font::draw_text(render_target* pCanvas,
 void freetype_font::render_mono(cached_text* pCacheEntry, FT_Bitmap* pBitmap,
                                 vec2<FT_Pos> pos) const {
   uint8_t* pOutRow =
-      pCacheEntry->data.data() + pos.y * pCacheEntry->width + pos.x;
+      pCacheEntry->data.data() + pos.y * pCacheEntry->size.x + pos.x;
   uint8_t* pInRow = pBitmap->buffer;
   int rows = static_cast<int>(pBitmap->rows);
   int width = static_cast<int>(pBitmap->width);
   for (int iY = 0; iY < rows;
-       ++iY, pOutRow += pCacheEntry->width, pInRow += pBitmap->pitch) {
+       ++iY, pOutRow += pCacheEntry->size.x, pInRow += pBitmap->pitch) {
 #ifndef TRUST_RENDER_COORDS
     if (pos.y + iY < 0) continue;
-    if (pos.y + iY >= pCacheEntry->height) break;
+    if (pos.y + iY >= pCacheEntry->size.y) break;
 #endif
     uint8_t *pIn = pInRow, *pOut = pOutRow;
     uint8_t iMask = 0x80;
     for (int iX = 0; iX < width; ++iX, ++pOut) {
 #ifndef TRUST_RENDER_COORDS
       if (pos.x + iX < 0) continue;
-      if (pos.x + iX >= pCacheEntry->width) break;
+      if (pos.x + iX >= pCacheEntry->size.x) break;
 #endif
       if (*pIn & iMask) *pOut = 0xFF;
       iMask = static_cast<uint8_t>(iMask / 2);
@@ -614,21 +608,21 @@ void freetype_font::render_mono(cached_text* pCacheEntry, FT_Bitmap* pBitmap,
 void freetype_font::render_gray(cached_text* pCacheEntry, FT_Bitmap* pBitmap,
                                 vec2<FT_Pos> pos) const {
   uint8_t* pOutRow =
-      pCacheEntry->data.data() + pos.y * pCacheEntry->width + pos.x;
+      pCacheEntry->data.data() + pos.y * pCacheEntry->size.x + pos.x;
   uint8_t* pInRow = pBitmap->buffer;
   int rows = static_cast<int>(pBitmap->rows);
   int width = static_cast<int>(pBitmap->width);
   for (int iY = 0; iY < rows;
-       ++iY, pOutRow += pCacheEntry->width, pInRow += pBitmap->pitch) {
+       ++iY, pOutRow += pCacheEntry->size.x, pInRow += pBitmap->pitch) {
 #ifndef TRUST_RENDER_COORDS
     if (pos.y + iY < 0) continue;
-    if (pos.y + iY >= pCacheEntry->height) break;
+    if (pos.y + iY >= pCacheEntry->size.y) break;
 #endif
     uint8_t *pIn = pInRow, *pOut = pOutRow;
     for (int iX = 0; iX < width; ++iX, ++pIn, ++pOut) {
 #ifndef TRUST_RENDER_COORDS
       if (pos.x + iX < 0) continue;
-      if (pos.x + iX >= pCacheEntry->width) break;
+      if (pos.x + iX >= pCacheEntry->size.x) break;
 #endif
       unsigned int iIn = *pIn;
       unsigned int iOut = *pOut;

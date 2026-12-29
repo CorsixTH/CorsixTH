@@ -143,7 +143,7 @@ class chunk_renderer {
       @param start An iterator to the start writing the resulting image to.
                    Must point to a container of at least width * height.
   */
-  chunk_renderer(int width, int height, std::vector<uint8_t>::iterator start);
+  chunk_renderer(vec2<int> size, std::vector<uint8_t>::iterator start);
 
   //! Convert a stream of chunks into a raw bitmap
   /*!
@@ -173,8 +173,8 @@ class chunk_renderer {
   inline void increment_position(int npixels);
 
   std::vector<uint8_t>::iterator ptr, end;
-  int x{0}, y{0};
-  int width, height;
+  vec2<int> base{};
+  vec2<int> span;
   bool skip_eol{false};
 };
 

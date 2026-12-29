@@ -254,7 +254,7 @@ typedef void (*map_load_object_callback_fn)(void*, vec2<int>, object_type,
 
 class level_map {
  public:
-  bool set_size(int iWidth, int iHeight);
+  bool set_size(vec2<int> size_);
   bool load_blank();
   bool load_from_th_file(const uint8_t* pData, size_t iDataLength,
                          map_load_object_callback_fn fnObjectCallback,
@@ -285,11 +285,8 @@ class level_map {
   void update_temperatures(uint16_t iAirTemperature,
                            uint16_t iRadiatorTemperature);
 
-  //! Get the map width (in tiles)
-  inline int get_width() const { return width; }
-
-  //! Get the map height (in tiles)
-  inline int get_height() const { return height; }
+  //! Get the map size (in tiles)
+  inline vec2<int> get_size() const { return size; }
 
   //! Get the number of plots of land in this map
   inline int get_parcel_count() const { return parcel_count - 1; }
@@ -355,8 +352,8 @@ class level_map {
       coordinates - they are not world (tile) coordinates, nor (relative)
       screen coordinates.
   */
-  void draw(render_target* pCanvas, vec2<int> screen_pos, int iWidth,
-            int iHeight, vec2<int> canvas_pos) const;
+  void draw(render_target* pCanvas, vec2<int> screen_pos, vec2<int> size_,
+            vec2<int> canvas_pos) const;
 
   //! Perform a hit-test against the animations attached to the map
   /*!
@@ -396,8 +393,8 @@ class level_map {
   void depersist(lua_persist_reader* pReader);
 
  private:
-  void draw_floor(render_target* pCanvas, vec2<int> screen_pos, int iWidth,
-                  int iHeight, vec2<int> canvas_pos) const;
+  void draw_floor(render_target* pCanvas, vec2<int> screen_pos, vec2<int> size_,
+                  vec2<int> canvas_pos) const;
   void draw_north_wall(const map_tile* tile, vec2<int> pos,
                        render_target* pCanvas) const;
 
@@ -448,8 +445,7 @@ class level_map {
   sprite_sheet* wall_blocks{};
   map_overlay* overlay{};
   std::vector<int> plot_owner;  // 0 for unowned, 1 for player 1, etc.
-  int width{};
-  int height{};
+  vec2<int> size{};
   int player_count{};
   vec2<int> initial_camera[4]{};
   vec2<int> heliport[4]{};
@@ -490,13 +486,11 @@ class map_tile_iterator {
       @arg pMap The map whose tiles should be iterated
       @arg screen_pos The coordinates of the top-left corner of the
           screen-space rectangle to iterate.
-      @arg iWidth The width of the screen-space rectangle to iterate.
-      @arg iHeight The width of the screen-space rectangle to iterate.
+      @arg size The size of the screen-space rectangle to iterate.
       @arg eScanlineDirection The direction in which to iterate scanlines;
           forward for top-to-bottom, backward for bottom-to-top.
   */
-  map_tile_iterator(const level_map* pMap, vec2<int> screen_pos, int iWidth,
-                    int iHeight,
+  map_tile_iterator(const level_map* pMap, vec2<int> screen_pos, vec2<int> size,
                     map_scanline_iterator_direction eScanlineDirection =
                         map_scanline_iterator_direction::forward);
 
@@ -520,7 +514,7 @@ class map_tile_iterator {
   inline const map_tile* get_map_tile() { return tile; }
   inline int get_scanline_count() { return scanline_count; }
   inline int get_tile_step() {
-    return (static_cast<int>(direction) - 1) * (1 - container->get_width());
+    return (static_cast<int>(direction) - 1) * (1 - container->get_size().x);
   }
 
   //! Returns true if the next tile will be on a different scanline
@@ -549,8 +543,7 @@ class map_tile_iterator {
   vec2<int> pos_on_screen{};
 
   const vec2<int> screen_offset;
-  const int screen_width;
-  const int screen_height;
+  const vec2<int> screen_size;
   vec2<int> base;
   vec2<int> world;
   int scanline_count{};

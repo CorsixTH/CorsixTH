@@ -18,7 +18,7 @@ TEST_CASE("test l_map_setcellflags", "[l_map_setcellflags]") {
   auto* map = static_cast<level_map*>(lua_touserdata(L.get(), -1));
 
   // Default map is 0,0, increase size so we can set flags
-  map->set_size(128, 128);
+  map->set_size({128, 128});
 
   lua_getfield(L.get(), -1, "setCellFlags");
 
