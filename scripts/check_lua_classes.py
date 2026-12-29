@@ -18,9 +18,12 @@ where ARGS is a comma-separated list of type names.
 with LuaLS below Lua in the same file due to using '_G["Foo"]' which
 retrieves the global Foo class created by 'class "Foo"'.
 '''
+
+
 import os
 import sys
 from collections import defaultdict
+from collections import abc
 from dataclasses import dataclass
 from enum import Enum
 import re
@@ -63,293 +66,395 @@ def read_file(fpath):
         return lines
 # }}}
 
-class ClassType(Enum):
-    '''Type of class definition context.'''
-
-    RUNTIME = "runtime"
-    '''For code executed at runtime.'''
-
-    EDITOR = "editor"
-    '''For the LuaLS editor.'''
-
-@dataclass
-class ClassDef:
-    '''
-    Storage for a class definition used while playing a game.
-    '''
-    class_name: str
-    parent_name: Optional[str]
-    line_num: int
-    usage: ClassType
+class ClassLineType(Enum):
+    RUNTIME_CLASS_NAME      = "runtime_class_name"
+    RUNTIME_PARENT_NAME     = "runtime_parent_name"
+    EDITOR_CLASS_NAME       = "editor_class_name"
+    EDITOR_PARENT_NAME      = "editor_parent_name"
+    EDITOR_OVERLOAD_NAME    = "editor_overload_name"
+    EDITOR_LOCAL_CLASS_NAME = "editor_local_class_name"
+    EDITOR_LOCAL_G_NAME     = "editor_local_G_name"
+    EDITOR_LOCAL_TYPE_NAME  = "editor_local_type_name"
 
 
 @dataclass
-class Report:
-    message: str
-    line_num: Optional[int] # 1-based.
+class ClassLineInfo:
+    class_name: Optional[str] # Name of the class described by the info.
+    class_line_type: ClassLineType
+    text: Optional[str]
+    file_path: str
+    line_number: int  # 1-based.
 
-class FileOverview:
-    def __init__(self, fpath):
-        self.fpath = fpath
-        self.classes: list[ClassDef] = []
-        self.reports: list[Report] = []
 
-    def dump(self):
-        print("---------------------")
-        print(f"{self.fpath}")
-        print(f"{self.classes}")
-        print(f"{self.reports}")
+# {{{ def collect_class_line_info(fpath: str) -> collections.abc.Iterable[ClassLineInfo]:
+def collect_class_line_info(fpath: str) -> abc.Iterable[ClassLineInfo]:
+    lines = read_file(fpath)
 
-def _collect_runtime_classes(lines, overview: FileOverview):
-    '''
-    Find Lua runtime class definitions, and check and store each of them.
-    '''
+    # Handle runtime class definitions for the entire file.
     cldef_pat = re.compile(' *class +"([A-Za-z0-9]+)"( *[(]([A-Za-z0-9]+)[)])?( .*)?')
-
     for i, line in enumerate(lines):
+        # Skip empty line.
+        if not line:
+            continue
+
         m = cldef_pat.fullmatch(line)
         if m:
             class_name = m.group(1)
             parent_name = m.group(3)
-            overview.classes.append(
-                        ClassDef(class_name, parent_name, i + 1, ClassType.RUNTIME))
 
-# {{{ def _collect_editor_classes(lines, overview: FileOverview):
-def _collect_editor_classes(lines, overview: FileOverview):
-    '''
-    Find class definitions for the LuaLS editor, and check and store each.
-    '''
+            cli = ClassLineInfo(class_name, ClassLineType.RUNTIME_CLASS_NAME,
+                    class_name, fpath, i + 1)
+            yield cli
+            if parent_name:
+                cli = ClassLineInfo(class_name, ClassLineType.RUNTIME_PARENT_NAME,
+                        parent_name, fpath, i + 1)
+                yield cli
+
+
+    # Handle editor class definitions for the entire file.
     cldef_pat = re.compile('--- *@class ([A-Z][A-Za-z0-9_]+)(: +([A-Z][A-Za-z0-9_]+))?')
     overload = re.compile('--- *@overload +fun *[(][^)]* *[)] *: +([A-Z][A-Za-z0-9_]+)')
     local_pat = re.compile('local +([A-Z][A-Za-z0-9_]+) *= *'
                     '_G\\["([A-Z][A-Za-z0-9_]+)"\\] +--- *@type +([A-Z][A-Za-z0-9_]+)')
 
-    def compare_cl_names(ref_name, ref_lnum, cl_name, cl_num, overview):
-        '''
-        Compare the reference class name against the other class name. If they
-        don't match, report an error in the overview.
-        '''
-        if ref_name == cl_name:
-            return
-
-        mesg = (f"Class name '{cl_name}' does not match with the name "
-                f"of the '{ref_name}' class defined at line {ref_lnum}")
-        overview.reports.append(Report(mesg, cl_num))
-
-    # Main code of the function.
-    cur_line = 0
-    while cur_line < len(lines):
-        line = lines[cur_line]
-        m = cldef_pat.fullmatch(line)
-        if not m:
-            cur_line = cur_line + 1
+    last_class_name = None # Causes 'None' for ClassLineInfo.class_name for bad files.
+    for i, line in enumerate(lines):
+        # Skip empty line.
+        if not line:
             continue
 
-        class_lnum = cur_line + 1
-        class_name = m.group(1)
-        parent_name = m.group(3)
-        editor_cldef = ClassDef(class_name, parent_name, class_lnum, ClassType.EDITOR)
-        overview.classes.append(editor_cldef)
-
-        while True:
-            cur_line = cur_line + 1
-            if cur_line >= len(lines):
-                break
-
-            line = lines[cur_line]
-            if not line:
-                continue # Empty line, check the next line.
-            if not line.lstrip().startswith('---'):
-                # Neither a LuaLS doc comment nor an empty line. Some lines
-                # are missing. Report them.
-                text1 = f'---@overload fun(...): {class_name}'
-                text2 = f'local {class_name} = _G[\"{class_name}\"] ---@type {class_name}'
-                for text in (text1, text2):
-                    mesg = (f"Missing the line '{text}' for the class "
-                                        f"definition at line {class_lnum}")
-                    report = Report(mesg, cur_line + 1)
-                    overview.reports.append(report)
-
-                # Find the next runtime class definition.
-                break # Line increment is done at the top of the loop.
-
-            # Check the overload line.
-            m = overload.fullmatch(line)
-            if not m:
-                continue # Some other '---' line. Check the next line.
-            else:
-                compare_cl_names(class_name, class_lnum,
-                                    m.group(1), cur_line + 1, overview)
-
-            # Check the local line.
-            cur_line = cur_line + 1
-            if cur_line >= len(lines):
-                m = False
-            else:
-                line = lines[cur_line]
-                m = local_pat.fullmatch(line)
-
-            if not m:
-                text = f'local {class_name} = _G[\"{class_name}\"] ---@type {class_name}'
-                mesg = f"Missing the line '{text}' that should be below the overload line"
-                report = Report(mesg, cur_line + 1)
-                overview.reports.append(report)
-
-            else:
-                # Compare class names and report differences. Avoid creating
-                # duplicate error messages.
+        # Check for a 'local X = _G["X"] ---@type X' line if processing a class definition.
+        if last_class_name:
+            m = local_pat.fullmatch(line)
+            if m:
                 local_name = m.group(1)
-                compare_cl_names(class_name, class_lnum,
-                                        local_name, cur_line + 1, overview)
+                cli = ClassLineInfo(last_class_name, ClassLineType.EDITOR_LOCAL_CLASS_NAME,
+                        local_name, fpath, i + 1)
+                yield cli
 
                 g_name = m.group(2)
-                if g_name != local_name:
-                    compare_cl_names(class_name, class_lnum,
-                                        g_name, cur_line + 1, overview)
+                cli = ClassLineInfo(last_class_name, ClassLineType.EDITOR_LOCAL_G_NAME,
+                        g_name, fpath, i + 1)
+                yield cli
 
                 type_name = m.group(3)
-                if type_name not in (local_name, g_name):
-                    compare_cl_names(class_name, class_lnum,
-                                        type_name, cur_line + 1, overview)
+                cli = ClassLineInfo(last_class_name, ClassLineType.EDITOR_LOCAL_TYPE_NAME,
+                        type_name, fpath, i + 1)
+                yield cli
+                continue
 
-            break # Line increment is done at the top of the loop.
-# }}}
-
-def analyze_classes(overviews: list[FileOverview]):
-    # Build a global map of classname to a set of overviews that define it.
-    class_to_files: dict[str, set[FileOverview]] = defaultdict(set)
-    for ov in overviews:
-        for cl in ov.classes:
-            class_to_files[cl.class_name].add(ov)
-
-    # Each class should be define in one file.
-    for cl_name, ov_set in class_to_files.items():
-        if len(ov_set) > 1:
-            fpath_text = ", ".join(sorted(ov.fpath) for ov in ov_set)
-            for ov in ov_set:
-                ov.reports.append(Report(f"Class '{cl_name}' is duplicated across filed ({{{fpath_text}}})", None))
-
-    def report_def_count(defs, def_text, lnum_single_other, where, reports):
-        count = len(defs)
-        if count > 1:
-            text = f"Expected 1 but found {count} '{def_text}' class definitions"
-            for d in defs:
-                reports.append(Report(text, d.line_num))
-        elif count == 0:
-            if lnum_single_other is not None:
-                text = f"Missing class definition '{def_text}' {where} line {lnum_single_other}"
-            else:
-                text = f"Missing class definition '{def_text}'"
-            reports.append(Report(text, None))
-
-    for ov in overviews:
-        # Process each file separately.
-        defs_by_name = defaultdict(list)
-        for cl in ov.classes:
-            defs_by_name[cl.class_name].append(cl)
-
-        # Verify that the file defines a class once for Lua runtime and once for the LuaLS editor.
-        for cl_name, defs in defs_by_name.items():
-            runtime_defs = [d for d in defs if d.usage == ClassType.RUNTIME]
-            editor_defs = [d for d in defs if d.usage == ClassType.EDITOR]
-
-            # Report about runtime definitions.
-            def_text = f'class \"{cl_name}\" ...'
-            lnum_single_other = editor_defs[0].line_num if len(editor_defs) == 1 else None
-            report_def_count(runtime_defs, def_text, lnum_single_other, "above", ov.reports)
-
-            # Report about editor definitions.
-            def_text = f'---@class {cl_name} ...'
-            lnum_single_other = runtime_defs[0].line_num if len(runtime_defs) == 1 else None
-            report_def_count(editor_defs, def_text, lnum_single_other, "below", ov.reports)
-
-
-            if len(runtime_defs) == 1 and len(editor_defs) == 1:
-                # Verify consistency between parent classes.
-                parents = [d.parent_name for d in defs]
-                if parents[0] != parents[1]:
-                    line_nums = ' and '.join(str(ln) for ln in sorted(d.line_num for d in defs))
-                    text = (f"Parent class of class '{cl_name}' is not consistent "
-                            f"between the classes at lines {line_nums}")
-                    ov.reports.append(Report(text, None))
-
-                # Verify existence of the parent class.
-                for d in defs:
-                    if d.parent_name and not d.parent_name in class_to_files:
-                        text = f"Parent class {d.parent_name} is not defined"
-                        ov.reports.append(Report(text, d.line_num))
-
-
-def format_reports(files: list[FileOverview]) -> str:
-    '''
-    Format all reports from a list of FileOverview objects.
-    Output is grouped by file, sorted by fpath, with line numbers and messages.
-
-    @return Whether a problem was found.
-    @return The text lines to print as result of the check.
-    '''
-    lines = []
-    total_reports = 0
-
-    def sort_func(report) -> int:
-        return report.line_num if report.line_num is not None else -1
-
-    # Sort files by fpath for deterministic, user-friendly ordering
-    for ov in sorted(files, key=lambda f: f.fpath):
-        if not ov.reports:
+        if not line.lstrip().startswith('---'):
+            # Something non-empty and not LuaLS docs. We're done with this line.
+            last_class_name = None
             continue
 
-        total_reports += len(ov.reports)
+        # Check for a '---@class X' line.
+        m = cldef_pat.fullmatch(line)
+        if m:
+            class_name = m.group(1)
+            parent_name = m.group(3)
 
-        lines.append(f"\n{'─' * 60}")
-        lines.append(f"Path: {ov.fpath}")
-        lines.append("")
-        #lines.append(f"{'─' * 60}")
+            last_class_name = class_name
+            cli = ClassLineInfo(last_class_name, ClassLineType.EDITOR_CLASS_NAME,
+                    class_name, fpath, i + 1)
+            yield cli
 
-        for r in sorted(ov.reports, key=sort_func):
-            line_str = f"line {r.line_num}" if r.line_num is not None else "unknown line"
-            lines.append(f"  Error at {line_str}: {r.message}")
+            if parent_name:
+                cli = ClassLineInfo(last_class_name, ClassLineType.EDITOR_PARENT_NAME,
+                        parent_name, fpath, i + 1)
+                yield cli
+            continue
+
+        # Check for a '---@overload fun(..): X' line if processing a LuaLS class.
+        if last_class_name:
+            m = overload.fullmatch(line)
+            if m:
+                class_name = m.group(1)
+                cli = ClassLineInfo(last_class_name, ClassLineType.EDITOR_OVERLOAD_NAME,
+                        class_name, fpath, i + 1)
+                yield cli
+                continue
+
+        # Other '---' line. Skip it.
+        continue
+# }}}
+
+@dataclass
+class Report:
+    file_path: str
+    message: str
+    line_number: int # 1-based, 0 means 'entire file' or 'unknown'.
+
+class ClassOverview:
+    def __init__(self, clname):
+        self.cl_name = clname # Authoritative name of the class for this overview.
+
+        self.runtime_clname_info = None
+        self.runtime_parent_info = None
+        self.editor_clname_info = None
+        self.editor_parent_info = None
+        self.editor_overload_info = None
+        self.editor_local_clname_info = None
+        self.editor_local_g_info = None
+        self.editor_local_type_info = None
+
+    def get_entries(self):
+        entries = []
+        if self.runtime_clname_info is not None:
+            entries.append(self.runtime_clname_info)
+        if self.runtime_parent_info is not None:
+            entries.append(self.runtime_parent_info)
+        if self.editor_clname_info is not None:
+            entries.append(self.editor_clname_info)
+        if self.editor_parent_info is not None:
+            entries.append(self.editor_parent_info)
+        if self.editor_overload_info is not None:
+            entries.append(self.editor_overload_info)
+        if self.editor_local_clname_info is not None:
+            entries.append(self.editor_local_clname_info)
+        if self.editor_local_g_info is not None:
+            entries.append(self.editor_local_g_info)
+        if self.editor_local_type_info is not None:
+            entries.append(self.editor_local_type_info)
+
+        return entries
+
+# {{{    def merge_info(self, cl_info, err_messages: list[Report]):
+    def _create_add_report(self, accepted, unaccepted, err_messages):
+        msg = (f'Some class definition information of class "{accepted.class_name}" '
+                'is also available at line '
+                f'{accepted.line_number} of file "{accepted.file_path}".')
+        err_messages.append(Report(unaccepted.file_path, msg, unaccepted.line_number))
+
+    def merge_info(self, cl_info, err_messages: list[Report]):
+        '''
+        Merge information found in the Lua files into the overview.
+        report an error for duplicate information.
+        '''
+        if cl_info.class_line_type == ClassLineType.RUNTIME_CLASS_NAME:
+            if self.runtime_clname_info is None:
+                self.runtime_clname_info = cl_info
+            else:
+                self._create_add_report(self.runtime_clname_info, cl_info, err_messages)
+
+        elif cl_info.class_line_type == ClassLineType.RUNTIME_PARENT_NAME:
+            if self.runtime_parent_info is None:
+                self.runtime_parent_info = cl_info
+            else:
+                self._create_add_report(self.runtime_parent_info, cl_info, err_messages)
+
+        elif cl_info.class_line_type == ClassLineType.EDITOR_CLASS_NAME:
+            if self.editor_clname_info is None:
+                self.editor_clname_info = cl_info
+            else:
+                self._create_add_report(self.editor_clname_info, cl_info, err_messages)
+
+        elif cl_info.class_line_type == ClassLineType.EDITOR_PARENT_NAME:
+            if self.editor_parent_info is None:
+                self.editor_parent_info = cl_info
+            else:
+                self._create_add_report(self.editor_parent_info, cl_info, err_messages)
+
+        elif cl_info.class_line_type == ClassLineType.EDITOR_OVERLOAD_NAME:
+            if self.editor_overload_info is None:
+                self.editor_overload_info = cl_info
+            else:
+                self._create_add_report(self.editor_overload_info, cl_info, err_messages)
+
+        elif cl_info.class_line_type == ClassLineType.EDITOR_LOCAL_CLASS_NAME:
+            if self.editor_local_clname_info is None:
+                self.editor_local_clname_info = cl_info
+            else:
+                self._create_add_report(self.editor_local_clname_info, cl_info, err_messages)
+
+        elif cl_info.class_line_type == ClassLineType.EDITOR_LOCAL_G_NAME:
+            if self.editor_local_g_info is None:
+                self.editor_local_g_info = cl_info
+            else:
+                self._create_add_report(self.editor_local_g_info, cl_info, err_messages)
+
+        elif cl_info.class_line_type == ClassLineType.EDITOR_LOCAL_TYPE_NAME:
+            if self.editor_local_type_info is None:
+                self.editor_local_type_info = cl_info
+            else:
+                self._create_add_report(self.editor_local_type_info, cl_info, err_messages)
+
+        else:
+            raise AssertionError(f'unexpected ClassLineType "{cl_info}" found.')
+# }}}
+
+    def check_overview(self, err_messages: list[Report]):
+        '''
+        Check the collected information. The list reports is appended in-place.
+        '''
+        if not self._check_filenames(err_messages):
+            # Require everything of a class definition in a single file before more careful checks.
+            return
+
+        self._check_class_name(err_messages)
+        self._check_parent_name(err_messages)
+        self._check_runtime_vs_editor(err_messages)
+
+    def _check_filenames(self, err_messages: list[Report]):
+        file_paths = {} # File-path to line number.
+        for info in self.get_entries():
+            if info.file_path not in file_paths:
+                file_paths[info.file_path] = info.line_number
+
+        if len(file_paths) > 1:
+            for fp, lnum in file_paths.items():
+                err_messages.append(Report(fp,
+                        f'Class "{self.cl_name}" is partly defined. It '
+                        'should be completely defined in a single file', lnum))
+            return False
+        return True
+
+    def _check_class_name(self, err_messages: list[Report]):
+        cl_name_info = None
+        for info in self.get_entries():
+            if (info.class_line_type == ClassLineType.RUNTIME_CLASS_NAME
+                    or info.class_line_type == ClassLineType.EDITOR_CLASS_NAME
+                    or info.class_line_type == ClassLineType.EDITOR_OVERLOAD_NAME
+                    or info.class_line_type == ClassLineType.EDITOR_LOCAL_CLASS_NAME
+                    or info.class_line_type == ClassLineType.EDITOR_LOCAL_G_NAME
+                    or info.class_line_type == ClassLineType.EDITOR_LOCAL_TYPE_NAME):
+                if cl_name_info is None:
+                    cl_name_info = info
+                elif info.class_name != cl_name_info.class_name:
+                    mesg = (f'Class name "{info.class_name}" at line {info.line_number} '
+                            'does not match with name "{cl_name_info.class_name}".')
+                    err_messages.append(Report(cl_name_info.file_path, msg,
+                            cl_name_info.line_number))
+
+    def _check_parent_name(self, err_messages: list[Report]):
+        for info in self.get_entries():
+            rpi = self.runtime_parent_info
+            epi = self.editor_parent_info
+            if rpi is not None and epi is not None and rpi.class_name != epi.class_name:
+                rpi_parent = rpi.class_name if rpi.class_name else '<no-parent>'
+                epi_parent = epi.class_name if epi.class_name else '<no-parent>'
+                mesg = (f'Parent class name "{epi_parent}" at line {epi.line_number} '
+                        'does not match with parent name "{rpi_parent}".')
+                err_messages.append(Report(rpi.file_path, msg, rpi.line_number))
+
+    def _check_runtime_vs_editor(self, err_messages):
+        if self.runtime_clname_info is None:
+            # There is no runtime class. A 'local _G".."]' line should not exist
+            # either since there is no definition to retrieve.
+            if self.editor_local_g_info is not None:
+                mesg = "Local line is not allowed without a runtime class definition."
+                err_messages.append(Report(self.editor_local_g_info.file_path, mesg,
+                        self.editor_local_g_info.line_number))
+
+            # Without runtime definition, the LuaLS class definition is purely
+            # documentation. Allow anything.
+            return
+
+        if self.editor_local_g_info is not None:
+            # A runtime class line and a local _G[".."] line exist. The latter
+            # should be below the former.
+            if self.runtime_clname_info.line_number > self.editor_local_g_info.line_number:
+                mesg = ("Runtime class definition should be before the 'local' "
+                        f"line {self.editor_local_g_info.line_number}.")
+                err_messages.append(Report(self.runtime_clname_info.file_path, mesg,
+                        self.runtime_clname_info.line_number))
+
+        # A runtime class exists. Require the editor class lines as well.
+        err_fpath = self.runtime_clname_info.file_path
+        err_line = self.runtime_clname_info.line_number
+        cln = self.cl_name
+        if self.editor_clname_info is None:
+            mesg = f'Missing "---@class {cln}" line for the class.'
+            err_messages.append(Report(err_fpath, mesg, err_line))
+        else:
+            # An editor class exists; use it to report other missing parts of it.
+            err_fpath = self.editor_clname_info.file_path
+            err_line = self.editor_clname_info.line_number
+
+        if self.editor_overload_info is None:
+            mesg = f'Missing "---@overload fun(..): {cln}" line for the class.'
+            err_messages.append(Report(err_fpath, mesg, err_line))
+
+        if self.editor_local_clname_info is None:
+            mesg = f'Missing \'local {cln} = _G["{cln}"] ---@type {cln}\' line.'
+            err_messages.append(Report(err_fpath, mesg, err_line))
+
+
+def format_reports(reports):
+    lines = ['=' * 60, None] # Second line fixed afterwards.
+    total_reports = 0
+
+    last_file = None
+    last_report = None
+    for report in sorted(reports, key=lambda f: (f.file_path, f.line_number)):
+        # Suppress duplicate reports.
+        if last_report is not None:
+            if (last_report.file_path == report.file_path
+                    and last_report.message == report.message
+                    and last_report.line_number == report.line_number):
+                continue
+
+        last_report = report
+        total_reports = total_reports + 1
+
+        if last_file != report.file_path:
+            if lines:
+                lines.append('')
+            lines.append('─' * 60)
+            lines.append(f'Path: {report.file_path}')
+            lines.append('')
+            last_file = report.file_path
+
+        if report.line_number >= 1:
+            line_text = f'line {report.line_number}'
+        else:
+            line_text = 'unknown line'
+
+        lines.append(f'  Error at {line_text}: {report.message}')
+
+    # Adapt the first line to the number of found errors.
+    if total_reports == 1:
+        lines[1] = f"Found {total_reports} error"
+    else:
+        lines[1] = f"Found {total_reports} errors"
 
     if total_reports == 0:
-        return False, ["No issues found in class definitions!"]
-
-    return True, ([
-        '=' * 60,
-        f"Found {total_reports} issue{'s' if total_reports > 1 else ''}:"]
-            + lines + ['=' * 60])
+        return []
+    return lines
 
 
-
-def create_file_overview(fpath):
-    '''
-    Collect basic information for the file overview. In particular, find runtime
-    and editor class definitions.
-    '''
-    lines = read_file(fpath)
-    overview = FileOverview(fpath)
-    _collect_runtime_classes(lines, overview)
-    _collect_editor_classes(lines, overview)
-    return overview
 
 def main():
     lua_root = os.path.join(os.path.dirname(__file__), "..", "CorsixTH", "Lua")
     fpaths = get_lua_files(lua_root)
 
-    # Find and check individual class definitions for all Lua files.
-    overviews: list[FileOverview] = [] # Found results for each file.
+    err_messages: list[Report] = []
+
+    # Find and merge information about individual class definitions for all Lua files.
+    classes: dict[str,ClassOverview] = {} # Found results for each class name.
     for fpath in fpaths:
-        overviews.append(create_file_overview(fpath))
+        # For every file, stream the class information, and store it by the last seen
+        # class definition (either 'class "NAME"' or '@class NAME').
+        for cl_info in collect_class_line_info(fpath):
+            overview = classes.get(cl_info.class_name)
+            if not overview:
+                overview = ClassOverview(cl_info.class_name)
+                classes[cl_info.class_name] = overview
 
-    analyze_classes(overviews)
-    found_problem, report_lines = format_reports(overviews)
+            overview.merge_info(cl_info, err_messages)
 
-    for line in report_lines:
-        print(line)
+    for cls in classes.values():
+        cls.check_overview(err_messages)
 
-    if found_problem:
+    # Format found errors (if any exist)
+    lines = format_reports(err_messages)
+    if lines:
+        for line in lines:
+            print(line)
         sys.exit(1)
     else:
-        sys.exit(0)
+        print("No issues found in class definitions")
+    sys.exit(0)
 
 if __name__ == '__main__':
     main()
