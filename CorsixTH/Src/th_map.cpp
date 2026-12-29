@@ -261,21 +261,12 @@ map_tile_flags::operator uint32_t() const {
 }
 
 level_map::~level_map() {
-  set_overlay(nullptr, false);
   delete[] cells;
   delete[] original_cells;
   delete[] plot_owner;
   delete[] parcel_tile_counts;
   delete[] parcel_adjacency_matrix;
   delete[] purchasable_matrix;
-}
-
-void level_map::set_overlay(map_overlay* pOverlay, bool bTakeOwnership) {
-  if (overlay && owns_overlay) {
-    delete overlay;
-  }
-  overlay = pOverlay;
-  owns_overlay = bTakeOwnership;
 }
 
 bool level_map::set_size(int iWidth, int iHeight) {

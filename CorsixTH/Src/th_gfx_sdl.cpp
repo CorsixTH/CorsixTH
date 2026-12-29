@@ -498,22 +498,6 @@ full_colour_storing::full_colour_storing(uint32_t* pDest, int iWidth,
 
 void full_colour_storing::store_argb(uint32_t pixel) { *destination++ = pixel; }
 
-wx_storing::wx_storing(uint8_t* pRGBData, uint8_t* pAData, int iWidth,
-                       int iHeight)
-    : full_colour_renderer(iWidth, iHeight) {
-  rgb_data = pRGBData;
-  alpha_data = pAData;
-}
-
-void wx_storing::store_argb(uint32_t pixel) {
-  rgb_data[0] = palette::get_red(pixel);
-  rgb_data[1] = palette::get_green(pixel);
-  rgb_data[2] = palette::get_blue(pixel);
-  rgb_data += 3;
-
-  *alpha_data++ = palette::get_alpha(pixel);
-}
-
 render_target::scoped_target_texture::scoped_target_texture(
     render_target* pTarget, vec2<float> pos, int iWidth, int iHeight,
     bool bScale)
@@ -1741,16 +1725,6 @@ void sprite_sheet::draw_sprite(render_target* pCanvas, size_t iSprite,
 
     pCanvas->draw(pTexture, &rcSrc, &rcDest, iFlags);
   }
-}
-
-void sprite_sheet::wx_draw_sprite(size_t iSprite, uint8_t* pRGBData,
-                                  uint8_t* pAData) {
-  if (iSprite >= sprite_count || pRGBData == nullptr || pAData == nullptr)
-    return;
-  sprite* pSprite = sprites + iSprite;
-
-  wx_storing oRenderer(pRGBData, pAData, pSprite->width, pSprite->height);
-  oRenderer.decode_image(pSprite->data, palette, pSprite->sprite_flags);
 }
 
 SDL_Texture* sprite_sheet::_makeAltBitmap(sprite* pSprite) {

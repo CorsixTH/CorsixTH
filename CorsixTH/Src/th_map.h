@@ -398,8 +398,6 @@ class level_map {
   void persist(lua_persist_writer* pWriter) const;
   void depersist(lua_persist_reader* pReader);
 
-  void set_overlay(map_overlay* pOverlay, bool bTakeOwnership);
-
  private:
   void draw_floor(render_target* pCanvas, vec2<int> screen_pos, int iWidth,
                   int iHeight, vec2<int> canvas_pos) const;
@@ -451,7 +449,6 @@ class level_map {
   map_tile* original_cells{};  // Cells at map load time, before any changes
   sprite_sheet* wall_blocks{};
   map_overlay* overlay{};
-  bool owns_overlay{};
   int* plot_owner{};  // 0 for unowned, 1 for player 1, etc.
   int width{};
   int height{};

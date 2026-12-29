@@ -275,20 +275,6 @@ class full_colour_storing : public full_colour_renderer {
   uint32_t* destination;
 };
 
-class wx_storing : public full_colour_renderer {
- public:
-  wx_storing(uint8_t* pRGBData, uint8_t* pAData, int iWidth, int iHeight);
-
- private:
-  void store_argb(uint32_t pixel) override;
-
-  //! Pointer to the RGB storage (not owned by this class).
-  uint8_t* rgb_data;
-
-  //! Pointer to the Alpha channel storage (not owned by this class).
-  uint8_t* alpha_data;
-};
-
 class render_target {
  public:  // External API
   explicit render_target(const render_target_creation_params& params);
@@ -711,15 +697,6 @@ class sprite_sheet {
       @return Whether the sprite covers the give point.
   */
   bool hit_test_sprite(size_t iSprite, vec2<int> pos, uint32_t iFlags) const;
-
- public:  // Internal (this rendering engine only) API
-  //! Draw a sprite into wxImage data arrays (for the Map Editor)
-  /*!
-      @param iSprite Sprite number to draw.
-      @param pRGBData Output RGB data array.
-      @param pAData Output Alpha channel array.
-  */
-  void wx_draw_sprite(size_t iSprite, uint8_t* pRGBData, uint8_t* pAData);
 
  private:
   friend class cursor;

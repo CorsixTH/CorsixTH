@@ -44,44 +44,23 @@ class map_overlay {
 
 class map_overlay_pair : public map_overlay {
  public:
-  map_overlay_pair() = default;
-  ~map_overlay_pair() override;
-
-  void set_first(map_overlay* pOverlay, bool bTakeOwnership);
-  void set_second(map_overlay* pOverlay, bool bTakeOwnership);
-
   void draw_cell(render_target* pCanvas, vec2<float> canvas_pos,
                  const level_map* pMap, vec2<int> node) override;
 
  private:
   map_overlay *first{nullptr}, *second{nullptr};
-  bool owns_first{false}, owns_second{false};
 };
 
 class map_typical_overlay : public map_overlay {
- public:
-  map_typical_overlay() = default;
-  ~map_typical_overlay() override;
-
-  void set_sprites(sprite_sheet* pSheet, bool bTakeOwnership);
-  void set_font(::font* font, bool take_ownership);
-
  protected:
   void draw_text(render_target* pCanvas, vec2<float> pos, std::string_view str);
 
   sprite_sheet* sprites{nullptr};
   ::font* font{nullptr};
-
- private:
-  bool owns_sprites{false};
-  bool owns_font{false};
 };
 
 class map_text_overlay : public map_typical_overlay {
  public:
-  map_text_overlay() = default;
-  ~map_text_overlay() override = default;
-
   void draw_cell(render_target* pCanvas, vec2<float> canvas_pos,
                  const level_map* pMap, vec2<int> node) override;
 
