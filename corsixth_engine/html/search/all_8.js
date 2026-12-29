@@ -1,7 +1,7 @@
 var searchData=
 [
   ['idle_5ftile_5ffinder_0',['idle_tile_finder',['../classidle__tile__finder.html',1,'idle_tile_finder'],['../classidle__tile__finder.html#ac46556a6236add5a7082464eaad0169c',1,'idle_tile_finder::idle_tile_finder()']]],
-  ['index_1',['index',['../structglyph__metrics.html#a05b4974429859cb99b046e9feef81705',1,'glyph_metrics::index'],['../structglyph__pos.html#a7fe9c154332f802d7b794272fb48a2d8',1,'glyph_pos::index']]],
+  ['index_1',['index',['../structglyph__pos.html#a7fe9c154332f802d7b794272fb48a2d8',1,'glyph_pos']]],
   ['inflator_2',['inflator',['../th__map_8h.html#a7551c65dbbbe1253742f3ee62a0e82abadfcc9fda6fe6dcec5b475068872fec9c',1,'th_map.h']]],
   ['init_3',['init',['../classlua__persist__basic__writer.html#ab0b002f1218260370e2d7f87ce421787',1,'lua_persist_basic_writer::init()'],['../classlua__persist__basic__reader.html#acb1d3b1683b34838250ab965ec12c309',1,'lua_persist_basic_reader::init()'],['../classabstract__pathfinder.html#aef71ac8f1a242f3a7280d88d2792aee6',1,'abstract_pathfinder::init()'],['../namespaceth_1_1sound.html#a4bfd58b6b135f9c6d3ff3026cadc342b',1,'th::sound::init()']]],
   ['initialise_4',['initialise',['../classfreetype__font.html#a995a57c17a9f95c78f50a39ceee07759',1,'freetype_font']]],

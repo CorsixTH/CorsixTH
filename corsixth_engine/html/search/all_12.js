@@ -123,7 +123,7 @@ var searchData=
   ['sprite_5fsheet_120',['sprite_sheet',['../classsprite__sheet.html',1,'sprite_sheet'],['../classsprite__sheet.html#abc5bd06af9a0b2f826c7e8012046b045',1,'sprite_sheet::sprite_sheet()']]],
   ['sprite_5fsheets_121',['sprite_sheets',['../th__gfx_8h.html#a77be529fc9278664926902e9d9da26a2ae2b0426184f1eb05d9f379ab20857f70',1,'th_gfx.h']]],
   ['sprites_122',['sprites',['../classmap__typical__overlay.html#a38e96b576c7404a59746f39436d5ebd9',1,'map_typical_overlay']]],
-  ['start_123',['start',['../structtext__layout.html#a6124f3388b8180ecb7daa5ae856c9259',1,'text_layout::start'],['../classidle__tile__finder.html#a7ce8b10a8e18dd98cf20135870d8786e',1,'idle_tile_finder::start']]],
+  ['start_123',['start',['../classidle__tile__finder.html#a7ce8b10a8e18dd98cf20135870d8786e',1,'idle_tile_finder']]],
   ['start_5fframe_124',['start_frame',['../classrender__target.html#a6111def8d036dfcec5066342142a69bc',1,'render_target']]],
   ['start_5fnonoverlapping_5fdraws_125',['start_nonoverlapping_draws',['../classrender__target.html#aaec844843dbd4ca7fc31730ff0e6c466',1,'render_target']]],
   ['stop_126',['stop',['../classfluid__player.html#adef37ace7fe64bb7c0258681f8b58814',1,'fluid_player::stop()'],['../classth__lua__midi__player.html#a3f5e0694776369f771631807a9a0184d',1,'th_lua_midi_player::stop()'],['../classmovie__player.html#a7db3b2490cb81125a4458f5b9fbd7a25',1,'movie_player::stop()'],['../classsound__player.html#af63ebe4b21470848960e2a2412ae98fc',1,'sound_player::stop()']]],

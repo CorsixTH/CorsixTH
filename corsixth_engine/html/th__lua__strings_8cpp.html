@@ -106,8 +106,8 @@ Classes</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
-<tr class="memitem:a20af4acbb576fb18bdcc135ded63cefc" id="r_a20af4acbb576fb18bdcc135ded63cefc"><td class="memItemLeft" align="right" valign="top">const char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a20af4acbb576fb18bdcc135ded63cefc">luaT_checkstring</a> (lua_State *L, int idx, size_t *pLength)</td></tr>
-<tr class="memdesc:a20af4acbb576fb18bdcc135ded63cefc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Check that a Lua argument is a string or a proxied string.  <br /></td></tr>
+<tr class="memitem:a0f56d60d46ad968933ad0b75f1df7928" id="r_a0f56d60d46ad968933ad0b75f1df7928"><td class="memItemLeft" align="right" valign="top">std::string_view&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0f56d60d46ad968933ad0b75f1df7928">luaT_checkstring</a> (lua_State *L, int idx)</td></tr>
+<tr class="memdesc:a0f56d60d46ad968933ad0b75f1df7928"><td class="mdescLeft">&#160;</td><td class="mdescRight">Check that a Lua argument is a string or a proxied string.  <br /></td></tr>
 <tr class="memitem:af9f1e6cd4237d256b1cfd639ae2e2030" id="r_af9f1e6cd4237d256b1cfd639ae2e2030"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af9f1e6cd4237d256b1cfd639ae2e2030">lua_register_strings</a> (const <a class="el" href="structlua__register__state.html">lua_register_state</a> *pState)</td></tr>
 </table>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
@@ -128,26 +128,21 @@ Functions</h2></td></tr>
 
 </div>
 </div>
-<a id="a20af4acbb576fb18bdcc135ded63cefc" name="a20af4acbb576fb18bdcc135ded63cefc"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a20af4acbb576fb18bdcc135ded63cefc">&#9670;&#160;</a></span>luaT_checkstring()</h2>
+<a id="a0f56d60d46ad968933ad0b75f1df7928" name="a0f56d60d46ad968933ad0b75f1df7928"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0f56d60d46ad968933ad0b75f1df7928">&#9670;&#160;</a></span>luaT_checkstring()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">const char * luaT_checkstring </td>
+          <td class="memname">std::string_view luaT_checkstring </td>
           <td>(</td>
           <td class="paramtype">lua_State *</td>          <td class="paramname"><span class="paramname"><em>L</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>idx</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">size_t *</td>          <td class="paramname"><span class="paramname"><em>pLength</em></span>&#160;)</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>idx</em></span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">

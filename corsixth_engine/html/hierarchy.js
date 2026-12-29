@@ -22,7 +22,6 @@ var hierarchy =
       [ "full_colour_storing", "classfull__colour__storing.html", null ],
       [ "wx_storing", "classwx__storing.html", null ]
     ] ],
-    [ "glyph_metrics", "structglyph__metrics.html", null ],
     [ "glyph_pos", "structglyph__pos.html", null ],
     [ "glyph_run", "structglyph__run.html", null ],
     [ "integer_run_length_decoder", "classinteger__run__length__decoder.html", null ],

@@ -125,24 +125,21 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a1bd5e3a9c14ffe0cbe15483ddefe25d9" id="r_a1bd5e3a9c14ffe0cbe15483ddefe25d9"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1bd5e3a9c14ffe0cbe15483ddefe25d9">set_shadow_options</a> (const <a class="el" href="structfont__shadow__options.html">font_shadow_options</a> &amp;options)</td></tr>
 <tr class="memitem:a6b87a92f7e57f509e711b41863db8947" id="r_a6b87a92f7e57f509e711b41863db8947"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6b87a92f7e57f509e711b41863db8947">set_language</a> (const char *lang) override</td></tr>
 <tr class="memdesc:a6b87a92f7e57f509e711b41863db8947"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the language of the text drawn with this font.  <br /></td></tr>
-<tr class="memitem:a7d0682a9094e737b28f066ab12f4fc6a" id="r_a7d0682a9094e737b28f066ab12f4fc6a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structglyph__metrics.html">glyph_metrics</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7d0682a9094e737b28f066ab12f4fc6a">get_glyph_metrics</a> (unsigned int cp) const override</td></tr>
-<tr class="memdesc:a7d0682a9094e737b28f066ab12f4fc6a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the data of the glyph of a codepoint.  <br /></td></tr>
-<tr class="memitem:a40ff8f3c11f2765963b8dae557011804" id="r_a40ff8f3c11f2765963b8dae557011804"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structvec2.html">vec2</a>&lt; int &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a40ff8f3c11f2765963b8dae557011804">get_glyph_kerning</a> (uint32_t left, uint32_t right) const override</td></tr>
-<tr class="memdesc:a40ff8f3c11f2765963b8dae557011804"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the kerning between two glyphs. See FT_Get_Kerning.  <br /></td></tr>
+<tr class="memitem:af53f3b434d247fbf021a25b33e133d86" id="r_af53f3b434d247fbf021a25b33e133d86"><td class="memItemLeft" align="right" valign="top">unsigned int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af53f3b434d247fbf021a25b33e133d86">get_glyph</a> (unsigned int cp) const override</td></tr>
+<tr class="memdesc:af53f3b434d247fbf021a25b33e133d86"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the glyph index of a codepoint.  <br /></td></tr>
 <tr class="memitem:ac5a422c47e34cd7f6d065b51a7bf9709" id="r_ac5a422c47e34cd7f6d065b51a7bf9709"><td class="memItemLeft" align="right" valign="top">FT_Face&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac5a422c47e34cd7f6d065b51a7bf9709">get_face</a> () const</td></tr>
 <tr class="memdesc:ac5a422c47e34cd7f6d065b51a7bf9709"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the FreeType face of the font.  <br /></td></tr>
 <tr class="memitem:a96ee92f8f05f0e7c048dbe67b94266bf" id="r_a96ee92f8f05f0e7c048dbe67b94266bf"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a96ee92f8f05f0e7c048dbe67b94266bf">is_monochrome</a> () const</td></tr>
 <tr class="memdesc:a96ee92f8f05f0e7c048dbe67b94266bf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Query if 1-bit monochrome or 8-bit grayscale rendering should be used.  <br /></td></tr>
-<tr class="memitem:ae8b12a2c1aceb8c450af3a63e1c2caab" id="r_ae8b12a2c1aceb8c450af3a63e1c2caab"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structtext__layout.html">text_layout</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae8b12a2c1aceb8c450af3a63e1c2caab">get_text_dimensions</a> (const char *sMessage, size_t iMessageLength, int iMaxWidth=INT_MAX) const override</td></tr>
-<tr class="memdesc:ae8b12a2c1aceb8c450af3a63e1c2caab"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the size of drawn text.  <br /></td></tr>
-<tr class="memitem:a2ca3f1d3b8d636d1a3b8839f246757a0" id="r_a2ca3f1d3b8d636d1a3b8839f246757a0"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2ca3f1d3b8d636d1a3b8839f246757a0">draw_text</a> (<a class="el" href="classrender__target.html">render_target</a> *pCanvas, const char *sMessage, size_t iMessageLength, <a class="el" href="structvec2.html">vec2</a>&lt; float &gt; pos) const override</td></tr>
-<tr class="memdesc:a2ca3f1d3b8d636d1a3b8839f246757a0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Draw a single line of text.  <br /></td></tr>
-<tr class="memitem:a33f018295ff5c93f5f3006e8161b542d" id="r_a33f018295ff5c93f5f3006e8161b542d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structtext__layout.html">text_layout</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a33f018295ff5c93f5f3006e8161b542d">draw_text_wrapped</a> (<a class="el" href="classrender__target.html">render_target</a> *pCanvas, const char *sMessage, size_t iMessageLength, <a class="el" href="structvec2.html">vec2</a>&lt; float &gt; pos, int iWidth, int iMaxRows=INT_MAX, int iSkipRows=0, <a class="el" href="th__gfx__font_8h.html#a414e32cd1b4e18d9fdad6ef657794871">text_alignment</a> eAlign=<a class="el" href="th__gfx__font_8h.html#a414e32cd1b4e18d9fdad6ef657794871a811882fecd5c7618d7099ebbd39ea254">text_alignment::left</a>) const override</td></tr>
-<tr class="memdesc:a33f018295ff5c93f5f3006e8161b542d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Draw a single line of text, splitting it at word boundaries.  <br /></td></tr>
+<tr class="memitem:ab88fa64b60dcab546f2ff03085eb6b60" id="r_ab88fa64b60dcab546f2ff03085eb6b60"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structtext__layout.html">text_layout</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab88fa64b60dcab546f2ff03085eb6b60">draw_text</a> (<a class="el" href="classrender__target.html">render_target</a> *pCanvas, std::string_view msg, <a class="el" href="structvec2.html">vec2</a>&lt; int &gt; pos, int iWidth=INT_MAX, int iMaxRows=INT_MAX, int iSkipRows=0, <a class="el" href="th__gfx__font_8h.html#a414e32cd1b4e18d9fdad6ef657794871">text_alignment</a> eAlign=<a class="el" href="th__gfx__font_8h.html#a414e32cd1b4e18d9fdad6ef657794871a811882fecd5c7618d7099ebbd39ea254">text_alignment::left</a>) const override</td></tr>
+<tr class="memdesc:ab88fa64b60dcab546f2ff03085eb6b60"><td class="mdescLeft">&#160;</td><td class="mdescRight">Draw a single line of text, splitting it at word boundaries.  <br /></td></tr>
 <tr class="inherit_header pub_methods_classfont"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pub_methods_classfont')"><span class="dynarrow"><span class="arrowhead closed"></span></span>Public Member Functions inherited from <a class="el" href="classfont.html">font</a></td></tr>
 <tr class="memitem:a6d3697a8101681ed7963dd23baac19a3 inherit pub_methods_classfont" id="r_a6d3697a8101681ed7963dd23baac19a3"><td class="memItemLeft" align="right" valign="top">virtual&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classfont.html#a6d3697a8101681ed7963dd23baac19a3">~font</a> ()=default</td></tr>
 <tr class="memitem:aea7d467dfbf869f8f7bb49c3758f77f3 inherit pub_methods_classfont" id="r_aea7d467dfbf869f8f7bb49c3758f77f3"><td class="memItemLeft" align="right" valign="top">const std::string &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classfont.html#aea7d467dfbf869f8f7bb49c3758f77f3">get_language</a> () const</td></tr>
 <tr class="memdesc:aea7d467dfbf869f8f7bb49c3758f77f3 inherit pub_methods_classfont"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the language of the text drawn with this font.  <br /></td></tr>
+<tr class="memitem:ad1bd682cb91183a9b67fb4c4c4c63650 inherit pub_methods_classfont" id="r_ad1bd682cb91183a9b67fb4c4c4c63650"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structtext__layout.html">text_layout</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classfont.html#ad1bd682cb91183a9b67fb4c4c4c63650">get_text_dimensions</a> (std::string_view msg, int width=INT_MAX) const</td></tr>
+<tr class="memdesc:ad1bd682cb91183a9b67fb4c4c4c63650 inherit pub_methods_classfont"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the size of drawn text.  <br /></td></tr>
+<tr class="memitem:af0371c733ef9554840266f68f818d8f8 inherit pub_methods_classfont" id="r_af0371c733ef9554840266f68f818d8f8"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structtext__layout.html">text_layout</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classfont.html#af0371c733ef9554840266f68f818d8f8">draw_text</a> (<a class="el" href="classrender__target.html">render_target</a> *pCanvas, std::string_view msg, <a class="el" href="structvec2.html">vec2</a>&lt; float &gt; pos, int width=INT_MAX, int max_rows=INT_MAX, int skip_rows=0, <a class="el" href="th__gfx__font_8h.html#a414e32cd1b4e18d9fdad6ef657794871">text_alignment</a> align=<a class="el" href="th__gfx__font_8h.html#a414e32cd1b4e18d9fdad6ef657794871a811882fecd5c7618d7099ebbd39ea254">text_alignment::left</a>) const</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-static-methods" class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
 Static Public Member Functions</h2></td></tr>
@@ -221,8 +218,8 @@ Additional Inherited Members</h2></td></tr>
 
 </div>
 </div>
-<a id="a2ca3f1d3b8d636d1a3b8839f246757a0" name="a2ca3f1d3b8d636d1a3b8839f246757a0"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a2ca3f1d3b8d636d1a3b8839f246757a0">&#9670;&#160;</a></span>draw_text()</h2>
+<a id="ab88fa64b60dcab546f2ff03085eb6b60" name="ab88fa64b60dcab546f2ff03085eb6b60"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab88fa64b60dcab546f2ff03085eb6b60">&#9670;&#160;</a></span>draw_text()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -231,81 +228,24 @@ Additional Inherited Members</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">void freetype_font::draw_text </td>
+          <td class="memname"><a class="el" href="structtext__layout.html">text_layout</a> freetype_font::draw_text </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="classrender__target.html">render_target</a> *</td>          <td class="paramname"><span class="paramname"><em>pCanvas</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>sMessage</em></span>, </td>
+          <td class="paramtype">std::string_view</td>          <td class="paramname"><span class="paramname"><em>msg</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>iMessageLength</em></span>, </td>
+          <td class="paramtype"><a class="el" href="structvec2.html">vec2</a>&lt; int &gt;</td>          <td class="paramname"><span class="paramname"><em>pos</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="structvec2.html">vec2</a>&lt; float &gt;</td>          <td class="paramname"><span class="paramname"><em>pos</em></span>&#160;) const</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Draw a single line of text. </p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">pCanvas</td><td>The render target to draw onto. </td></tr>
-    <tr><td class="paramname">sMessage</td><td>A UTF-8 encoded string containing a single line of text to draw. </td></tr>
-    <tr><td class="paramname">iMessageLength</td><td>The length, in bytes (not characters), of the string at sMessage. </td></tr>
-    <tr><td class="paramname">pos</td><td>The coordinates of the top-left corner of the bounding rectangle for the drawn text. </td></tr>
-  </table>
-  </dd>
-</dl>
-
-<p>Implements <a class="el" href="classfont.html#a068af30901ef795400fe86e4f49fad90">font</a>.</p>
-
-</div>
-</div>
-<a id="a33f018295ff5c93f5f3006e8161b542d" name="a33f018295ff5c93f5f3006e8161b542d"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a33f018295ff5c93f5f3006e8161b542d">&#9670;&#160;</a></span>draw_text_wrapped()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname"><a class="el" href="structtext__layout.html">text_layout</a> freetype_font::draw_text_wrapped </td>
-          <td>(</td>
-          <td class="paramtype"><a class="el" href="classrender__target.html">render_target</a> *</td>          <td class="paramname"><span class="paramname"><em>pCanvas</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>sMessage</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>iMessageLength</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"><a class="el" href="structvec2.html">vec2</a>&lt; float &gt;</td>          <td class="paramname"><span class="paramname"><em>pos</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>iWidth</em></span>, </td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>iWidth</em></span><span class="paramdefsep"> = </span><span class="paramdefval">INT_MAX</span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -331,13 +271,12 @@ Additional Inherited Members</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Draw a single line of text, splitting it at word boundaries. </p>
-<p>This function still only draws a single line of text (i.e. any line breaks like <span class="tt">\r</span> and <span class="tt">\n</span> in sMessage are ignored), but inserts line breaks between words so that no single line is wider than iWidth pixels. If iMaxRows is specified it will simply cut after that many rows. </p><dl class="params"><dt>Parameters</dt><dd>
+<p>This function still only draws a single line of text (i.e. any line breaks like <span class="tt">\r</span> and <span class="tt">\n</span> in message are ignored), but inserts line breaks between words so that no single line is wider than iWidth pixels. If iMaxRows is specified it will simply cut after that many rows. </p><dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">pCanvas</td><td>The canvas on which to draw. Can be nullptr, in which case nothing is drawn, but other calculations are still made. </td></tr>
-    <tr><td class="paramname">sMessage</td><td>The line of text to draw, encoded in CP437. </td></tr>
-    <tr><td class="paramname">iMessageLength</td><td>The length (in bytes) of sMessage. </td></tr>
+    <tr><td class="paramname">msg</td><td>The line of text to draw, encoded in UTF-8. </td></tr>
     <tr><td class="paramname">pos</td><td>The position to start drawing on the canvas. </td></tr>
-    <tr><td class="paramname">iWidth</td><td>The maximum width of each line of text. </td></tr>
+    <tr><td class="paramname">iWidth</td><td>The maximum width of each line of text. Default is INT_MAX. </td></tr>
     <tr><td class="paramname">iMaxRows</td><td>The maximum number of rows to draw. Default is INT_MAX. </td></tr>
     <tr><td class="paramname">iSkipRows</td><td>Start rendering text after skipping this many rows. </td></tr>
     <tr><td class="paramname">eAlign</td><td>How to align each line of text if the width of the line of text is smaller than iWidth. </td></tr>
@@ -345,7 +284,7 @@ Additional Inherited Members</h2></td></tr>
   </dd>
 </dl>
 
-<p>Implements <a class="el" href="classfont.html#ab2c198ba0dc2353a8816980780189318">font</a>.</p>
+<p>Implements <a class="el" href="classfont.html#a811c4f2341b8f40915f249f92131bcf9">font</a>.</p>
 
 </div>
 </div>
@@ -404,8 +343,8 @@ Additional Inherited Members</h2></td></tr>
 
 </div>
 </div>
-<a id="a40ff8f3c11f2765963b8dae557011804" name="a40ff8f3c11f2765963b8dae557011804"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a40ff8f3c11f2765963b8dae557011804">&#9670;&#160;</a></span>get_glyph_kerning()</h2>
+<a id="af53f3b434d247fbf021a25b33e133d86" name="af53f3b434d247fbf021a25b33e133d86"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af53f3b434d247fbf021a25b33e133d86">&#9670;&#160;</a></span>get_glyph()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -414,48 +353,7 @@ Additional Inherited Members</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="structvec2.html">vec2</a>&lt; int &gt; freetype_font::get_glyph_kerning </td>
-          <td>(</td>
-          <td class="paramtype">uint32_t</td>          <td class="paramname"><span class="paramname"><em>left</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">uint32_t</td>          <td class="paramname"><span class="paramname"><em>right</em></span>&#160;) const</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Get the kerning between two glyphs. See FT_Get_Kerning. </p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">left</td><td>The index of the left glyph. </td></tr>
-    <tr><td class="paramname">right</td><td>The index of the right glyph. </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Returns</dt><dd>The kerning as (horizontal, vertical) offsets, in 1/64 pixel. </dd></dl>
-
-<p>Reimplemented from <a class="el" href="classfont.html#a7140fddbb78c19e369a2fa4f645d2d6d">font</a>.</p>
-
-</div>
-</div>
-<a id="a7d0682a9094e737b28f066ab12f4fc6a" name="a7d0682a9094e737b28f066ab12f4fc6a"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a7d0682a9094e737b28f066ab12f4fc6a">&#9670;&#160;</a></span>get_glyph_metrics()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname"><a class="el" href="structglyph__metrics.html">glyph_metrics</a> freetype_font::get_glyph_metrics </td>
+          <td class="memname">unsigned int freetype_font::get_glyph </td>
           <td>(</td>
           <td class="paramtype">unsigned int</td>          <td class="paramname"><span class="paramname"><em>cp</em></span></td><td>)</td>
           <td> const</td>
@@ -468,62 +366,16 @@ Additional Inherited Members</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Get the data of the glyph of a codepoint. </p>
+<p>Get the glyph index of a codepoint. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">cp</td><td>The Unicode codepoint to look up. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>The data of the glyph of the codepoint. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>The glyph index, or 0 if missing. </dd></dl>
 
-<p>Implements <a class="el" href="classfont.html#a3237505ae6ce8bdf666410544ba1e4b2">font</a>.</p>
-
-</div>
-</div>
-<a id="ae8b12a2c1aceb8c450af3a63e1c2caab" name="ae8b12a2c1aceb8c450af3a63e1c2caab"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ae8b12a2c1aceb8c450af3a63e1c2caab">&#9670;&#160;</a></span>get_text_dimensions()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname"><a class="el" href="structtext__layout.html">text_layout</a> freetype_font::get_text_dimensions </td>
-          <td>(</td>
-          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>sMessage</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>iMessageLength</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>iMaxWidth</em></span><span class="paramdefsep"> = </span><span class="paramdefval">INT_MAX</span>&#160;) const</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Get the size of drawn text. </p>
-<p>If iMaxWidth is specified the text will wrap, so that the height can span multiple rows. Otherwise gets the size of a single line of text. </p><dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">sMessage</td><td>A UTF-8 encoded string containing a single line of text to measure the width and height of. </td></tr>
-    <tr><td class="paramname">iMessageLength</td><td>The length, in bytes (not characters), of the string at sMessage. </td></tr>
-    <tr><td class="paramname">iMaxWidth</td><td>The maximum length, in pixels, that the text may occupy. Default is INT_MAX. </td></tr>
-  </table>
-  </dd>
-</dl>
-
-<p>Implements <a class="el" href="classfont.html#a7bc586e9883321b0b17e453212d8afa4">font</a>.</p>
+<p>Reimplemented from <a class="el" href="classfont.html#a65d82c73f6fc3bfee8a45e025dcbbd63">font</a>.</p>
 
 </div>
 </div>

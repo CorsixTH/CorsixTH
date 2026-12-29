@@ -29,7 +29,7 @@ var th__lua_8h =
     [ "lua_state_unique_ptr", "th__lua_8h.html#aa61367328ac04c8aac9a0041374b9ba1", null ],
     [ "luaopen_th", "th__lua_8h.html#a72816e6d529b23e260088949550f64cd", null ],
     [ "luaT_checkfile", "th__lua_8h.html#a461a5a73977da0ddf336cfe809dd750a", null ],
-    [ "luaT_checkstring", "th__lua_8h.html#a20af4acbb576fb18bdcc135ded63cefc", null ],
+    [ "luaT_checkstring", "th__lua_8h.html#a0f56d60d46ad968933ad0b75f1df7928", null ],
     [ "luaT_cpcall", "th__lua_8h.html#a73317b0eacc2e1efade5d870f0193326", null ],
     [ "luaT_execute", "th__lua_8h.html#a3c42b54896ee9f9a364f9844b3dc8969", null ],
     [ "luaT_execute", "th__lua_8h.html#a95c8b693eebaa446080b370d3d812927", null ],

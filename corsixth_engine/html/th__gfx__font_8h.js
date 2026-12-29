@@ -2,7 +2,6 @@ var th__gfx__font_8h =
 [
     [ "text_layout", "structtext__layout.html", "structtext__layout" ],
     [ "font_shadow_options", "structfont__shadow__options.html", "structfont__shadow__options" ],
-    [ "glyph_metrics", "structglyph__metrics.html", "structglyph__metrics" ],
     [ "font", "classfont.html", "classfont" ],
     [ "bitmap_font", "classbitmap__font.html", "classbitmap__font" ],
     [ "freetype_font", "classfreetype__font.html", "classfreetype__font" ],
