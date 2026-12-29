@@ -105,15 +105,14 @@ struct drawable : public link_list {
   /*!
       Can also "draw" the object to the speakers, i.e. play sounds.
   */
-  virtual void draw_fn(render_target* canvas, const vec2<int>& draw_pos) = 0;
+  virtual void draw_fn(render_target* canvas, vec2<int> draw_pos) = 0;
 
   //! Perform a hit test against the object
   /*!
       Should return true if when the object is drawn at \p draw_pos on a
      canvas, the point \p obj_pos is within / on the object.
   */
-  virtual bool hit_test_fn(const vec2<int>& draw_pos,
-                           const vec2<int>& obj_pos) = 0;
+  virtual bool hit_test_fn(vec2<int> draw_pos, vec2<int> obj_pos) = 0;
 
   /** Returns true if instance is a multiple frame animation.
       Should be overloaded in derived class.
@@ -143,7 +142,7 @@ class chunk_renderer {
       @param start An iterator to the start writing the resulting image to.
                    Must point to a container of at least width * height.
   */
-  chunk_renderer(int width, int height, std::vector<uint8_t>::iterator start);
+  chunk_renderer(vec2<int> size, std::vector<uint8_t>::iterator start);
 
   //! Convert a stream of chunks into a raw bitmap
   /*!
@@ -173,8 +172,8 @@ class chunk_renderer {
   inline void increment_position(int npixels);
 
   std::vector<uint8_t>::iterator ptr, end;
-  int x{0}, y{0};
-  int width, height;
+  vec2<int> base{};
+  vec2<int> span;
   bool skip_eol{false};
 };
 
@@ -322,8 +321,8 @@ class animation_manager {
                   animation_effect patient_effect = animation_effect::none,
                   size_t patient_effect_offset = 0, int scale_factor = 1) const;
 
-  void get_frame_extent(size_t iFrame, const ::layers& oLayers, vec2<int>* pMin,
-                        vec2<int>* pMax, uint32_t iFlags) const;
+  rect2<int> get_frame_extent(size_t iFrame, const ::layers& oLayers,
+                              uint32_t iFlags) const;
   size_t get_frame_sound(size_t iFrame);
 
   bool hit_test(size_t iFrame, const ::layers& oLayers, vec2<int> pos,
@@ -356,10 +355,7 @@ class animation_manager {
 
     // Bounding rectangle is with all layers / options enabled - used as a
     // quick test prior to a full pixel perfect test.
-    vec2<int> bounding_min;  ///< Smallest x and y of the bounding rectangle of
-                             ///< this frame.
-    vec2<int> bounding_max;  ///< Largest x and y of the bounding rectangle of
-                             ///< this frame.
+    rect2<int> bounding;  ///< Bounding rectangle of this frame.
 
     // Markers are used to know where humanoids are on an frame. The
     // positions are pixels offsets from the centre of the frame's base
@@ -452,11 +448,11 @@ class animation_base : public drawable {
   animation_base();
 
   void remove_from_tile();
-  void attach_to_tile(const vec2<int>& tile_pos, map_tile* node, int layer);
+  void attach_to_tile(vec2<int> tile_pos, map_tile* node, int layer);
 
   uint32_t get_flags() const { return flags; }
-  const vec2<int>& get_pixel_offset() const { return pixel_offset; }
-  const vec2<int>& get_tile() const { return tile; }
+  vec2<int> get_pixel_offset() const { return pixel_offset; }
+  vec2<int> get_tile() const { return tile; }
 
   /*! Highlight this drawable.
       @param mode How to highlight it. highlight_mode::none removes any
@@ -489,7 +485,7 @@ class animation_base : public drawable {
   uint64_t highlight_level_at(uint64_t now_ms) const;
 
   void set_flags(uint32_t iFlags) { flags = iFlags; }
-  void set_tile(const vec2<int>& tile_pos) { tile = tile_pos; }
+  void set_tile(vec2<int> tile_pos) { tile = tile_pos; }
   void set_pixel_offset(vec2<int> pos) { pixel_offset = pos; }
   void set_layer(int iLayer, int iId);
   void set_layers_from(const animation_base* pSrc) { layers = pSrc->layers; }
@@ -529,12 +525,11 @@ class animation : public animation_base {
   void set_parent(animation* parent_anim, bool use_primary);
 
   void tick();
-  void draw(render_target* canvas, const vec2<int>& draw_pos);
-  void draw_morph(render_target* canvas, const vec2<int>& draw_pos);
-  void draw_child(render_target* canvas, const vec2<int>& draw_pos,
-                  bool use_primary);
+  void draw(render_target* canvas, vec2<int> draw_pos);
+  void draw_morph(render_target* canvas, vec2<int> draw_pos);
+  void draw_child(render_target* canvas, vec2<int> draw_pos, bool use_primary);
 
-  void draw_fn(render_target* canvas, const vec2<int>& draw_pos) override {
+  void draw_fn(render_target* canvas, vec2<int> draw_pos) override {
     switch (anim_kind) {
       case animation_kind::normal:
         draw(canvas, draw_pos);
@@ -551,12 +546,11 @@ class animation : public animation_base {
     }
   }
 
-  bool hit_test(const vec2<int>& draw_pos, const vec2<int>& obj_pos);
-  bool hit_test_morph(const vec2<int>& draw_pos, const vec2<int>& obj_pos);
-  bool hit_test_child(const vec2<int>& draw_pos, const vec2<int>& obj_pos);
+  bool hit_test(vec2<int> draw_pos, vec2<int> obj_pos);
+  bool hit_test_morph(vec2<int> draw_pos, vec2<int> obj_pos);
+  bool hit_test_child(vec2<int> draw_pos, vec2<int> obj_pos);
 
-  bool hit_test_fn(const vec2<int>& draw_pos,
-                   const vec2<int>& obj_pos) override {
+  bool hit_test_fn(vec2<int> draw_pos, vec2<int> obj_pos) override {
     switch (anim_kind) {
       case animation_kind::normal:
         return hit_test(draw_pos, obj_pos);
@@ -635,16 +629,15 @@ class sprite_render_list : public animation_base {
   void persist(lua_persist_writer* writer) const;
   void depersist(lua_persist_reader* reader);
 
-  void draw(render_target* canvas, const vec2<int>& draw_pos);
+  void draw(render_target* canvas, vec2<int> draw_pos);
 
-  void draw_fn(render_target* canvas, const vec2<int>& draw_pos) override {
+  void draw_fn(render_target* canvas, vec2<int> draw_pos) override {
     draw(canvas, draw_pos);
   }
 
-  bool hit_test(const vec2<int>& draw_pos, const vec2<int>& obj_pos);
+  bool hit_test(vec2<int> draw_pos, vec2<int> obj_pos);
 
-  bool hit_test_fn(const vec2<int>& draw_pos,
-                   const vec2<int>& obj_pos) override {
+  bool hit_test_fn(vec2<int> draw_pos, vec2<int> obj_pos) override {
     return hit_test(draw_pos, obj_pos);
   }
 

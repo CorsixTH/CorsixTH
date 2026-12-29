@@ -115,13 +115,13 @@ int l_movie_skip_to(lua_State* L) {
 
 int l_movie_get_native_height(lua_State* L) {
   movie_player* pMovie = luaT_testuserdata<movie_player>(L);
-  lua_pushinteger(L, pMovie->get_native_height());
+  lua_pushinteger(L, pMovie->get_native_size().y);
   return 1;
 }
 
 int l_movie_get_native_width(lua_State* L) {
   movie_player* pMovie = luaT_testuserdata<movie_player>(L);
-  lua_pushinteger(L, pMovie->get_native_width());
+  lua_pushinteger(L, pMovie->get_native_size().x);
   return 1;
 }
 

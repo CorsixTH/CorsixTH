@@ -45,8 +45,7 @@ SOFTWARE.
 #include "th_map_overlays.h"
 
 constexpr int max_player_count = 4;
-constexpr int default_width = 128;
-constexpr int default_height = 128;
+constexpr vec2<int> default_size{128, 128};
 
 map_tile_flags& map_tile_flags::operator=(uint32_t raw) {
   using flags = map_tile_flags::key;
@@ -259,15 +258,14 @@ map_tile_flags::operator uint32_t() const {
   return raw;
 }
 
-bool level_map::set_size(int width_, int height_) {
-  if (width_ <= 0 || height_ <= 0) {
+bool level_map::set_size(vec2<int> size_) {
+  if (size_.x <= 0 || size_.y <= 0) {
     return false;
   }
 
-  width = width_;
-  height = height_;
+  size = size_;
   cells.clear();
-  cells.resize(static_cast<size_t>(width) * height);
+  cells.resize(static_cast<size_t>(size.x) * size.y);
   original_cells.clear();
   original_cells.resize(cells.size());
   parcel_adjacency_matrix.clear();
@@ -309,18 +307,18 @@ constexpr uint8_t gs_iTHMapBlockLUT[256] = {
 void level_map::read_tile_index(const uint8_t* pData, vec2<int>& pos) const {
   int iIndex = static_cast<int>(pData[1]);
   iIndex = iIndex * 0x100 + static_cast<int>(pData[0]);
-  pos.x = iIndex % width;
-  pos.y = iIndex / width;
+  pos.x = iIndex % size.x;
+  pos.y = iIndex / size.x;
 }
 
 void level_map::write_tile_index(uint8_t* pData, vec2<int> pos) const {
-  uint16_t iIndex = static_cast<uint16_t>(pos.y * width + pos.x);
+  uint16_t iIndex = static_cast<uint16_t>(pos.y * size.x + pos.x);
   pData[0] = static_cast<uint8_t>(iIndex & 0xFF);
   pData[1] = static_cast<uint8_t>(iIndex >> 8);
 }
 
 bool level_map::load_blank() {
-  if (!set_size(default_width, default_height)) {
+  if (!set_size(default_size)) {
     return false;
   }
 
@@ -330,8 +328,8 @@ bool level_map::load_blank() {
   parcel_count = 1;
   map_tile* pNode = cells.data();
   map_tile* pOriginalNode = original_cells.data();
-  for (int iY = 0; iY < height; ++iY) {
-    for (int iX = 0; iX < width; ++iX, ++pNode, ++pOriginalNode) {
+  for (int iY = 0; iY < size.y; ++iY) {
+    for (int iX = 0; iX < size.x; ++iX, ++pNode, ++pOriginalNode) {
       pNode->tile_layers[tile_layer::ground] =
           static_cast<uint16_t>(2 + (iX % 2));
     }
@@ -339,7 +337,7 @@ bool level_map::load_blank() {
   plot_owner.resize(1);
   plot_owner[0] = 0;
   parcel_tile_counts.resize(1);
-  parcel_tile_counts[0] = height * width;
+  parcel_tile_counts[0] = size.area();
 
   return true;
 }
@@ -357,7 +355,7 @@ bool level_map::load_from_th_file(const uint8_t* pData, size_t iDataLength,
   const size_t heliport_offset = 163884;
   const size_t parcel_offset = 131106;
 
-  if (iDataLength < 163948 || !set_size(default_width, default_height)) {
+  if (iDataLength < 163948 || !set_size(default_size)) {
     return false;
   }
 
@@ -379,8 +377,8 @@ bool level_map::load_from_th_file(const uint8_t* pData, size_t iDataLength,
   pData += 34;
 
   pNode->objects.clear();
-  for (int iY = 0; iY < height; ++iY) {
-    for (int iX = 0; iX < width; ++iX) {
+  for (int iY = 0; iY < size.y; ++iY) {
+    for (int iX = 0; iX < size.x; ++iX) {
       std::copy_n(pData, map_tile::raw_length, pNode->raw);
       uint8_t iBaseTile = gs_iTHMapBlockLUT[pData[2]];
       pNode->flags.can_travel_n = true;
@@ -389,13 +387,13 @@ bool level_map::load_from_th_file(const uint8_t* pData, size_t iDataLength,
       pNode->flags.can_travel_w = true;
       if (iX == 0) {
         pNode->flags.can_travel_w = false;
-      } else if (iX == width - 1) {
+      } else if (iX == size.x - 1) {
         pNode->flags.can_travel_e = false;
       }
 
       if (iY == 0) {
         pNode->flags.can_travel_n = false;
-      } else if (iY == height - 1) {
+      } else if (iY == size.y - 1) {
         pNode->flags.can_travel_s = false;
       }
 
@@ -415,7 +413,7 @@ bool level_map::load_from_th_file(const uint8_t* pData, size_t iDataLength,
             gs_iTHMapBlockLUT[pData[3]];
         pNode->flags.can_travel_n = false;
         if (iY != 0) {
-          pNode[-this->width].flags.can_travel_s = false;
+          pNode[-this->size.x].flags.can_travel_s = false;
         }
       }
       if (pData[4] == 0 || is_divider_wall(pData[4])) {
@@ -511,7 +509,7 @@ void level_map::save(const std::string& filename) {
   }
   aReverseBlockLUT[0] = 0;
 
-  for (map_tile *pNode = cells.data(), *pLimitNode = pNode + width * height;
+  for (map_tile *pNode = cells.data(), *pLimitNode = pNode + size.area();
        pNode != pLimitNode; ++pNode) {
     // TODO: Nicer system for saving object data
     aBuffer[iBufferNext++] = pNode->flags.tall_west ? 1 : 0;
@@ -562,7 +560,7 @@ void level_map::save(const std::string& filename) {
       iBufferNext = 0;
     }
   }
-  for (map_tile *pNode = cells.data(), *pLimitNode = pNode + width * height;
+  for (map_tile *pNode = cells.data(), *pLimitNode = pNode + size.area();
        pNode != pLimitNode; ++pNode) {
     aBuffer[iBufferNext++] = static_cast<uint8_t>(pNode->iParcelId & 0xFF);
     aBuffer[iBufferNext++] = static_cast<uint8_t>(pNode->iParcelId >> 8);
@@ -633,8 +631,8 @@ std::vector<vec2<int>> level_map::set_parcel_owner(int iParcelId, int iOwner) {
   map_tile* pNode = cells.data();
   const map_tile* pOriginalNode = original_cells.data();
 
-  for (int iY = 0; iY < this->height; ++iY) {
-    for (int iX = 0; iX < this->width; ++iX, ++pNode, ++pOriginalNode) {
+  for (int iY = 0; iY < this->size.y; ++iY) {
+    for (int iX = 0; iX < this->size.x; ++iX, ++pNode, ++pOriginalNode) {
       if (pNode->iParcelId == iParcelId) {
         if (iOwner != 0) {
           pNode->tile_layers[tile_layer::ground] =
@@ -665,7 +663,7 @@ std::vector<vec2<int>> level_map::set_parcel_owner(int iParcelId, int iOwner) {
                                 tile_layer::west_wall, iParcelId)) {
         vSplitTiles.push_back({iX, iY});
       }
-      if (addRemoveDividerWalls(this, pNode, pOriginalNode, iY, this->width,
+      if (addRemoveDividerWalls(this, pNode, pOriginalNode, iY, this->size.x,
                                 tile_layer::north_wall, iParcelId)) {
         vSplitTiles.push_back({iX, iY});
       }
@@ -712,8 +710,8 @@ void level_map::make_adjacency_matrix() {
   }
 
   // Update the adjacency matrix using the parcel IDs of each cell.
-  for (int iY = 0; iY < this->height; ++iY) {
-    for (int iX = 0; iX < this->width; ++iX) {
+  for (int iY = 0; iY < this->size.y; ++iY) {
+    for (int iX = 0; iX < this->size.x; ++iX) {
       const map_tile* thisCell = get_original_tile({iX, iY});
       // Test the cell immediately to the left, and above it.
       if (iX > 0) {
@@ -834,8 +832,8 @@ int level_map::get_parcel_tile_count(int iParcelId) const {
 
 int level_map::count_parcel_tiles(int iParcelId) const {
   int iTiles = 0;
-  for (int iY = 0; iY < height; ++iY) {
-    for (int iX = 0; iX < width; ++iX) {
+  for (int iY = 0; iY < size.y; ++iY) {
+    for (int iX = 0; iX < size.x; ++iX) {
       const map_tile* pNode = get_tile_unchecked({iX, iY});
       if (pNode->iParcelId == iParcelId) {
         iTiles++;
@@ -846,7 +844,7 @@ int level_map::count_parcel_tiles(int iParcelId) const {
 }
 
 map_tile* level_map::get_tile(vec2<int> pos) {
-  if (0 <= pos.x && pos.x < width && 0 <= pos.y && pos.y < height) {
+  if (0 <= pos.x && pos.x < size.x && 0 <= pos.y && pos.y < size.y) {
     return get_tile_unchecked(pos);
   } else {
     return nullptr;
@@ -854,7 +852,7 @@ map_tile* level_map::get_tile(vec2<int> pos) {
 }
 
 const map_tile* level_map::get_tile(vec2<int> pos) const {
-  if (0 <= pos.x && pos.x < width && 0 <= pos.y && pos.y < height) {
+  if (0 <= pos.x && pos.x < size.x && 0 <= pos.y && pos.y < size.y) {
     return get_tile_unchecked(pos);
   } else {
     return nullptr;
@@ -862,7 +860,7 @@ const map_tile* level_map::get_tile(vec2<int> pos) const {
 }
 
 const map_tile* level_map::get_original_tile(vec2<int> pos) const {
-  if (0 <= pos.x && pos.x < width && 0 <= pos.y && pos.y < height) {
+  if (0 <= pos.x && pos.x < size.x && 0 <= pos.y && pos.y < size.y) {
     return get_original_tile_unchecked(pos);
   } else {
     return nullptr;
@@ -870,15 +868,15 @@ const map_tile* level_map::get_original_tile(vec2<int> pos) const {
 }
 
 map_tile* level_map::get_tile_unchecked(vec2<int> pos) {
-  return cells.data() + pos.y * width + pos.x;
+  return cells.data() + pos.y * size.x + pos.x;
 }
 
 const map_tile* level_map::get_tile_unchecked(vec2<int> pos) const {
-  return cells.data() + pos.y * width + pos.x;
+  return cells.data() + pos.y * size.x + pos.x;
 }
 
 const map_tile* level_map::get_original_tile_unchecked(vec2<int> pos) const {
-  return original_cells.data() + pos.y * width + pos.x;
+  return original_cells.data() + pos.y * size.x + pos.x;
 }
 
 void level_map::set_block_sheet(sprite_sheet* pSheet) { wall_blocks = pSheet; }
@@ -886,7 +884,7 @@ void level_map::set_block_sheet(sprite_sheet* pSheet) { wall_blocks = pSheet; }
 void level_map::set_all_wall_draw_flags(uint8_t iFlags) {
   uint16_t draw_flags = static_cast<uint16_t>(iFlags << 8);
   map_tile* pNode = cells.data();
-  for (int i = 0; i < width * height; ++i, ++pNode) {
+  for (int i = 0; i < size.area(); ++i, ++pNode) {
     pNode->tile_layers[tile_layer::north_wall] = static_cast<uint16_t>(
         (pNode->tile_layers[tile_layer::north_wall] & 0xFF) | draw_flags);
     pNode->tile_layers[tile_layer::west_wall] = static_cast<uint16_t>(
@@ -898,24 +896,23 @@ bool level_map::layer_exists(uint16_t layer, int& height) const {
   if (layer == 0) {
     return false;
   }
-  if (wall_blocks->get_sprite_size(layer & 0xFF, nullptr, &height)) {
-    return height > 0;
-  }
-  return false;
+  height = wall_blocks->get_sprite_size(layer & 0xFF).y;
+  return height > 0;
 }
 
 void level_map::draw_floor(render_target* pCanvas, vec2<int> screen_pos,
-                           int iWidth, int iHeight,
-                           vec2<int> canvas_pos) const {
-  for (map_tile_iterator itrNode1(this, screen_pos, iWidth, iHeight); itrNode1;
+                           vec2<int> size_, vec2<int> canvas_pos) const {
+  for (map_tile_iterator itrNode1(this, screen_pos, size_); itrNode1;
        ++itrNode1) {
     vec2<int> tile_pos = itrNode1.tile_position_on_screen() + canvas_pos;
     tile_pos.x -= 32;
 
     // First, draw the floor tile as it should be below everything else.
-    int height = 32;
     uint16_t layer = itrNode1->tile_layers[tile_layer::ground];
-    wall_blocks->get_sprite_size(layer & 0xFF, nullptr, &height);
+    int height = wall_blocks->get_sprite_size(layer & 0xFF).y;
+    if (height == 0) {
+      height = 32;
+    }
     wall_blocks->draw_sprite(pCanvas, layer & 0xFF,
                              vec2<int>{tile_pos.x, tile_pos.y - height + 32},
                              (layer >> 8) | thdf_nearest);
@@ -973,8 +970,8 @@ int level_map::draw_layer(const map_tile* tile, vec2<int> tile_pos,
   return height;
 }
 
-void level_map::draw(render_target* pCanvas, vec2<int> screen_pos, int iWidth,
-                     int iHeight, vec2<int> canvas_pos) const {
+void level_map::draw(render_target* pCanvas, vec2<int> screen_pos,
+                     vec2<int> size_, vec2<int> canvas_pos) const {
   /*
      The map is drawn in two passes, with each pass done one scanline at a
      time (a scanline is a list of tiles with the same screen Y coordinate).
@@ -1002,18 +999,18 @@ void level_map::draw(render_target* pCanvas, vec2<int> screen_pos, int iWidth,
   clip_rect rcClip;
   rcClip.x = static_cast<clip_rect::x_y_type>(canvas_pos.x);
   rcClip.y = static_cast<clip_rect::x_y_type>(canvas_pos.y);
-  rcClip.w = static_cast<clip_rect::w_h_type>(iWidth);
-  rcClip.h = static_cast<clip_rect::w_h_type>(iHeight);
+  rcClip.w = static_cast<clip_rect::w_h_type>(size_.x);
+  rcClip.h = static_cast<clip_rect::w_h_type>(size_.y);
   render_target::scoped_clip clip(pCanvas, &rcClip);
 
   // For proper hit-testing, the 'level_map::hit_test' function below should
   // 'paint' in the same way as here, except reversed.
 
-  draw_floor(pCanvas, screen_pos, iWidth, iHeight, canvas_pos);
+  draw_floor(pCanvas, screen_pos, size_, canvas_pos);
 
   bool bFirst = true;
   map_scanline_iterator formerIterator;
-  for (map_tile_iterator itrNode1(this, screen_pos, iWidth, iHeight); itrNode1;
+  for (map_tile_iterator itrNode1(this, screen_pos, size_); itrNode1;
        ++itrNode1) {
     if (!itrNode1.is_last_on_scanline()) {
       continue;
@@ -1144,7 +1141,7 @@ void level_map::draw(render_target* pCanvas, vec2<int> screen_pos, int iWidth,
 
   // Draw map overlay if active.
   if (overlay) {
-    for (map_tile_iterator itrNode(this, screen_pos, iWidth, iHeight); itrNode;
+    for (map_tile_iterator itrNode(this, screen_pos, size_); itrNode;
          ++itrNode) {
       overlay->draw_cell(
           pCanvas,
@@ -1162,7 +1159,7 @@ drawable* level_map::hit_test(vec2<int> test_pos) const {
     return nullptr;
   }
 
-  for (map_tile_iterator itrNode2(this, test_pos, 1, 1,
+  for (map_tile_iterator itrNode2(this, test_pos, vec2<int>{1, 1},
                                   map_scanline_iterator_direction::backward);
        itrNode2; ++itrNode2) {
     if (!itrNode2.is_last_on_scanline()) {
@@ -1244,7 +1241,7 @@ uint32_t level_map::thermal_neighbour(uint32_t& iNeighbourSum, bool canTravel,
   map_tile* pNeighbour = pNode + relative_idx;
 
   // Ensure the neighbour is within the map bounds
-  const map_tile* pLimitNode = cells.data() + width * height;
+  const map_tile* pLimitNode = cells.data() + size.area();
   if (pNeighbour < cells.data() || pNeighbour >= pLimitNode) {
     return 0;
   }
@@ -1301,16 +1298,16 @@ void level_map::update_temperatures(uint16_t iAirTemperature,
   current_temperature_index ^= 1;
   const int iNewTemp = current_temperature_index;
 
-  map_tile* pLimitNode = cells.data() + width * height;
+  map_tile* pLimitNode = cells.data() + size.area();
   for (map_tile* pNode = cells.data(); pNode != pLimitNode; ++pNode) {
     // Get average temperature of neighbour cells
     uint32_t iNeighbourSum = 0;
     uint32_t iNeighbourCount = 0;
 
     iNeighbourCount += thermal_neighbour(
-        iNeighbourSum, pNode->flags.can_travel_n, -width, pNode, iPrevTemp);
+        iNeighbourSum, pNode->flags.can_travel_n, -size.x, pNode, iPrevTemp);
     iNeighbourCount += thermal_neighbour(
-        iNeighbourSum, pNode->flags.can_travel_s, width, pNode, iPrevTemp);
+        iNeighbourSum, pNode->flags.can_travel_s, size.x, pNode, iPrevTemp);
     iNeighbourCount += thermal_neighbour(
         iNeighbourSum, pNode->flags.can_travel_e, 1, pNode, iPrevTemp);
     iNeighbourCount += thermal_neighbour(
@@ -1350,8 +1347,8 @@ void level_map::update_temperatures(uint16_t iAirTemperature,
 
 void level_map::update_pathfinding() {
   map_tile* pNode = cells.data();
-  for (int iY = 0; iY < this->height; ++iY) {
-    for (int iX = 0; iX < this->width; ++iX, ++pNode) {
+  for (int iY = 0; iY < this->size.y; ++iY) {
+    for (int iX = 0; iX < this->size.x; ++iX, ++pNode) {
       pNode->flags.can_travel_n = true;
       pNode->flags.can_travel_e = true;
       pNode->flags.can_travel_s = true;
@@ -1372,7 +1369,7 @@ void level_map::update_pathfinding() {
       if (pNode->tile_layers[tile_layer::north_wall] & 0xFF) {
         pNode->flags.can_travel_n = false;
         if (iY != 0) {
-          pNode[-this->width].flags.can_travel_s = false;
+          pNode[-this->size.x].flags.can_travel_s = false;
         }
       }
       if (pNode->tile_layers[tile_layer::west_wall] & 0xFF) {
@@ -1399,8 +1396,8 @@ bool is_wall(map_tile* tile, tile_layer layer, bool flag) {
 
 void level_map::update_shadows() {
   map_tile* pNode = cells.data();
-  for (int iY = 0; iY < this->height; ++iY) {
-    for (int iX = 0; iX < this->width; ++iX, ++pNode) {
+  for (int iY = 0; iY < this->size.y; ++iY) {
+    for (int iX = 0; iX < this->size.x; ++iX, ++pNode) {
       pNode->flags.shadow_full = false;
       pNode->flags.shadow_half = false;
       pNode->flags.shadow_wall = false;
@@ -1409,7 +1406,7 @@ void level_map::update_shadows() {
         if (is_wall(pNode, tile_layer::north_wall, pNode->flags.tall_north)) {
           pNode->flags.shadow_wall = true;
         } else if (iY != 0) {
-          map_tile* pNeighbour = pNode - this->width;
+          map_tile* pNeighbour = pNode - this->size.x;
           pNeighbour->flags.shadow_full = true;
           if (iX != 0 && !is_wall(pNeighbour, tile_layer::west_wall,
                                   pNode->flags.tall_west)) {
@@ -1449,11 +1446,10 @@ void level_map::persist(lua_persist_writer* pWriter) const {
   for (int i = 0; i < parcel_count; ++i) {
     pWriter->write_uint(parcel_tile_counts[i]);
   }
-  pWriter->write_uint(width);
-  pWriter->write_uint(height);
+  pWriter->write_uint(size.x);
+  pWriter->write_uint(size.y);
   pWriter->write_uint(current_temperature_index);
-  for (const map_tile *pNode = cells.data(),
-                      *pLimitNode = pNode + width * height;
+  for (const map_tile *pNode = cells.data(), *pLimitNode = pNode + size.area();
        pNode != pLimitNode; ++pNode) {
     // Flags include THOB values, and other things which do not work
     // well with run-length encoding.
@@ -1472,8 +1468,7 @@ void level_map::persist(lua_persist_writer* pWriter) const {
     pWriter->write_stack_object(-1);
     lua_pop(L, 2);
   }
-  for (const map_tile *pNode = cells.data(),
-                      *pLimitNode = pNode + width * height;
+  for (const map_tile *pNode = cells.data(), *pLimitNode = pNode + size.area();
        pNode != pLimitNode; ++pNode) {
     pWriter->write_uint(pNode->tile_layers[tile_layer::ground]);
     pWriter->write_uint(pNode->tile_layers[tile_layer::north_wall]);
@@ -1483,7 +1478,7 @@ void level_map::persist(lua_persist_writer* pWriter) const {
     pWriter->write_uint(pNode->iRoomId);
   }
   for (const map_tile *pNode = original_cells.data(),
-                      *pLimitNode = pNode + width * height;
+                      *pLimitNode = pNode + size.area();
        pNode != pLimitNode; ++pNode) {
     pWriter->write_uint(pNode->tile_layers[tile_layer::ground]);
     pWriter->write_uint(pNode->tile_layers[tile_layer::north_wall]);
@@ -1547,7 +1542,7 @@ void level_map::depersist(lua_persist_reader* pReader) {
   if (!pReader->read_uint(iWidth) || !pReader->read_uint(iHeight)) {
     return;
   }
-  if (!set_size(iWidth, iHeight)) {
+  if (!set_size({iWidth, iHeight})) {
     pReader->set_error("Unable to set size while depersisting map");
     return;
   }
@@ -1558,12 +1553,11 @@ void level_map::depersist(lua_persist_reader* pReader) {
   }
 
   vec2<int> tile_pos{-1, 0};
-  for (map_tile *pNode = cells.data(),
-                *pLimitNode = cells.data() + width * height;
+  for (map_tile *pNode = cells.data(), *pLimitNode = cells.data() + size.area();
        pNode != pLimitNode; ++pNode) {
     // Update tile 2D position.
     tile_pos.x++;
-    if (tile_pos.x == width) {
+    if (tile_pos.x == size.x) {
       tile_pos.x = 0;
       tile_pos.y++;
     }
@@ -1618,7 +1612,7 @@ void level_map::depersist(lua_persist_reader* pReader) {
     // Zero initialised so a failed read cannot leave v indeterminate.
     uint32_t v = 0;
     for (map_tile *pNode = cells.data(),
-                  *pLimitNode = cells.data() + width * height;
+                  *pLimitNode = cells.data() + size.area();
          pNode != pLimitNode; ++pNode) {
       pReader->read_uint(v);
       pNode->tile_layers[tile_layer::ground] = static_cast<uint16_t>(v);
@@ -1634,7 +1628,7 @@ void level_map::depersist(lua_persist_reader* pReader) {
       pNode->iRoomId = static_cast<uint16_t>(v);
     }
     for (map_tile *pNode = original_cells.data(),
-                  *pLimitNode = original_cells.data() + width * height;
+                  *pLimitNode = original_cells.data() + size.area();
          pNode != pLimitNode; ++pNode) {
       pReader->read_uint(v);
       pNode->tile_layers[tile_layer::ground] = static_cast<uint16_t>(v);
@@ -1650,7 +1644,7 @@ void level_map::depersist(lua_persist_reader* pReader) {
   } else {
     integer_run_length_decoder oDecoder(6, pReader);
     for (map_tile *pNode = cells.data(),
-                  *pLimitNode = cells.data() + width * height;
+                  *pLimitNode = cells.data() + size.area();
          pNode != pLimitNode; ++pNode) {
       pNode->tile_layers[tile_layer::ground] =
           static_cast<uint16_t>(oDecoder.read());
@@ -1666,7 +1660,7 @@ void level_map::depersist(lua_persist_reader* pReader) {
 
     oDecoder = integer_run_length_decoder(5, pReader);
     for (map_tile *pNode = original_cells.data(),
-                  *pLimitNode = original_cells.data() + width * height;
+                  *pLimitNode = original_cells.data() + size.area();
          pNode != pLimitNode; ++pNode) {
       pNode->tile_layers[tile_layer::ground] =
           static_cast<uint16_t>(oDecoder.read());
@@ -1687,26 +1681,25 @@ void level_map::depersist(lua_persist_reader* pReader) {
 }
 
 map_tile_iterator::map_tile_iterator(
-    const level_map* pMap, vec2<int> screen_pos, int iWidth, int iHeight,
+    const level_map* pMap, vec2<int> screen_pos, vec2<int> size,
     map_scanline_iterator_direction eScanlineDirection)
     : container(pMap),
       screen_offset(screen_pos),
-      screen_width(iWidth),
-      screen_height(iHeight),
+      screen_size(size),
       direction(eScanlineDirection) {
+  vec2<int> map_size = container->get_size();
   if (direction == map_scanline_iterator_direction::forward) {
     base = {0, (screen_pos.y - 32) / 16};
     if (base.y < 0) {
       base.y = 0;
-    } else if (base.y >= container->get_height()) {
-      base = {base.y - container->get_height() + 1,
-              container->get_height() - 1};
-      if (base.x >= container->get_width()) {
-        base.x = container->get_width() - 1;
+    } else if (base.y >= map_size.y) {
+      base = {base.y - map_size.y + 1, map_size.y - 1};
+      if (base.x >= map_size.x) {
+        base.x = map_size.x - 1;
       }
     }
   } else {
-    base = {container->get_width() - 1, container->get_height() - 1};
+    base = map_size - vec2{1, 1};
   }
   world = base;
   advance_until_visible();
@@ -1726,17 +1719,17 @@ void map_tile_iterator::advance_until_visible() {
   while (true) {
     pos_on_screen = container->world_to_screen(world) - screen_offset;
     if (direction == map_scanline_iterator_direction::forward
-            ? pos_on_screen.y >= screen_height + margin_bottom
+            ? pos_on_screen.y >= screen_size.y + margin_bottom
             : pos_on_screen.y < -margin_top) {
       return;
     }
     if (direction == map_scanline_iterator_direction::forward
             ? (pos_on_screen.y > -margin_top)
-            : (pos_on_screen.y < screen_height + margin_bottom)) {
-      while (world.y >= 0 && world.x < container->get_width()) {
+            : (pos_on_screen.y < screen_size.y + margin_bottom)) {
+      while (world.y >= 0 && world.x < container->get_size().x) {
         if (pos_on_screen.x < -margin_left) {
           // Nothing to do
-        } else if (pos_on_screen.x < screen_width + margin_right) {
+        } else if (pos_on_screen.x < screen_size.x + margin_right) {
           ++scanline_count;
           tile = container->get_tile_unchecked(world);
           return;
@@ -1750,8 +1743,8 @@ void map_tile_iterator::advance_until_visible() {
     }
     scanline_count = 0;
     if (direction == map_scanline_iterator_direction::forward) {
-      if (base.y == container->get_height() - 1) {
-        if (++base.x == container->get_width()) {
+      if (base.y == container->get_size().y - 1) {
+        if (++base.x == container->get_size().x) {
           break;
         }
       } else {
@@ -1773,8 +1766,8 @@ void map_tile_iterator::advance_until_visible() {
 }
 
 bool map_tile_iterator::is_last_on_scanline() const {
-  return world.y <= 0 || world.x + 1 >= container->get_width() ||
-         pos_on_screen.x + 64 >= screen_width + margin_right;
+  return world.y <= 0 || world.x + 1 >= container->get_size().x ||
+         pos_on_screen.x + 64 >= screen_size.x + margin_right;
 }
 
 map_scanline_iterator::map_scanline_iterator()
@@ -1790,7 +1783,7 @@ map_scanline_iterator::map_scanline_iterator(
     map_scanline_iterator_direction eDirection, vec2<int> offset)
     : vec2<int>{},
       tile_step((static_cast<int>(eDirection) - 1) *
-                (1 - itrNodes.container->get_width())),
+                (1 - itrNodes.container->get_size().x)),
       x_step((static_cast<int>(eDirection) - 1) * 64) {
   vec2<int> tile_pos = itrNodes.tile_position_on_screen();
   if (eDirection == map_scanline_iterator_direction::backward) {

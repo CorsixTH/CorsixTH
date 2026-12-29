@@ -36,6 +36,8 @@ SOFTWARE.
 #include <string>
 #include <thread>
 
+#include "vec2.h"
+
 #ifdef CORSIX_TH_USE_FFMPEG
 #include <SDL3_mixer/SDL_mixer.h>
 
@@ -133,15 +135,14 @@ class movie_picture {
   ~movie_picture();
 
   //! Allocate the buffer to hold a picture of the given size
-  void allocate(int iWidth, int iHeight);
+  void allocate(vec2<int> size_);
 
   //! Delete the buffer
   void deallocate();
 
   uint8_t* buffer;                   ///< Pixel data in #m_pixelFormat
   const AVPixelFormat pixel_format;  ///< The format of pixels to output
-  int width;                         ///< Picture width
-  int height;                        ///< Picture height
+  vec2<int> size;                    ///< Picture size
   double pts;                        ///< Presentation time stamp
   std::mutex mutex;                  ///< Mutex protecting this picture
 };
@@ -165,7 +166,7 @@ class movie_picture_buffer {
   //! index and allocating a new texture.
   //!
   //! \remark Must be run on the program's graphics thread
-  void allocate(SDL_Renderer* pRenderer, int iWidth, int iHeight);
+  void allocate(SDL_Renderer* pRenderer, vec2<int> size);
 
   //! Destroy the associated texture and deallocate each of the
   //! movie_pictures in the queue so that the program can release
@@ -357,11 +358,8 @@ class movie_player {
   //! playback clock
   void skip_to(double ms);
 
-  //! Return the original height of the movie
-  int get_native_height() const;
-
-  //! Return the original width of the movie
-  int get_native_width() const;
+  //! Return the original picture size of the movie
+  vec2<int> get_native_size() const;
 
   //! Return whether the movie has an audio stream
   bool has_audio_track() const;

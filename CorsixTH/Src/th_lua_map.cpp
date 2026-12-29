@@ -283,11 +283,12 @@ int l_map_updateblueprint(lua_State* L) {
   // affecting its floor tiles.
   bool walls_only = lua_toboolean(L, 14) != 0;
 
-  if (iOldX < 0 || iOldY < 0 || (iOldX + iOldW) > pMap->get_width() ||
-      (iOldY + iOldH) > pMap->get_height())
+  vec2<int> map_size = pMap->get_size();
+  if (iOldX < 0 || iOldY < 0 || (iOldX + iOldW) > map_size.x ||
+      (iOldY + iOldH) > map_size.y)
     luaL_argerror(L, 2, "Old rectangle is out of bounds");
-  if (iNewX < 0 || iNewY < 0 || (iNewX + iNewW) >= pMap->get_width() ||
-      (iNewY + iNewH) >= pMap->get_height())
+  if (iNewX < 0 || iNewY < 0 || (iNewX + iNewW) >= map_size.x ||
+      (iNewY + iNewH) >= map_size.y)
     luaL_argerror(L, 6, "New rectangle is out of bounds");
 
   // The floor is skipped entirely for a walls-only preview: clearing the
@@ -412,8 +413,9 @@ int l_map_updateblueprint(lua_State* L) {
 
 int l_map_getsize(lua_State* L) {
   level_map* pMap = luaT_testuserdata<level_map>(L);
-  lua_pushinteger(L, pMap->get_width());
-  lua_pushinteger(L, pMap->get_height());
+  vec2<int> map_size = pMap->get_size();
+  lua_pushinteger(L, map_size.x);
+  lua_pushinteger(L, map_size.y);
   return 2;
 }
 
@@ -791,8 +793,9 @@ int l_map_mark_room(lua_State* L) {
   uint16_t iTile = static_cast<uint16_t>(luaL_checkinteger(L, 6));
   uint16_t iRoomId = static_cast<uint16_t>(luaL_optinteger(L, 7, 0));
 
-  if (iX_ < 0 || iY_ < 0 || (iX_ + iW) > pMap->get_width() ||
-      (iY_ + iH) > pMap->get_height()) {
+  vec2<int> map_size = pMap->get_size();
+  if (iX_ < 0 || iY_ < 0 || (iX_ + iW) > map_size.x ||
+      (iY_ + iH) > map_size.y) {
     luaL_argerror(L, 2, "Rectangle is out of bounds");
   }
 
@@ -821,8 +824,9 @@ int l_map_unmark_room(lua_State* L) {
   int iW = static_cast<int>(luaL_checkinteger(L, 4));
   int iH = static_cast<int>(luaL_checkinteger(L, 5));
 
-  if (iX_ < 0 || iY_ < 0 || (iX_ + iW) > pMap->get_width() ||
-      (iY_ + iH) > pMap->get_height()) {
+  vec2<int> map_size = pMap->get_size();
+  if (iX_ < 0 || iY_ < 0 || (iX_ + iW) > map_size.x ||
+      (iY_ + iH) > map_size.y) {
     luaL_argerror(L, 2, "Rectangle is out of bounds");
   }
 
@@ -854,8 +858,8 @@ int l_map_draw(lua_State* L) {
   pMap->draw(pCanvas,
              {static_cast<int>(luaL_checkinteger(L, 3)),
               static_cast<int>(luaL_checkinteger(L, 4))},
-             static_cast<int>(luaL_checkinteger(L, 5)),
-             static_cast<int>(luaL_checkinteger(L, 6)),
+             {static_cast<int>(luaL_checkinteger(L, 5)),
+              static_cast<int>(luaL_checkinteger(L, 6))},
              {static_cast<int>(luaL_optinteger(L, 7, 0)),
               static_cast<int>(luaL_optinteger(L, 8, 0))});
 
@@ -953,10 +957,11 @@ int l_map_get_litter_fraction(lua_State* L) {
     return 1;
   }
 
+  vec2<int> map_size = pMap->get_size();
   double tile_count = 0;
   double litter_count = 0;
-  for (int x = 0; x < pMap->get_width(); x++) {
-    for (int y = 0; y < pMap->get_height(); y++) {
+  for (int x = 0; x < map_size.x; x++) {
+    for (int y = 0; y < map_size.y; y++) {
       const map_tile* pNode = pMap->get_tile_unchecked({x, y});
       if (pNode->iParcelId == 0 ||
           owner != pMap->get_parcel_owner(pNode->iParcelId) ||

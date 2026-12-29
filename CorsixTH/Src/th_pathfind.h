@@ -276,10 +276,9 @@ class pathfinder {
 
   //! Allocate node cache for all tiles of the map.
   /*!
-      @param iWidth Width of the map.
-      @param iHeight Height of the map.
+      @param size Size of the map.
    */
-  void allocate_node_cache(int iWidth, int iHeight);
+  void allocate_node_cache(vec2<int> size);
 
   path_node* pop_from_open_heap();
   void push_to_open_heap(path_node* pNode);
@@ -303,8 +302,7 @@ class pathfinder {
   std::vector<path_node*> open_heap;
 
   path_node* destination;
-  int node_cache_width;
-  int node_cache_height;
+  vec2<int> node_cache_size;
 
  private:
   ::basic_pathfinder basic_pathfinder;

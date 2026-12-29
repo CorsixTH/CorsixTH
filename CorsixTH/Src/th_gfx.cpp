@@ -315,8 +315,7 @@ bool animation_manager::load_from_th_file(
 }
 
 void animation_manager::set_bounding_box(frame& oFrame) {
-  oFrame.bounding_min = {INT_MAX, INT_MAX};
-  oFrame.bounding_max = {INT_MIN, INT_MIN};
+  oFrame.bounding = {};
 
   size_t iListIndex = oFrame.list_index;
   for (;; ++iListIndex) {
@@ -330,12 +329,9 @@ void animation_manager::set_bounding_box(frame& oFrame) {
       continue;
     }
 
-    vec2<int> size;
-    oElement.element_sprite_sheet->get_sprite_size_unchecked(oElement.sprite,
-                                                             &size);
-    oFrame.bounding_min = tensor_min(oFrame.bounding_min, oElement.offset);
-    oFrame.bounding_max = tensor_max(oFrame.bounding_max,
-                                     oElement.offset + size - vec2<int>{1, 1});
+    vec2<int> size = oElement.element_sprite_sheet->get_sprite_size_unchecked(
+        oElement.sprite);
+    oFrame.bounding.expand_to(make_rect2(oElement.offset, size));
   }
 }
 
@@ -664,8 +660,8 @@ bool animation_manager::load_custom_animations(const uint8_t* pData,
         data[i] = input.read_uint8();
       }
 
-      if (!pSheet.set_sprite_data(iLoadedSprites, std::move(data), iWidth,
-                                  iHeight)) {
+      if (!pSheet.set_sprite_data(iLoadedSprites, std::move(data),
+                                  {iWidth, iHeight})) {
         return false;
       }
 
@@ -824,10 +820,7 @@ bool animation_manager::hit_test(size_t iFrame, const ::layers& oLayers,
   if (iFlags & thdf_flip_vertical) {
     bounding_pos.y = -bounding_pos.y;
   }
-  if (!(oFrame.bounding_min.x <= bounding_pos.x &&
-        bounding_pos.x <= oFrame.bounding_max.x &&
-        oFrame.bounding_min.y <= bounding_pos.y &&
-        bounding_pos.y <= oFrame.bounding_max.y)) {
+  if (!oFrame.bounding.contains(bounding_pos)) {
     return false;
   }
 
@@ -851,9 +844,8 @@ bool animation_manager::hit_test(size_t iFrame, const ::layers& oLayers,
 
     vec2<int> sprite_pos = test_pos - oElement.offset;
     if (iFlags & thdf_flip_horizontal) {
-      vec2<int> size;
-      oElement.element_sprite_sheet->get_sprite_size_unchecked(oElement.sprite,
-                                                               &size);
+      vec2<int> size = oElement.element_sprite_sheet->get_sprite_size_unchecked(
+          oElement.sprite);
       if (oElement.element_sprite_sheet->hit_test_sprite(
               oElement.sprite, {size.x - sprite_pos.x, sprite_pos.y},
               oElement.flags ^ thdf_flip_horizontal)) {
@@ -926,9 +918,8 @@ void animation_manager::draw_frame(render_target* pCanvas, size_t iFrame,
     size_t effect_ticks = game_ticks + patient_effect_offset;
     vec2<float> offset = oElement.offset * scale_factor;
     if (iFlags & thdf_flip_horizontal) {
-      vec2<int> size;
-      oElement.element_sprite_sheet->get_sprite_size_unchecked(oElement.sprite,
-                                                               &size);
+      vec2<int> size = oElement.element_sprite_sheet->get_sprite_size_unchecked(
+          oElement.sprite);
       size *= scale_factor;
 
       oElement.element_sprite_sheet->draw_sprite(
@@ -952,11 +943,10 @@ size_t animation_manager::get_frame_sound(size_t iFrame) {
   }
 }
 
-void animation_manager::get_frame_extent(size_t iFrame, const ::layers& oLayers,
-                                         vec2<int>* pMin, vec2<int>* pMax,
-                                         uint32_t iFlags) const {
-  vec2<int> extent_min{INT_MAX, INT_MAX};
-  vec2<int> extent_max{INT_MIN, INT_MIN};
+rect2<int> animation_manager::get_frame_extent(size_t iFrame,
+                                               const ::layers& oLayers,
+                                               uint32_t iFlags) const {
+  rect2<int> extent{};
   if (iFrame < frame_count) {
     size_t iListIndex = frames[iFrame].list_index;
 
@@ -973,28 +963,26 @@ void animation_manager::get_frame_extent(size_t iFrame, const ::layers& oLayers,
         continue;
       }
 
-      vec2<int> size;
-      oElement.element_sprite_sheet->get_sprite_size_unchecked(oElement.sprite,
-                                                               &size);
+      vec2<int> size = oElement.element_sprite_sheet->get_sprite_size_unchecked(
+          oElement.sprite);
       vec2<int> pos = oElement.offset;
       if (iFlags & thdf_flip_horizontal) {
         pos.x = -(pos.x + size.x);
       }
-      extent_min = tensor_min(extent_min, pos);
-      extent_max = tensor_max(extent_max, pos + size + vec2<int>{1, 1});
+      // The extent includes one extra row and column.
+      extent.expand_to(make_rect2(pos, size + vec2<int>{1, 1}));
     }
   }
-  if (pMin) *pMin = extent_min;
-  if (pMax) *pMax = extent_max;
+  return extent;
 }
 
-chunk_renderer::chunk_renderer(const int width, const int height,
+chunk_renderer::chunk_renderer(const vec2<int> size,
                                std::vector<uint8_t>::iterator start)
-    : ptr(start), end(start + (width * height)), width(width), height(height) {}
+    : ptr(start), end(start + size.area()), span(size) {}
 
 void chunk_renderer::chunk_fill_to_end_of_line(uint8_t value) {
-  if (x != 0 || !skip_eol) {
-    chunk_fill(width - x, value);
+  if (base.x != 0 || !skip_eol) {
+    chunk_fill(span.x - base.x, value);
   }
   skip_eol = false;
 }
@@ -1025,9 +1013,9 @@ void chunk_renderer::fix_n_pixels(int& npixels) const {
 
 void chunk_renderer::increment_position(int npixels) {
   ptr += npixels;
-  x += npixels;
-  y += x / width;
-  x = x % width;
+  base.x += npixels;
+  base.y += base.x / span.x;
+  base.x %= span.x;
   skip_eol = true;
 }
 
@@ -1143,7 +1131,7 @@ uint32_t animation_base::get_highlight_flags_at(uint64_t now_ms) const {
   }
 }
 
-void animation_base::attach_to_tile(const vec2<int>& tile_pos, map_tile* node,
+void animation_base::attach_to_tile(vec2<int> tile_pos, map_tile* node,
                                     int layer) {
   remove_from_tile();
   link_list* pList;
@@ -1187,7 +1175,7 @@ bool are_flags_set(uint32_t val, uint32_t flags) {
 
 animation::animation() { patient_effect_offset = rand(); }
 
-void animation::draw(render_target* canvas, const vec2<int>& draw_pos) {
+void animation::draw(render_target* canvas, vec2<int> draw_pos) {
   if (are_flags_set(flags, thdf_alpha_50 | thdf_alpha_75)) return;
 
   vec2<int> pos = draw_pos + pixel_offset * scale_factor;
@@ -1206,7 +1194,7 @@ void animation::draw(render_target* canvas, const vec2<int>& draw_pos) {
     if (flags & thdf_crop) {
       clip_rect rcNew;
       rcNew.y = 0;
-      rcNew.h = canvas->get_scaled_height();
+      rcNew.h = canvas->get_scaled_size().y;
       rcNew.x = pos.x + (crop_column - 1) * 32 * scale_factor;
       rcNew.w = 64 * scale_factor;
       render_target::scoped_clip clip(canvas, &rcNew);
@@ -1218,7 +1206,7 @@ void animation::draw(render_target* canvas, const vec2<int>& draw_pos) {
   }
 }
 
-void animation::draw_child(render_target* canvas, const vec2<int>& draw_pos,
+void animation::draw_child(render_target* canvas, vec2<int> draw_pos,
                            bool use_primary) {
   if (are_flags_set(flags, thdf_alpha_50 | thdf_alpha_75)) return;
   if (are_flags_set(parent->flags, thdf_alpha_50 | thdf_alpha_75)) return;
@@ -1240,13 +1228,12 @@ void animation::draw_child(render_target* canvas, const vec2<int>& draw_pos,
                         animation_effect::none, 0, scale_factor);
 }
 
-bool animation::hit_test_child(const vec2<int>& draw_pos,
-                               const vec2<int>& obj_pos) {
+bool animation::hit_test_child(vec2<int> draw_pos, vec2<int> obj_pos) {
   // TODO
   return false;
 }
 
-void animation::draw_morph(render_target* canvas, const vec2<int>& draw_pos) {
+void animation::draw_morph(render_target* canvas, vec2<int> draw_pos) {
   if (are_flags_set(flags, thdf_alpha_50 | thdf_alpha_75)) return;
 
   if (!manager) return;
@@ -1262,7 +1249,7 @@ void animation::draw_morph(render_target* canvas, const vec2<int>& draw_pos) {
   // We set the morph rect x and w clip to the entire canvas, so that only
   // vertical clipping is applied.
   oMorphRect.x = 0;
-  oMorphRect.w = canvas->get_scaled_width();
+  oMorphRect.w = canvas->get_scaled_size().x;
   oMorphRect.y = pos.y + morph_target->pixel_offset.x * scale_factor;
   oMorphRect.h = (morph_target->pixel_offset.y - morph_target->pixel_offset.x) *
                  scale_factor;
@@ -1282,7 +1269,7 @@ void animation::draw_morph(render_target* canvas, const vec2<int>& draw_pos) {
   }
 }
 
-bool animation::hit_test(const vec2<int>& draw_pos, const vec2<int>& obj_pos) {
+bool animation::hit_test(vec2<int> draw_pos, vec2<int> obj_pos) {
   if (are_flags_set(flags, thdf_alpha_50 | thdf_alpha_75)) {
     return false;
   }
@@ -1295,8 +1282,7 @@ bool animation::hit_test(const vec2<int>& draw_pos, const vec2<int>& obj_pos) {
   return manager->hit_test(frame_index, layers, test_pos, flags, obj_pos);
 }
 
-bool animation::hit_test_morph(const vec2<int>& draw_pos,
-                               const vec2<int>& obj_pos) {
+bool animation::hit_test_morph(vec2<int> draw_pos, vec2<int> obj_pos) {
   if (are_flags_set(flags, thdf_alpha_50 | thdf_alpha_75)) {
     return false;
   }
@@ -1643,31 +1629,20 @@ bool animation::get_secondary_marker(vec2<int>* pPos) {
 
 namespace {
 
-int GetAnimationDurationAndExtent(animation_manager* pManager, size_t iFrame,
-                                  const ::layers& oLayers, int* pMinY,
-                                  int* pMaxY, uint32_t iFlags) {
-  int iMinY = INT_MAX;
-  int iMaxY = INT_MIN;
-  int iDuration = 0;
-  size_t iCurFrame = iFrame;
-  do {
-    vec2<int> frame_min;
-    vec2<int> frame_max;
-    pManager->get_frame_extent(iCurFrame, oLayers, &frame_min, &frame_max,
-                               iFlags);
-    if (frame_min.y < iMinY) iMinY = frame_min.y;
-    if (frame_max.y > iMaxY) iMaxY = frame_max.y;
-    iCurFrame = pManager->get_next_frame(iCurFrame);
-    ++iDuration;
-  } while (iCurFrame != iFrame);
+std::pair<int, interval<int>> GetAnimationDurationAndExtent(
+    animation_manager& manager, size_t index, const ::layers& layers_,
+    uint32_t flags) {
+  int duration = 0;
+  interval<int> extent_y{};
 
-  if (pMinY) {
-    *pMinY = iMinY;
-  }
-  if (pMaxY) {
-    *pMaxY = iMaxY;
-  }
-  return iDuration;
+  size_t i = index;
+  do {
+    extent_y.expand_to(manager.get_frame_extent(i, layers_, flags).y);
+    i = manager.get_next_frame(i);
+    ++duration;
+  } while (i != index);
+
+  return {duration, extent_y};
 }
 
 }  // namespace
@@ -1693,33 +1668,20 @@ void animation::set_morph_target(animation* target, int duration) {
   as it's position and speed contain other values.
   */
 
-  int iOrigMinY, iOrigMaxY;
-  int iMorphMinY, iMorphMaxY;
+  auto [orig_duration, orig_extent] =
+      GetAnimationDurationAndExtent(*manager, frame_index, layers, flags);
+  auto [morph_duration, morph_extent] = GetAnimationDurationAndExtent(
+      *morph_target->manager, morph_target->frame_index, morph_target->layers,
+      morph_target->flags);
+  morph_duration = std::min(orig_duration, morph_duration);
+  morph_duration *= duration;
 
-  int iOriginalDuration = GetAnimationDurationAndExtent(
-      manager, frame_index, layers, &iOrigMinY, &iOrigMaxY, flags);
-  int iMorphDuration = GetAnimationDurationAndExtent(
-      morph_target->manager, morph_target->frame_index, morph_target->layers,
-      &iMorphMinY, &iMorphMaxY, morph_target->flags);
-  if (iMorphDuration > iOriginalDuration) {
-    iMorphDuration = iOriginalDuration;
-  }
+  morph_extent.expand_to(orig_extent);
+  morph_target->pixel_offset.x = morph_extent.base;
+  morph_target->speed.x = morph_extent.end();
 
-  iMorphDuration *= duration;
-  if (iOrigMinY < iMorphMinY) {
-    morph_target->pixel_offset.x = iOrigMinY;
-  } else {
-    morph_target->pixel_offset.x = iMorphMinY;
-  }
-
-  if (iOrigMaxY > iMorphMaxY) {
-    morph_target->speed.x = iOrigMaxY;
-  } else {
-    morph_target->speed.x = iMorphMaxY;
-  }
-
-  int iDist = morph_target->pixel_offset.x - morph_target->speed.x;
-  morph_target->speed.y = (iDist - iMorphDuration + 1) / iMorphDuration;
+  int dist = morph_target->pixel_offset.x - morph_target->speed.x;
+  morph_target->speed.y = (dist - morph_duration + 1) / morph_duration;
   morph_target->pixel_offset.y = morph_target->speed.x;
 }
 
@@ -1732,8 +1694,7 @@ void sprite_render_list::tick() {
   }
 }
 
-void sprite_render_list::draw(render_target* canvas,
-                              const vec2<int>& draw_pos) {
+void sprite_render_list::draw(render_target* canvas, vec2<int> draw_pos) {
   if (!sheet || sprites.empty()) {
     return;
   }
@@ -1742,17 +1703,14 @@ void sprite_render_list::draw(render_target* canvas,
 
   std::unique_ptr<render_target::scoped_buffer> intermediate_buffer;
   if (use_intermediate_buffer) {
-    vec2<int> min_pos{INT_MAX, INT_MAX};
-    vec2<int> max_pos{INT_MIN, INT_MIN};
+    rect2<int> area{};
     for (const sprite& pSprite : sprites) {
-      vec2<int> sprite = pos + pSprite.pos * scale_factor;
-      vec2<int> size;
-      sheet->get_sprite_size_unchecked(pSprite.index, &size);
-      min_pos = tensor_min(min_pos, sprite);
-      max_pos = tensor_max(max_pos, sprite + size * scale_factor);
+      vec2<int> size = sheet->get_sprite_size_unchecked(pSprite.index);
+      area.expand_to(make_rect2(pSprite.pos, size));
     }
-    intermediate_buffer = canvas->begin_intermediate_drawing(
-        min_pos, max_pos.x - min_pos.x, max_pos.y - min_pos.y);
+    area *= scale_factor;
+    area += pos;
+    intermediate_buffer = canvas->begin_intermediate_drawing(area);
   }
 
   for (const sprite& pSprite : sprites) {
@@ -1761,8 +1719,7 @@ void sprite_render_list::draw(render_target* canvas,
   }
 }
 
-bool sprite_render_list::hit_test(const vec2<int>& draw_pos,
-                                  const vec2<int>& obj_pos) {
+bool sprite_render_list::hit_test(vec2<int> draw_pos, vec2<int> obj_pos) {
   // TODO
   return false;
 }

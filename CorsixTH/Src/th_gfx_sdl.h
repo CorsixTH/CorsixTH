@@ -43,6 +43,14 @@ class line_sequence;
 class lua_persist_reader;
 class lua_persist_writer;
 
+inline SDL_Rect to_SDL_Rect(rect2<int> r) {
+  return {r.x.base, r.y.base, r.x.span, r.y.span};
+}
+
+inline SDL_FRect to_SDL_FRect(rect2<float> r) {
+  return {r.x.base, r.y.base, r.x.span, r.y.span};
+}
+
 struct clip_rect : public SDL_Rect {
   typedef Sint16 x_y_type;
   typedef Uint16 w_h_type;
@@ -51,18 +59,12 @@ struct clip_rect : public SDL_Rect {
 /**
  * A size (width x height) in Window coordinates
  */
-struct window_size {
-  int width;
-  int height;
-};
+struct window_size : vec2<int> {};
 
 /**
  * A size (width x height) in Render coordinates (pixels)
  */
-struct render_size {
-  int width;
-  int height;
-};
+struct render_size : vec2<int> {};
 
 enum class scale_mode { none, integer, nearest, linear };
 
@@ -218,10 +220,9 @@ class full_colour_renderer {
  public:
   //! Initialize the renderer for a specific render.
   /*!
-      @param iWidth Pixel width of the resulting image
-      @param iHeight Pixel height of the resulting image
+      @param size Pixel dimensions of the resulting image
   */
-  full_colour_renderer(int iWidth, int iHeight);
+  full_colour_renderer(vec2<int> size);
   virtual ~full_colour_renderer() = default;
 
   //! Decode a 32bpp image, and push it to the storage backend.
@@ -235,28 +236,26 @@ class full_colour_renderer {
                     uint32_t iSpriteFlags);
 
  private:
-  //! Store a decoded pixel. Use x and y if necessary.
+  //! Store a decoded pixel. Use the current position if necessary.
   /*!
       @param pixel Pixel to store.
   */
   virtual void store_argb(uint32_t pixel) = 0;
 
-  const int width;
-  const int height;
-  int x{};
-  int y{};
+  //! The current position (base) and dimensions (span) of the image.
+  rect2<int> rect{};
 
   //! Push a pixel to the storage.
   /*!
-      @param iValue Pixel value to store.
+      @param value Pixel value to store.
   */
-  inline void push_pixel(uint32_t iValue) {
-    if (y < height) {
-      store_argb(iValue);
-      x++;
-      if (x >= width) {
-        x = 0;
-        y++;
+  inline void push_pixel(uint32_t value) {
+    if (rect.y.base < rect.y.span) {
+      store_argb(value);
+      rect.x.base++;
+      if (rect.x.base >= rect.x.span) {
+        rect.x.base = 0;
+        rect.y.base++;
       }
     } else {
       throw std::logic_error("Attempt to push_pixel past the end of the image");
@@ -266,7 +265,7 @@ class full_colour_renderer {
 
 class full_colour_storing : public full_colour_renderer {
  public:
-  full_colour_storing(uint32_t* pDest, int iWidth, int iHeight);
+  full_colour_storing(uint32_t* pDest, vec2<int> size);
 
  private:
   void store_argb(uint32_t pixel) override;
@@ -313,7 +312,7 @@ class render_target {
   void set_blue_filter_active(bool bActivate);
 
   //! Fill a rectangle of the render target with a solid colour
-  bool fill_rect(uint32_t iColour, vec2<float> pos, float iW, float iH);
+  bool fill_rect(uint32_t iColour, rect2<float> rect_);
 
   class scoped_clip {
    public:
@@ -333,11 +332,8 @@ class render_target {
   //! Get the size of the render viewport (in pixels)
   render_size get_size() const;
 
-  //! Get the width of the render target adjusted by the current scale factor
-  int get_scaled_width() const;
-
-  //! Get the height of the render target adjusted by the current scale factor
-  int get_scaled_height() const;
+  //! Get the size of the render target adjusted by the current scale factor
+  vec2<int> get_scaled_size() const;
 
   //! Get the dimensions of the active screen (in pixels)
   render_size get_display_size() const;
@@ -396,8 +392,7 @@ class render_target {
 
   class scoped_target_texture final : public scoped_buffer {
    public:
-    scoped_target_texture(render_target* pTarget, vec2<float> pos, int iWidth,
-                          int iHeight, bool bScale);
+    scoped_target_texture(render_target* pTarget, rect2<float> r, bool bScale);
     scoped_target_texture(scoped_target_texture&) = delete;
     scoped_target_texture& operator=(scoped_target_texture&) = delete;
     ~scoped_target_texture() override;
@@ -425,11 +420,10 @@ class render_target {
    */
   bool should_scale_bitmaps(double* pFactor);
 
-  SDL_Texture* create_palettized_texture(int iWidth, int iHeight,
-                                         const uint8_t* pPixels,
+  SDL_Texture* create_palettized_texture(vec2<int> size, const uint8_t* pPixels,
                                          const ::palette* pPalette,
                                          uint32_t iSpriteFlags) const;
-  SDL_Texture* create_texture(int iWidth, int iHeight, const uint32_t* pPixels,
+  SDL_Texture* create_texture(vec2<int> size, const uint32_t* pPixels,
                               uint32_t sprite_flags) const;
   SDL_Texture* create_texture(SDL_Surface* surface,
                               uint32_t sprite_flags) const;
@@ -441,28 +435,23 @@ class render_target {
   //! location and size. The intermediate drawing will be committed once
   //! the returned scoped_buffer is destroyed.
   /*!
-      @param pos Coordinates of the top-left side of drawing rectangle.
-      @param iWidth Width of drawing rectangle.
-      @param iHeight Height of drawing rectangle.
+      @param r Rectangle to draw to.
    */
-  std::unique_ptr<scoped_buffer> begin_intermediate_drawing(vec2<int> pos,
-                                                            int iWidth,
-                                                            int iHeight);
+  std::unique_ptr<scoped_buffer> begin_intermediate_drawing(rect2<int> r);
 
  private:
   friend class scoped_target_texture;
 
   struct target_texture_entry {
     SDL_Texture* texture{nullptr};
-    int width{0};
-    int height{0};
+    vec2<int> size{};
     uint64_t last_used_frame{0};
     bool in_use{false};
   };
 
   double draw_scale() const;
 
-  SDL_Texture* acquire_target_texture(int width, int height);
+  SDL_Texture* acquire_target_texture(vec2<int> size);
   void release_target_texture(SDL_Texture* texture);
   void prune_target_texture_pool();
   void destroy_target_texture_pool();
@@ -502,9 +491,9 @@ class raw_bitmap {
 
   //! Get the size of the stored image.
   /*!
-      @return Width and height of the image, in pixels.
+      @return Size of the image, in pixels.
   */
-  render_size get_size() const;
+  vec2<int> get_size() const;
 
   //! Set the palette of the image.
   /*!
@@ -550,13 +539,12 @@ class raw_bitmap {
       @param pCanvas Canvas to draw at.
       @param pos Destination position.
       @param src Position of the part to display.
-      @param iWidth Width of the part to display.
-      @param iHeight Height of the part to display.
+      @param size_ Size of the part to display.
       @param fScaleFactor Factor to scale the drawn part by, or 0 to use the
      global scaling setting.
   */
-  void draw(render_target* pCanvas, vec2<float> pos, vec2<int> src, int iWidth,
-            int iHeight, double fScaleFactor = 0);
+  void draw(render_target* pCanvas, vec2<float> pos, vec2<int> src,
+            vec2<int> size_, double fScaleFactor = 0);
 
  private:
   //! Image stored in SDL format for quick rendering.
@@ -568,11 +556,8 @@ class raw_bitmap {
   //! Target canvas.
   render_target* target{nullptr};
 
-  //! Width of the stored image.
-  int width{};
-
-  //! Height of the stored image.
-  int height{};
+  //! Size of the stored image.
+  vec2<int> size{};
 };
 
 //! Sheet of sprites.
@@ -607,12 +592,10 @@ class sprite_sheet {
   /*!
       @param index Number of the sprite to set.
       @param data Data of the sprite. The data block will be taken.
-      @param width Width of the sprite.
-      @param height Height of the sprite.
+      @param size Size of the sprite.
       @return Setting the sprite succeeded.
   */
-  bool set_sprite_data(size_t index, std::vector<uint8_t> data, int width,
-                       int height);
+  bool set_sprite_data(size_t index, std::vector<uint8_t> data, vec2<int> size);
 
   //! Supply a new mapped palette to a sprite.
   /*!
@@ -640,20 +623,16 @@ class sprite_sheet {
   //! Get size of a sprite.
   /*!
       @param iSprite Sprite to get info from.
-      @param pWidth [out] If not nullptr, the sprite width is stored in the
-     destination.
-      @param pHeight [out] If not nullptr, the sprite height is stored in the
-     destination.
-      @return Size could be provided for the sprite.
+      @return Size of the sprite, or (0, 0) if not found.
   */
-  bool get_sprite_size(size_t iSprite, int* pWidth, int* pHeight) const;
+  vec2<int> get_sprite_size(size_t iSprite) const;
 
   //! Get size of a sprite, assuming all input is correctly supplied.
   /*!
       @param iSprite Sprite to get info from.
-      @param pSize [out] The sprite size is stored in the destination.
+      @return Size of the sprite.
   */
-  void get_sprite_size_unchecked(size_t iSprite, vec2<int>* pSize) const;
+  vec2<int> get_sprite_size_unchecked(size_t iSprite) const;
 
   //! Get the best colour to represent the sprite.
   /*!
@@ -714,11 +693,8 @@ class sprite_sheet {
     //! Flags how to render the sprite, contains #THDF_Alt32_Mask bits.
     uint32_t sprite_flags;
 
-    //! Width of the sprite.
-    int width;
-
-    //! Height of the sprite.
-    int height;
+    //! Size of the sprite.
+    vec2<int> size;
   };
 
   //! Sprites of the sheet.

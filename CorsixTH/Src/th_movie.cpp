@@ -59,22 +59,17 @@ void th_movie_audio_callback(void* userdata, SDL_AudioStream* stream,
 }  // namespace
 
 movie_picture::movie_picture()
-    : buffer(nullptr),
-      pixel_format(AV_PIX_FMT_RGB24),
-      width(0),
-      height(0),
-      pts(0) {}
+    : buffer(nullptr), pixel_format(AV_PIX_FMT_RGB24), size(), pts(0) {}
 
 movie_picture::~movie_picture() { av_freep(&buffer); }
 
-void movie_picture::allocate(int iWidth, int iHeight) {
-  int numBytes = av_image_get_buffer_size(pixel_format, iWidth, iHeight, 1);
+void movie_picture::allocate(vec2<int> size_) {
+  int numBytes = av_image_get_buffer_size(pixel_format, size.x, size.y, 1);
   if (numBytes < 0) {
     throw std::runtime_error(
         "problem calculating size of buffer for movie_picture");
   }
-  width = iWidth;
-  height = iHeight;
+  size = size_;
   av_freep(&buffer);
   buffer =
       static_cast<uint8_t*>(av_mallocz(static_cast<std::size_t>(numBytes)));
@@ -107,21 +102,20 @@ void movie_picture_buffer::abort() {
 
 void movie_picture_buffer::reset() { aborting = false; }
 
-void movie_picture_buffer::allocate(SDL_Renderer* pRenderer, int iWidth,
-                                    int iHeight) {
+void movie_picture_buffer::allocate(SDL_Renderer* pRenderer, vec2<int> size) {
   if (texture) {
     SDL_DestroyTexture(texture);
     std::cerr << "movie_player overlay should be deallocated before being "
                  "allocated!\n";
   }
   texture = SDL_CreateTexture(pRenderer, SDL_PIXELFORMAT_RGB24,
-                              SDL_TEXTUREACCESS_STREAMING, iWidth, iHeight);
+                              SDL_TEXTUREACCESS_STREAMING, size.x, size.y);
   if (texture == nullptr) {
     std::cerr << "Problem creating overlay: " << SDL_GetError() << "\n";
     return;
   }
   for (movie_picture& picture : picture_queue) {
-    picture.allocate(iWidth, iHeight);
+    picture.allocate(size);
   }
   // Do not change write_index, it's used by the other thread.
   // read_index is only used in this thread.
@@ -174,7 +168,7 @@ void movie_picture_buffer::draw(SDL_Renderer* pRenderer,
 
     std::scoped_lock pictureLock(cur_pic.mutex);
     if (cur_pic.buffer) {
-      SDL_UpdateTexture(texture, nullptr, cur_pic.buffer, cur_pic.width * 3);
+      SDL_UpdateTexture(texture, nullptr, cur_pic.buffer, cur_pic.size.x * 3);
       SDL_FRect fdstrect;
       SDL_RectToFRect(&dstrect, &fdstrect);
       if (!SDL_RenderTexture(pRenderer, texture, nullptr, &fdstrect)) {
@@ -226,8 +220,8 @@ int movie_picture_buffer::write(AVFrame* pFrame, double dPts) {
   if (picture.buffer) {
     sws_context = sws_getCachedContext(
         sws_context, pFrame->width, pFrame->height,
-        static_cast<AVPixelFormat>(pFrame->format), picture.width,
-        picture.height, picture.pixel_format, SWS_BICUBIC, nullptr, nullptr,
+        static_cast<AVPixelFormat>(pFrame->format), picture.size.x,
+        picture.size.y, picture.pixel_format, SWS_BICUBIC, nullptr, nullptr,
         nullptr);
     if (sws_context == nullptr) {
       std::cerr << "Failed to initialize SwsContext\n";
@@ -237,7 +231,7 @@ int movie_picture_buffer::write(AVFrame* pFrame, double dPts) {
     /* Allocate a new frame and buffer for the destination RGB24 data. */
     av_frame_unique_ptr pFrameRGB(av_frame_alloc());
     av_image_fill_arrays(pFrameRGB->data, pFrameRGB->linesize, picture.buffer,
-                         picture.pixel_format, picture.width, picture.height,
+                         picture.pixel_format, picture.size.x, picture.size.y,
                          1);
 
     /* Rescale the frame data and convert it to RGB24. */
@@ -433,8 +427,8 @@ void movie_player::play() {
   audio_queue.clear();
   video_queue.clear();
   movie_picture_buffer.reset();
-  movie_picture_buffer.allocate(renderer, video_codec_context->width,
-                                video_codec_context->height);
+  movie_picture_buffer.allocate(
+      renderer, {video_codec_context->width, video_codec_context->height});
 
   paused = false;
   skip_pts = 0;
@@ -528,22 +522,11 @@ void movie_player::skip_to(double ms) {
   sound_skipped = true;
 }
 
-int movie_player::get_native_height() const {
-  int iHeight = 0;
-
-  if (video_codec_context) {
-    iHeight = video_codec_context->height;
+vec2<int> movie_player::get_native_size() const {
+  if (!video_codec_context) {
+    return {};
   }
-  return iHeight;
-}
-
-int movie_player::get_native_width() const {
-  int iWidth = 0;
-
-  if (video_codec_context) {
-    iWidth = video_codec_context->width;
-  }
-  return iWidth;
+  return {video_codec_context->width, video_codec_context->height};
 }
 
 bool movie_player::has_audio_track() const { return (audio_stream_index >= 0); }
@@ -609,8 +592,7 @@ void movie_player::allocate_picture_buffer() {
   if (!video_codec_context) {
     return;
   }
-  movie_picture_buffer.allocate(renderer, get_native_width(),
-                                get_native_height());
+  movie_picture_buffer.allocate(renderer, get_native_size());
 }
 
 void movie_player::deallocate_picture_buffer() {
@@ -851,8 +833,7 @@ void movie_player::play() {
 void movie_player::stop() {}
 void movie_player::togglePause() {}
 void movie_player::skip_to(double) {}
-int movie_player::get_native_height() const { return 0; }
-int movie_player::get_native_width() const { return 0; }
+vec2<int> movie_player::get_native_size() const { return {}; }
 bool movie_player::has_audio_track() const { return false; }
 double movie_player::get_movie_length() const { return 0; }
 const char* movie_player::get_last_error() const { return nullptr; }
