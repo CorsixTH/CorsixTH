@@ -260,9 +260,7 @@ SDL_IOStream* sound_archive::load_sound(size_t index) {
 sound_player* sound_player::singleton = nullptr;
 
 sound_player::sound_player()
-    : sounds(nullptr),
-      sound_count(0),
-      camera(),
+    : camera(),
       camera_radius(1.0),
       sound_effect_volume(0.5),
       sound_effects_enabled(true) {
@@ -301,28 +299,26 @@ void sound_player::on_channel_finished(void* userdata, MIX_Track*) {
 sound_player* sound_player::get_singleton() { return singleton; }
 
 void sound_player::populate_from(sound_archive* pArchive) {
-  for (size_t i = 0; i < sound_count; ++i) {
-    MIX_DestroyAudio(sounds[i]);
+  for (auto* audio : sounds) {
+    MIX_DestroyAudio(audio);
   }
-  delete[] sounds;
-  sounds = nullptr;
-  sound_count = 0;
+  sounds.clear();
 
   if (pArchive == nullptr) return;
 
-  sounds = new MIX_Audio*[pArchive->get_number_of_sounds()];
-  for (; sound_count < pArchive->get_number_of_sounds(); ++sound_count) {
-    sounds[sound_count] = nullptr;
-    if (SDL_IOStream* pRwop = pArchive->load_sound(sound_count)) {
-      sounds[sound_count] = MIX_LoadAudio_IO(
-          th::sound::get_mixer()->get_mixer(), pRwop, true, true);
+  sounds.resize(pArchive->get_number_of_sounds());
+  for (size_t i = 0; i < sounds.size(); ++i) {
+    sounds[i] = nullptr;
+    if (SDL_IOStream* pRwop = pArchive->load_sound(i)) {
+      sounds[i] = MIX_LoadAudio_IO(th::sound::get_mixer()->get_mixer(), pRwop,
+                                   true, true);
     }
   }
 }
 
 uint32_t sound_player::play(size_t iIndex, double dVolume, int loops,
                             double pitch) {
-  if (iIndex >= sound_count || !sounds[iIndex]) {
+  if (iIndex >= sounds.size() || !sounds[iIndex]) {
     return null_handle;
   }
 
@@ -339,7 +335,7 @@ uint32_t sound_player::play_at(size_t iIndex, vec2<int> pos, int loops) {
 
 uint32_t sound_player::play_at(size_t iIndex, double dVolume, vec2<int> pos,
                                int loops, double pitch) {
-  if (iIndex >= sound_count || !sounds[iIndex]) {
+  if (iIndex >= sounds.size() || !sounds[iIndex]) {
     return null_handle;
   }
 

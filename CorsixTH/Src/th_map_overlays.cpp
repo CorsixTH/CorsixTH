@@ -32,27 +32,6 @@ SOFTWARE.
 #include "th_gfx_sdl.h"
 #include "th_map.h"
 
-map_overlay_pair::~map_overlay_pair() {
-  set_first(nullptr, false);
-  set_second(nullptr, false);
-}
-
-void map_overlay_pair::set_first(map_overlay* pOverlay, bool bTakeOwnership) {
-  if (first && owns_first) {
-    delete first;
-  }
-  first = pOverlay;
-  owns_first = bTakeOwnership;
-}
-
-void map_overlay_pair::set_second(map_overlay* pOverlay, bool bTakeOwnership) {
-  if (second && owns_second) {
-    delete second;
-  }
-  second = pOverlay;
-  owns_second = bTakeOwnership;
-}
-
 void map_overlay_pair::draw_cell(render_target* pCanvas, vec2<float> canvas_pos,
                                  const level_map* pMap, vec2<int> node) {
   if (first) {
@@ -82,11 +61,6 @@ const std::string map_positions_overlay::get_text(const level_map* pMap,
   std::ostringstream str;
   str << node.x + 1 << ',' << node.y + 1;
   return str.str();
-}
-
-map_typical_overlay::~map_typical_overlay() {
-  set_sprites(nullptr, false);
-  set_font(nullptr, false);
 }
 
 void map_flags_overlay::draw_cell(render_target* pCanvas,
@@ -178,21 +152,4 @@ void map_typical_overlay::draw_text(render_target* pCanvas, vec2<float> pos,
   text_layout area = font->get_text_dimensions(str);
   font->draw_text(pCanvas, str,
                   round(pos) + (vec2<int>{64, 32} - area.end) / 2);
-}
-
-void map_typical_overlay::set_sprites(sprite_sheet* pSheet,
-                                      bool bTakeOwnership) {
-  if (sprites && owns_sprites) {
-    delete sprites;
-  }
-  sprites = pSheet;
-  owns_sprites = bTakeOwnership;
-}
-
-void map_typical_overlay::set_font(::font* font, bool take_ownership) {
-  if (this->font && owns_font) {
-    delete this->font;
-  }
-  this->font = font;
-  owns_font = take_ownership;
 }

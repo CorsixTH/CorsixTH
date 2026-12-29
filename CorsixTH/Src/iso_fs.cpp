@@ -448,13 +448,12 @@ void iso_filesystem::build_file_lookup_table(const uint32_t iSector,
   if ((!prefix.empty() && (dirEntsSize & 0x7FF)) || (prefix.size() > 256))
     return;
 
-  uint8_t* pBuffer = new uint8_t[dirEntsSize];
-  if (!seek_to_sector(iSector) || !read_data(dirEntsSize, pBuffer)) {
-    delete[] pBuffer;
+  std::vector<uint8_t> buf(dirEntsSize);
+  if (!seek_to_sector(iSector) || !read_data(dirEntsSize, buf.data())) {
     return;
   }
 
-  uint8_t* pDirEnt = pBuffer;
+  uint8_t* pDirEnt = buf.data();
   iso_directory_iterator dir_iter(pDirEnt, pDirEnt + dirEntsSize);
   iso_directory_iterator end_iter(pDirEnt + dirEntsSize, pDirEnt + dirEntsSize);
   for (; dir_iter != end_iter; ++dir_iter) {
@@ -482,7 +481,6 @@ void iso_filesystem::build_file_lookup_table(const uint32_t iSector,
       files.push_back(file);
     }
   }
-  delete[] pBuffer;
 
   if (prefix.empty()) {
     // The lookup table will be ordered by the underlying ordering of the

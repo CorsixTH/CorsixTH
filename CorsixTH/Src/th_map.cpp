@@ -32,7 +32,6 @@ SOFTWARE.
 #include <cstdio>
 #include <cstring>
 #include <fstream>
-#include <new>
 #include <stdexcept>
 #include <string>
 
@@ -260,51 +259,19 @@ map_tile_flags::operator uint32_t() const {
   return raw;
 }
 
-level_map::~level_map() {
-  set_overlay(nullptr, false);
-  delete[] cells;
-  delete[] original_cells;
-  delete[] plot_owner;
-  delete[] parcel_tile_counts;
-  delete[] parcel_adjacency_matrix;
-  delete[] purchasable_matrix;
-}
-
-void level_map::set_overlay(map_overlay* pOverlay, bool bTakeOwnership) {
-  if (overlay && owns_overlay) {
-    delete overlay;
-  }
-  overlay = pOverlay;
-  owns_overlay = bTakeOwnership;
-}
-
-bool level_map::set_size(int iWidth, int iHeight) {
-  if (iWidth <= 0 || iHeight <= 0) {
+bool level_map::set_size(int width_, int height_) {
+  if (width_ <= 0 || height_ <= 0) {
     return false;
   }
 
-  delete[] cells;
-  delete[] original_cells;
-  delete[] parcel_adjacency_matrix;
-  delete[] purchasable_matrix;
-  width = iWidth;
-  height = iHeight;
-  cells = nullptr;
-  cells = new (std::nothrow) map_tile[iWidth * iHeight];
-  original_cells = nullptr;
-  original_cells = new (std::nothrow) map_tile[iWidth * iHeight];
-  parcel_adjacency_matrix = nullptr;
-  purchasable_matrix = nullptr;
-
-  if (cells == nullptr || original_cells == nullptr) {
-    delete[] cells;
-    delete[] original_cells;
-    original_cells = nullptr;
-    cells = nullptr;
-    width = 0;
-    height = 0;
-    return false;
-  }
+  width = width_;
+  height = height_;
+  cells.clear();
+  cells.resize(static_cast<size_t>(width) * height);
+  original_cells.clear();
+  original_cells.resize(cells.size());
+  parcel_adjacency_matrix.clear();
+  purchasable_matrix.clear();
 
   return true;
 }
@@ -361,21 +328,17 @@ bool level_map::load_blank() {
   initial_camera[0] = {63, 63};
   heliport[0] = {};
   parcel_count = 1;
-  delete[] plot_owner;
-  delete[] parcel_tile_counts;
-  plot_owner = nullptr;
-  parcel_tile_counts = nullptr;
-  map_tile* pNode = cells;
-  map_tile* pOriginalNode = original_cells;
+  map_tile* pNode = cells.data();
+  map_tile* pOriginalNode = original_cells.data();
   for (int iY = 0; iY < height; ++iY) {
     for (int iX = 0; iX < width; ++iX, ++pNode, ++pOriginalNode) {
       pNode->tile_layers[tile_layer::ground] =
           static_cast<uint16_t>(2 + (iX % 2));
     }
   }
-  plot_owner = new int[1];
+  plot_owner.resize(1);
   plot_owner[0] = 0;
-  parcel_tile_counts = new int[1];
+  parcel_tile_counts.resize(1);
   parcel_tile_counts[0] = height * width;
 
   return true;
@@ -407,13 +370,11 @@ bool level_map::load_from_th_file(const uint8_t* pData, size_t iDataLength,
     read_tile_index(pData + heliport_offset + (i * 2), heliport[i]);
   }
   parcel_count = 0;
-  delete[] plot_owner;
-  delete[] parcel_tile_counts;
-  plot_owner = nullptr;
-  parcel_tile_counts = nullptr;
+  plot_owner.clear();
+  parcel_tile_counts.clear();
 
-  map_tile* pNode = cells;
-  map_tile* pOriginalNode = original_cells;
+  map_tile* pNode = cells.data();
+  map_tile* pOriginalNode = original_cells.data();
   const uint8_t* pParcel = pData + parcel_offset;
   pData += 34;
 
@@ -517,7 +478,7 @@ bool level_map::load_from_th_file(const uint8_t* pData, size_t iDataLength,
     }
   }
 
-  plot_owner = new int[parcel_count];
+  plot_owner.resize(parcel_count);
   plot_owner[0] = 0;
   for (int i = 1; i < parcel_count; ++i) {
     plot_owner[i] = 1;
@@ -525,7 +486,7 @@ bool level_map::load_from_th_file(const uint8_t* pData, size_t iDataLength,
 
   update_shadows();
 
-  parcel_tile_counts = new int[parcel_count];
+  parcel_tile_counts.resize(parcel_count);
   parcel_tile_counts[0] = 0;
   for (int i = 1; i < parcel_count; ++i) {
     parcel_tile_counts[i] = count_parcel_tiles(i);
@@ -550,7 +511,7 @@ void level_map::save(const std::string& filename) {
   }
   aReverseBlockLUT[0] = 0;
 
-  for (map_tile *pNode = cells, *pLimitNode = pNode + width * height;
+  for (map_tile *pNode = cells.data(), *pLimitNode = pNode + width * height;
        pNode != pLimitNode; ++pNode) {
     // TODO: Nicer system for saving object data
     aBuffer[iBufferNext++] = pNode->flags.tall_west ? 1 : 0;
@@ -601,7 +562,7 @@ void level_map::save(const std::string& filename) {
       iBufferNext = 0;
     }
   }
-  for (map_tile *pNode = cells, *pLimitNode = pNode + width * height;
+  for (map_tile *pNode = cells.data(), *pLimitNode = pNode + width * height;
        pNode != pLimitNode; ++pNode) {
     aBuffer[iBufferNext++] = static_cast<uint8_t>(pNode->iParcelId & 0xFF);
     aBuffer[iBufferNext++] = static_cast<uint8_t>(pNode->iParcelId >> 8);
@@ -669,8 +630,8 @@ std::vector<vec2<int>> level_map::set_parcel_owner(int iParcelId, int iOwner) {
   }
   plot_owner[iParcelId] = iOwner;
 
-  map_tile* pNode = cells;
-  const map_tile* pOriginalNode = original_cells;
+  map_tile* pNode = cells.data();
+  const map_tile* pOriginalNode = original_cells.data();
 
   for (int iY = 0; iY < this->height; ++iY) {
     for (int iX = 0; iX < this->width; ++iX, ++pNode, ++pOriginalNode) {
@@ -719,7 +680,7 @@ std::vector<vec2<int>> level_map::set_parcel_owner(int iParcelId, int iOwner) {
 
 namespace {
 
-void test_adj(bool* parcel_adjacency_matrix, int parcel_count,
+void test_adj(std::vector<bool>& parcel_adjacency_matrix, int parcel_count,
               const map_tile* original_node, const map_tile* tested_node) {
   if (original_node->iParcelId != tested_node->iParcelId &&
       original_node->flags.passable && tested_node->flags.passable) {
@@ -736,14 +697,14 @@ void test_adj(bool* parcel_adjacency_matrix, int parcel_count,
 }  // namespace
 
 void level_map::make_adjacency_matrix() {
-  if (parcel_adjacency_matrix != nullptr) {
+  if (!parcel_adjacency_matrix.empty()) {
     return;
   }
 
   // The adjacency matrix tracks which parcels are adjacent to each other.
   // Initialize the adjacency matrix to the identity matrix - i.e. every
   // parcel is adjacent to itself.
-  parcel_adjacency_matrix = new bool[parcel_count * parcel_count];
+  parcel_adjacency_matrix.resize(parcel_count * parcel_count);
   for (int i = 0; i < parcel_count; ++i) {
     for (int j = 0; j < parcel_count; ++j) {
       parcel_adjacency_matrix[i * parcel_count + j] = (i == j);
@@ -768,16 +729,16 @@ void level_map::make_adjacency_matrix() {
 }
 
 void level_map::make_purchase_matrix() {
-  if (purchasable_matrix != nullptr) {
+  if (!purchasable_matrix.empty()) {
     return;  // Already made
   }
 
-  purchasable_matrix = new bool[max_player_count * parcel_count];
+  purchasable_matrix.resize(max_player_count * parcel_count);
   update_purchase_matrix();
 }
 
 void level_map::update_purchase_matrix() {
-  if (purchasable_matrix == nullptr) {
+  if (purchasable_matrix.empty()) {
     return;  // Nothing to update
   }
 
@@ -909,22 +870,22 @@ const map_tile* level_map::get_original_tile(vec2<int> pos) const {
 }
 
 map_tile* level_map::get_tile_unchecked(vec2<int> pos) {
-  return cells + pos.y * width + pos.x;
+  return cells.data() + pos.y * width + pos.x;
 }
 
 const map_tile* level_map::get_tile_unchecked(vec2<int> pos) const {
-  return cells + pos.y * width + pos.x;
+  return cells.data() + pos.y * width + pos.x;
 }
 
 const map_tile* level_map::get_original_tile_unchecked(vec2<int> pos) const {
-  return original_cells + pos.y * width + pos.x;
+  return original_cells.data() + pos.y * width + pos.x;
 }
 
 void level_map::set_block_sheet(sprite_sheet* pSheet) { wall_blocks = pSheet; }
 
 void level_map::set_all_wall_draw_flags(uint8_t iFlags) {
   uint16_t draw_flags = static_cast<uint16_t>(iFlags << 8);
-  map_tile* pNode = cells;
+  map_tile* pNode = cells.data();
   for (int i = 0; i < width * height; ++i, ++pNode) {
     pNode->tile_layers[tile_layer::north_wall] = static_cast<uint16_t>(
         (pNode->tile_layers[tile_layer::north_wall] & 0xFF) | draw_flags);
@@ -1033,7 +994,7 @@ void level_map::draw(render_target* pCanvas, vec2<int> screen_pos, int iWidth,
       2) For each tile, left to right, the west wall, then the late entities
   */
 
-  if (wall_blocks == nullptr || cells == nullptr) {
+  if (wall_blocks == nullptr || cells.empty()) {
     return;
   }
 
@@ -1197,7 +1158,7 @@ drawable* level_map::hit_test(vec2<int> test_pos) const {
   // This function needs to hitTest each drawable object, in the reverse
   // order to that in which they would be drawn.
 
-  if (wall_blocks == nullptr || cells == nullptr) {
+  if (wall_blocks == nullptr || cells.empty()) {
     return nullptr;
   }
 
@@ -1283,8 +1244,8 @@ uint32_t level_map::thermal_neighbour(uint32_t& iNeighbourSum, bool canTravel,
   map_tile* pNeighbour = pNode + relative_idx;
 
   // Ensure the neighbour is within the map bounds
-  map_tile* pLimitNode = cells + width * height;
-  if (pNeighbour < cells || pNeighbour >= pLimitNode) {
+  const map_tile* pLimitNode = cells.data() + width * height;
+  if (pNeighbour < cells.data() || pNeighbour >= pLimitNode) {
     return 0;
   }
 
@@ -1340,8 +1301,8 @@ void level_map::update_temperatures(uint16_t iAirTemperature,
   current_temperature_index ^= 1;
   const int iNewTemp = current_temperature_index;
 
-  map_tile* pLimitNode = cells + width * height;
-  for (map_tile* pNode = cells; pNode != pLimitNode; ++pNode) {
+  map_tile* pLimitNode = cells.data() + width * height;
+  for (map_tile* pNode = cells.data(); pNode != pLimitNode; ++pNode) {
     // Get average temperature of neighbour cells
     uint32_t iNeighbourSum = 0;
     uint32_t iNeighbourCount = 0;
@@ -1388,7 +1349,7 @@ void level_map::update_temperatures(uint16_t iAirTemperature,
 }
 
 void level_map::update_pathfinding() {
-  map_tile* pNode = cells;
+  map_tile* pNode = cells.data();
   for (int iY = 0; iY < this->height; ++iY) {
     for (int iX = 0; iX < this->width; ++iX, ++pNode) {
       pNode->flags.can_travel_n = true;
@@ -1437,7 +1398,7 @@ bool is_wall(map_tile* tile, tile_layer layer, bool flag) {
 }  // namespace
 
 void level_map::update_shadows() {
-  map_tile* pNode = cells;
+  map_tile* pNode = cells.data();
   for (int iY = 0; iY < this->height; ++iY) {
     for (int iX = 0; iX < this->width; ++iX, ++pNode) {
       pNode->flags.shadow_full = false;
@@ -1491,7 +1452,8 @@ void level_map::persist(lua_persist_writer* pWriter) const {
   pWriter->write_uint(width);
   pWriter->write_uint(height);
   pWriter->write_uint(current_temperature_index);
-  for (map_tile *pNode = cells, *pLimitNode = cells + width * height;
+  for (const map_tile *pNode = cells.data(),
+                      *pLimitNode = pNode + width * height;
        pNode != pLimitNode; ++pNode) {
     // Flags include THOB values, and other things which do not work
     // well with run-length encoding.
@@ -1510,7 +1472,8 @@ void level_map::persist(lua_persist_writer* pWriter) const {
     pWriter->write_stack_object(-1);
     lua_pop(L, 2);
   }
-  for (map_tile *pNode = cells, *pLimitNode = cells + width * height;
+  for (const map_tile *pNode = cells.data(),
+                      *pLimitNode = pNode + width * height;
        pNode != pLimitNode; ++pNode) {
     pWriter->write_uint(pNode->tile_layers[tile_layer::ground]);
     pWriter->write_uint(pNode->tile_layers[tile_layer::north_wall]);
@@ -1519,8 +1482,8 @@ void level_map::persist(lua_persist_writer* pWriter) const {
     pWriter->write_uint(pNode->iParcelId);
     pWriter->write_uint(pNode->iRoomId);
   }
-  for (map_tile *pNode = original_cells,
-                *pLimitNode = original_cells + width * height;
+  for (const map_tile *pNode = original_cells.data(),
+                      *pLimitNode = pNode + width * height;
        pNode != pLimitNode; ++pNode) {
     pWriter->write_uint(pNode->tile_layers[tile_layer::ground]);
     pWriter->write_uint(pNode->tile_layers[tile_layer::north_wall]);
@@ -1564,15 +1527,13 @@ void level_map::depersist(lua_persist_reader* pReader) {
   if (!pReader->read_uint(parcel_count)) {
     return;
   }
-  delete[] plot_owner;
-  plot_owner = new int[parcel_count];
+  plot_owner.resize(parcel_count);
   for (int i = 0; i < parcel_count; ++i) {
     if (!pReader->read_uint(plot_owner[i])) {
       return;
     }
   }
-  delete[] parcel_tile_counts;
-  parcel_tile_counts = new int[parcel_count];
+  parcel_tile_counts.resize(parcel_count);
   parcel_tile_counts[0] = 0;
 
   if (iVersion >= 3) {
@@ -1597,7 +1558,8 @@ void level_map::depersist(lua_persist_reader* pReader) {
   }
 
   vec2<int> tile_pos{-1, 0};
-  for (map_tile *pNode = cells, *pLimitNode = cells + width * height;
+  for (map_tile *pNode = cells.data(),
+                *pLimitNode = cells.data() + width * height;
        pNode != pLimitNode; ++pNode) {
     // Update tile 2D position.
     tile_pos.x++;
@@ -1655,7 +1617,8 @@ void level_map::depersist(lua_persist_reader* pReader) {
     // reader end of input error, as with the RLE path below.
     // Zero initialised so a failed read cannot leave v indeterminate.
     uint32_t v = 0;
-    for (map_tile *pNode = cells, *pLimitNode = cells + width * height;
+    for (map_tile *pNode = cells.data(),
+                  *pLimitNode = cells.data() + width * height;
          pNode != pLimitNode; ++pNode) {
       pReader->read_uint(v);
       pNode->tile_layers[tile_layer::ground] = static_cast<uint16_t>(v);
@@ -1670,8 +1633,8 @@ void level_map::depersist(lua_persist_reader* pReader) {
       pReader->read_uint(v);
       pNode->iRoomId = static_cast<uint16_t>(v);
     }
-    for (map_tile *pNode = original_cells,
-                  *pLimitNode = original_cells + width * height;
+    for (map_tile *pNode = original_cells.data(),
+                  *pLimitNode = original_cells.data() + width * height;
          pNode != pLimitNode; ++pNode) {
       pReader->read_uint(v);
       pNode->tile_layers[tile_layer::ground] = static_cast<uint16_t>(v);
@@ -1686,7 +1649,8 @@ void level_map::depersist(lua_persist_reader* pReader) {
     }
   } else {
     integer_run_length_decoder oDecoder(6, pReader);
-    for (map_tile *pNode = cells, *pLimitNode = cells + width * height;
+    for (map_tile *pNode = cells.data(),
+                  *pLimitNode = cells.data() + width * height;
          pNode != pLimitNode; ++pNode) {
       pNode->tile_layers[tile_layer::ground] =
           static_cast<uint16_t>(oDecoder.read());
@@ -1701,8 +1665,8 @@ void level_map::depersist(lua_persist_reader* pReader) {
     }
 
     oDecoder = integer_run_length_decoder(5, pReader);
-    for (map_tile *pNode = original_cells,
-                  *pLimitNode = original_cells + width * height;
+    for (map_tile *pNode = original_cells.data(),
+                  *pLimitNode = original_cells.data() + width * height;
          pNode != pLimitNode; ++pNode) {
       pNode->tile_layers[tile_layer::ground] =
           static_cast<uint16_t>(oDecoder.read());

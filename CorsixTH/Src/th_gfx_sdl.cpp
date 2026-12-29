@@ -498,22 +498,6 @@ full_colour_storing::full_colour_storing(uint32_t* pDest, int iWidth,
 
 void full_colour_storing::store_argb(uint32_t pixel) { *destination++ = pixel; }
 
-wx_storing::wx_storing(uint8_t* pRGBData, uint8_t* pAData, int iWidth,
-                       int iHeight)
-    : full_colour_renderer(iWidth, iHeight) {
-  rgb_data = pRGBData;
-  alpha_data = pAData;
-}
-
-void wx_storing::store_argb(uint32_t pixel) {
-  rgb_data[0] = palette::get_red(pixel);
-  rgb_data[1] = palette::get_green(pixel);
-  rgb_data[2] = palette::get_blue(pixel);
-  rgb_data += 3;
-
-  *alpha_data++ = palette::get_alpha(pixel);
-}
-
 render_target::scoped_target_texture::scoped_target_texture(
     render_target* pTarget, vec2<float> pos, int iWidth, int iHeight,
     bool bScale)
@@ -990,11 +974,10 @@ namespace {
 /*!
     @param pPixelData Legacy 8bpp pixels.
     @param iPixelDataLength Number of pixels in the \a pPixelData.
-    @return Converted 32bpp pixel data, if succeeded else nullptr is returned.
-   Caller should free the returned memory.
+    @return Converted 32bpp pixel data.
  */
-uint8_t* convertLegacySprite(const uint8_t* pPixelData,
-                             size_t iPixelDataLength) {
+std::vector<uint8_t> convertLegacySprite(const uint8_t* pPixelData,
+                                         size_t iPixelDataLength) {
   // Recolour blocks are 63 pixels long.
   // XXX To reduce the size of the 32bpp data, transparent pixels can be
   // stored more compactly.
@@ -1002,9 +985,9 @@ uint8_t* convertLegacySprite(const uint8_t* pPixelData,
   size_t iRemaining = iPixelDataLength - iNumFilled * 63;
   size_t iNewSize =
       iNumFilled * (3 + 63) + ((iRemaining > 0) ? 3 + iRemaining : 0);
-  uint8_t* pData = new uint8_t[iNewSize];
+  std::vector<uint8_t> data(iNewSize);
 
-  uint8_t* pDest = pData;
+  uint8_t* pDest = data.data();
   while (iPixelDataLength > 0) {
     size_t iLength = (iPixelDataLength >= 63) ? 63 : iPixelDataLength;
     *pDest++ =
@@ -1017,23 +1000,21 @@ uint8_t* convertLegacySprite(const uint8_t* pPixelData,
     pPixelData += iLength;
     iPixelDataLength -= iLength;
   }
-  return pData;
+  return data;
 }
 
 }  // namespace
 
 SDL_Texture* render_target::create_palettized_texture(
-    int iWidth, int iHeight, const uint8_t* pPixels, const palette* pPalette,
-    uint32_t iSpriteFlags) const {
-  uint32_t* pARGBPixels = new uint32_t[iWidth * iHeight];
+    int width, int height, const uint8_t* pixels, const palette* palette,
+    uint32_t sprite_flags) const {
+  std::vector<uint32_t> ARGB_pixels(static_cast<size_t>(width) *
+                                    static_cast<size_t>(height));
 
-  full_colour_storing oRenderer(pARGBPixels, iWidth, iHeight);
-  oRenderer.decode_image(pPixels, pPalette, iSpriteFlags);
+  full_colour_storing renderer(ARGB_pixels.data(), width, height);
+  renderer.decode_image(pixels, palette, sprite_flags);
 
-  SDL_Texture* pTexture =
-      create_texture(iWidth, iHeight, pARGBPixels, iSpriteFlags);
-  delete[] pARGBPixels;
-  return pTexture;
+  return create_texture(width, height, ARGB_pixels.data(), sprite_flags);
 }
 
 SDL_Texture* render_target::create_texture(int iWidth, int iHeight,
@@ -1309,13 +1290,13 @@ void raw_bitmap::load_from_th_file(const uint8_t* pPixelData,
     throw std::invalid_argument("pEventualCanvas cannot be null");
   }
 
-  uint8_t* converted_sprite = convertLegacySprite(pPixelData, iPixelDataLength);
+  std::vector<uint8_t> converted_sprite =
+      convertLegacySprite(pPixelData, iPixelDataLength);
 
   int iHeight = static_cast<int>(iPixelDataLength) / iWidth;
   texture = pEventualCanvas->create_palettized_texture(
-      iWidth, iHeight, converted_sprite, bitmap_palette,
+      iWidth, iHeight, converted_sprite.data(), bitmap_palette,
       thdf_alt32_plain | spriteFlags);
-  delete[] converted_sprite;
 
   width = iWidth;
   height = iHeight;
@@ -1427,7 +1408,7 @@ void raw_bitmap::draw(render_target* pCanvas, vec2<float> pos, vec2<int> src,
 sprite_sheet::~sprite_sheet() { _freeSprites(); }
 
 void sprite_sheet::_freeSingleSprite(size_t iNumber) {
-  if (iNumber >= sprite_count) return;
+  if (iNumber >= sprites.size()) return;
 
   if (sprites[iNumber].texture != nullptr) {
     SDL_DestroyTexture(sprites[iNumber].texture);
@@ -1437,18 +1418,12 @@ void sprite_sheet::_freeSingleSprite(size_t iNumber) {
     SDL_DestroyTexture(sprites[iNumber].alt_texture);
     sprites[iNumber].alt_texture = nullptr;
   }
-  if (sprites[iNumber].data != nullptr) {
-    delete[] sprites[iNumber].data;
-    sprites[iNumber].data = nullptr;
-  }
 }
 
 void sprite_sheet::_freeSprites() {
-  for (size_t i = 0; i < sprite_count; ++i) _freeSingleSprite(i);
+  for (size_t i = 0; i < sprites.size(); ++i) _freeSingleSprite(i);
 
-  delete[] sprites;
-  sprites = nullptr;
-  sprite_count = 0;
+  sprites.clear();
 }
 
 void sprite_sheet::set_palette(const ::palette* pPalette) {
@@ -1461,23 +1436,7 @@ bool sprite_sheet::set_sprite_count(size_t iCount, render_target* pCanvas) {
   if (pCanvas == nullptr) return false;
   target = pCanvas;
 
-  sprite_count = iCount;
-  sprites = new (std::nothrow) sprite[sprite_count];
-  if (sprites == nullptr) {
-    sprite_count = 0;
-    return false;
-  }
-
-  for (size_t i = 0; i < sprite_count; i++) {
-    sprite& spr = sprites[i];
-    spr.texture = nullptr;
-    spr.alt_texture = nullptr;
-    spr.data = nullptr;
-    spr.alt_palette_map = nullptr;
-    spr.sprite_flags = thdf_alt32_plain;
-    spr.width = 0;
-    spr.height = 0;
-  }
+  sprites.resize(iCount);
 
   return true;
 }
@@ -1516,68 +1475,53 @@ bool sprite_sheet::load_from_th_file(const uint8_t* pTableData,
   size_t iCount = iTableDataLength / th_sprite_properties::size;
   if (!set_sprite_count(iCount, pCanvas)) return false;
 
-  for (size_t i = 0; i < sprite_count; ++i) {
-    sprite* pSprite = sprites + i;
+  for (size_t i = 0; i < sprites.size(); ++i) {
+    sprite& spr = sprites[i];
     const th_sprite_properties thSprite(pTableData +
                                         i * th_sprite_properties::size);
 
-    pSprite->texture = nullptr;
-    pSprite->alt_texture = nullptr;
-    pSprite->data = nullptr;
-    pSprite->alt_palette_map = nullptr;
-    pSprite->width = thSprite.width;
-    pSprite->height = thSprite.height;
+    spr.width = thSprite.width;
+    spr.height = thSprite.height;
 
-    if (pSprite->width == 0 || pSprite->height == 0) continue;
+    if (spr.width == 0 || spr.height == 0) continue;
 
     {
-      std::vector<uint8_t> pData(pSprite->width * pSprite->height);
-      chunk_renderer oRenderer(pSprite->width, pSprite->height, pData.begin());
+      std::vector<uint8_t> data(spr.width * spr.height);
+      chunk_renderer oRenderer(spr.width, spr.height, data.begin());
       int iDataLen = static_cast<int>(iChunkDataLength) -
                      static_cast<int>(thSprite.position);
       if (iDataLen < 0) iDataLen = 0;
       oRenderer.decode_chunks(pChunkData + thSprite.position, iDataLen,
                               bComplexChunks);
-      pSprite->data =
-          convertLegacySprite(pData.data(), pSprite->width * pSprite->height);
+      spr.data = convertLegacySprite(data.data(), spr.width * spr.height);
     }
   }
   return true;
 }
 
-bool sprite_sheet::set_sprite_data(size_t iSprite, const uint8_t* pData,
-                                   bool bTakeData, size_t iDataLength,
-                                   int iWidth, int iHeight) {
-  if (iSprite >= sprite_count) return false;
+bool sprite_sheet::set_sprite_data(size_t index, std::vector<uint8_t> data,
+                                   int width, int height) {
+  if (index >= sprites.size()) return false;
 
-  if (!testSprite(pData, iDataLength, iWidth, iHeight)) {
-    std::printf("Sprite number %zu has a bad encoding, skipping", iSprite);
+  if (!testSprite(data.data(), data.size(), width, height)) {
+    std::printf("Sprite number %zu has a bad encoding, skipping", index);
     return false;
   }
 
-  _freeSingleSprite(iSprite);
-  sprite* pSprite = sprites + iSprite;
-  if (bTakeData) {
-    pSprite->data = pData;
-  } else {
-    uint8_t* pNewData = new (std::nothrow) uint8_t[iDataLength];
-    if (pNewData == nullptr) return false;
-
-    std::memcpy(pNewData, pData, iDataLength);
-    pSprite->data = pNewData;
-  }
-
-  pSprite->width = iWidth;
-  pSprite->height = iHeight;
+  _freeSingleSprite(index);
+  auto& spr = sprites[index];
+  spr.data = std::move(data);
+  spr.width = width;
+  spr.height = height;
   return true;
 }
 
 void sprite_sheet::set_sprite_alt_palette_map(size_t iSprite,
                                               const uint8_t* pMap,
                                               uint32_t iAlt32) {
-  if (iSprite >= sprite_count) return;
+  if (iSprite >= sprites.size()) return;
 
-  sprite* pSprite = sprites + iSprite;
+  sprite* pSprite = &sprites[iSprite];
   if (pSprite->alt_palette_map != pMap) {
     pSprite->alt_palette_map = pMap;
     pSprite->sprite_flags = iAlt32;
@@ -1588,11 +1532,11 @@ void sprite_sheet::set_sprite_alt_palette_map(size_t iSprite,
   }
 }
 
-size_t sprite_sheet::get_sprite_count() const { return sprite_count; }
+size_t sprite_sheet::get_sprite_count() const { return sprites.size(); }
 
 bool sprite_sheet::get_sprite_size(size_t iSprite, int* pWidth,
                                    int* pHeight) const {
-  if (iSprite >= sprite_count) return false;
+  if (iSprite >= sprites.size()) return false;
   if (pWidth != nullptr) *pWidth = sprites[iSprite].width;
   if (pHeight != nullptr) *pHeight = sprites[iSprite].height;
   return true;
@@ -1605,8 +1549,8 @@ void sprite_sheet::get_sprite_size_unchecked(size_t iSprite,
 
 bool sprite_sheet::get_sprite_average_colour(size_t iSprite,
                                              argb_colour* pColour) const {
-  if (iSprite >= sprite_count) return false;
-  const sprite* pSprite = sprites + iSprite;
+  if (iSprite >= sprites.size()) return false;
+  const sprite* pSprite = &sprites[iSprite];
   int iCountTotal = 0;
   int iUsageCounts[256] = {0};
   for (long i = 0; i < pSprite->width * pSprite->height; ++i) {
@@ -1647,9 +1591,9 @@ bool sprite_sheet::get_sprite_average_colour(size_t iSprite,
 }
 
 bool sprite_sheet::is_sprite_visible(size_t iSprite) const {
-  if (iSprite >= sprite_count) return false;
+  if (iSprite >= sprites.size()) return false;
 
-  const sprite* pSprite = sprites + iSprite;
+  const sprite* pSprite = &sprites[iSprite];
   for (long i = 0; i < pSprite->width * pSprite->height; ++i) {
     uint8_t cPalIndex = pSprite->data[i];
     uint32_t iColour = palette->get_argb_data()[cPalIndex];
@@ -1662,19 +1606,19 @@ void sprite_sheet::draw_sprite(render_target* pCanvas, size_t iSprite,
                                vec2<float> pos, uint32_t iFlags,
                                size_t effect_ticks, animation_effect effect,
                                int scale_factor) {
-  if (iSprite >= sprite_count || pCanvas == nullptr || pCanvas != target)
+  if (iSprite >= sprites.size() || pCanvas == nullptr || pCanvas != target)
     return;
   sprite& sprite = sprites[iSprite];
 
   // Find or create the texture
   SDL_Texture* pTexture = sprite.texture;
   if (!pTexture) {
-    if (sprite.data == nullptr) return;
+    if (sprite.data.empty()) return;
 
     uint32_t iSprFlags = (sprite.sprite_flags & ~thdf_alt32_mask) |
                          thdf_alt32_plain | (iFlags & thdf_nearest);
     pTexture = target->create_palettized_texture(
-        sprite.width, sprite.height, sprite.data, palette, iSprFlags);
+        sprite.width, sprite.height, sprite.data.data(), palette, iSprFlags);
     sprite.texture = pTexture;
   }
   if (iFlags & thdf_alt_palette) {
@@ -1743,16 +1687,6 @@ void sprite_sheet::draw_sprite(render_target* pCanvas, size_t iSprite,
   }
 }
 
-void sprite_sheet::wx_draw_sprite(size_t iSprite, uint8_t* pRGBData,
-                                  uint8_t* pAData) {
-  if (iSprite >= sprite_count || pRGBData == nullptr || pAData == nullptr)
-    return;
-  sprite* pSprite = sprites + iSprite;
-
-  wx_storing oRenderer(pRGBData, pAData, pSprite->width, pSprite->height);
-  oRenderer.decode_image(pSprite->data, palette, pSprite->sprite_flags);
-}
-
 SDL_Texture* sprite_sheet::_makeAltBitmap(sprite* pSprite) {
   const auto& argb_data = palette->get_argb_data();
 
@@ -1761,11 +1695,12 @@ SDL_Texture* sprite_sheet::_makeAltBitmap(sprite* pSprite) {
     uint32_t iSprFlags =
         (pSprite->sprite_flags & ~thdf_alt32_mask) | thdf_alt32_plain;
     pSprite->alt_texture = target->create_palettized_texture(
-        pSprite->width, pSprite->height, pSprite->data, palette, iSprFlags);
+        pSprite->width, pSprite->height, pSprite->data.data(), palette,
+        iSprFlags);
   } else if (!palette) {
     // Draw 32bpp image without palette
     pSprite->alt_texture = target->create_palettized_texture(
-        pSprite->width, pSprite->height, pSprite->data, palette,
+        pSprite->width, pSprite->height, pSprite->data.data(), palette,
         pSprite->sprite_flags);
   } else {
     // Create a palette remapping
@@ -1777,7 +1712,7 @@ SDL_Texture* sprite_sheet::_makeAltBitmap(sprite* pSprite) {
     oPalette.set_argb(255, argb_data[255]);
 
     pSprite->alt_texture = target->create_palettized_texture(
-        pSprite->width, pSprite->height, pSprite->data, &oPalette,
+        pSprite->width, pSprite->height, pSprite->data.data(), &oPalette,
         pSprite->sprite_flags);
   }
 
@@ -1883,16 +1818,16 @@ uint32_t get32BppPixel(const uint8_t* pImg, int iWidth, int iHeight,
 
 bool sprite_sheet::hit_test_sprite(size_t iSprite, vec2<int> pos,
                                    uint32_t iFlags) const {
-  if (pos.x < 0 || pos.y < 0 || iSprite >= sprite_count) return false;
+  if (pos.x < 0 || pos.y < 0 || iSprite >= sprites.size()) return false;
 
-  sprite& sprite = sprites[iSprite];
+  const sprite& sprite = sprites[iSprite];
   int iWidth = sprite.width;
   int iHeight = sprite.height;
   if (pos.x >= iWidth || pos.y >= iHeight) return false;
   if (iFlags & thdf_flip_horizontal) pos.x = iWidth - pos.x - 1;
   if (iFlags & thdf_flip_vertical) pos.y = iHeight - pos.y - 1;
 
-  uint32_t iCol = get32BppPixel(sprite.data, iWidth, iHeight, palette,
+  uint32_t iCol = get32BppPixel(sprite.data.data(), iWidth, iHeight, palette,
                                 pos.y * iWidth + pos.x);
   return palette::get_alpha(iCol) != 0;
 }
@@ -2058,7 +1993,7 @@ void freetype_font::copy_pixel_data(
   const uint32_t colorBase = color & 0xFFFFFF;
   const uint32_t alphaBase = (color >> 24) & 0xFF;
 
-  const uint8_t* inData = cacheEntry->data;
+  const uint8_t* inData = cacheEntry->data.data();
 
   for (int iY = 0; iY < cacheEntry->height; ++iY) {
     for (int iX = 0; iX < cacheEntry->width; ++iX) {

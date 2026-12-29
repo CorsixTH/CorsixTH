@@ -220,7 +220,6 @@ class bitmap_font final : public font {
 */
 class freetype_font final : public font {
  public:
-  freetype_font();
   ~freetype_font() override;
 
   //! Get the copyright notice which should be displayed for FreeType2.
@@ -313,19 +312,13 @@ class freetype_font final : public font {
 
   struct cached_text {
     //! The text being converted to pixels
-    char* message;
+    std::string message;
 
     //! Raw pixel data in row major 8-bit greyscale
-    uint8_t* data;
+    std::vector<uint8_t> data;
 
     //! Generated texture ready to be rendered
     SDL_Texture* texture;
-
-    //! The length of sMessage
-    size_t message_length;
-
-    //! The size of the buffer allocated to store sMessage
-    size_t message_buffer_length;
 
     //! Width of the image to draw
     int width;

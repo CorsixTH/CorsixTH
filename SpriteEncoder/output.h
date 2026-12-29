@@ -23,6 +23,8 @@ SOFTWARE.
 #ifndef OUTPUT_H
 #define OUTPUT_H
 
+#include <deque>
+
 #define BUF_SIZE    100000
 
 class DataBlock
@@ -36,15 +38,11 @@ public:
 
     unsigned char buffer[BUF_SIZE];
     int m_iUsed;
-    DataBlock *m_pNext;
 };
 
 class Output
 {
 public:
-    Output();
-    ~Output();
-
     void Write(const char *fname);
 
     void Uint8(unsigned char byte);
@@ -52,8 +50,7 @@ public:
     void Write(int address, unsigned char byte);
     int Reserve(int size);
 
-    DataBlock *m_pFirst;
-    DataBlock *m_pLast;
+    std::deque<DataBlock> blocks;
 };
 
 #endif

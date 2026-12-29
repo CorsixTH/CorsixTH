@@ -27,7 +27,6 @@ SOFTWARE.
 #include <algorithm>
 #include <cmath>
 #include <cstring>
-#include <new>
 #include <stdexcept>
 #include <vector>
 
@@ -47,48 +46,36 @@ bool operator<(const midi_token& oLeft, const midi_token& oRight) {
 */
 class memory_buffer {
  public:
-  memory_buffer()
-      : data(nullptr),
-        pointer(nullptr),
-        data_end(nullptr),
-        buffer_end(nullptr) {}
+  memory_buffer() : pointer(nullptr) {}
 
-  memory_buffer(const uint8_t* pData, size_t iLength) {
-    data = pointer = (char*)pData;
-    data_end = data + iLength;
-    buffer_end = nullptr;
+  memory_buffer(const uint8_t* pData, size_t iLength)
+      : buffer((char*)pData, (char*)pData + iLength), pointer(buffer.data()) {}
+
+  std::vector<uint8_t> take_data() {
+    return std::vector<uint8_t>(
+        reinterpret_cast<uint8_t*>(buffer.data()),
+        reinterpret_cast<uint8_t*>(buffer.data()) + buffer.size());
   }
 
-  ~memory_buffer() {
-    if (buffer_end != nullptr) delete[] data;
-  }
-
-  uint8_t* take_data(size_t* pLength) {
-    if (pLength) *pLength = data_end - data;
-    uint8_t* pResult = reinterpret_cast<uint8_t*>(data);
-    data = pointer = data_end = buffer_end = nullptr;
-    return pResult;
-  }
-
-  size_t tell() const { return pointer - data; }
+  size_t tell() const { return pointer - buffer.data(); }
 
   bool seek(size_t position) {
-    if (data == nullptr || data + position > data_end) {
+    if (position > buffer.size()) {
       if (!resize_buffer(position)) return false;
     }
-    pointer = data + position;
+    pointer = buffer.data() + position;
     return true;
   }
 
   bool skip(std::ptrdiff_t distance) {
     if (distance < 0) {
-      if (pointer + distance < data) return false;
+      if (pointer + distance < buffer.data()) return false;
     }
-    return seek(pointer - data + distance);
+    return seek(pointer - buffer.data() + distance);
   }
 
   bool scan_to(const void* pData, size_t iLength) {
-    for (; pointer + iLength <= data_end; ++pointer) {
+    for (; pointer + iLength <= buffer.data() + buffer.size(); ++pointer) {
       if (std::memcmp(pointer, pData, iLength) == 0) return true;
     }
     return false;
@@ -103,7 +90,8 @@ class memory_buffer {
 
   template <class T>
   bool read(T* values, size_t count) {
-    if (pointer + sizeof(T) * count > data_end) return false;
+    if (pointer + sizeof(T) * count > buffer.data() + buffer.size())
+      return false;
     std::memcpy(values, pointer, sizeof(T) * count);
     pointer += sizeof(T) * count;
     return true;
@@ -165,7 +153,9 @@ class memory_buffer {
     return true;
   }
 
-  bool is_end_of_buffer() const { return pointer == data_end; }
+  bool is_end_of_buffer() const {
+    return pointer == buffer.data() + buffer.size();
+  }
 
  private:
   //! Byte-swap a value
@@ -181,26 +171,19 @@ class memory_buffer {
   }
 
   bool resize_buffer(size_t size) {
-    if (data != nullptr && data + size <= buffer_end) {
-      data_end = data + size;
-      return true;
-    }
-
-    char* pNewData = new (std::nothrow) char[size * 2];
-    if (pNewData == nullptr) return false;
-    size_t iOldLength = data_end - data;
+    std::vector<char> new_buffer(size * 2);
+    size_t iOldLength = buffer.size();
     if (iOldLength > 0) {
-      std::memcpy(pNewData, data, size > iOldLength ? iOldLength : size);
+      std::memcpy(new_buffer.data(), buffer.data(),
+                  size > iOldLength ? iOldLength : size);
     }
-    pointer = pointer - data + pNewData;
-    if (buffer_end != nullptr) delete[] data;
-    data = pNewData;
-    data_end = pNewData + size;
-    buffer_end = pNewData + size * 2;
+    pointer = pointer - buffer.data() + new_buffer.data();
+    buffer = std::move(new_buffer);
     return true;
   }
 
-  char *data, *pointer, *data_end, *buffer_end;
+  std::vector<char> buffer;
+  char* pointer;
 };
 
 void early_eof() { throw std::runtime_error("unexpected end of XMI data"); }
@@ -324,17 +307,17 @@ midi_token_list xmi_to_midi_token_list(const unsigned char* xmi_data,
   return lstTokens;
 }
 
-uint8_t* transcode_xmi_to_midi(const unsigned char* xmi_data, size_t xmi_length,
-                               size_t* midi_length) {
+std::vector<uint8_t> transcode_xmi_to_midi(const unsigned char* xmi_data,
+                                           size_t xmi_length) {
   uint32_t iTempo;
   midi_token_list lstTokens =
       xmi_to_midi_token_list(xmi_data, xmi_length, iTempo);
 
-  if (lstTokens.empty()) return nullptr;
+  if (lstTokens.empty()) return {};
 
   memory_buffer bufOutput;
   // SMF header for single track type 0.
-  if (!bufOutput.write("MThd\0\0\0\x06\0\0\0\x01", 12)) return nullptr;
+  if (!bufOutput.write("MThd\0\0\0\x06\0\0\0\x01", 12)) return {};
 
   // Write the division (ticks per quarter note if positive).
   // XMI files run at 120Hz, which works out to 25000/3 microseconds per tick.
@@ -345,10 +328,10 @@ uint8_t* transcode_xmi_to_midi(const unsigned char* xmi_data, size_t xmi_length,
       std::lround(static_cast<long double>(iTempo) * xmi_ticks_per_microsecond),
       1L, 0x7FFFL);
   if (!bufOutput.write_big_endian_uint16(static_cast<uint16_t>(division)))
-    return nullptr;
+    return {};
 
   // Track chunk header with placeholder length.
-  if (!bufOutput.write("MTrk\xBA\xAD\xF0\x0D", 8)) return nullptr;
+  if (!bufOutput.write("MTrk\xBA\xAD\xF0\x0D", 8)) return {};
 
   int iTokenTime = 0;
   uint8_t iTokenType = 0;
@@ -357,28 +340,27 @@ uint8_t* transcode_xmi_to_midi(const unsigned char* xmi_data, size_t xmi_length,
   for (auto itr = lstTokens.begin(), itrEnd = lstTokens.end();
        itr != itrEnd && !bEnd; ++itr) {
     if (!bufOutput.write_variable_length_uint(itr->time - iTokenTime))
-      return nullptr;
+      return {};
     iTokenTime = itr->time;
     if (itr->type >= 0xF0) {
       iTokenType = itr->type;
-      if (!bufOutput.write(iTokenType)) return nullptr;
+      if (!bufOutput.write(iTokenType)) return {};
       if (iTokenType == 0xFF) {
-        if (!bufOutput.write(itr->data)) return nullptr;
+        if (!bufOutput.write(itr->data)) return {};
         if (itr->data == 0x2F) bEnd = true;
       }
       if (!bufOutput.write_variable_length_uint(
               static_cast<unsigned int>(itr->buffer.size())))
-        return nullptr;
-      if (!bufOutput.write(itr->buffer.data(), itr->buffer.size()))
-        return nullptr;
+        return {};
+      if (!bufOutput.write(itr->buffer.data(), itr->buffer.size())) return {};
     } else {
       if (itr->type != iTokenType) {
         iTokenType = itr->type;
-        if (!bufOutput.write(iTokenType)) return nullptr;
+        if (!bufOutput.write(iTokenType)) return {};
       }
-      if (!bufOutput.write(itr->data)) return nullptr;
+      if (!bufOutput.write(itr->data)) return {};
       if (!itr->buffer.empty()) {
-        if (!bufOutput.write(itr->buffer.data(), 1)) return nullptr;
+        if (!bufOutput.write(itr->buffer.data(), 1)) return {};
       }
     }
   }
@@ -388,5 +370,5 @@ uint8_t* transcode_xmi_to_midi(const unsigned char* xmi_data, size_t xmi_length,
   bufOutput.seek(18);
   bufOutput.write_big_endian_uint32(iLength);
 
-  return bufOutput.take_data(midi_length);
+  return bufOutput.take_data();
 }

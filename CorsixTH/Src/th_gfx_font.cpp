@@ -194,31 +194,12 @@ text_layout bitmap_font::draw_text(render_target* pCanvas, std::string_view msg,
 FT_Library freetype_font::freetype_library = nullptr;
 int freetype_font::freetype_init_count = 0;
 
-freetype_font::freetype_font() {
-  for (cached_text* pEntry = cache; pEntry != cache + (1 << cache_size_log2);
-       ++pEntry) {
-    pEntry->message = nullptr;
-    pEntry->message_length = 0;
-    pEntry->message_buffer_length = 0;
-    pEntry->alignment = text_alignment::left;
-    pEntry->width = 0;
-    pEntry->height = 0;
-    pEntry->widest_line_width = 0;
-    pEntry->last_x = 0;
-    pEntry->data = nullptr;
-    pEntry->is_valid = false;
-    pEntry->texture = nullptr;
-  }
-}
-
 freetype_font::~freetype_font() {
   // Must be destroyed before FT_Done_FreeType.
   glyph_cache.clear();
 
   for (cached_text* pEntry = cache; pEntry != cache + (1 << cache_size_log2);
        ++pEntry) {
-    delete[] pEntry->message;
-    delete[] pEntry->data;
     free_texture(pEntry);
   }
   if (font_face != nullptr) FT_Done_Face(font_face);
@@ -446,15 +427,13 @@ text_layout freetype_font::draw_text(render_target* pCanvas,
   const char* sMessage = msg.data();
   size_t iMessageLength = msg.size();
   cached_text* pEntry = cache + iHash;
-  if (pEntry->message_length != iMessageLength || pEntry->width > iWidth ||
+  if (pEntry->message.size() != iMessageLength || pEntry->width > iWidth ||
       (iWidth != INT_MAX && pEntry->width < iWidth) ||
       pEntry->alignment != eAlign || !pEntry->is_valid ||
-      std::memcmp(pEntry->message, sMessage, iMessageLength) != 0) {
+      std::memcmp(pEntry->message.data(), sMessage, iMessageLength) != 0) {
     // Cache entry does not match the message being drawn, so discard the
     // cache entry.
     free_texture(pEntry);
-    delete[] pEntry->data;
-    pEntry->data = nullptr;
     pEntry->is_valid = false;
 
     // Convert to FreeType metrics
@@ -466,13 +445,7 @@ text_layout freetype_font::draw_text(render_target* pCanvas,
     }
 
     // Set the entry metadata to that of the new message.
-    if (iMessageLength > pEntry->message_buffer_length) {
-      delete[] pEntry->message;
-      pEntry->message = new char[iMessageLength];
-      pEntry->message_buffer_length = iMessageLength;
-    }
-    std::memcpy(pEntry->message, sMessage, iMessageLength);
-    pEntry->message_length = iMessageLength;
+    pEntry->message.assign(sMessage, iMessageLength);
     pEntry->width = iWidth / ft_metric;
     pEntry->alignment = eAlign;
 
@@ -558,8 +531,8 @@ text_layout freetype_font::draw_text(render_target* pCanvas,
     pEntry->last_x = 1 + static_cast<int>(iLineWidth + iAlignDelta) / ft_metric;
 
     // Prepare a canvas for rendering.
-    pEntry->data = new uint8_t[pEntry->width * pEntry->height];
-    std::memset(pEntry->data, 0, pEntry->width * pEntry->height);
+    pEntry->data.assign(pEntry->width * pEntry->height, 0);
+    pEntry->data.shrink_to_fit();
 
     // Render each character to the canvas.
     for (int i = 0; i < vOffsets.size(); ++i) {
@@ -610,7 +583,8 @@ text_layout freetype_font::draw_text(render_target* pCanvas,
 
 void freetype_font::render_mono(cached_text* pCacheEntry, FT_Bitmap* pBitmap,
                                 vec2<FT_Pos> pos) const {
-  uint8_t* pOutRow = pCacheEntry->data + pos.y * pCacheEntry->width + pos.x;
+  uint8_t* pOutRow =
+      pCacheEntry->data.data() + pos.y * pCacheEntry->width + pos.x;
   uint8_t* pInRow = pBitmap->buffer;
   int rows = static_cast<int>(pBitmap->rows);
   int width = static_cast<int>(pBitmap->width);
@@ -639,7 +613,8 @@ void freetype_font::render_mono(cached_text* pCacheEntry, FT_Bitmap* pBitmap,
 
 void freetype_font::render_gray(cached_text* pCacheEntry, FT_Bitmap* pBitmap,
                                 vec2<FT_Pos> pos) const {
-  uint8_t* pOutRow = pCacheEntry->data + pos.y * pCacheEntry->width + pos.x;
+  uint8_t* pOutRow =
+      pCacheEntry->data.data() + pos.y * pCacheEntry->width + pos.x;
   uint8_t* pInRow = pBitmap->buffer;
   int rows = static_cast<int>(pBitmap->rows);
   int width = static_cast<int>(pBitmap->width);

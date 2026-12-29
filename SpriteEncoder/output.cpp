@@ -27,7 +27,6 @@ SOFTWARE.
 DataBlock::DataBlock()
 {
     m_iUsed = 0;
-    m_pNext = NULL;
 }
 
 bool DataBlock::Full()
@@ -50,23 +49,6 @@ void DataBlock::Write(FILE *handle)
     }
 }
 
-Output::Output()
-{
-    m_pFirst = NULL;
-    m_pLast = NULL;
-}
-
-Output::~Output()
-{
-    DataBlock *pBlk = m_pFirst;
-    while (pBlk != NULL)
-    {
-        DataBlock *pBlk2 = pBlk->m_pNext;
-        delete pBlk;
-        pBlk = pBlk2;
-    }
-}
-
 void Output::Uint16(int iValue)
 {
     Uint8(iValue & 0xFF);
@@ -75,32 +57,20 @@ void Output::Uint16(int iValue)
 
 void Output::Uint8(unsigned char byte)
 {
-    if (m_pLast == NULL || m_pLast->Full())
+    if (blocks.empty() || blocks.back().Full())
     {
-        DataBlock *pBlk = new DataBlock();
-        if (m_pLast == NULL)
-        {
-            m_pFirst = pBlk;
-            m_pLast = pBlk;
-        }
-        else
-        {
-            m_pLast->m_pNext = pBlk;
-            m_pLast = pBlk;
-        }
+        blocks.emplace_back();
     }
-    m_pLast->Add(byte);
+    blocks.back().Add(byte);
 }
 
 int Output::Reserve(int iSize)
 {
     // Count current size.
     int iLength = 0;
-    DataBlock *pBlk = m_pFirst;
-    while (pBlk != NULL)
+    for (const DataBlock &blk : blocks)
     {
-        iLength += pBlk->m_iUsed;
-        pBlk = pBlk->m_pNext;
+        iLength += blk.m_iUsed;
     }
 
     // Add 'size' bytes as reserved space.
@@ -114,26 +84,24 @@ int Output::Reserve(int iSize)
 void Output::Write(int iAddress, unsigned char iValue)
 {
     int iOffset = 0;
-    DataBlock *pBlk = m_pFirst;
-    while (pBlk != NULL && iOffset + pBlk->m_iUsed < iAddress)
+    size_t i = 0;
+    while (i < blocks.size() && iOffset + blocks[i].m_iUsed < iAddress)
     {
-        iOffset += pBlk->m_iUsed;
-        pBlk = pBlk->m_pNext;
+        iOffset += blocks[i].m_iUsed;
+        i++;
     }
-    assert(pBlk != NULL);
+    assert(i < blocks.size());
     iAddress -= iOffset;
     assert(iAddress >= 0 && iAddress < BUF_SIZE);
-    pBlk->buffer[iAddress] = iValue;
+    blocks[i].buffer[iAddress] = iValue;
 }
 
 void Output::Write(const char *fname)
 {
     FILE *handle = fopen(fname, "wb");
-    DataBlock *pBlk = m_pFirst;
-    while (pBlk != NULL)
+    for (DataBlock &blk : blocks)
     {
-        pBlk->Write(handle);
-        pBlk = pBlk->m_pNext;
+        blk.Write(handle);
     }
     fclose(handle);
 }

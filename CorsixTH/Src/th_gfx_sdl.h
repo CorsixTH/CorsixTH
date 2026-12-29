@@ -275,20 +275,6 @@ class full_colour_storing : public full_colour_renderer {
   uint32_t* destination;
 };
 
-class wx_storing : public full_colour_renderer {
- public:
-  wx_storing(uint8_t* pRGBData, uint8_t* pAData, int iWidth, int iHeight);
-
- private:
-  void store_argb(uint32_t pixel) override;
-
-  //! Pointer to the RGB storage (not owned by this class).
-  uint8_t* rgb_data;
-
-  //! Pointer to the Alpha channel storage (not owned by this class).
-  uint8_t* alpha_data;
-};
-
 class render_target {
  public:  // External API
   explicit render_target(const render_target_creation_params& params);
@@ -619,17 +605,14 @@ class sprite_sheet {
 
   //! Set the data of a sprite.
   /*!
-      @param iSprite Number of the sprite to set.
-      @param pData Data of the sprite.
-      @param bTakeData Whether the data block may be taken (must be new[]
-     then).
-      @param iDataLength Length of the data.
-      @param iWidth Width of the sprite.
-      @param iHeight Height of the sprite.
+      @param index Number of the sprite to set.
+      @param data Data of the sprite. The data block will be taken.
+      @param width Width of the sprite.
+      @param height Height of the sprite.
       @return Setting the sprite succeeded.
   */
-  bool set_sprite_data(size_t iSprite, const uint8_t* pData, bool bTakeData,
-                       size_t iDataLength, int iWidth, int iHeight);
+  bool set_sprite_data(size_t index, std::vector<uint8_t> data, int width,
+                       int height);
 
   //! Supply a new mapped palette to a sprite.
   /*!
@@ -712,19 +695,9 @@ class sprite_sheet {
   */
   bool hit_test_sprite(size_t iSprite, vec2<int> pos, uint32_t iFlags) const;
 
- public:  // Internal (this rendering engine only) API
-  //! Draw a sprite into wxImage data arrays (for the Map Editor)
-  /*!
-      @param iSprite Sprite number to draw.
-      @param pRGBData Output RGB data array.
-      @param pAData Output Alpha channel array.
-  */
-  void wx_draw_sprite(size_t iSprite, uint8_t* pRGBData, uint8_t* pAData);
-
  private:
   friend class cursor;
 
-  //! Sprites of the sheet.
   struct sprite {
     //! SDL structure containing the sprite with original palette.
     SDL_Texture* texture;
@@ -733,7 +706,7 @@ class sprite_sheet {
     SDL_Texture* alt_texture;
 
     //! Data of the sprite.
-    const uint8_t* data;
+    std::vector<uint8_t> data;
 
     //! Alternative palette (if available).
     const uint8_t* alt_palette_map;
@@ -746,16 +719,16 @@ class sprite_sheet {
 
     //! Height of the sprite.
     int height;
-  }* sprites{nullptr};
+  };
+
+  //! Sprites of the sheet.
+  std::vector<sprite> sprites;
 
   //! Original palette.
   const ::palette* palette{nullptr};
 
   //! Target to render to.
   render_target* target{nullptr};
-
-  //! Number of sprites in the sprite sheet.
-  size_t sprite_count{};
 
   //! Free memory of a single sprite.
   /*!

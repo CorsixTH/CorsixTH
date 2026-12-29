@@ -270,8 +270,7 @@ class sound_player {
   //! playing.
   int playing_channel_for_handle(uint32_t handle);
 
-  MIX_Audio** sounds;
-  size_t sound_count;
+  std::vector<MIX_Audio*> sounds;
   vec2<int> camera;
   float camera_radius;
   float sound_effect_volume;

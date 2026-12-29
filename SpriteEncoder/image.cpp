@@ -45,15 +45,10 @@ uint8 GetA(uint32 rgba) { return (rgba >> 24) & 0xFF; }
 
 
 Image32bpp::Image32bpp(int iWidth, int iHeight)
+        : data(static_cast<size_t>(iWidth) * static_cast<size_t>(iHeight))
 {
     this->iWidth = iWidth;
     this->iHeight = iHeight;
-    pData = (uint32 *)malloc(static_cast<size_t>(4) * static_cast<size_t>(iWidth) * static_cast<size_t>(iHeight));
-}
-
-Image32bpp::~Image32bpp()
-{
-    free(pData);
 }
 
 uint32 Image32bpp::Get(int offset) const
@@ -62,20 +57,15 @@ uint32 Image32bpp::Get(int offset) const
     y = offset / iWidth;
     x = offset - y * iWidth;
     assert(x >= 0 && x < iWidth && y >= 0 && y < iHeight);
-    return pData[offset];
+    return data[offset];
 }
 
 
 Image8bpp::Image8bpp(int iWidth, int iHeight)
+        : data(static_cast<size_t>(iWidth) * static_cast<size_t>(iHeight))
 {
     this->iWidth = iWidth;
     this->iHeight = iHeight;
-    pData = (uint8 *)malloc(static_cast<size_t>(iWidth) * static_cast<size_t>(iHeight));
-}
-
-Image8bpp::~Image8bpp()
-{
-    free(pData);
 }
 
 unsigned char Image8bpp::Get(int offset) const
@@ -84,7 +74,7 @@ unsigned char Image8bpp::Get(int offset) const
     y = offset / iWidth;
     x = offset - y * iWidth;
     assert(x >= 0 && x < iWidth && y >= 0 && y < iHeight);
-    return pData[offset];
+    return data[offset];
 }
 
 static void OpenFile(const std::string &sFilename, png_structp *pngPtr, png_infop *infoPtr, png_infop *endInfo, uint8 ***pRows)
@@ -154,7 +144,7 @@ static void OpenFile(const std::string &sFilename, png_structp *pngPtr, png_info
 }
 
 
-Image32bpp *Load32Bpp(const std::string &sFilename, int line, int left, int width, int top, int height)
+Image32bpp Load32Bpp(const std::string &sFilename, int line, int left, int width, int top, int height)
 {
     png_structp pngPtr;
     png_infop infoPtr;
@@ -191,8 +181,8 @@ Image32bpp *Load32Bpp(const std::string &sFilename, int line, int left, int widt
         exit(1);
     }
 
-    Image32bpp *img = new Image32bpp(width, height);
-    uint32 *pData = img->pData;
+    Image32bpp img(width, height);
+    uint32 *pData = img.data.data();
     for (int i = 0; i < height; i++)
     {
         uint8 *pRow = pRows[top + i] + left;
@@ -207,7 +197,7 @@ Image32bpp *Load32Bpp(const std::string &sFilename, int line, int left, int widt
     return img;
 }
 
-Image8bpp *Load8Bpp(const std::string &sFilename, int line, int left, int width, int top, int height)
+Image8bpp Load8Bpp(const std::string &sFilename, int line, int left, int width, int top, int height)
 {
     png_structp pngPtr;
     png_infop infoPtr;
@@ -244,8 +234,8 @@ Image8bpp *Load8Bpp(const std::string &sFilename, int line, int left, int width,
         exit(1);
     }
 
-    Image8bpp *img = new Image8bpp(width, height);
-    uint8 *pData = img->pData;
+    Image8bpp img(width, height);
+    uint8 *pData = img.data.data();
     for (int i = 0; i < height; i++)
     {
         int y = top + i;

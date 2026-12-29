@@ -87,10 +87,10 @@ std::string search_script_file(lua_State* L) {
   {
     int iProgramPathLength = wai_getExecutablePath(nullptr, 0, nullptr);
     if (iProgramPathLength != 0) {
-      char* sProgramDir = new char[iProgramPathLength + 1];
+      std::vector<char> sProgramDir(iProgramPathLength + 1);
       int iProgramDirLength;
       int iProgramPathLengthReal = wai_getExecutablePath(
-          sProgramDir, iProgramPathLength, &iProgramDirLength);
+          sProgramDir.data(), iProgramPathLength, &iProgramDirLength);
       if (iProgramPathLengthReal != iProgramPathLength ||
           iProgramPathLength <= iProgramDirLength) {
         if (iProgramPathLengthReal != iProgramPathLength)
@@ -102,15 +102,14 @@ std::string search_script_file(lua_State* L) {
           std::fprintf(stderr,
                        "Path to CorsixTH looks like a directory?!?! "
                        "Path is: '%s'.\n",
-                       sProgramDir);
+                       sProgramDir.data());
         std::fprintf(stderr, "Please report this incident!\n");
         std::fflush(stderr);
         exit(255);
       }
       sProgramDir[iProgramDirLength] = '/';
       sProgramDir[iProgramDirLength + 1] = '\0';
-      strProgramDir = sProgramDir;
-      delete[] sProgramDir;
+      strProgramDir = sProgramDir.data();
     }
   }
   for (auto sSearchDir : asSearchDirs) {

@@ -235,33 +235,30 @@ static void Encode32bpp(int iWidth, int iHeight, const Image32bpp &oBase, const 
 
 void Sprite::Write(Output *pOut) const
 {
-    Image32bpp *pBase = Load32Bpp(m_sBaseImage, m_iLine, m_iLeft, m_iWidth, m_iTop, m_iHeight);
-    if (pBase == NULL)
+    Image32bpp base = Load32Bpp(m_sBaseImage, m_iLine, m_iLeft, m_iWidth, m_iTop, m_iHeight);
+    if (base.data.empty())
     {
         fprintf(stderr, "Warning: Skipping sprite %d at line %d: Image load failed.\n", m_iSprite, m_iLine);
         return;
     }
 
-    Image8bpp *pLayer = NULL;
+    Image8bpp layer;
     if (m_sRecolourImage != sUnset)
     {
-        pLayer = Load8Bpp(m_sRecolourImage, m_iLine, m_iLeft, m_iWidth, m_iTop, m_iHeight);
+        layer = Load8Bpp(m_sRecolourImage, m_iLine, m_iLeft, m_iWidth, m_iTop, m_iHeight);
     }
 
     int iAddress = pOut->Reserve(4);
     pOut->Uint16(m_iSprite);
     pOut->Uint16(m_iWidth);
     pOut->Uint16(m_iHeight); // XXX Add length of this sprite?
-    Encode32bpp(m_iWidth, m_iHeight, *pBase, pLayer, pOut, m_aNumber);
+    Encode32bpp(m_iWidth, m_iHeight, base, layer.data.empty() ? nullptr : &layer, pOut, m_aNumber);
 
     int iLength = pOut->Reserve(0) - (iAddress + 4); // Start counting after the length.
     pOut->Write(iAddress, iLength & 0xFF);
     pOut->Write(iAddress + 1, (iLength >> 8) & 0xFF);
     pOut->Write(iAddress + 2, (iLength >> 16) & 0xFF);
     pOut->Write(iAddress + 3, (iLength >> 24) & 0xFF);
-
-    delete pLayer;
-    delete pBase;
 }
 
 // vim: et sw=4 ts=4 sts=4

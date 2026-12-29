@@ -48,8 +48,8 @@ path_node* abstract_pathfinder::init(const level_map* pMap, vec2<int> start) {
   pNode->distance = 0;
   pNode->guess = guess_distance(pNode);
   pNode->visited = true;
-  parent->dirty_node_list[0] = pNode;
-  parent->dirty_node_count = 1;
+  parent->dirty_node_list.clear();
+  parent->dirty_node_list.push_back(pNode);
   parent->open_heap.clear();
   return pNode;
 }
@@ -112,7 +112,7 @@ void abstract_pathfinder::record_neighbour_if_passable(
     pNeighbour->distance = pNode->distance + 1;
 
     pNeighbour->guess = guess_distance(pNeighbour);
-    parent->dirty_node_list[parent->dirty_node_count++] = pNeighbour;
+    parent->dirty_node_list.push_back(pNeighbour);
     parent->push_to_open_heap(pNeighbour);
   } else if (pNode->cost + 1 < pNeighbour->cost) {
     pNeighbour->prev = pNode;
@@ -455,18 +455,13 @@ bool object_visitor::visit_objects(const level_map* pMap, vec2<int> start,
 
 pathfinder::pathfinder()
     : default_map(nullptr),
-      nodes({}),
-      dirty_node_list(nullptr),
       destination(nullptr),
       node_cache_width(0),
       node_cache_height(0),
-      dirty_node_count(0),
       basic_pathfinder(this),
       hospital_finder(this),
       idle_tile_finder(this),
       object_visitor(this) {}
-
-pathfinder::~pathfinder() { delete[] dirty_node_list; }
 
 void pathfinder::set_default_map(const level_map* pMap) { default_map = pMap; }
 
@@ -485,19 +480,18 @@ void pathfinder::allocate_node_cache(int iWidth, int iHeight) {
         // path, and thus can be left uninitialised.
       }
     }
-    delete[] dirty_node_list;
-    dirty_node_list = new path_node*[node_count];
+    dirty_node_list.reserve(node_count);
     node_cache_width = iWidth;
     node_cache_height = iHeight;
   } else {
-    for (int i = 0; i < dirty_node_count; ++i) {
-      dirty_node_list[i]->prev = dirty_node_list[i];
-      dirty_node_list[i]->visited = false;
+    for (auto* node : dirty_node_list) {
+      node->prev = node;
+      node->visited = false;
       // Other fields are undefined as the node is not part of a path,
       // and thus can keep their old values.
     }
   }
-  dirty_node_count = 0;
+  dirty_node_list.clear();
 }
 
 int pathfinder::get_path_length() const {
@@ -656,10 +650,10 @@ void pathfinder::depersist(lua_persist_reader* pReader) {
     pNode->distance = iLength - 1 - i;
     pNode->cost = iLength - 1 - i;  // Can be too optimistic.
     pNode->prev = pPrevNode;
-    dirty_node_list[dirty_node_count++] = pNode;
+    dirty_node_list.push_back(pNode);
     pNode = pPrevNode;
   }
   pNode->distance = 0;
   pNode->prev = nullptr;
-  dirty_node_list[dirty_node_count++] = pNode;
+  dirty_node_list.push_back(pNode);
 }
