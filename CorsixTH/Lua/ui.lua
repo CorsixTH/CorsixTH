@@ -269,37 +269,45 @@ function UI:draw(canvas)
   end
 end
 
---- Register a key handler / hotkey for a window.
+--- Get the hotkey combination for an action.
 ---
---- The `keys` is either a single key as string like `"left"` or `"z"` or `"F9"`,
---- or an array with modifier(s) and the key (e.g. {"ctrl", "s"}).
---- @param keys (string|string[]) The keyboard key which should trigger the callback (for
---- @param window (Window) The UI window which should receive the callback.
---- @param callback (function) The method to be called on `window` when `key` is pressed.
---- @param ... any Additional arguments to `callback`.
-function UI:addKeyHandler(keys, window, callback, ...)
+--- @param action (string|string[]) The action name (e.g. "global_window_close"), or an array with the literal modifier(s) and key (e.g. {"s"}, or {"ctrl", "s"}).
+--- @return (table?) # A clone of array with the literal modifier(s) and key.
+function UI:getHotkey(action)
+  if type(action) == "table" then
+    return util.shallowClone(action)
+  end
+
+  local keys = self.app.hotkeys[action]
+  if not keys then
+    print(string.format("\"%s\" does not exist in the hotkeys configuration file.", keys))
+    return
+  end
+
   -- It is necessary to clone the key table into another temporary table, as if we don't the original table that we take it from will lose
   -- the last key of that table permanently in the next line of code after this one, until the program is restarted.
   -- I.E. if the "ingame_quitLevel" hotkey from the "hotkeys_values" table in "config_finder.lua" is a table that looks like this:
   --   {"shift", "q"}
   -- We would lose the "q" element until we restarted the game and the "hotkey.txt" was read from again, causing the "ingame_quitLevel"
   -- table to be reset back to {"shift, "q"}
-  local temp_keys = {}
-
-  -- Check to see if "keys" key exist in the hotkeys table.
-  if self.app.hotkeys[keys] ~= nil then
-    if type(self.app.hotkeys[keys]) == "table" then
-      temp_keys = util.shallowClone(self.app.hotkeys[keys])
-    elseif type(self.app.hotkeys[keys]) == "string" then
-      temp_keys = util.shallowClone({self.app.hotkeys[keys]})
-    end
-  else
-    if type(keys) == "string" then
-      print(string.format("\"%s\" does not exist in the hotkeys configuration file.", keys))
-    else
-      print("Usage of addKeyHandler() requires the first argument to be a string of a key that can be found in the hotkeys configuration file.")
-    end
+  if type(keys) == "table" then
+    return util.shallowClone(keys)
+  elseif type(keys) == "string" then
+    return {keys}
   end
+end
+
+--- Register a key handler / hotkey for a window.
+---
+--- The `keys` is either the name of a hotkey from the hotkeys configuration
+--- file (e.g. `"global_confirm"`), or an array with the literal modifier(s)
+--- and key to bind (e.g. {"s"}, or {"ctrl", "s"}).
+--- @param keys (string|string[]) The keyboard key which should trigger the callback (for
+--- @param window (Window) The UI window which should receive the callback.
+--- @param callback (function) The method to be called on `window` when `key` is pressed.
+--- @param ... any Additional arguments to `callback`.
+function UI:addKeyHandler(keys, window, callback, ...)
+  local temp_keys = self:getHotkey(keys)
 
   if temp_keys ~= nil then
     local has_enterOrPlus
@@ -378,22 +386,7 @@ end
 --- @param keys (string | string[]) The key or list of modifiers+key of a key / window pair previously passed to `addKeyHandler`.
 --- @param window (Window) The window of a key / window pair previously passed
 function UI:removeKeyHandler(keys, window)
-  local temp_keys = nil
-
-  -- Check to see if "keys" key exist in the hotkeys table.
-  if self.app.hotkeys[keys] ~= nil then
-    if type(self.app.hotkeys[keys]) == "table" then
-      temp_keys = util.shallowClone(self.app.hotkeys[keys])
-    elseif type(self.app.hotkeys[keys]) == "string" then
-      temp_keys = util.shallowClone({self.app.hotkeys[keys]})
-    end
-  else
-    if type(keys) == "string" then
-      print(string.format("\"%s\" does not exist in the \"ui.key_handlers\" table.", keys))
-    else
-      print("Usage of removeKeyHandler() requires the first argument to be a string of a key that can be found in the \"ui.key_handlers\" table.")
-    end
-  end
+  local temp_keys = self:getHotkey(keys)
 
   if temp_keys ~= nil then
     local has_enterOrPlus
