@@ -139,7 +139,7 @@ function UIFolder:buttonBrowseForTHInstall()
     local app = TheApp
     app.config.theme_hospital_install = path
     app:saveConfig()
-    app:reset()
+    self.ui:promptForAppReset(true)
   end
   local UIDirectoryBrowser = cth_require("dialogs.resizables.directory_browser")
   local browser = UIDirectoryBrowser(self.ui, self.mode, _S.folders_window.new_th_location, "InstallDirTreeNode", callback, TheApp.config.theme_hospital_install)
