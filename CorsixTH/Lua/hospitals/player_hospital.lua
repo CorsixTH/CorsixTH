@@ -54,6 +54,7 @@ function PlayerHospital:PlayerHospital(world, avail_rooms, name)
     first_helicopter = false, -- Whether the first time advice about helicopters has been given
     first_epidemic = false, -- Whether the first time advice about epidemics has been given
     first_earthquake = false, -- Whether the first time advice about earthquakes has been given
+    machine_repair = false, -- Whether the first time advice on how to repair a machine has been given
   }
 
   self.win_declined = false -- Has not yet declined the level win fax
@@ -524,6 +525,10 @@ function PlayerHospital:announceRepair(room)
   local sound = room.room_info.handyman_call_sound
   local earthquake = self.world.earthquake
   self.world.ui:playAnnouncement("machwarn.wav", AnnouncementPriority.Critical)
+  if not self.adviser_data.machine_repair then
+    self:giveAdvice({_A.information.initial_general_advice.machine_needs_repair})
+    self.adviser_data.machine_repair = true
+  end
   -- If an earthquake is happening don't play the call sound to prevent spamming
   if earthquake:isActive() and earthquake.warning_timer == 0 then return end
   if self:countStaffOfCategory("Handyman", 1) == 0 then return end
