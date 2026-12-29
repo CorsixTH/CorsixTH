@@ -78,6 +78,18 @@
         "rtmidi"
       ]
     },
+    "icu": {
+      "description": "Use ICU for line breaking",
+      "dependencies": [
+        "icu",
+        {
+          "name": "harfbuzz",
+          "features": [
+            "icu"
+          ]
+        }
+      ]
+    },
     "catch2": {
       "description": "Support Catch2 tests",
       "dependencies": [

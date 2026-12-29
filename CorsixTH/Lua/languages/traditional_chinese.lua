@@ -3022,7 +3022,7 @@ letter = {
   dear_player = "親愛的 %s",
   custom_level_completed = "做得好！你已完成自訂遊戲的所有目標！",
   return_to_main_menu = "你想要回到主選單還是繼續遊戲？",
-  campaign_level_completed = "幹得好！你完成了這一關。但是還沒有結束！\n您想在%s醫院工作嗎？",
+  campaign_level_completed = "幹得好！你完成了這一關。但是還沒有結束！您想在%s醫院工作嗎？",
   campaign_completed = "難以置信！你成功完成了所有關卡。你現在可以放鬆一下，然後去網上炫耀一番。祝你好運！",
   campaign_level_missing = "很抱歉，遊戲的下一關似乎已丟失。（名稱：%s）",
 }

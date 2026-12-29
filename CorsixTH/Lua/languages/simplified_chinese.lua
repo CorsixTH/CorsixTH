@@ -3270,7 +3270,7 @@ letter = {
   dear_player = "亲爱的 %s",
   custom_level_completed = "做得好！你已完成自定义游戏的所有目标！",
   return_to_main_menu = "你想要回到主菜单还是继续游戏？",
-  campaign_level_completed = "干得好！你完成了这一关。但是还没有结束！\n您想在%s医院工作吗？",
+  campaign_level_completed = "干得好！你完成了这一关。但是还没有结束！您想在%s医院工作吗？",
   campaign_completed = "难以置信！你成功完成了所有关卡。你现在可以放松一下，然后去网上炫耀一番。祝你好运！",
   campaign_level_missing = "很抱歉，游戏的下一关似乎已丢失。（名称：%s）",
 }
