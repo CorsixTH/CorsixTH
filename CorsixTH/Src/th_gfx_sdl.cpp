@@ -1940,8 +1940,8 @@ void freetype_font::make_texture(const render_target* pEventualCanvas,
 }
 
 void freetype_font::copy_pixel_data(
-    const cached_text* cacheEntry, const argb_colour color,
-    const vec2<int> offset, std::vector<argb_colour>::iterator outIter) {
+    const cached_text* cacheEntry, const argb_colour color, vec2<int> offset,
+    std::vector<argb_colour>::iterator outIter) {
   const uint32_t colorBase = color & 0xFFFFFF;
   const uint32_t alphaBase = (color >> 24) & 0xFF;
 

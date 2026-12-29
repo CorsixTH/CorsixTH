@@ -1139,7 +1139,7 @@ uint32_t animation_base::get_highlight_flags_at(uint64_t now_ms) const {
   }
 }
 
-void animation_base::attach_to_tile(const vec2<int>& tile_pos, map_tile* node,
+void animation_base::attach_to_tile(vec2<int> tile_pos, map_tile* node,
                                     int layer) {
   remove_from_tile();
   link_list* pList;
@@ -1183,7 +1183,7 @@ bool are_flags_set(uint32_t val, uint32_t flags) {
 
 animation::animation() { patient_effect_offset = rand(); }
 
-void animation::draw(render_target* canvas, const vec2<int>& draw_pos) {
+void animation::draw(render_target* canvas, vec2<int> draw_pos) {
   if (are_flags_set(flags, thdf_alpha_50 | thdf_alpha_75)) return;
 
   vec2<int> pos = draw_pos + pixel_offset * scale_factor;
@@ -1214,7 +1214,7 @@ void animation::draw(render_target* canvas, const vec2<int>& draw_pos) {
   }
 }
 
-void animation::draw_child(render_target* canvas, const vec2<int>& draw_pos,
+void animation::draw_child(render_target* canvas, vec2<int> draw_pos,
                            bool use_primary) {
   if (are_flags_set(flags, thdf_alpha_50 | thdf_alpha_75)) return;
   if (are_flags_set(parent->flags, thdf_alpha_50 | thdf_alpha_75)) return;
@@ -1236,13 +1236,12 @@ void animation::draw_child(render_target* canvas, const vec2<int>& draw_pos,
                         animation_effect::none, 0, scale_factor);
 }
 
-bool animation::hit_test_child(const vec2<int>& draw_pos,
-                               const vec2<int>& obj_pos) {
+bool animation::hit_test_child(vec2<int> draw_pos, vec2<int> obj_pos) {
   // TODO
   return false;
 }
 
-void animation::draw_morph(render_target* canvas, const vec2<int>& draw_pos) {
+void animation::draw_morph(render_target* canvas, vec2<int> draw_pos) {
   if (are_flags_set(flags, thdf_alpha_50 | thdf_alpha_75)) return;
 
   if (!manager) return;
@@ -1278,7 +1277,7 @@ void animation::draw_morph(render_target* canvas, const vec2<int>& draw_pos) {
   }
 }
 
-bool animation::hit_test(const vec2<int>& draw_pos, const vec2<int>& obj_pos) {
+bool animation::hit_test(vec2<int> draw_pos, vec2<int> obj_pos) {
   if (are_flags_set(flags, thdf_alpha_50 | thdf_alpha_75)) {
     return false;
   }
@@ -1291,8 +1290,7 @@ bool animation::hit_test(const vec2<int>& draw_pos, const vec2<int>& obj_pos) {
   return manager->hit_test(frame_index, layers, test_pos, flags, obj_pos);
 }
 
-bool animation::hit_test_morph(const vec2<int>& draw_pos,
-                               const vec2<int>& obj_pos) {
+bool animation::hit_test_morph(vec2<int> draw_pos, vec2<int> obj_pos) {
   if (are_flags_set(flags, thdf_alpha_50 | thdf_alpha_75)) {
     return false;
   }
@@ -1728,8 +1726,7 @@ void sprite_render_list::tick() {
   }
 }
 
-void sprite_render_list::draw(render_target* canvas,
-                              const vec2<int>& draw_pos) {
+void sprite_render_list::draw(render_target* canvas, vec2<int> draw_pos) {
   if (!sheet || sprites.empty()) {
     return;
   }
@@ -1756,8 +1753,7 @@ void sprite_render_list::draw(render_target* canvas,
   }
 }
 
-bool sprite_render_list::hit_test(const vec2<int>& draw_pos,
-                                  const vec2<int>& obj_pos) {
+bool sprite_render_list::hit_test(vec2<int> draw_pos, vec2<int> obj_pos) {
   // TODO
   return false;
 }

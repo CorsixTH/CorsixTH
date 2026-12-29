@@ -28,6 +28,10 @@ SOFTWARE.
 #include <iterator>
 #include <utility>
 
+//! A 2-dimensional container.
+/*!
+    Pass it by value for primitive type T.
+*/
 template <typename T>
 struct vec2 {
   T x;
