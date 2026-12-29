@@ -43,6 +43,13 @@ extern "C" {
 #include <SDL3_mixer/SDL_mixer.h>
 
 #ifdef _WIN32
+// Avoid the min/max macros from windows.h breaking std::min below.
+#ifndef WIN32_LEAN_AND_MEAN
+#define WIN32_LEAN_AND_MEAN
+#endif
+#ifndef NOMINMAX
+#define NOMINMAX
+#endif
 #include <windows.h>
 #endif
 
@@ -387,37 +394,30 @@ bool movie_player::load(const char* szFilepath) {
   const char* open_path = szFilepath;
 #ifdef _WIN32
   std::string converted_path;
-  std::string plain_path;
-  const char* fallback_path = szFilepath;
   if (szFilepath != nullptr) {
+    // Lua paths on Windows use the ANSI code page, while FFmpeg
+    // expects UTF-8 URLs. Convert only the file-system portion of
+    // the URL, keeping any protocol prefix (e.g. "file:") intact.
+    // If the converted path does not open, the original path is
+    // tried below, which covers paths that were already UTF-8.
     constexpr char file_prefix[] = "file:";
-    const std::size_t file_prefix_len = sizeof(file_prefix) - 1;
+    constexpr std::size_t file_prefix_len = sizeof(file_prefix) - 1;
+    const char* fs_path = nullptr;
     if (std::strncmp(szFilepath, file_prefix, file_prefix_len) == 0) {
-      fallback_path = szFilepath + file_prefix_len;
-      plain_path = fallback_path;
-      std::string utf8_path = ansi_to_utf8(szFilepath + file_prefix_len);
-      if (!utf8_path.empty()) {
-        converted_path = utf8_path;
-        open_path = converted_path.c_str();
-      } else {
-        open_path = plain_path.c_str();
-      }
+      fs_path = szFilepath + file_prefix_len;
     } else if (std::strncmp(szFilepath, "subfile,", 8) == 0) {
       const char* subfile_path = std::strstr(szFilepath, ",,:");
       if (subfile_path != nullptr) {
-        subfile_path += 3;
-        std::string utf8_path = ansi_to_utf8(subfile_path);
-        if (!utf8_path.empty()) {
-          converted_path.assign(szFilepath, subfile_path);
-          converted_path += utf8_path;
-          open_path = converted_path.c_str();
-        }
+        fs_path = subfile_path + 3;
       }
     } else {
-      plain_path = szFilepath;
-      std::string utf8_path = ansi_to_utf8(szFilepath);
-      if (!utf8_path.empty()) {
-        converted_path = utf8_path;
+      fs_path = szFilepath;
+    }
+    if (fs_path != nullptr) {
+      std::string utf8_path = ansi_to_utf8(fs_path);
+      if (!utf8_path.empty() && utf8_path != fs_path) {
+        converted_path.assign(szFilepath, fs_path);
+        converted_path += utf8_path;
         open_path = converted_path.c_str();
       }
     }
@@ -426,11 +426,9 @@ bool movie_player::load(const char* szFilepath) {
 
   iError = avformat_open_input(&format_context, open_path, nullptr, nullptr);
 #ifdef _WIN32
-  if (iError < 0 && !plain_path.empty() && open_path != plain_path.c_str()) {
-    iError = avformat_open_input(&format_context, plain_path.c_str(), nullptr, nullptr);
-  }
-  if (iError < 0 && open_path != fallback_path) {
-    iError = avformat_open_input(&format_context, fallback_path, nullptr, nullptr);
+  if (iError < 0 && open_path != szFilepath) {
+    iError = avformat_open_input(&format_context, szFilepath, nullptr,
+                                 nullptr);
   }
 #endif
   if (iError < 0) {
