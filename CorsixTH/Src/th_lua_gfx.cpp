@@ -529,8 +529,7 @@ int l_freetype_font_clear_cache(lua_State* L) {
 
 int l_font_get_size(lua_State* L) {
   font* pFont = luaT_getfont(L);
-  size_t iMsgLen;
-  const char* sMsg = luaT_checkstring(L, 2, &iMsgLen);
+  std::string_view msg = luaT_checkstring(L, 2);
 
   ZoneScoped;
 
@@ -538,7 +537,7 @@ int l_font_get_size(lua_State* L) {
   if (!lua_isnoneornil(L, 3))
     iMaxWidth = static_cast<int>(luaL_checkinteger(L, 3));
 
-  text_layout oDrawArea = pFont->get_text_dimensions(sMsg, iMsgLen, iMaxWidth);
+  text_layout oDrawArea = pFont->get_text_dimensions(msg, iMaxWidth);
 
   lua_pushinteger(L, oDrawArea.end.x);
   lua_pushinteger(L, oDrawArea.end.y);
@@ -555,8 +554,7 @@ int l_font_draw(lua_State* L) {
   if (!lua_isnoneornil(L, 2)) {
     pCanvas = luaT_testuserdata<render_target>(L, 2);
   }
-  size_t iMsgLen;
-  const char* sMsg = luaT_checkstring(L, 3, &iMsgLen);
+  std::string_view msg = luaT_checkstring(L, 3);
   float iX = static_cast<float>(luaL_checknumber(L, 4));
   float iY = static_cast<float>(luaL_checknumber(L, 5));
 
@@ -576,7 +574,7 @@ int l_font_draw(lua_State* L) {
     }
   }
 
-  text_layout oDrawArea = pFont->get_text_dimensions(sMsg, iMsgLen);
+  text_layout oDrawArea = pFont->get_text_dimensions(msg);
   float area_endx = static_cast<float>(oDrawArea.end.x);
   float area_endy = static_cast<float>(oDrawArea.end.y);
   if (!lua_isnoneornil(L, 7)) {
@@ -591,7 +589,7 @@ int l_font_draw(lua_State* L) {
     }
   }
   if (pCanvas != nullptr) {
-    pFont->draw_text(pCanvas, sMsg, iMsgLen, {iX, iY});
+    pFont->draw_text(pCanvas, msg, vec2<float>{iX, iY});
   }
   lua_pushnumber(L, iY + area_endy);
   lua_pushnumber(L, iX + area_endx);
@@ -607,8 +605,7 @@ int l_font_draw_wrapped(lua_State* L) {
   if (!lua_isnoneornil(L, 2)) {
     pCanvas = luaT_testuserdata<render_target>(L, 2);
   }
-  size_t iMsgLen;
-  const char* sMsg = luaT_checkstring(L, 3, &iMsgLen);
+  std::string_view msg = luaT_checkstring(L, 3);
   float iX = static_cast<float>(luaL_checknumber(L, 4));
   float iY = static_cast<float>(luaL_checknumber(L, 5));
   int iW = static_cast<int>(luaL_checkinteger(L, 6));
@@ -639,8 +636,8 @@ int l_font_draw_wrapped(lua_State* L) {
     iSkipRows = static_cast<int>(luaL_checkinteger(L, 9));
   }
 
-  text_layout oDrawArea = pFont->draw_text_wrapped(
-      pCanvas, sMsg, iMsgLen, {iX, iY}, iW, iMaxRows, iSkipRows, eAlign);
+  text_layout oDrawArea = pFont->draw_text(pCanvas, msg, vec2<float>{iX, iY},
+                                           iW, iMaxRows, iSkipRows, eAlign);
   lua_pushinteger(L, oDrawArea.end.y);
   lua_pushinteger(L, oDrawArea.end.x);
   lua_pushinteger(L, oDrawArea.row_count);
@@ -653,39 +650,26 @@ int l_font_draw_tooltip(lua_State* L) {
 
   font* pFont = luaT_getfont(L);
   render_target* pCanvas = luaT_testuserdata<render_target>(L, 2);
-  size_t iMsgLen;
-  const char* sMsg = luaT_checkstring(L, 3, &iMsgLen);
-  float iX = static_cast<float>(luaL_checknumber(L, 4));
-  float iY = static_cast<float>(luaL_checknumber(L, 5));
-  int iW = static_cast<int>(luaL_optinteger(L, 6, 200));
-  float screen_width = static_cast<float>(pCanvas->get_size().width);
-
+  std::string_view msg = luaT_checkstring(L, 3);
   // Pixel align tooltips to avoid fuzzy text
-  iX = std::roundf(iX);
-  iY = std::roundf(iY);
+  int x = std::round(luaL_checknumber(L, 4));
+  int y = std::round(luaL_checknumber(L, 5));
+  int width = static_cast<int>(luaL_optinteger(L, 6, 200)) - 4;
+  int screen_width = pCanvas->get_size().width;
 
-  uint32_t iBlack = render_target::map_colour(0x00, 0x00, 0x00);
-  uint32_t iWhite = render_target::map_colour(0xFF, 0xFF, 0xFF);
-  text_layout oArea = pFont->draw_text_wrapped(
-      nullptr, sMsg, iMsgLen, {iX + 2, iY + 1}, iW - 4, INT_MAX, 0);
+  text_layout area = pFont->get_text_dimensions(msg, width);
+  vec2<int> pos{std::min(screen_width - area.width - 3, x),
+                std::max(y - area.end.y - 2, 0)};
 
-  float area_width = static_cast<float>(oArea.width);
-  float area_endy = static_cast<float>(oArea.end.y);
-  float iLastX = iX + area_width + 3;
-  float iFirstY = iY - (area_endy - iY) - 1;
+  uint32_t black = render_target::map_colour(0x00, 0x00, 0x00);
+  uint32_t white = render_target::map_colour(0xFF, 0xFF, 0xFF);
+  pCanvas->fill_rect(black, pos, area.width + 3, area.end.y + 3);
+  pCanvas->fill_rect(white, pos + vec2<int>{1, 1}, area.width + 1,
+                     area.end.y + 1);
 
-  float iXOffset = iLastX > screen_width ? screen_width - iLastX : 0;
-  float iYOffset = iFirstY < 0 ? -iFirstY : 0;
+  pFont->draw_text(pCanvas, msg, pos + vec2<int>{2, 1}, width);
 
-  pCanvas->fill_rect(iBlack, {iX + iXOffset, iFirstY + iYOffset},
-                     area_width + 3, area_endy - iY + 2);
-  pCanvas->fill_rect(iWhite, {iX + iXOffset + 1, iFirstY + 1 + iYOffset},
-                     area_width + 1, area_endy - iY);
-
-  pFont->draw_text_wrapped(pCanvas, sMsg, iMsgLen,
-                           {iX + 2 + iXOffset, iFirstY + 1 + iYOffset}, iW - 4);
-
-  lua_pushinteger(L, oArea.end.y);
+  lua_pushinteger(L, y + area.end.y + 1);
 
   return 1;
 }

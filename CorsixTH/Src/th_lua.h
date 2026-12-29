@@ -30,6 +30,7 @@ SOFTWARE.
 #include <initializer_list>
 #include <memory>
 #include <new>
+#include <string_view>
 #include <type_traits>
 
 #include "lua.hpp"
@@ -199,7 +200,7 @@ T* luaT_new(lua_State* L, Ts... args) {
 const uint8_t* luaT_checkfile(lua_State* L, int idx, size_t* pDataLen);
 
 //! Check that a Lua argument is a string or a proxied string
-const char* luaT_checkstring(lua_State* L, int idx, size_t* pLength);
+std::string_view luaT_checkstring(lua_State* L, int idx);
 
 //! Push a C closure as a callable table
 void luaT_pushcclosuretable(lua_State* L, lua_CFunction fn, int n);

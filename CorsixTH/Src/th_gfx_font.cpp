@@ -73,52 +73,41 @@ void bitmap_font::set_separation(int iCharSep, int iLineSep) {
 
 void bitmap_font::set_scale_factor(int factor) { scale_factor = factor; }
 
-glyph_metrics bitmap_font::get_glyph_metrics(unsigned int cp) const {
+unsigned int bitmap_font::get_glyph(unsigned int cp) const {
   if (sheet == nullptr) {
-    return {};
+    return 0;
   }
 
   constexpr unsigned int first_ascii = 31;
   unsigned int font_cp = unicode_to_font_character(cp, character_set);
   if (font_cp < first_ascii ||
       font_cp >= first_ascii + sheet->get_sprite_count()) {
-    return {};
+    return 0;
+  }
+
+  return font_cp - first_ascii + 1;
+}
+
+int bitmap_font::get_glyph_width(unsigned int index) const {
+  if (sheet == nullptr || index == 0) {
+    return 0;
   }
 
   vec2<int> size{};
-  sheet->get_sprite_size_unchecked(font_cp - first_ascii, &size);
+  sheet->get_sprite_size_unchecked(index - 1, &size);
 
-  return {font_cp - first_ascii + 1, size.x * scale_factor * ft_metric, 0,
-          (size.x + letter_spacing) * scale_factor * ft_metric};
+  return size.x * scale_factor * ft_metric;
 }
 
-vec2<int> bitmap_font::get_glyph_kerning(uint32_t left, uint32_t right) const {
-  return {letter_spacing * scale_factor * ft_metric, 0};
+int bitmap_font::get_letter_spacing() const {
+  return letter_spacing * scale_factor * ft_metric;
 }
 
-text_layout bitmap_font::get_text_dimensions(const char* sMessage,
-                                             size_t iMessageLength,
-                                             int iMaxWidth) const {
-  return draw_text_wrapped(nullptr, sMessage, iMessageLength, {}, iMaxWidth,
-                           INT_MAX, 0);
-}
-
-void bitmap_font::draw_text(render_target* pCanvas, const char* sMessage,
-                            size_t iMessageLength, vec2<float> pos) const {
-  draw_text_wrapped(pCanvas, sMessage, iMessageLength, pos, INT_MAX);
-}
-
-text_layout bitmap_font::draw_text_wrapped(render_target* pCanvas,
-                                           const char* sMessage,
-                                           size_t iMessageLength,
-                                           vec2<float> pos, int iWidth,
-                                           int iMaxRows, int iSkipRows,
-                                           text_alignment eAlign) const {
+text_layout bitmap_font::draw_text(render_target* pCanvas, std::string_view msg,
+                                   vec2<int> pos, int iWidth, int iMaxRows,
+                                   int iSkipRows, text_alignment eAlign) const {
   text_layout oDrawArea = {};
-  if (iMessageLength != 0 && sheet != nullptr) {
-    // Keep text pixel aligned for readability
-    pos = round(pos);
-
+  if (!msg.empty() && sheet != nullptr) {
     // Convert to FreeType metrics
     iWidth = iWidth > ft_max_width ? INT_MAX : iWidth * ft_metric;
 
@@ -126,8 +115,7 @@ text_layout bitmap_font::draw_text_wrapped(render_target* pCanvas,
 
     // Split the message into lines, and determine the position within the
     // line for each character.
-    glyph_text oLines =
-        layout_text(*this, std::string_view(sMessage, iMessageLength), iWidth);
+    glyph_text oLines = layout_text(*this, msg, iWidth);
 
     int iLineWidth = 0, iAlignDelta = 0, iWidestLine = 0;
     int iLineTop = 0;
@@ -199,7 +187,7 @@ text_layout bitmap_font::draw_text_wrapped(render_target* pCanvas,
     oDrawArea.end.x = (iLineWidth + iAlignDelta) / ft_metric;
     oDrawArea.end.y = iLineTop / ft_metric;
   }
-  oDrawArea.end = static_cast<vec2<int>>(pos) + oDrawArea.end;
+  oDrawArea.end += pos;
   return oDrawArea;
 }
 
@@ -393,7 +381,7 @@ freetype_font::cached_glyph& freetype_font::cached_glyph::operator=(
   return *this;
 }
 
-const freetype_font::cached_glyph& freetype_font::get_glyph(
+const freetype_font::cached_glyph& freetype_font::get_cached_glyph(
     FT_UInt index) const {
   auto it = glyph_cache.find(index);
   if (it != glyph_cache.end()) {
@@ -422,36 +410,9 @@ const freetype_font::cached_glyph& freetype_font::get_glyph(
   return glyph_cache.emplace(index, std::move(glyph)).first->second;
 }
 
-glyph_metrics freetype_font::get_glyph_metrics(unsigned int cp) const {
+unsigned int freetype_font::get_glyph(unsigned int cp) const {
   FT_UInt index = FT_Get_Char_Index(font_face, cp);
-  const cached_glyph& glyph = get_glyph(index);
-  const FT_Glyph_Metrics& metrics = glyph.metrics;
-  return {static_cast<uint32_t>(index), static_cast<int>(metrics.width),
-          static_cast<int>(metrics.horiBearingX),
-          static_cast<int>(metrics.horiAdvance)};
-}
-
-vec2<int> freetype_font::get_glyph_kerning(uint32_t left,
-                                           uint32_t right) const {
-  if (!FT_HAS_KERNING(font_face)) {
-    return {};
-  }
-
-  FT_Vector kerning;
-  FT_Get_Kerning(font_face, left, right, FT_KERNING_DEFAULT, &kerning);
-  return {static_cast<int>(kerning.x), static_cast<int>(kerning.y)};
-}
-
-text_layout freetype_font::get_text_dimensions(const char* sMessage,
-                                               size_t iMessageLength,
-                                               int iMaxWidth) const {
-  return draw_text_wrapped(nullptr, sMessage, iMessageLength, {}, iMaxWidth,
-                           INT_MAX, 0);
-}
-
-void freetype_font::draw_text(render_target* pCanvas, const char* sMessage,
-                              size_t iMessageLength, vec2<float> pos) const {
-  draw_text_wrapped(pCanvas, sMessage, iMessageLength, pos, INT_MAX);
+  return static_cast<unsigned int>(index);
 }
 
 namespace {
@@ -460,33 +421,30 @@ FT_Pos pixel_align(FT_Pos position) { return ((position + 63) >> 6) << 6; }
 
 }  // namespace
 
-text_layout freetype_font::draw_text_wrapped(render_target* pCanvas,
-                                             const char* sMessage,
-                                             size_t iMessageLength,
-                                             vec2<float> pos, int iWidth,
-                                             int iMaxRows, int iSkipRows,
-                                             text_alignment eAlign) const {
+text_layout freetype_font::draw_text(render_target* pCanvas,
+                                     std::string_view msg, vec2<int> pos,
+                                     int iWidth, int iMaxRows, int iSkipRows,
+                                     text_alignment eAlign) const {
   text_layout oDrawArea = {};
   int iNumRows = 0;
   int iHandledRows = 0;
 
-  if (!sMessage || sMessage[0] == '\0') {
+  if (msg.empty()) {
     return oDrawArea;
   }
 
-  // Keep text pixel aligned for readability
-  pos = round(pos);
-
   // Calculate an index into the cache to use for this piece of text.
-  size_t iHash = iMessageLength +
+  size_t iHash = msg.size() +
                  (static_cast<size_t>(iMaxRows) << (cache_size_log2 / 8)) +
                  (static_cast<size_t>(iSkipRows) << (cache_size_log2 / 4)) +
                  (static_cast<size_t>(iWidth) << (cache_size_log2 / 2)) +
                  (static_cast<size_t>(eAlign) << cache_size_log2);
-  for (size_t i = 0; i < iMessageLength; ++i)
-    iHash ^= (iHash << 5) + (iHash >> 2) + static_cast<size_t>(sMessage[i]);
+  for (const auto& c : msg)
+    iHash ^= (iHash << 5) + (iHash >> 2) + static_cast<size_t>(c);
   iHash &= (1 << cache_size_log2) - 1;
 
+  const char* sMessage = msg.data();
+  size_t iMessageLength = msg.size();
   cached_text* pEntry = cache + iHash;
   if (pEntry->message_length != iMessageLength || pEntry->width > iWidth ||
       (iWidth != INT_MAX && pEntry->width < iWidth) ||
@@ -520,8 +478,7 @@ text_layout freetype_font::draw_text_wrapped(render_target* pCanvas,
 
     // Split the message into lines, and determine the position within the
     // line for each character.
-    glyph_text oLines = layout_text(
-        *this, std::string_view(sMessage, iMessageLength), width_before_shadow);
+    glyph_text oLines = layout_text(*this, msg, width_before_shadow);
 
     // Finalise the position of each character (alignment might change X,
     // and baseline / lines will change Y), and calculate overall height
@@ -529,7 +486,8 @@ text_layout freetype_font::draw_text_wrapped(render_target* pCanvas,
     FT_Pos iPriorLinesHeight = 0;
     FT_Pos iLineWidth = 0, iAlignDelta = 0, iWidestLine = 0;
     const FT_Pos iLineSpacing = 2 << 6;
-    const cached_glyph& oGlyph = get_glyph(FT_Get_Char_Index(font_face, 'l'));
+    const cached_glyph& oGlyph =
+        get_cached_glyph(FT_Get_Char_Index(font_face, 'l'));
     FT_Pos iBearingY = oGlyph.metrics.horiBearingY;
     FT_Pos iNormalLineHeight = oGlyph.metrics.height - iBearingY;
 
@@ -562,7 +520,7 @@ text_layout freetype_font::draw_text_wrapped(render_target* pCanvas,
       FT_Pos iBaselinePos = 0;
       for (const auto& oRun : oLine) {
         for (const auto& oGlyphPos : oRun.glyphs) {
-          const cached_glyph& oGlyph = get_glyph(oGlyphPos.index);
+          const cached_glyph& oGlyph = get_cached_glyph(oGlyphPos.index);
           FT_Pos iBearingY = oGlyph.metrics.horiBearingY;
           FT_Pos iCoBearingY = oGlyph.metrics.height - iBearingY;
           if (iBearingY > iBaselinePos) iBaselinePos = iBearingY;
@@ -609,7 +567,7 @@ text_layout freetype_font::draw_text_wrapped(render_target* pCanvas,
       FT_Pos iRunX = 0;
       for (const auto& oRun : oLines[iSkipRows + i]) {
         for (const auto& oGlyphPos : oRun.glyphs) {
-          const auto& oGlyphData = get_glyph(oGlyphPos.index);
+          const auto& oGlyphData = get_cached_glyph(oGlyphPos.index);
           FT_BitmapGlyph pGlyph =
               reinterpret_cast<FT_BitmapGlyph>(oGlyphData.glyph);
           vec2<FT_Pos> topleft = {

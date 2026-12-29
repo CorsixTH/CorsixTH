@@ -621,7 +621,7 @@ int l_mk_cache(lua_State* L) {
 
 }  // namespace
 
-const char* luaT_checkstring(lua_State* L, int idx, size_t* pLength) {
+std::string_view luaT_checkstring(lua_State* L, int idx) {
   if (lua_isuserdata(L, idx)) {
     aux_push_weak_table(L, 0);
     bool bRel = (0 > idx && idx > LUA_REGISTRYINDEX);
@@ -630,7 +630,10 @@ const char* luaT_checkstring(lua_State* L, int idx, size_t* pLength) {
     lua_replace(L, bRel ? (idx - 2) : idx);
     lua_pop(L, 1);
   }
-  return luaL_checklstring(L, idx, pLength);
+
+  size_t len;
+  const char* str = luaL_checklstring(L, idx, &len);
+  return {str, len};
 }
 
 void lua_register_strings(const lua_register_state* pState) {

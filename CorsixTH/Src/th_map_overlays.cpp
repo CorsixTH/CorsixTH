@@ -175,10 +175,9 @@ void map_parcels_overlay::draw_cell(render_target* pCanvas,
 
 void map_typical_overlay::draw_text(render_target* pCanvas, vec2<float> pos,
                                     const std::string_view str) {
-  text_layout oArea = font->get_text_dimensions(str.data(), str.length());
-  font->draw_text(pCanvas, str.data(), str.length(),
-                  {pos.x + static_cast<float>(64 - oArea.end.x) / 2,
-                   pos.y + static_cast<float>(32 - oArea.end.y) / 2});
+  text_layout area = font->get_text_dimensions(str);
+  font->draw_text(pCanvas, str,
+                  round(pos) + (vec2<int>{64, 32} - area.end) / 2);
 }
 
 void map_typical_overlay::set_sprites(sprite_sheet* pSheet,

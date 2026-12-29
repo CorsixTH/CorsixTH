@@ -31,6 +31,7 @@ SOFTWARE.
 #include <climits>
 #include <cstdint>
 #include <string>
+#include <string_view>
 #include <unordered_map>
 #include <utility>
 
@@ -58,9 +59,6 @@ struct text_layout {
   //! Number of rows the rendered text spans
   int row_count;
 
-  //! Top-left corner of the rendered text
-  vec2<int> start;
-
   //! Bottom-right corner of the rendered text, at the end of the last letter
   vec2<int> end;
 
@@ -77,24 +75,6 @@ struct font_shadow_options {
 
   //! Colour of the shadow
   argb_colour color{0xFF000000u};
-};
-
-//! See FT_Glyph_Metrics.
-/*!
-    All metrics are in FreeType metrics (1 unit = 1/64 pixel).
-*/
-struct glyph_metrics {
-  //! The glyph's index
-  uint32_t index;
-
-  //! The glyph's width
-  int width;
-
-  //! Left side bearing for horizontal layout
-  int horiBearingX;
-
-  //! Advance width for horizontal layout
-  int horiAdvance;
 };
 
 class font {
@@ -114,71 +94,56 @@ class font {
   */
   virtual void set_language(const char* lang) { language = lang ? lang : ""; };
 
-  //! Get the data of the glyph of a codepoint.
+  //! Get the glyph index of a codepoint.
   /*!
       @param cp The Unicode codepoint to look up.
-      @return The data of the glyph of the codepoint.
+      @return The glyph index, or 0 if missing.
   */
-  virtual glyph_metrics get_glyph_metrics(unsigned int cp) const = 0;
-
-  //! Get the kerning between two glyphs. See FT_Get_Kerning.
-  /*!
-      @param left The index of the left glyph.
-      @param right The index of the right glyph.
-      @return The kerning as (horizontal, vertical) offsets, in 1/64 pixel.
-  */
-  virtual vec2<int> get_glyph_kerning(uint32_t left, uint32_t right) const {
-    return {};
-  }
+  virtual unsigned int get_glyph(unsigned int cp) const { return 0; };
 
   //! Get the size of drawn text.
   /*!
       If iMaxWidth is specified the text will wrap, so that the height can
       span multiple rows. Otherwise gets the size of a single line of text.
-      @param sMessage A UTF-8 encoded string containing a single line of text
-          to measure the width and height of.
-      @param iMessageLength The length, in bytes (not characters), of the
-          string at sMessage.
-      @param iMaxWidth The maximum length, in pixels, that the text may
-          occupy. Default is INT_MAX.
+      @param msg A UTF-8 encoded string containing a single line of text to
+          measure the width and height of.
+      @param width The maximum length, in pixels, that the text may occupy.
+          Default is INT_MAX.
   */
-  virtual text_layout get_text_dimensions(const char* sMessage,
-                                          size_t iMessageLength,
-                                          int iMaxWidth = INT_MAX) const = 0;
+  text_layout get_text_dimensions(std::string_view msg,
+                                  int width = INT_MAX) const {
+    return draw_text(nullptr, msg, vec2<int>{}, width);
+  }
 
-  //! Draw a single line of text
-  /*!
-      @param pCanvas The render target to draw onto.
-      @param sMessage A UTF-8 encoded string containing a single line of text
-          to draw.
-      @param iMessageLength The length, in bytes (not characters), of the
-          string at sMessage.
-      @param pos The coordinates of the top-left corner of the bounding
-          rectangle for the drawn text.
-  */
-  virtual void draw_text(render_target* pCanvas, const char* sMessage,
-                         size_t iMessageLength, vec2<float> pos) const = 0;
+  text_layout draw_text(render_target* pCanvas, std::string_view msg,
+                        vec2<float> pos, int width = INT_MAX,
+                        int max_rows = INT_MAX, int skip_rows = 0,
+                        text_alignment align = text_alignment::left) const {
+    // Keep text pixel aligned for readability
+    return draw_text(pCanvas, msg, static_cast<vec2<int>>(round(pos)), width,
+                     max_rows, skip_rows, align);
+  }
 
   //! Draw a single line of text, splitting it at word boundaries
   /*!
       This function still only draws a single line of text (i.e. any line
-      breaks like `\r` and `\n` in sMessage are ignored), but inserts line
+      breaks like `\r` and `\n` in message are ignored), but inserts line
      breaks between words so that no single line is wider than iWidth pixels.
       If iMaxRows is specified it will simply cut after that many rows.
       @param pCanvas The canvas on which to draw. Can be nullptr, in which
      case nothing is drawn, but other calculations are still made.
-      @param sMessage The line of text to draw, encoded in CP437.
-      @param iMessageLength The length (in bytes) of sMessage.
+      @param msg The line of text to draw, encoded in UTF-8.
       @param pos The position to start drawing on the canvas.
-      @param iWidth The maximum width of each line of text.
+      @param iWidth The maximum width of each line of text. Default is
+          INT_MAX.
       @param iMaxRows The maximum number of rows to draw. Default is INT_MAX.
       @param iSkipRows Start rendering text after skipping this many rows.
       @param eAlign How to align each line of text if the width of the line
         of text is smaller than iWidth.
   */
-  virtual text_layout draw_text_wrapped(
-      render_target* pCanvas, const char* sMessage, size_t iMessageLength,
-      vec2<float> pos, int iWidth, int iMaxRows = INT_MAX, int iSkipRows = 0,
+  virtual text_layout draw_text(
+      render_target* pCanvas, std::string_view msg, vec2<int> pos,
+      int iWidth = INT_MAX, int iMaxRows = INT_MAX, int iSkipRows = 0,
       text_alignment eAlign = text_alignment::left) const = 0;
 
  protected:
@@ -212,19 +177,24 @@ class bitmap_font final : public font {
   */
   void set_separation(int iCharSep, int iLineSep);
 
-  glyph_metrics get_glyph_metrics(unsigned int cp) const override;
+  unsigned int get_glyph(unsigned int cp) const override;
 
-  vec2<int> get_glyph_kerning(uint32_t left, uint32_t right) const override;
+  //! Get width of the glyph.
+  /*!
+      @param index The glyph index.
+      @return Width of the glyph, in FreeType metrics.
+  */
+  int get_glyph_width(unsigned int index) const;
 
-  text_layout get_text_dimensions(const char* sMessage, size_t iMessageLength,
-                                  int iMaxWidth = INT_MAX) const override;
+  //! Get the spacing between glyphs.
+  /*!
+      @return The spacing as horizontal offsets, in FreeType metrics.
+  */
+  int get_letter_spacing() const;
 
-  void draw_text(render_target* pCanvas, const char* sMessage,
-                 size_t iMessageLength, vec2<float> pos) const override;
-
-  text_layout draw_text_wrapped(
-      render_target* pCanvas, const char* sMessage, size_t iMessageLength,
-      vec2<float> pos, int iWidth, int iMaxRows = INT_MAX, int iSkipRows = 0,
+  text_layout draw_text(
+      render_target* pCanvas, std::string_view msg, vec2<int> pos,
+      int iWidth = INT_MAX, int iMaxRows = INT_MAX, int iSkipRows = 0,
       text_alignment eAlign = text_alignment::left) const override;
 
  private:
@@ -307,9 +277,7 @@ class freetype_font final : public font {
 
   void set_language(const char* lang) override;
 
-  glyph_metrics get_glyph_metrics(unsigned int cp) const override;
-
-  vec2<int> get_glyph_kerning(uint32_t left, uint32_t right) const override;
+  unsigned int get_glyph(unsigned int cp) const override;
 
   //! Get the FreeType face of the font.
   FT_Face get_face() const { return font_face; }
@@ -322,15 +290,9 @@ class freetype_font final : public font {
   */
   bool is_monochrome() const;
 
-  text_layout get_text_dimensions(const char* sMessage, size_t iMessageLength,
-                                  int iMaxWidth = INT_MAX) const override;
-
-  void draw_text(render_target* pCanvas, const char* sMessage,
-                 size_t iMessageLength, vec2<float> pos) const override;
-
-  text_layout draw_text_wrapped(
-      render_target* pCanvas, const char* sMessage, size_t iMessageLength,
-      vec2<float> pos, int iWidth, int iMaxRows = INT_MAX, int iSkipRows = 0,
+  text_layout draw_text(
+      render_target* pCanvas, std::string_view msg, vec2<int> pos,
+      int iWidth = INT_MAX, int iMaxRows = INT_MAX, int iSkipRows = 0,
       text_alignment eAlign = text_alignment::left) const override;
 
  private:
@@ -405,7 +367,7 @@ class freetype_font final : public font {
   mutable std::unordered_map<FT_UInt, cached_glyph> glyph_cache;
   mutable cached_text cache[1 << cache_size_log2]{};
 
-  const cached_glyph& get_glyph(FT_UInt index) const;
+  const cached_glyph& get_cached_glyph(FT_UInt index) const;
 
   // The following four methods are implemented by the rendering engine.
 
