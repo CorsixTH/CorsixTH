@@ -35,12 +35,6 @@ function permanent()
   end
 end
 
-function values()
-  return function()
-    return nil
-  end
-end
-
 function assertion_matches(_, arguments)
   return string.match(arguments[1], arguments[2]) ~= nil
 end
