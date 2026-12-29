@@ -223,6 +223,8 @@ function UIFileBrowser:UIFileBrowser(ui, mode, title, vertical_size, root, show_
         if self:checkChoice(sel_node) then self:choiceMade(sel_node.path) end
       end
     end)):setTooltip(_S.tooltip.menu_list_window.ok)
+
+  self:registerKeyHandlers()
 end
 
 --! Function stub for dialogs to override. This function is called each time a file is chosen.
