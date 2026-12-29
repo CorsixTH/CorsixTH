@@ -275,6 +275,7 @@ function PlayerHospital:_adviseDrinksMachines()
   elseif thirst > 0.6 then
     local thirst_advice = {
       _A.warnings.patients_thirsty, _A.warnings.patients_thirsty2,
+      _A.information.initial_general_advice.first_patients_thirsty
     }
     self:giveAdvice(thirst_advice)
   end
