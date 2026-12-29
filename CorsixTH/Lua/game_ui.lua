@@ -18,7 +18,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE. --]]
 
-cth_require("ui")
+local util = require("utility")
 cth_require("announcer")
 
 local UI = cth_require("ui")
@@ -158,7 +158,7 @@ function GameUI:setupGlobalKeyHandlers()
   if type(self.app.hotkeys["ingame_scroll_shift"]) == "string" then
     temp_table = {self.app.hotkeys["ingame_scroll_shift"]}
   elseif type(self.app.hotkeys["ingame_scroll_shift"]) == "table" then
-    temp_table = shallow_clone(self.app.hotkeys["ingame_scroll_shift"])
+    temp_table = util.shallowClone(self.app.hotkeys["ingame_scroll_shift"])
   end
   -- Go through the "ingame_scroll_shift" key table and see if it has any modifier names.
   for _, v in pairs (temp_table) do

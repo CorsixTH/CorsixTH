@@ -18,6 +18,8 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE. --]]
 
+local util = require("utility")
+local bitOr = util.bitOr
 local UIConfirmDialog = cth_require("dialogs.confirm_dialog")
 local UIInformation = cth_require("dialogs.information")
 local UIPlaceObjects = cth_require("dialogs.place_objects")
@@ -1416,7 +1418,7 @@ function UIEditRoom:setDoorBlueprint(orig_x, orig_y, orig_wall)
   if self.room_type.swing_doors then
     for i, animation in ipairs(anim) do
       -- calculation here to flag blocked blueprint tiles on swing doors for each door tile
-      animation:setAnimation(self.anims, 126, flags + (hasBit(invalid_tile, i) and 1 or 0) * 16)
+      animation:setAnimation(self.anims, 126, flags + (util.hasBit(invalid_tile, i) and 1 or 0) * 16)
     end
   else
     anim:setAnimation(self.anims, 126, flags + (invalid_tile ~= 0 and 1 or 0) * 16)

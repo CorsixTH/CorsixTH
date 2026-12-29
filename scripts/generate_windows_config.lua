@@ -23,6 +23,15 @@ SOFTWARE.
 This will write the default configuration to WindowsInstaller/config_template.txt
 --]]
 
+local pathsep = package.config:sub(1, 1)
+local function path(tbl)
+  return table.concat(tbl, pathsep)
+end
+local code_dir = path({"CorsixTH", "Lua"}) .. pathsep
+package.path = code_dir .. "?.lua;" .. code_dir .. "?/init.lua;" .. package.path
+
+local util = require("utility")
+
 local do_not_wrap = {}
 do_not_wrap['SCREEN_FULLSCREEN'] = true
 do_not_wrap['SCREEN_SIZE_WIDTH'] = true
@@ -35,13 +44,11 @@ function serialize(s)
 
   return '[[' .. s .. ']]'
 end
-function loadstring_envcall() end
-local pathsep = package.config:sub(1, 1)
-local function path(tbl)
-  return table.concat(tbl, pathsep)
-end
 
-local config_path = path({"CorsixTH", "Lua", "config_finder.lua"})
+-- Replace serialize functions for the config_finder
+util.serialize = serialize
+
+local config_path = path({code_dir, "config_finder.lua"})
 local config_finder = dofile(config_path)
 local config_values = config_finder.config_defaults()
 config_values.fullscreen = [[SCREEN_FULLSCREEN]]

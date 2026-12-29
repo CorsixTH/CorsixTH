@@ -19,6 +19,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE. --]]
 
 local TH = require("TH")
+local util = require("utility")
 
 local Object = cth_require("entities.object")
 
@@ -603,7 +604,7 @@ end
 
 --! Access the dedicated DrawingLayer for the smoke animation attached to this machine
 function Machine:getSmokeDrawingLayer()
-  return DrawingLayers.MachineSmoke
+  return util.DrawingLayers.MachineSmoke
 end
 
 -- Dummy callbacks for savegame compatibility

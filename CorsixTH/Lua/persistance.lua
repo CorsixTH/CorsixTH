@@ -18,6 +18,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE. --]]
 
+local util = require("utility")
 local persist = require("persist")
 local saved_permanents = {}
 
@@ -165,7 +166,7 @@ local function MakePermanentObjectsTable(inverted)
     end
   else
     -- load_info is a table containing a method and parameters to load obj
-    pause_gc_and_use_weak_keys(function(p)
+    util.pauseGCAndUseWeakKeys(function(p)
       for obj, load_info in pairs(TheApp.gfx.load_info) do
         p[obj] = load_info
       end

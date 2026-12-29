@@ -19,6 +19,9 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE. --]]
 
 local TH = require("TH")
+local util = require("utility")
+local DrawFlags = util.DrawFlags
+local DrawingLayers = util.DrawingLayers
 
 local Entity = _G['Entity'] ---@type Entity
 
@@ -368,7 +371,7 @@ function Object:getAllUsageTiles()
   local object_use_positions_names = Object:usePositionNames()
   for _, use_position_name in pairs(object_use_positions_names) do
     local usage_tile = self:_getUsageTile(use_position_name)
-    result_table = table_merge(result_table, usage_tile)
+    result_table = util.tableMerge(result_table, usage_tile)
   end
   return result_table
 end
@@ -564,7 +567,7 @@ function Object:occupyTilesByObjectFootprintAt(x, y)
             passable = not not xy.only_passable,
           })
         end
-        if not isTableEmpty(flags_to_set) then
+        if not util.isTableEmpty(flags_to_set) then
           map:setCellFlags(lx, ly, flags_to_set)
         end
         if xy.only_side then
@@ -614,7 +617,7 @@ function Object:deoccupyTilesByObjectFootprintAt(x, y)
           end
         end
 
-        if not isTableEmpty(flags_to_set) then
+        if not util.isTableEmpty(flags_to_set) then
           map:setCellFlags(xpos, ypos, flags_to_set)
         end
         if not map:getCellFlags(xpos, ypos).passable then

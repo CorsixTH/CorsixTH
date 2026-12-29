@@ -18,6 +18,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE. --]]
 
+local util = require("utility")
 local Object = cth_require("entities.object")
 
 local function copy_north_to_south(t)
@@ -77,7 +78,7 @@ function AtomAnalyser:AtomAnalyser(hospital, object_type, x, y, direction, etc)
 end
 
 function AtomAnalyser:getDrawingLayer()
-  return DrawingLayers.AtomAnalyser
+  return util.DrawingLayers.AtomAnalyser
 end
 
 return object

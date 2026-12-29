@@ -20,6 +20,7 @@ SOFTWARE. --]]
 
 cth_require("announcer")
 local Date = cth_require("date")
+local util = require("utility")
 
 local AnnouncementPriority = _G["AnnouncementPriority"] --[[@as AnnouncementPriority]]
 local Hospital = _G['Hospital'] ---@type Hospital
@@ -303,7 +304,7 @@ end
 function PlayerHospital:_adviseEndConditions(regular)
   local advice_tbl, priority_advice_tbl = self.world.endconditions:generateAdvice(self)
   if #priority_advice_tbl > 0 then
-    local selected_advice = getRandomEntryFromArray(priority_advice_tbl)
+    local selected_advice = util.getRandomEntryFromArray(priority_advice_tbl)
     if not self.adviser_data.end_conditions or
         selected_advice.text ~= self.adviser_data.end_conditions then
       self:giveAdvice({selected_advice})
@@ -311,7 +312,7 @@ function PlayerHospital:_adviseEndConditions(regular)
     end
   end
   if regular and #advice_tbl > 0 then
-    local selected_advice = getRandomEntryFromArray(advice_tbl)
+    local selected_advice = util.getRandomEntryFromArray(advice_tbl)
     if not self.adviser_data.end_conditions or
         selected_advice.text ~= self.adviser_data.end_conditions then
       self:giveAdvice({selected_advice})

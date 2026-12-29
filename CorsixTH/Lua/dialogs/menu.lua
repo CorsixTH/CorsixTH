@@ -19,6 +19,8 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE. --]]
 
 local TH = require("TH")
+local util = require("utility")
+local hotkey_value_label = util.hotkeyValueLabel
 local Window = cth_require("window")
 
 local ipairs, math_floor, unpack, select, assert

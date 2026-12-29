@@ -77,11 +77,24 @@ end
 ---@diagnostic disable-next-line: lowercase-global
 cth_require = corsixth.require
 
+-- Tracy Profiler stubs
+if not tracy then
+  local function noop() end
+  tracy = {
+    ZoneBegin = noop,
+    ZoneBeginN = noop,
+    ZoneBeginS = noop,
+    ZoneBeginNS = noop,
+    ZoneEnd = noop,
+    Message = function(message) end
+  }
+end
+
 -- Load standard library extensions
-cth_require("utility")
+local util = cth_require("utility")
 
 -- Check Lua version
-local support = list_to_set({"Lua 5.1", "Lua 5.2", "Lua 5.3", "Lua 5.4", "Lua 5.5"})
+local support = util.listToSet({"Lua 5.1", "Lua 5.2", "Lua 5.3", "Lua 5.4", "Lua 5.5"})
 if not support[_VERSION] then
   error "Please recompile CorsixTH and link against Lua version 5.1 to 5.5"
 end
@@ -89,6 +102,41 @@ end
 if _VERSION ~= "Lua 5.1" then
   -- Compatibility: Keep the global unpack function
   unpack = table.unpack -- luacheck: ignore 121
+
+  -- Make pairs() and ipairs() respect metamethods (they already do in Lua 5.2)
+  do
+    local metamethod_called = false
+    pairs(setmetatable({}, {__pairs = function() metamethod_called = true end}))
+    if not metamethod_called then
+      local next = next
+      local getmetatable = getmetatable
+      pairs = function(t) -- luacheck: ignore 121
+        local mt = getmetatable(t)
+        if mt then
+          local __pairs = mt.__pairs
+          if __pairs then
+            return __pairs(t)
+          end
+        end
+        return next, t
+      end
+    end
+    metamethod_called = false
+    ipairs(setmetatable({}, {__ipairs = function() metamethod_called = true end}))
+    if not metamethod_called then
+      local ipairs_orig = ipairs
+      ipairs = function(t) -- luacheck: ignore 121
+        local mt = getmetatable(t)
+        if mt then
+          local __ipairs = mt.__ipairs
+          if __ipairs then
+            return __ipairs(t)
+          end
+        end
+        return ipairs_orig(t)
+      end
+    end
+  end
 end
 ---@diagnostic enable: deprecated
 

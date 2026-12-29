@@ -18,6 +18,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE. --]]
 
+local util = require("utility")
 local Object = cth_require("entities.object")
 cth_require("queue")
 
@@ -175,7 +176,7 @@ function Door:closeDoor()
 end
 
 function Door:getDrawingLayer()
-  return DrawingLayers.Door
+  return util.DrawingLayers.Door
 end
 
 function Door:checkForDeadlock()

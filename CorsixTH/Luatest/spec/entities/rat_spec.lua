@@ -20,7 +20,7 @@ SOFTWARE. --]]
 
 require("class_test_base")
 
-require("utility")
+local util = require("utility")
 require("map")
 require("entity")
 require("entities.rat")
@@ -70,7 +70,7 @@ describe("rat.lua: ", function()
 
   it("uses a bounding-box hit test so it can be clicked", function()
     local rat = createRat()
-    assert.are.equal(DrawFlags.BoundBoxHitTest, rat.permanent_flags)
+    assert.are.equal(util.DrawFlags.BoundBoxHitTest, rat.permanent_flags)
   end)
 
   it("plays the leaving animation when emerging from a north hole", function()

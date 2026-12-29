@@ -19,6 +19,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE. --]]
 
 local TH = require("TH")
+local util = require("utility")
 local Entity = cth_require("entity")
 
 ---@type ObjectProperties
@@ -183,7 +184,7 @@ function Litter:remove()
 end
 
 function Litter:getDrawingLayer()
-  return DrawingLayers.Litter
+  return util.DrawingLayers.Litter
 end
 
 function Litter:vomitInducing()

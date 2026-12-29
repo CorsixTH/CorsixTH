@@ -18,6 +18,8 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE. --]]
 
+local util = require("utility")
+local Colours = util.Colours
 local UIConfirmDialog = cth_require("dialogs.confirm_dialog")
 local UIDropdown = cth_require("dialogs.resizables.dropdown")
 local UIInformation = cth_require("dialogs.information")
@@ -26,7 +28,7 @@ local UIResizable = cth_require("dialogs.resizable")
 local App = _G['App'] ---@type App
 
 local col = {
-  bg = Colours.PanelDefault,
+  bg             = Colours.PanelDefault,
   button         = Colours.PanelDefault,
   setting        = Colours.Setting,
   setting_active = Colours.SettingActive,

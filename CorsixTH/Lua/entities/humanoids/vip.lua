@@ -53,7 +53,7 @@ If rating exceeds values, it will be capped as necessary
 --]]
 
 --[[ initialisation --]]
-cth_require("utility")
+local util = cth_require("utility")
 local ReputationAccount = cth_require("reputation")
 local Humanoid = cth_require("entities.humanoid")
 
@@ -325,7 +325,7 @@ function Vip:setVIPRating()
         {upper = 0.36, value = -1},
         {value = 2}
       }
-      self.vip_rating = self.vip_rating + rangeMapLookup(avg_warmth, patients_warmth_ratio_rangemap)
+      self.vip_rating = self.vip_rating + util.rangeMapLookup(avg_warmth, patients_warmth_ratio_rangemap)
     end
 
     -- Check average patient happiness
@@ -338,7 +338,7 @@ function Vip:setVIPRating()
         {upper = 0.80, value = 0},
         {value = -1}
       }
-      self.vip_rating = self.vip_rating + rangeMapLookup(avg_happiness, patients_happy_ratio_rangemap)
+      self.vip_rating = self.vip_rating + util.rangeMapLookup(avg_happiness, patients_happy_ratio_rangemap)
     end
 
     -- Check the visitor to patient death ratio
@@ -352,7 +352,7 @@ function Vip:setVIPRating()
         {upper = 12, value = 1},
         {value = 0}
       }
-      self.vip_rating = self.vip_rating + rangeMapLookup(death_ratio, death_ratio_rangemap)
+      self.vip_rating = self.vip_rating + util.rangeMapLookup(death_ratio, death_ratio_rangemap)
     end
 
     -- Check the visitor to patient cure ratio
@@ -366,7 +366,7 @@ function Vip:setVIPRating()
         {upper = 5, value = 2},
         {value = 3}
       }
-      self.vip_rating = self.vip_rating + rangeMapLookup(cure_ratio, cure_ratio_rangemap)
+      self.vip_rating = self.vip_rating + util.rangeMapLookup(cure_ratio, cure_ratio_rangemap)
     else
       self.vip_rating = self.vip_rating + 3
     end
@@ -391,7 +391,7 @@ function Vip:setVIPRating()
         {upper = 9, value = 1},
         {value = 2}
       }
-      self.vip_rating = self.vip_rating + rangeMapLookup(max_queue, queue_ratio_rangemap)
+      self.vip_rating = self.vip_rating + util.rangeMapLookup(max_queue, queue_ratio_rangemap)
     end
   end
 
@@ -431,7 +431,7 @@ function Vip:setVIPRating()
       {value = -1}
     }
     if self.num_visited_rooms ~= 0 then
-      self.vip_rating = self.vip_rating + rangeMapLookup(avg_room_eval, room_eval_rangemap)
+      self.vip_rating = self.vip_rating + util.rangeMapLookup(avg_room_eval, room_eval_rangemap)
     end
   end
 
