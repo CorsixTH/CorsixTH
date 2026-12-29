@@ -206,9 +206,9 @@
  <a href="_0_1_window.html#_0_1_window_1on_mouse_up">onMouseUp</a>(<span class="p">button</span>, <span class="p">x</span>, <span class="p">y</span>)
  (inherited from <a href="_0_1_window.html">Window</a>)
  </li>
- <li class="inherited">
- <a href="_0_1_window.html#_0_1_window_1on_mouse_wheel">onMouseWheel</a>(<span class="p">x</span>, <span class="p">y</span>)
- (inherited from <a href="_0_1_window.html">Window</a>)
+ <li class="self">
+ <a href="_0_1_u_i_adviser_history.html#_0_1_u_i_adviser_history_1on_mouse_wheel">onMouseWheel</a>(<span class="p">x</span>, <span class="p">y</span>)
+ (overrides <a href="_0_1_window.html#_0_1_window_1on_mouse_wheel">Window:onMouseWheel</a>)
  </li>
  <li class="self">
  <a href="_0_1_u_i_adviser_history.html#_0_1_u_i_adviser_history_1on_tick">onTick</a>()
@@ -222,6 +222,9 @@
  <a href="_0_1_u_i_resizable.html#_0_1_u_i_resizable_1override_min_size">overrideMinSize</a>(<span class="p">min_width</span>, <span class="p">min_height</span>)
  (inherited from <a href="_0_1_u_i_resizable.html">UIResizable</a>)
  </li>
+ <li class="self">
+ <a href="_0_1_u_i_adviser_history.html#_0_1_u_i_adviser_history_1register_key_handlers">registerKeyHandlers</a>()
+ </li>
  <li class="inherited">
  <a href="_0_1_window.html#_0_1_window_1remove_all_panels">removeAllPanels</a>()
  (inherited from <a href="_0_1_window.html">Window</a>)
@@ -233,6 +236,30 @@
  <li class="inherited">
  <a href="_0_1_window.html#_0_1_window_1remove_window">removeWindow</a>(<span class="p">window</span>)
  (inherited from <a href="_0_1_window.html">Window</a>)
+ </li>
+ <li class="self">
+ <a href="_0_1_u_i_adviser_history.html#_0_1_u_i_adviser_history_1scroll_down">scrollDown</a>()
+ </li>
+ <li class="self">
+ <a href="_0_1_u_i_adviser_history.html#_0_1_u_i_adviser_history_1scroll_end">scrollEnd</a>()
+ </li>
+ <li class="self">
+ <a href="_0_1_u_i_adviser_history.html#_0_1_u_i_adviser_history_1scroll_home">scrollHome</a>()
+ </li>
+ <li class="self">
+ <a href="_0_1_u_i_adviser_history.html#_0_1_u_i_adviser_history_1scroll_move">scrollMove</a>(<span class="p">value</span>)
+ </li>
+ <li class="self">
+ <a href="_0_1_u_i_adviser_history.html#_0_1_u_i_adviser_history_1scroll_page_down">scrollPageDown</a>()
+ </li>
+ <li class="self">
+ <a href="_0_1_u_i_adviser_history.html#_0_1_u_i_adviser_history_1scroll_page_up">scrollPageUp</a>()
+ </li>
+ <li class="self">
+ <a href="_0_1_u_i_adviser_history.html#_0_1_u_i_adviser_history_1scroll_to">scrollTo</a>(<span class="p">value</span>)
+ </li>
+ <li class="self">
+ <a href="_0_1_u_i_adviser_history.html#_0_1_u_i_adviser_history_1scroll_up">scrollUp</a>()
  </li>
  <li class="self">
  <a href="_0_1_u_i_adviser_history.html#_0_1_u_i_adviser_history_1scrollbar_moved">scrollbarMoved</a>()
@@ -521,13 +548,13 @@
  </table>
  </p><p>
  <strong>Overrides:</strong> <a href="_0_1_u_i_resizable.html#_0_1_u_i_resizable_1after_load">UIResizable:afterLoad</a>.<br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/resizables/adviser_history.lua#L198">line 198 of Lua/dialogs/resizables/adviser_history.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/resizables/adviser_history.lua#L255">line 255 of Lua/dialogs/resizables/adviser_history.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_u_i_adviser_history_1create_controls">function UIAdviserHistory:createControls()</a></h5>
  <p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/resizables/adviser_history.lua#L84">line 84 of Lua/dialogs/resizables/adviser_history.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/resizables/adviser_history.lua#L85">line 85 of Lua/dialogs/resizables/adviser_history.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -547,26 +574,134 @@
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/resizables/adviser_history.lua#L76">line 76 of Lua/dialogs/resizables/adviser_history.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/resizables/adviser_history.lua#L77">line 77 of Lua/dialogs/resizables/adviser_history.lua</a>.
+ </p>
+ </div>
+ <div class="method">
+ <h5><a name="_0_1_u_i_adviser_history_1on_mouse_wheel">function UIAdviserHistory:onMouseWheel(<span class="p">x</span>, <span class="p">y</span>)</a></h5>
+ <p>
+ <strong>Parameters:</strong>
+ <table class="params">
+ <tr>
+ <th class="n">Name</th>
+ <th class="t">Type</th>
+ <th>Description</th>
+ </tr>
+ <tr>
+ <td class="n">x</td>
+ <td class="t">?</td>
+ <td class="d">?</td>
+ </tr>
+ <tr>
+ <td class="n">y</td>
+ <td class="t">?</td>
+ <td class="d">?</td>
+ </tr>
+ </table>
+ </p><p>
+ <strong>Overrides:</strong> <a href="_0_1_window.html#_0_1_window_1on_mouse_wheel">Window:onMouseWheel</a>.<br/>
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/resizables/adviser_history.lua#L228">line 228 of Lua/dialogs/resizables/adviser_history.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_u_i_adviser_history_1on_tick">function UIAdviserHistory:onTick()</a></h5>
  <p>
  <strong>Overrides:</strong> <a href="_0_1_window.html#_0_1_window_1on_tick">Window:onTick</a>.<br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/resizables/adviser_history.lua#L182">line 182 of Lua/dialogs/resizables/adviser_history.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/resizables/adviser_history.lua#L239">line 239 of Lua/dialogs/resizables/adviser_history.lua</a>.
+ </p>
+ </div>
+ <div class="method">
+ <h5><a name="_0_1_u_i_adviser_history_1register_key_handlers">function UIAdviserHistory:registerKeyHandlers()</a></h5>
+ <p>
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/resizables/adviser_history.lua#L219">line 219 of Lua/dialogs/resizables/adviser_history.lua</a>.
+ </p>
+ </div>
+ <div class="method">
+ <h5><a name="_0_1_u_i_adviser_history_1scroll_down">function UIAdviserHistory:scrollDown()</a></h5>
+ <p>
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/resizables/adviser_history.lua#L197">line 197 of Lua/dialogs/resizables/adviser_history.lua</a>.
+ </p>
+ </div>
+ <div class="method">
+ <h5><a name="_0_1_u_i_adviser_history_1scroll_end">function UIAdviserHistory:scrollEnd()</a></h5>
+ <p>
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/resizables/adviser_history.lua#L213">line 213 of Lua/dialogs/resizables/adviser_history.lua</a>.
+ </p>
+ </div>
+ <div class="method">
+ <h5><a name="_0_1_u_i_adviser_history_1scroll_home">function UIAdviserHistory:scrollHome()</a></h5>
+ <p>
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/resizables/adviser_history.lua#L209">line 209 of Lua/dialogs/resizables/adviser_history.lua</a>.
+ </p>
+ </div>
+ <div class="method">
+ <h5><a name="_0_1_u_i_adviser_history_1scroll_move">function UIAdviserHistory:scrollMove(<span class="p">value</span>)</a></h5>
+ <p>
+ <strong>Parameters:</strong>
+ <table class="params">
+ <tr>
+ <th class="n">Name</th>
+ <th class="t">Type</th>
+ <th>Description</th>
+ </tr>
+ <tr>
+ <td class="n">value</td>
+ <td class="t">?</td>
+ <td class="d">?</td>
+ </tr>
+ </table>
+ </p><p>
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/resizables/adviser_history.lua#L189">line 189 of Lua/dialogs/resizables/adviser_history.lua</a>.
+ </p>
+ </div>
+ <div class="method">
+ <h5><a name="_0_1_u_i_adviser_history_1scroll_page_down">function UIAdviserHistory:scrollPageDown()</a></h5>
+ <p>
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/resizables/adviser_history.lua#L205">line 205 of Lua/dialogs/resizables/adviser_history.lua</a>.
+ </p>
+ </div>
+ <div class="method">
+ <h5><a name="_0_1_u_i_adviser_history_1scroll_page_up">function UIAdviserHistory:scrollPageUp()</a></h5>
+ <p>
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/resizables/adviser_history.lua#L201">line 201 of Lua/dialogs/resizables/adviser_history.lua</a>.
+ </p>
+ </div>
+ <div class="method">
+ <h5><a name="_0_1_u_i_adviser_history_1scroll_to">function UIAdviserHistory:scrollTo(<span class="p">value</span>)</a></h5>
+ <p>
+ <strong>Parameters:</strong>
+ <table class="params">
+ <tr>
+ <th class="n">Name</th>
+ <th class="t">Type</th>
+ <th>Description</th>
+ </tr>
+ <tr>
+ <td class="n">value</td>
+ <td class="t">?</td>
+ <td class="d">?</td>
+ </tr>
+ </table>
+ </p><p>
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/resizables/adviser_history.lua#L174">line 174 of Lua/dialogs/resizables/adviser_history.lua</a>.
+ </p>
+ </div>
+ <div class="method">
+ <h5><a name="_0_1_u_i_adviser_history_1scroll_up">function UIAdviserHistory:scrollUp()</a></h5>
+ <p>
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/resizables/adviser_history.lua#L193">line 193 of Lua/dialogs/resizables/adviser_history.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_u_i_adviser_history_1scrollbar_moved">function UIAdviserHistory:scrollbarMoved()</a></h5>
  <p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/resizables/adviser_history.lua#L163">line 163 of Lua/dialogs/resizables/adviser_history.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/resizables/adviser_history.lua#L155">line 155 of Lua/dialogs/resizables/adviser_history.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_u_i_adviser_history_1update">function UIAdviserHistory:update()</a></h5>
  <p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/resizables/adviser_history.lua#L154">line 154 of Lua/dialogs/resizables/adviser_history.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/resizables/adviser_history.lua#L181">line 181 of Lua/dialogs/resizables/adviser_history.lua</a>.
  </p>
  </div>
 </div>
