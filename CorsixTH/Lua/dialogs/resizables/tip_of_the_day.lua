@@ -64,9 +64,9 @@ function UITipOfTheDay:UITipOfTheDay(ui, tip_num)
 
   -- Previous button's y, next button's x, button width
   local function add_nav_buttons(y1, x2, btn_width)
-    self:addBevelPanel(10, y1, btn_width, 20, col_bg):setLabel(_S.totd_window.previous)
+    self:addBevelPanel(10, y1, btn_width, 20, col_bg):setIcon("navigate_before"):setLabel(_S.totd_window.previous)
       :makeButton(0, 0, btn_width, 20, nil, self.buttonPrev):setTooltip(_S.tooltip.totd_window.previous)
-    self:addBevelPanel(x2, height - 30, btn_width, 20, col_bg):setLabel(_S.totd_window.next)
+    self:addBevelPanel(x2, height - 30, btn_width, 20, col_bg):setIcon("navigate_next"):setLabel(_S.totd_window.next)
       :makeButton(0, 0, btn_width, 20, nil, self.buttonNext):setTooltip(_S.tooltip.totd_window.next)
   end
   if width > 290 then -- The buttons are side by side
