@@ -1609,7 +1609,7 @@ load_game_window = {
   caption = "Φόρτωση Παιχνιδιού (%1%)",
 }
 install = {
-  title = "--------------------------------- CorsixTH Setup ---------------------------------",
+  title = "CorsixTH Setup",
   ok = "OK",
   th_directory = "Το CorsixTH χρειάζεται ένα αντίγραφο των δεδομένων από το αυθεντικό Theme Hospital (ή το demo) για να τρέξει. Παρακαλώ χρησιμοποιείστε τον παρακάτω selector για να εντοπίσετε την διαδρομή εγκατάστασης του Theme Hospital.",
   cancel = "Ακύρωση",

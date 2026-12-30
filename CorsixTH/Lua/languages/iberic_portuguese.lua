@@ -428,7 +428,7 @@ lua_console = {
 install= {
   exit = "Sair",
   th_directory = "CorsixTH precisa dos ficheiros de dados da instalação original de Theme Hospital(ou demo) para funcionar. Localize a sua instalação atráves da caixa em baixo.",
-  title = "--------------------------------- Instalação CorsixTH  ---------------------------------",
+  title = "Instalação CorsixTH",
 }
 
 

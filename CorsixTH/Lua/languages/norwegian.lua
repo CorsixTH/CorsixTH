@@ -95,7 +95,7 @@ letter = {
 }
 
 install = {
-  title = "--------------------------------- CorsixTH Setup ---------------------------------",
+  title = "CorsixTH Setup",
   exit = "Avslutt",
   th_directory = "CorsixTH trenger en kopi av datafilene fra et ekte Theme Hospital spill (eller demo) for å kjöre. Vennligst velg plasseringen til originalspillet nedenfor.",
   ok = "Ok",

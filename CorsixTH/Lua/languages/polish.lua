@@ -1457,7 +1457,7 @@ room_classes = {
 install = {
   exit = "Wyjście",
   th_directory = "CorsixTH potrzebuje plików z originalnej gry Theme Hospital (lub dema), do poprawnego działania. Proszę użyć poniższego pola, w celu zlokalizowania zainstalowanej gry Theme Hospital.",
-  title = "--------------------------------- Ustawienia CorsixTH ---------------------------------",
+  title = "Ustawienia CorsixTH",
 }
 place_objects_window = {
   pick_up_object = "Kliknij na obiekt, aby go podnieść lub wybierz inną opcję",
