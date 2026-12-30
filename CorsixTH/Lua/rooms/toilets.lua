@@ -101,7 +101,7 @@ function ToiletRoom:onHumanoidEnter(humanoid)
         if use_time <= 0 then
           humanoid:setMood("poo", "deactivate")
           humanoid:changeAttribute("toilet_need", -(0.85 + math.random() * 0.15))
-          local toilet_happy = self.world.map.level_config.gbv.ToiletHappy / 100
+          local toilet_happy = self.hospital:getLevelConfig("gbv", "ToiletHappy") / 100
           humanoid:changeAttribute("happiness", toilet_happy)
           humanoid.going_to_toilet = "no"
 

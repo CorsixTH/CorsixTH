@@ -33,6 +33,7 @@ local Hospital = _G["Hospital"] ---@type Hospital
 function Hospital:Hospital(world, avail_rooms, name)
   self.world = world
   local level_config = world.map.level_config
+  self.level_config = level_config
   local level = world.map.level_number
   local balance, interest_rate_numerator, overdraft_differential_numerator
 
@@ -567,6 +568,7 @@ function Hospital:afterLoad(old, new)
     self.emergency_cured = 0
     self.emergency_visitors = 0
   end
+  if not self.level_config then self.level_config = self.world.map.level_config end
 
   -- Update other objects in the hospital (added in version 106).
   if self.epidemic then self.epidemic:afterLoad(old, new) end
@@ -2656,6 +2658,14 @@ function Hospital:resetDeathCount()
   self.num_deaths = 0
   self.num_deaths_this_year = 0
   self.statistics.deaths = 0
+end
+
+--- Fetch a level config value
+---@param category string
+---@param field string | integer
+---@return integer | table
+function Hospital:getLevelConfig(category, field)
+  return self.level_config[category][field]
 end
 
 ---- Stubs section - these functions have nothing to do here, are overridden in a derived class.
