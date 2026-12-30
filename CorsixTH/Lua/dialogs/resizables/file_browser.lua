@@ -20,7 +20,7 @@ SOFTWARE. --]]
 
 local lfs = require("lfs")
 local TreeControl = cth_require("dialogs.tree_ctrl")
-local UIResizable = cth_require("dialogs.resizable")
+local UIPathBrowser = cth_require("dialogs.resizables.path_browser")
 local FileTreeNode = TreeControl.FileTreeNode
 
 --! A tree node representing a file (or directory) in the physical file-system
@@ -158,11 +158,11 @@ function FilteredTreeControl:drawExtraOnRow(canvas, node, x, y)
 end
 
 --! A file browser with a scrollbar. Used by load_game and save_game.
-class "UIFileBrowser" (UIResizable)
+class "UIFileBrowser" (UIPathBrowser)
 
 ---@alias FileBrowserMode "menu" | "game"
 
----@class UIFileBrowser: UIResizable
+---@class UIFileBrowser: UIPathBrowser
 ---@field FilteredFileTreeNode FilteredFileTreeNode
 ---@overload fun(ui: UI, mode: FileBrowserMode, title: string, vertical_size: number, root: Button, show_dates: boolean, submit_text: string?, path: string?): UIFileBrowser
 local UIFileBrowser = _G["UIFileBrowser"] ---@type UIFileBrowser
@@ -184,27 +184,12 @@ local col_caption = {
 ---@param submit_text (string?) Optional alternative labelling of the OK button
 ---@param path (string?) Try to locate this path.
 function UIFileBrowser:UIFileBrowser(ui, mode, title, vertical_size, root, show_dates, submit_text, path)
-  ---@type THRgba
-  self.col_bg = {
-    red = 154,
-    green = 146,
-    blue = 198,
-  }
-  ---@type THRgba
-  self.col_scrollbar = {
-    red = 164,
-    green = 156,
-    blue = 208,
-  }
+  self:UIPathBrowser(mode, "saveload", mode == "menu", true)
+
   local h_size = 450
   self:UIResizable(ui, h_size, 380, self.col_bg)
 
   self.default_button_sound = "selectx.wav"
-
-  self.mode = mode
-  self.modal_class = mode == "menu" and "main menu" or "saveload"
-  self.on_top = mode == "menu"
-  self.esc_closes = true
   self.resizable = false
   self:setDefaultPosition(0.5, 0.25)
 
@@ -238,6 +223,8 @@ function UIFileBrowser:UIFileBrowser(ui, mode, title, vertical_size, root, show_
         if self:checkChoice(sel_node) then self:choiceMade(sel_node.path) end
       end
     end)):setTooltip(_S.tooltip.menu_list_window.ok)
+
+  self:registerKeyHandlers()
 end
 
 --! Function stub for dialogs to override. This function is called each time a file is chosen.
