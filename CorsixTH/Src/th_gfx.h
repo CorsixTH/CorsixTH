@@ -387,8 +387,6 @@ class animation_manager {
   std::vector<frame> frames;           ///< The loaded frames.
   std::vector<uint16_t> element_list;  ///< List of elements for a frame.
   std::vector<element> elements;       ///< Sprite Elements.
-  std::vector<sprite_sheet>
-      custom_sheets;  ///< Sprite sheets with custom graphics.
   named_animations_map named_animations;  ///< Collected named animations.
 
   sprite_sheet* sheet{nullptr};    ///< Sprite sheet to use. Not owned.

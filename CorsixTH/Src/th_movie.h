@@ -36,6 +36,9 @@ SOFTWARE.
 #include <string>
 #include <thread>
 
+#include "th_gfx_sdl.h"
+#include "th_sound.h"
+
 #ifdef CORSIX_TH_USE_FFMPEG
 #include <SDL3_mixer/SDL_mixer.h>
 
@@ -56,6 +59,7 @@ extern "C" {
 // IWYU pragma: no_include <libavutil/pixfmt.h>
 // IWYU pragma: no_include <libavutil/version.h>
 #include <libswresample/swresample.h>
+#include <libswscale/swscale.h>
 }
 
 struct SwsContext;
@@ -65,6 +69,34 @@ using av_codec_ptr = AVCodec*;
 #else
 using av_codec_ptr = const AVCodec*;
 #endif
+
+class av_buffer_deleter {
+ public:
+  void operator()(uint8_t* buffer) const { av_freep(&buffer); }
+};
+using av_buffer_unique_ptr = std::unique_ptr<uint8_t, av_buffer_deleter>;
+
+class av_codec_context_deleter {
+ public:
+  void operator()(AVCodecContext* c) { avcodec_free_context(&c); }
+};
+using av_codec_context_unique_ptr =
+    std::unique_ptr<AVCodecContext, av_codec_context_deleter>;
+
+class av_frame_deleter {
+ public:
+  void operator()(AVFrame* f) { av_frame_free(&f); }
+};
+using av_frame_unique_ptr = std::unique_ptr<AVFrame, av_frame_deleter>;
+
+class av_format_context_deleter {
+ public:
+  void operator()(AVFormatContext* context) const {
+    avformat_close_input(&context);
+  }
+};
+using av_format_context_unique_ptr =
+    std::unique_ptr<AVFormatContext, av_format_context_deleter>;
 
 //! \brief Functor for deleting AVPackets
 //!
@@ -79,34 +111,17 @@ class av_packet_deleter {
 //! \brief unique_ptr for AVPackets
 using av_packet_unique_ptr = std::unique_ptr<AVPacket, av_packet_deleter>;
 
-class av_frame_deleter {
+class SwrContext_deleter {
  public:
-  void operator()(AVFrame* f) { av_frame_free(&f); }
+  void operator()(SwrContext* context) const { swr_free(&context); }
 };
-using av_frame_unique_ptr = std::unique_ptr<AVFrame, av_frame_deleter>;
+using SwrContext_unique_ptr = std::unique_ptr<SwrContext, SwrContext_deleter>;
 
-class av_codec_context_deleter {
+class SwsContext_deleter {
  public:
-  void operator()(AVCodecContext* c) { avcodec_free_context(&c); }
+  void operator()(SwsContext* context) const { sws_freeContext(context); }
 };
-using av_codec_context_unique_ptr =
-    std::unique_ptr<AVCodecContext, av_codec_context_deleter>;
-
-//! \brief Functor for deleting Mix_Chunks
-//!
-//! Should be moved to a common mixer header when uses of Mix_Chunk outside of
-//! movies are converted to unique_ptr.
-class mix_audio_deleter {
- public:
-  void operator()(MIX_Audio* c) { MIX_DestroyAudio(c); }
-};
-using mix_audio_unique_ptr = std::unique_ptr<MIX_Audio, mix_audio_deleter>;
-
-class mix_track_deleter {
- public:
-  void operator()(MIX_Track* t) const { MIX_DestroyTrack(t); }
-};
-using mix_track_unique_ptr = std::unique_ptr<MIX_Track, mix_track_deleter>;
+using SwsContext_unique_ptr = std::unique_ptr<SwsContext, SwsContext_deleter>;
 
 #if LIBAVUTIL_VERSION_INT >= AV_VERSION_INT(57, 24, 100)
 //! \brief Functor for deleting AVChannelLayout
@@ -130,15 +145,11 @@ using av_channel_layout_unique_ptr =
 class movie_picture {
  public:
   movie_picture();
-  ~movie_picture();
 
   //! Allocate the buffer to hold a picture of the given size
   void allocate(int iWidth, int iHeight);
 
-  //! Delete the buffer
-  void deallocate();
-
-  uint8_t* buffer;                   ///< Pixel data in #m_pixelFormat
+  av_buffer_unique_ptr buffer;       ///< Pixel data in #pixel_format
   const AVPixelFormat pixel_format;  ///< The format of pixels to output
   int width;                         ///< Picture width
   int height;                        ///< Picture height
@@ -150,7 +161,6 @@ class movie_picture {
 class movie_picture_buffer {
  public:
   movie_picture_buffer();
-  ~movie_picture_buffer();
 
   // NB: The following functions are called by the main program thread
 
@@ -236,11 +246,11 @@ class movie_picture_buffer {
 
   //! The context for software scaling and pixel conversion when writing to the
   //! picture queue
-  SwsContext* sws_context;
+  SwsContext_unique_ptr sws_context;
 
   //! The (potentially hardware) texture to draw the picture to. In OpenGL this
   //! should only be accessed on the main thread
-  SDL_Texture* texture;
+  SDL_Texture_unique_ptr texture;
 
   //! A mutex for restricting access to the picture buffer to a single thread
   std::mutex mutex;
@@ -257,12 +267,6 @@ class av_packet_queue {
  public:
   //! Construct a new empty packet queue
   av_packet_queue();
-
-  //! Destroy the packet queue.
-  //!
-  //! \remarks Does not free the included packets. The packet queue should be
-  //! flushed before it is destroyed.
-  ~av_packet_queue() = default;
 
   //! Push a new packet on the back of the queue
   void push(av_packet_unique_ptr packet);
@@ -502,10 +506,11 @@ class movie_player {
   //! (#current_sync_pts), so the event thread is the only one left to set it.
   std::atomic<bool> sound_skipped{};
 
-  AVFormatContext* format_context;  ///< Information related to the loaded
-                                    ///< movie and all of its streams
-  int video_stream_index;           ///< The index of the video stream
-  int audio_stream_index;           ///< The index of the audio stream
+  av_format_context_unique_ptr format_context;  ///< Information related to the
+                                                ///< loaded movie and all of its
+                                                ///< streams
+  int video_stream_index;  ///< The index of the video stream
+  int audio_stream_index;  ///< The index of the audio stream
   av_codec_context_unique_ptr
       video_codec_context;  ///< The video codec and information
                             ///< related to video
@@ -524,12 +529,14 @@ class movie_player {
   double current_sync_pts;  ///< The current presentation time stamp (from the
                             ///< audio stream)
 
-  SwrContext* audio_resample_context;  ///< Context for resampling audio for
-                                       ///< playback with ffmpeg
+  SwrContext_unique_ptr audio_resample_context;  ///< Context for resampling
+                                                 ///< audio for playback with
+                                                 ///< ffmpeg
 
   std::array<std::uint8_t, 1024>
-      audio_chunk_buffer{};                ///< buffer for the playback audio
-  SDL_AudioStream* audio_playback_stream;  ///< SDL stream to play audio on
+      audio_chunk_buffer{};  ///< buffer for the playback audio
+  SDL_AudioStream_unique_ptr
+      audio_playback_stream;  ///< SDL stream to play audio on
 
   std::thread stream_thread;  ///< The thread responsible for reading the
                               ///< movie streams

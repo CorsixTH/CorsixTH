@@ -43,6 +43,41 @@ class line_sequence;
 class lua_persist_reader;
 class lua_persist_writer;
 
+class SDL_Cursor_deleter {
+ public:
+  void operator()(SDL_Cursor* cursor) const { SDL_DestroyCursor(cursor); }
+};
+using SDL_Cursor_unique_ptr = std::unique_ptr<SDL_Cursor, SDL_Cursor_deleter>;
+
+class SDL_Renderer_deleter {
+ public:
+  void operator()(SDL_Renderer* renderer) const {
+    SDL_DestroyRenderer(renderer);
+  }
+};
+using SDL_Renderer_unique_ptr =
+    std::unique_ptr<SDL_Renderer, SDL_Renderer_deleter>;
+
+class SDL_Surface_deleter {
+ public:
+  void operator()(SDL_Surface* surface) const { SDL_DestroySurface(surface); }
+};
+using SDL_Surface_unique_ptr =
+    std::unique_ptr<SDL_Surface, SDL_Surface_deleter>;
+
+class SDL_Texture_deleter {
+ public:
+  void operator()(SDL_Texture* texture) const { SDL_DestroyTexture(texture); }
+};
+using SDL_Texture_unique_ptr =
+    std::unique_ptr<SDL_Texture, SDL_Texture_deleter>;
+
+class SDL_Window_deleter {
+ public:
+  void operator()(SDL_Window* window) const { SDL_DestroyWindow(window); }
+};
+using SDL_Window_unique_ptr = std::unique_ptr<SDL_Window, SDL_Window_deleter>;
+
 struct clip_rect : public SDL_Rect {
   typedef Sint16 x_y_type;
   typedef Uint16 w_h_type;
@@ -280,7 +315,6 @@ class render_target {
   explicit render_target(const render_target_creation_params& params);
   render_target(const render_target& other) = delete;
   render_target& operator=(const render_target& other) = delete;
-  ~render_target();
 
   //! Encode an RGB triplet for fillRect()
   static constexpr uint32_t map_colour(uint8_t iR, uint8_t iG, uint8_t iB) {
@@ -358,12 +392,6 @@ class render_target {
   //! Disable optimisations for non-overlapping draws
   void finish_nonoverlapping_draws();
 
-  //! Set the cursor to be used
-  void set_cursor(cursor* pCursor);
-
-  //! Update the cursor position (if the cursor is being simulated)
-  void set_cursor_position(vec2<int> pos);
-
   //! Take a screenshot and save it as a PNG file.
   bool take_screenshot(const char* file_path) const;
 
@@ -413,9 +441,9 @@ class render_target {
     SDL_Texture* texture{nullptr};
   };
 
-  SDL_Renderer* get_renderer() const { return renderer; }
+  SDL_Renderer* get_renderer() const { return renderer.get(); }
 
-  SDL_Window* get_window() const { return window; }
+  SDL_Window* get_window() const { return window.get(); }
 
   //! Should bitmaps be scaled?
   /*!
@@ -453,7 +481,7 @@ class render_target {
   friend class scoped_target_texture;
 
   struct target_texture_entry {
-    SDL_Texture* texture{nullptr};
+    SDL_Texture_unique_ptr texture;
     int width{0};
     int height{0};
     uint64_t last_used_frame{0};
@@ -465,24 +493,22 @@ class render_target {
   SDL_Texture* acquire_target_texture(int width, int height);
   void release_target_texture(SDL_Texture* texture);
   void prune_target_texture_pool();
-  void destroy_target_texture_pool();
 
-  SDL_Window* window{nullptr};
-  SDL_Renderer* renderer{nullptr};
+  SDL_Window_unique_ptr window;
+  SDL_Renderer_unique_ptr renderer;
   scoped_target_texture* current_target{nullptr};
-  std::unique_ptr<scoped_target_texture> zoom_buffer;
   const SDL_PixelFormatDetails* pixel_format{nullptr};
   bool blue_filter_active{false};
-  cursor* game_cursor{nullptr};
   double bitmap_scale_factor{1.0};  ///< Bitmap scale factor.
   double global_scale_factor{1.0};  ///< Global scale factor.
-  vec2<int> cursor_pos{};
 
   std::stack<SDL_Rect> clip_rects;  ///< Stack of requested clip rects.
 
   // Pool of target textures reused across frames to avoid per-frame
   // creation/destruction churn in graphics drivers.
   std::vector<target_texture_entry> target_texture_pool;
+  // Must be destroyed before target_texture_pool.
+  std::unique_ptr<scoped_target_texture> zoom_buffer;
   uint64_t frame_seq{0};
   int max_texture_size{0};
 
@@ -497,9 +523,6 @@ class render_target {
 //! Stored image.
 class raw_bitmap {
  public:
-  raw_bitmap() = default;
-  ~raw_bitmap();
-
   //! Get the size of the stored image.
   /*!
       @return Width and height of the image, in pixels.
@@ -560,7 +583,7 @@ class raw_bitmap {
 
  private:
   //! Image stored in SDL format for quick rendering.
-  SDL_Texture* texture{nullptr};
+  SDL_Texture_unique_ptr texture;
 
   //! Palette of the image.
   const ::palette* bitmap_palette{nullptr};
@@ -578,9 +601,6 @@ class raw_bitmap {
 //! Sheet of sprites.
 class sprite_sheet {
  public:  // External API
-  sprite_sheet() = default;
-  ~sprite_sheet();
-
   //! Set the palette to use for the sprites in the sheet.
   /*!
       @param pPalette Palette to use for the sprites at the sheet.
@@ -700,10 +720,10 @@ class sprite_sheet {
 
   struct sprite {
     //! SDL structure containing the sprite with original palette.
-    SDL_Texture* texture;
+    SDL_Texture_unique_ptr texture;
 
     //! SDL structure containing the sprite with alternative palette.
-    SDL_Texture* alt_texture;
+    SDL_Texture_unique_ptr alt_texture;
 
     //! Data of the sprite.
     std::vector<uint8_t> data;
@@ -730,15 +750,6 @@ class sprite_sheet {
   //! Target to render to.
   render_target* target{nullptr};
 
-  //! Free memory of a single sprite.
-  /*!
-      @param iNumber Number of the sprite to clear.
-  */
-  void _freeSingleSprite(size_t iNumber);
-
-  //! Free the memory used by the sprites. Also releases the SDL bitmaps.
-  void _freeSprites();
-
   //! Construct an alternative version (with its alternative palette map) of
   //! the sprite.
   /*!
@@ -751,7 +762,6 @@ class sprite_sheet {
 class cursor {
  public:
   cursor() = default;
-  ~cursor();
 
   bool create_from_sprite(sprite_sheet* pSheet, size_t iSprite,
                           vec2<int> hotspot = {});
@@ -763,8 +773,8 @@ class cursor {
   void draw(render_target* pCanvas, vec2<int> pos);
 
  private:
-  SDL_Surface* bitmap{nullptr};
-  SDL_Cursor* hidden_cursor{nullptr};
+  SDL_Surface_unique_ptr bitmap;
+  SDL_Cursor_unique_ptr hidden_cursor;
   vec2<int> hotspot{};
 };
 

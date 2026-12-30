@@ -59,13 +59,7 @@ void th_movie_audio_callback(void* userdata, SDL_AudioStream* stream,
 }  // namespace
 
 movie_picture::movie_picture()
-    : buffer(nullptr),
-      pixel_format(AV_PIX_FMT_RGB24),
-      width(0),
-      height(0),
-      pts(0) {}
-
-movie_picture::~movie_picture() { av_freep(&buffer); }
+    : pixel_format(AV_PIX_FMT_RGB24), width(0), height(0), pts(0) {}
 
 void movie_picture::allocate(int iWidth, int iHeight) {
   int numBytes = av_image_get_buffer_size(pixel_format, iWidth, iHeight, 1);
@@ -75,29 +69,16 @@ void movie_picture::allocate(int iWidth, int iHeight) {
   }
   width = iWidth;
   height = iHeight;
-  av_freep(&buffer);
-  buffer =
-      static_cast<uint8_t*>(av_mallocz(static_cast<std::size_t>(numBytes)));
+  buffer.reset(
+      static_cast<uint8_t*>(av_mallocz(static_cast<std::size_t>(numBytes))));
 }
-
-void movie_picture::deallocate() { av_freep(&buffer); }
 
 movie_picture_buffer::movie_picture_buffer()
     : aborting(false),
       allocated(false),
       picture_count(0),
       read_index(0),
-      write_index(0),
-      sws_context(nullptr),
-      texture(nullptr) {}
-
-movie_picture_buffer::~movie_picture_buffer() {
-  sws_freeContext(sws_context);
-  if (texture) {
-    SDL_DestroyTexture(texture);
-    texture = nullptr;
-  }
-}
+      write_index(0) {}
 
 void movie_picture_buffer::abort() {
   aborting = true;
@@ -110,12 +91,12 @@ void movie_picture_buffer::reset() { aborting = false; }
 void movie_picture_buffer::allocate(SDL_Renderer* pRenderer, int iWidth,
                                     int iHeight) {
   if (texture) {
-    SDL_DestroyTexture(texture);
     std::cerr << "movie_player overlay should be deallocated before being "
                  "allocated!\n";
   }
-  texture = SDL_CreateTexture(pRenderer, SDL_PIXELFORMAT_RGB24,
-                              SDL_TEXTUREACCESS_STREAMING, iWidth, iHeight);
+  texture.reset(SDL_CreateTexture(pRenderer, SDL_PIXELFORMAT_RGB24,
+                                  SDL_TEXTUREACCESS_STREAMING, iWidth,
+                                  iHeight));
   if (texture == nullptr) {
     std::cerr << "Problem creating overlay: " << SDL_GetError() << "\n";
     return;
@@ -141,13 +122,10 @@ void movie_picture_buffer::deallocate() {
 
   for (movie_picture& picture : picture_queue) {
     std::scoped_lock pictureLock(picture.mutex);
-    picture.deallocate();
+    picture.buffer.reset();
   }
 
-  if (texture) {
-    SDL_DestroyTexture(texture);
-    texture = nullptr;
-  }
+  texture.reset();
 }
 
 bool movie_picture_buffer::advance() {
@@ -174,10 +152,11 @@ void movie_picture_buffer::draw(SDL_Renderer* pRenderer,
 
     std::scoped_lock pictureLock(cur_pic.mutex);
     if (cur_pic.buffer) {
-      SDL_UpdateTexture(texture, nullptr, cur_pic.buffer, cur_pic.width * 3);
+      SDL_UpdateTexture(texture.get(), nullptr, cur_pic.buffer.get(),
+                        cur_pic.width * 3);
       SDL_FRect fdstrect;
       SDL_RectToFRect(&dstrect, &fdstrect);
-      if (!SDL_RenderTexture(pRenderer, texture, nullptr, &fdstrect)) {
+      if (!SDL_RenderTexture(pRenderer, texture.get(), nullptr, &fdstrect)) {
         std::cerr << "Error displaying movie frame: " << SDL_GetError() << "\n";
       }
     }
@@ -224,11 +203,11 @@ int movie_picture_buffer::write(AVFrame* pFrame, double dPts) {
   std::unique_lock<std::mutex> pictureLock(picture.mutex);
 
   if (picture.buffer) {
-    sws_context = sws_getCachedContext(
-        sws_context, pFrame->width, pFrame->height,
+    sws_context.reset(sws_getCachedContext(
+        sws_context.release(), pFrame->width, pFrame->height,
         static_cast<AVPixelFormat>(pFrame->format), picture.width,
         picture.height, picture.pixel_format, SWS_BICUBIC, nullptr, nullptr,
-        nullptr);
+        nullptr));
     if (sws_context == nullptr) {
       std::cerr << "Failed to initialize SwsContext\n";
       return 1;
@@ -236,13 +215,13 @@ int movie_picture_buffer::write(AVFrame* pFrame, double dPts) {
 
     /* Allocate a new frame and buffer for the destination RGB24 data. */
     av_frame_unique_ptr pFrameRGB(av_frame_alloc());
-    av_image_fill_arrays(pFrameRGB->data, pFrameRGB->linesize, picture.buffer,
-                         picture.pixel_format, picture.width, picture.height,
-                         1);
+    av_image_fill_arrays(pFrameRGB->data, pFrameRGB->linesize,
+                         picture.buffer.get(), picture.pixel_format,
+                         picture.width, picture.height, 1);
 
     /* Rescale the frame data and convert it to RGB24. */
-    sws_scale(sws_context, pFrame->data, pFrame->linesize, 0, pFrame->height,
-              pFrameRGB->data, pFrameRGB->linesize);
+    sws_scale(sws_context.get(), pFrame->data, pFrame->linesize, 0,
+              pFrame->height, pFrameRGB->data, pFrameRGB->linesize);
 
     picture.pts = dPts;
 
@@ -299,10 +278,6 @@ void av_packet_queue::clear() {
 
 movie_player::movie_player()
     : renderer(nullptr),
-      format_context(nullptr),
-      video_codec_context(nullptr),
-      audio_codec_context(nullptr),
-      audio_resample_context(nullptr),
       audio_chunk_buffer{},
       error_buffer{},
       aborting(false),
@@ -319,8 +294,8 @@ movie_player::movie_player()
   spec.channels = audio_channels;
   spec.format = audio_format;
 
-  audio_playback_stream = SDL_OpenAudioDeviceStream(
-      SDL_AUDIO_DEVICE_DEFAULT_PLAYBACK, &spec, th_movie_audio_callback, this);
+  audio_playback_stream.reset(SDL_OpenAudioDeviceStream(
+      SDL_AUDIO_DEVICE_DEFAULT_PLAYBACK, &spec, th_movie_audio_callback, this));
 }
 
 movie_player::~movie_player() noexcept {
@@ -329,7 +304,6 @@ movie_player::~movie_player() noexcept {
   } catch (std::exception& e) {
     std::fprintf(stderr, "Error destroying movie_player: %s\n", e.what());
   }
-  SDL_DestroyAudioStream(audio_playback_stream);
 }
 
 void movie_player::set_renderer(SDL_Renderer* pRenderer) {
@@ -344,14 +318,16 @@ bool movie_player::load(const char* szFilepath) {
   unload();  // Unload any currently loaded video to free memory
   aborting = false;
 
-  iError = avformat_open_input(&format_context, szFilepath, nullptr, nullptr);
+  AVFormatContext* context = nullptr;
+  iError = avformat_open_input(&context, szFilepath, nullptr, nullptr);
+  format_context.reset(context);
   if (iError < 0) {
     av_strerror(iError, error_buffer, movie_error_buffer_capacity);
     last_error = std::string(error_buffer);
     return false;
   }
 
-  iError = avformat_find_stream_info(format_context, nullptr);
+  iError = avformat_find_stream_info(format_context.get(), nullptr);
   if (iError < 0) {
     av_strerror(iError, error_buffer, movie_error_buffer_capacity);
     last_error = std::string(error_buffer);
@@ -359,8 +335,8 @@ bool movie_player::load(const char* szFilepath) {
   }
 
   av_codec_ptr video_decoder;  // unowned, do not free
-  video_stream_index = av_find_best_stream(format_context, AVMEDIA_TYPE_VIDEO,
-                                           -1, -1, &video_decoder, 0);
+  video_stream_index = av_find_best_stream(
+      format_context.get(), AVMEDIA_TYPE_VIDEO, -1, -1, &video_decoder, 0);
   if (video_stream_index < 0) {
     av_strerror(video_stream_index, error_buffer, movie_error_buffer_capacity);
     last_error = std::string(error_buffer);
@@ -371,8 +347,8 @@ bool movie_player::load(const char* szFilepath) {
   avcodec_open2(video_codec_context.get(), video_decoder, nullptr);
 
   av_codec_ptr audio_decoder;  // unowned, do not free
-  audio_stream_index = av_find_best_stream(format_context, AVMEDIA_TYPE_AUDIO,
-                                           -1, -1, &audio_decoder, 0);
+  audio_stream_index = av_find_best_stream(
+      format_context.get(), AVMEDIA_TYPE_AUDIO, -1, -1, &audio_decoder, 0);
   if (audio_stream_index >= 0) {
     audio_codec_context = get_codec_context_for_stream(
         audio_decoder, format_context->streams[audio_stream_index]);
@@ -411,17 +387,15 @@ void movie_player::unload() {
 
   video_codec_context.reset();
 
-  sdl_audio_mutex playback_mutex(audio_playback_stream);
+  sdl_audio_mutex playback_mutex(audio_playback_stream.get());
   std::scoped_lock playback_lock(playback_mutex);
-  SDL_PauseAudioStreamDevice(audio_playback_stream);
+  SDL_PauseAudioStreamDevice(audio_playback_stream.get());
 
   audio_codec_context.reset();
 
-  swr_free(&audio_resample_context);
+  audio_resample_context.reset();
 
-  if (format_context) {
-    avformat_close_input(&format_context);
-  }
+  format_context.reset();
 }
 
 void movie_player::play() {
@@ -466,26 +440,29 @@ void movie_player::play_audio() {
     av_channel_layout_from_mask(ch_layout.get(), target_channel_layout);
   }
 
-  swr_alloc_set_opts2(&audio_resample_context, ch_layout.get(),
-                      AV_SAMPLE_FMT_FLT, audio_frequency,
-                      &(audio_codec_context->ch_layout),
+  SwrContext* context = audio_resample_context.release();
+  swr_alloc_set_opts2(&context, ch_layout.get(), AV_SAMPLE_FMT_FLT,
+                      audio_frequency, &(audio_codec_context->ch_layout),
                       audio_codec_context->sample_fmt,
                       audio_codec_context->sample_rate, 0, nullptr);
+  audio_resample_context.reset(context);
 #else
   if (target_channel_layout == 0) {
     target_channel_layout = av_get_default_channel_layout(mixer_channels);
   }
 
-  audio_resample_context = swr_alloc_set_opts(
-      audio_resample_context, static_cast<std::int64_t>(target_channel_layout),
+  SwrContext* context = audio_resample_context.release();
+  context = swr_alloc_set_opts(
+      context, static_cast<std::int64_t>(target_channel_layout),
       AV_SAMPLE_FMT_FLT, mixer_frequency,
       static_cast<std::int64_t>(audio_codec_context->channel_layout),
       audio_codec_context->sample_fmt, audio_codec_context->sample_rate, 0,
       nullptr);
+  audio_resample_context.reset(context);
 #endif
-  swr_init(audio_resample_context);
+  swr_init(audio_resample_context.get());
 
-  bool played = SDL_ResumeAudioStreamDevice(audio_playback_stream);
+  bool played = SDL_ResumeAudioStreamDevice(audio_playback_stream.get());
   if (!played) {
     last_error = std::string(SDL_GetError());
   }
@@ -621,7 +598,7 @@ void movie_player::read_streams() {
   while (!aborting) {
     av_packet_unique_ptr packet(
         static_cast<AVPacket*>(av_malloc(sizeof(AVPacket))));
-    int iError = av_read_frame(format_context, packet.get());
+    int iError = av_read_frame(format_context.get(), packet.get());
     if (iError < 0) {
       if (iError == AVERROR_EOF || format_context->pb->error ||
           format_context->pb->eof_reached) {
@@ -793,7 +770,7 @@ size_t movie_player::decode_audio_frame(size_t requested_size) {
   uint8_t* out = audio_chunk_buffer.data();
 
   int actual_samples =
-      swr_convert(audio_resample_context, &out, iOutSamples, nullptr, 0);
+      swr_convert(audio_resample_context.get(), &out, iOutSamples, nullptr, 0);
   if (actual_samples < 0) {
     std::cerr << "WARN: Unexpected error " << actual_samples
               << " while converting audio\n";
@@ -825,7 +802,7 @@ size_t movie_player::decode_audio_frame(size_t requested_size) {
   const uint8_t** in_data =
       const_cast<const uint8_t**>(audio_frame->extended_data);
 #endif
-  actual_samples = swr_convert(audio_resample_context, &out, iOutSamples,
+  actual_samples = swr_convert(audio_resample_context.get(), &out, iOutSamples,
                                in_data, audio_frame->nb_samples);
   if (actual_samples < 0) {
     std::cerr << "WARN: Unexpected error " << actual_samples

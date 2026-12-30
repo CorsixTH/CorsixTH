@@ -302,12 +302,6 @@ struct luaT_classinfo<line_sequence> {
   static inline const char* name() { return "Line"; }
 };
 
-class music;
-template <>
-struct luaT_classinfo<music> {
-  static inline const char* name() { return "Music"; }
-};
-
 class sound_archive;
 template <>
 struct luaT_classinfo<sound_archive> {

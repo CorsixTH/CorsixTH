@@ -36,6 +36,33 @@ SOFTWARE.
 
 #include "vec2.h"
 
+class SDL_AudioStream_deleter {
+ public:
+  void operator()(SDL_AudioStream* stream) const {
+    SDL_DestroyAudioStream(stream);
+  }
+};
+using SDL_AudioStream_unique_ptr =
+    std::unique_ptr<SDL_AudioStream, SDL_AudioStream_deleter>;
+
+class MIX_Audio_deleter {
+ public:
+  void operator()(MIX_Audio* audio) const { MIX_DestroyAudio(audio); }
+};
+using MIX_Audio_unique_ptr = std::unique_ptr<MIX_Audio, MIX_Audio_deleter>;
+
+class MIX_Mixer_deleter {
+ public:
+  void operator()(MIX_Mixer* mixer) const { MIX_DestroyMixer(mixer); }
+};
+using MIX_Mixer_unique_ptr = std::unique_ptr<MIX_Mixer, MIX_Mixer_deleter>;
+
+class MIX_Track_deleter {
+ public:
+  void operator()(MIX_Track* track) const { MIX_DestroyTrack(track); }
+};
+using MIX_Track_unique_ptr = std::unique_ptr<MIX_Track, MIX_Track_deleter>;
+
 // Wrapper class for SDL_AudioLock that covers the C++ BasicLockable requirement
 class sdl_audio_mutex {
  public:
@@ -68,7 +95,6 @@ class sdl_mixer {
   static constexpr int number_of_fx_channels = 32;
 
   sdl_mixer();
-  ~sdl_mixer();
   MIX_Track* get_music_track() const;
   MIX_Track* get_fx_track(int channel) const;
 
@@ -84,9 +110,10 @@ class sdl_mixer {
   MIX_Mixer* get_mixer() const;
 
  private:
-  MIX_Track* music_track;
-  std::array<MIX_Track*, number_of_fx_channels> fx_channels;
-  MIX_Mixer* mixer;
+  MIX_Mixer_unique_ptr mixer;
+  //! Must be destroyed before the mixer.
+  MIX_Track_unique_ptr music_track;
+  std::array<MIX_Track_unique_ptr, number_of_fx_channels> fx_channels;
 };
 
 using mixer_ptr = std::unique_ptr<sdl_mixer>;
@@ -270,7 +297,7 @@ class sound_player {
   //! playing.
   int playing_channel_for_handle(uint32_t handle);
 
-  std::vector<MIX_Audio*> sounds;
+  std::vector<MIX_Audio_unique_ptr> sounds;
   vec2<int> camera;
   float camera_radius;
   float sound_effect_volume;
