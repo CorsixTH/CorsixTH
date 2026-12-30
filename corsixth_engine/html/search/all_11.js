@@ -5,7 +5,7 @@ var searchData=
   ['random_2ec_2',['random.c',['../random_8c.html',1,'']]],
   ['rathole_3',['rathole',['../th__map_8h.html#a7551c65dbbbe1253742f3ee62a0e82aba029e58cc0c8d673afb058daaf3486a0d',1,'th_map.h']]],
   ['raw_4',['raw',['../structmap__tile.html#a3383a6ec2dec9f8c3af21d84fea0ec6f',1,'map_tile']]],
-  ['raw_5fbitmap_5',['raw_bitmap',['../classraw__bitmap.html',1,'raw_bitmap'],['../classraw__bitmap.html#a59ac11ae02197720f0c8d2c0eadc58ef',1,'raw_bitmap::raw_bitmap()']]],
+  ['raw_5fbitmap_5',['raw_bitmap',['../classraw__bitmap.html',1,'']]],
   ['raw_5flength_6',['raw_length',['../structmap__tile.html#af2bac6720cccbbc7e6b829ea2876397d',1,'map_tile']]],
   ['read_7',['read',['../classinteger__run__length__decoder.html#ad49ab4fecc0b0a888069d02845be95e9',1,'integer_run_length_decoder::read()'],['../classmemory__buffer.html#a4423bff204cc9892dd8d2c153c0aa91c',1,'memory_buffer::read(T &amp;value)'],['../classmemory__buffer.html#ac512a878d758b1c178856d970f276997',1,'memory_buffer::read(T *values, size_t count)']]],
   ['read_5fbig_5fendian_5fuint24_8',['read_big_endian_uint24',['../classmemory__buffer.html#a3d5c1dddbf796d7403693ff3b33dbfe8',1,'memory_buffer']]],

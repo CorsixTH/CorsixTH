@@ -1,5 +1,10 @@
 var th__gfx__sdl_8h =
 [
+    [ "SDL_Cursor_deleter", "classSDL__Cursor__deleter.html", "classSDL__Cursor__deleter" ],
+    [ "SDL_Renderer_deleter", "classSDL__Renderer__deleter.html", "classSDL__Renderer__deleter" ],
+    [ "SDL_Surface_deleter", "classSDL__Surface__deleter.html", "classSDL__Surface__deleter" ],
+    [ "SDL_Texture_deleter", "classSDL__Texture__deleter.html", "classSDL__Texture__deleter" ],
+    [ "SDL_Window_deleter", "classSDL__Window__deleter.html", "classSDL__Window__deleter" ],
     [ "clip_rect", "structclip__rect.html", "structclip__rect" ],
     [ "window_size", "structwindow__size.html", "structwindow__size" ],
     [ "render_size", "structrender__size.html", "structrender__size" ],
@@ -16,6 +21,11 @@ var th__gfx__sdl_8h =
     [ "cursor", "classcursor.html", "classcursor" ],
     [ "line_sequence", "classline__sequence.html", "classline__sequence" ],
     [ "argb_colour", "th__gfx__sdl_8h.html#a1d012a1f446c53db9b54034691b0cfe8", null ],
+    [ "SDL_Cursor_unique_ptr", "th__gfx__sdl_8h.html#af08dd9b195bee43373ef0a35a878105a", null ],
+    [ "SDL_Renderer_unique_ptr", "th__gfx__sdl_8h.html#a92625fa3f9a225e0eadf676bc688f3eb", null ],
+    [ "SDL_Surface_unique_ptr", "th__gfx__sdl_8h.html#ad59e164aa7fe5e714eb477a12f4cb941", null ],
+    [ "SDL_Texture_unique_ptr", "th__gfx__sdl_8h.html#adc171f9f84bca97e988bda48e1cae232", null ],
+    [ "SDL_Window_unique_ptr", "th__gfx__sdl_8h.html#a51e17c1c7424b435b896b3e4c127f655", null ],
     [ "scale_mode", "th__gfx__sdl_8h.html#a82922f370f519a0c9c726099de464edc", [
       [ "none", "th__gfx__sdl_8h.html#a82922f370f519a0c9c726099de464edca334c4a4c42fdb79d7ebc3e73b517e6f8", null ],
       [ "integer", "th__gfx__sdl_8h.html#a82922f370f519a0c9c726099de464edca157db7df530023575515d366c9b672e8", null ],

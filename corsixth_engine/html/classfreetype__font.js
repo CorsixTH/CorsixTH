@@ -1,6 +1,5 @@
 var classfreetype__font =
 [
-    [ "~freetype_font", "classfreetype__font.html#a696cc091169336d03f3b4cea9ea8c652", null ],
     [ "clear_cache", "classfreetype__font.html#a6ab98285edae8848fe7181df64d2274e", null ],
     [ "draw_text", "classfreetype__font.html#ab88fa64b60dcab546f2ff03085eb6b60", null ],
     [ "get_face", "classfreetype__font.html#ac5a422c47e34cd7f6d065b51a7bf9709", null ],

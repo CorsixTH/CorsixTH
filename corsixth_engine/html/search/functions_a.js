@@ -13,6 +13,5 @@ var searchData=
   ['midi_5ftoken_10',['midi_token',['../structmidi__token.html#afe4659efa9bd34f0d47ea5bef5b3b7f9',1,'midi_token']]],
   ['move_5fto_11',['move_to',['../classline__sequence.html#a52defbb4f7f077ce04d34930627e0c3c',1,'line_sequence']]],
   ['movie_5fplayer_12',['movie_player',['../classmovie__player.html#af71e2f81a4bf7a851b06fb9aed330b0d',1,'movie_player']]],
-  ['movies_5fenabled_13',['movies_enabled',['../classmovie__player.html#a516bc1ad23dc496fd0aca2776ed89f48',1,'movie_player']]],
-  ['music_14',['music',['../classmusic.html#ab70b03d1c4cdabb43dad1ce49fec0fdd',1,'music']]]
+  ['movies_5fenabled_13',['movies_enabled',['../classmovie__player.html#a516bc1ad23dc496fd0aca2776ed89f48',1,'movie_player']]]
 ];

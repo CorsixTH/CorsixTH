@@ -13,11 +13,17 @@ var hierarchy =
     [ "chunk_renderer", "classchunk__renderer.html", null ],
     [ "cursor", "classcursor.html", null ],
     [ "fluid_player", "classfluid__player.html", null ],
+    [ "fluid_player_deleter", "classfluid__player__deleter.html", null ],
+    [ "fluid_settings_deleter", "classfluid__settings__deleter.html", null ],
+    [ "fluid_synth_deleter", "classfluid__synth__deleter.html", null ],
     [ "font", "classfont.html", [
       [ "bitmap_font", "classbitmap__font.html", null ],
       [ "freetype_font", "classfreetype__font.html", null ]
     ] ],
     [ "font_shadow_options", "structfont__shadow__options.html", null ],
+    [ "FT_Face_deleter", "classFT__Face__deleter.html", null ],
+    [ "FT_Glyph_deleter", "classFT__Glyph__deleter.html", null ],
+    [ "FT_Library_deleter", "classFT__Library__deleter.html", null ],
     [ "full_colour_renderer", "classfull__colour__renderer.html", [
       [ "full_colour_storing", "classfull__colour__storing.html", null ]
     ] ],
@@ -91,8 +97,10 @@ var hierarchy =
     [ "memory_reader", "classmemory__reader.html", null ],
     [ "midi_player", "classmidi__player.html", null ],
     [ "midi_token", "structmidi__token.html", null ],
+    [ "MIX_Audio_deleter", "classMIX__Audio__deleter.html", null ],
+    [ "MIX_Mixer_deleter", "classMIX__Mixer__deleter.html", null ],
+    [ "MIX_Track_deleter", "classMIX__Track__deleter.html", null ],
     [ "movie_player", "classmovie__player.html", null ],
-    [ "music", "classmusic.html", null ],
     [ "palette", "classpalette.html", null ],
     [ "path_node", "structpath__node.html", null ],
     [ "pathfinder", "classpathfinder.html", null ],
@@ -105,10 +113,16 @@ var hierarchy =
     ] ],
     [ "render_target::scoped_clip", "classrender__target_1_1scoped__clip.html", null ],
     [ "sdl_audio_mutex", "classsdl__audio__mutex.html", null ],
+    [ "SDL_AudioStream_deleter", "classSDL__AudioStream__deleter.html", null ],
+    [ "SDL_Cursor_deleter", "classSDL__Cursor__deleter.html", null ],
     [ "th::sound::sdl_mixer", "classth_1_1sound_1_1sdl__mixer.html", null ],
     [ "SDL_Rect", null, [
       [ "clip_rect", "structclip__rect.html", null ]
     ] ],
+    [ "SDL_Renderer_deleter", "classSDL__Renderer__deleter.html", null ],
+    [ "SDL_Surface_deleter", "classSDL__Surface__deleter.html", null ],
+    [ "SDL_Texture_deleter", "classSDL__Texture__deleter.html", null ],
+    [ "SDL_Window_deleter", "classSDL__Window__deleter.html", null ],
     [ "sound_archive", "classsound__archive.html", null ],
     [ "sound_player", "classsound__player.html", null ],
     [ "sprite_sheet", "classsprite__sheet.html", null ],

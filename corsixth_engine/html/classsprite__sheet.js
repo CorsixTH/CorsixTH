@@ -1,7 +1,5 @@
 var classsprite__sheet =
 [
-    [ "sprite_sheet", "classsprite__sheet.html#abc5bd06af9a0b2f826c7e8012046b045", null ],
-    [ "~sprite_sheet", "classsprite__sheet.html#a8550a1986215c9f0ed65bb9e2b88f4b2", null ],
     [ "draw_sprite", "classsprite__sheet.html#a164edd3fe1fb2ebf5dffb00568e2c1f5", null ],
     [ "get_sprite_average_colour", "classsprite__sheet.html#a5187a26c9e86bfeff430b4f6e788c2db", null ],
     [ "get_sprite_count", "classsprite__sheet.html#aff3b34f49f3717125c7614add8777d22", null ],

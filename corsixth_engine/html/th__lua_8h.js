@@ -16,7 +16,6 @@ var th__lua_8h =
     [ "luaT_classinfo&lt; pathfinder &gt;", "structluaT__classinfo_3_01pathfinder_01_4.html", null ],
     [ "luaT_classinfo&lt; cursor &gt;", "structluaT__classinfo_3_01cursor_01_4.html", null ],
     [ "luaT_classinfo&lt; line_sequence &gt;", "structluaT__classinfo_3_01line__sequence_01_4.html", null ],
-    [ "luaT_classinfo&lt; music &gt;", "structluaT__classinfo_3_01music_01_4.html", null ],
     [ "luaT_classinfo&lt; sound_archive &gt;", "structluaT__classinfo_3_01sound__archive_01_4.html", null ],
     [ "luaT_classinfo&lt; sound_player &gt;", "structluaT__classinfo_3_01sound__player_01_4.html", null ],
     [ "luaT_classinfo&lt; movie_player &gt;", "structluaT__classinfo_3_01movie__player_01_4.html", null ],

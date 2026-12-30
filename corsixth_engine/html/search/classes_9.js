@@ -15,6 +15,8 @@ var searchData=
   ['memory_5freader_12',['memory_reader',['../classmemory__reader.html',1,'']]],
   ['midi_5fplayer_13',['midi_player',['../classmidi__player.html',1,'']]],
   ['midi_5ftoken_14',['midi_token',['../structmidi__token.html',1,'']]],
-  ['movie_5fplayer_15',['movie_player',['../classmovie__player.html',1,'']]],
-  ['music_16',['music',['../classmusic.html',1,'']]]
+  ['mix_5faudio_5fdeleter_15',['MIX_Audio_deleter',['../classMIX__Audio__deleter.html',1,'']]],
+  ['mix_5fmixer_5fdeleter_16',['MIX_Mixer_deleter',['../classMIX__Mixer__deleter.html',1,'']]],
+  ['mix_5ftrack_5fdeleter_17',['MIX_Track_deleter',['../classMIX__Track__deleter.html',1,'']]],
+  ['movie_5fplayer_18',['movie_player',['../classmovie__player.html',1,'']]]
 ];

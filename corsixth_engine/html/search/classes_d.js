@@ -4,10 +4,16 @@ var searchData=
   ['scoped_5fclip_1',['scoped_clip',['../classrender__target_1_1scoped__clip.html',1,'render_target']]],
   ['scoped_5ftarget_5ftexture_2',['scoped_target_texture',['../classrender__target_1_1scoped__target__texture.html',1,'render_target']]],
   ['sdl_5faudio_5fmutex_3',['sdl_audio_mutex',['../classsdl__audio__mutex.html',1,'']]],
-  ['sdl_5fmixer_4',['sdl_mixer',['../classth_1_1sound_1_1sdl__mixer.html',1,'th::sound']]],
-  ['sound_5farchive_5',['sound_archive',['../classsound__archive.html',1,'']]],
-  ['sound_5fplayer_6',['sound_player',['../classsound__player.html',1,'']]],
-  ['sprite_5frender_5flist_7',['sprite_render_list',['../classsprite__render__list.html',1,'']]],
-  ['sprite_5fsheet_8',['sprite_sheet',['../classsprite__sheet.html',1,'']]],
-  ['string_5fproxy_9',['string_proxy',['../classstring__proxy.html',1,'']]]
+  ['sdl_5faudiostream_5fdeleter_4',['SDL_AudioStream_deleter',['../classSDL__AudioStream__deleter.html',1,'']]],
+  ['sdl_5fcursor_5fdeleter_5',['SDL_Cursor_deleter',['../classSDL__Cursor__deleter.html',1,'']]],
+  ['sdl_5fmixer_6',['sdl_mixer',['../classth_1_1sound_1_1sdl__mixer.html',1,'th::sound']]],
+  ['sdl_5frenderer_5fdeleter_7',['SDL_Renderer_deleter',['../classSDL__Renderer__deleter.html',1,'']]],
+  ['sdl_5fsurface_5fdeleter_8',['SDL_Surface_deleter',['../classSDL__Surface__deleter.html',1,'']]],
+  ['sdl_5ftexture_5fdeleter_9',['SDL_Texture_deleter',['../classSDL__Texture__deleter.html',1,'']]],
+  ['sdl_5fwindow_5fdeleter_10',['SDL_Window_deleter',['../classSDL__Window__deleter.html',1,'']]],
+  ['sound_5farchive_11',['sound_archive',['../classsound__archive.html',1,'']]],
+  ['sound_5fplayer_12',['sound_player',['../classsound__player.html',1,'']]],
+  ['sprite_5frender_5flist_13',['sprite_render_list',['../classsprite__render__list.html',1,'']]],
+  ['sprite_5fsheet_14',['sprite_sheet',['../classsprite__sheet.html',1,'']]],
+  ['string_5fproxy_15',['string_proxy',['../classstring__proxy.html',1,'']]]
 ];

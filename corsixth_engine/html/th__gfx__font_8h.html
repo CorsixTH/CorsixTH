@@ -108,12 +108,22 @@ $(function(){initNavTree('th__gfx__font_8h.html','',''); });
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Classes</h2></td></tr>
+<tr class="memitem:FT_5FFace_5Fdeleter" id="r_FT_5FFace_5Fdeleter"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classFT__Face__deleter.html">FT_Face_deleter</a></td></tr>
+<tr class="memitem:FT_5FGlyph_5Fdeleter" id="r_FT_5FGlyph_5Fdeleter"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classFT__Glyph__deleter.html">FT_Glyph_deleter</a></td></tr>
+<tr class="memitem:FT_5FLibrary_5Fdeleter" id="r_FT_5FLibrary_5Fdeleter"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classFT__Library__deleter.html">FT_Library_deleter</a></td></tr>
 <tr class="memitem:text_5Flayout" id="r_text_5Flayout"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structtext__layout.html">text_layout</a></td></tr>
 <tr class="memitem:font_5Fshadow_5Foptions" id="r_font_5Fshadow_5Foptions"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structfont__shadow__options.html">font_shadow_options</a></td></tr>
 <tr class="memitem:font" id="r_font"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classfont.html">font</a></td></tr>
 <tr class="memitem:bitmap_5Ffont" id="r_bitmap_5Ffont"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classbitmap__font.html">bitmap_font</a></td></tr>
 <tr class="memitem:freetype_5Ffont" id="r_freetype_5Ffont"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classfreetype__font.html">freetype_font</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adaptor around the FreeType2 library to a THFont.  <a href="classfreetype__font.html#details">More...</a><br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-typedef-members" class="groupheader"><a id="typedef-members" name="typedef-members"></a>
+Typedefs</h2></td></tr>
+<tr class="memitem:a68ad2ecd008d8665550962038121f5f4" id="r_a68ad2ecd008d8665550962038121f5f4"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a68ad2ecd008d8665550962038121f5f4">FT_Face_unique_ptr</a> = std::unique_ptr&lt;FT_FaceRec_, <a class="el" href="classFT__Face__deleter.html">FT_Face_deleter</a>&gt;</td></tr>
+<tr class="memitem:afb065dde137519181487fc7d81e05424" id="r_afb065dde137519181487fc7d81e05424"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afb065dde137519181487fc7d81e05424">FT_Glyph_unique_ptr</a> = std::unique_ptr&lt;FT_GlyphRec_, <a class="el" href="classFT__Glyph__deleter.html">FT_Glyph_deleter</a>&gt;</td></tr>
+<tr class="memitem:ad630cd8a5b8eb40b3b6a314853371723" id="r_ad630cd8a5b8eb40b3b6a314853371723"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad630cd8a5b8eb40b3b6a314853371723">FT_Library_shared_ptr</a> = std::shared_ptr&lt;FT_LibraryRec_&gt;</td></tr>
+<tr class="memitem:ae83411018959c33f20afe87c2c9adf4e" id="r_ae83411018959c33f20afe87c2c9adf4e"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae83411018959c33f20afe87c2c9adf4e">FT_Library_weak_ptr</a> = std::weak_ptr&lt;FT_LibraryRec_&gt;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-enum-members" class="groupheader"><a id="enum-members" name="enum-members"></a>
 Enumerations</h2></td></tr>
@@ -131,6 +141,63 @@ Variables</h2></td></tr>
 <tr class="memdesc:a8a25dbb1b4527a1e36991e226153ee68"><td class="mdescLeft">&#160;</td><td class="mdescRight">1 unit = 1/64 pixel  <br /></td></tr>
 <tr class="memitem:a624fd268985f22668cf2f55951758e0e" id="r_a624fd268985f22668cf2f55951758e0e"><td class="memItemLeft" align="right" valign="top">constexpr int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a624fd268985f22668cf2f55951758e0e">ft_max_width</a> = INT_MAX / <a class="el" href="#a8a25dbb1b4527a1e36991e226153ee68">ft_metric</a></td></tr>
 </table>
+<a name="doc-typedef-members" id="doc-typedef-members"></a><h2 id="header-doc-typedef-members" class="groupheader">Typedef Documentation</h2>
+<a id="a68ad2ecd008d8665550962038121f5f4" name="a68ad2ecd008d8665550962038121f5f4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a68ad2ecd008d8665550962038121f5f4">&#9670;&#160;</a></span>FT_Face_unique_ptr</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="#a68ad2ecd008d8665550962038121f5f4">FT_Face_unique_ptr</a> = std::unique_ptr&lt;FT_FaceRec_, <a class="el" href="classFT__Face__deleter.html">FT_Face_deleter</a>&gt;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="afb065dde137519181487fc7d81e05424" name="afb065dde137519181487fc7d81e05424"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afb065dde137519181487fc7d81e05424">&#9670;&#160;</a></span>FT_Glyph_unique_ptr</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="#afb065dde137519181487fc7d81e05424">FT_Glyph_unique_ptr</a> = std::unique_ptr&lt;FT_GlyphRec_, <a class="el" href="classFT__Glyph__deleter.html">FT_Glyph_deleter</a>&gt;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ad630cd8a5b8eb40b3b6a314853371723" name="ad630cd8a5b8eb40b3b6a314853371723"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad630cd8a5b8eb40b3b6a314853371723">&#9670;&#160;</a></span>FT_Library_shared_ptr</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="#ad630cd8a5b8eb40b3b6a314853371723">FT_Library_shared_ptr</a> = std::shared_ptr&lt;FT_LibraryRec_&gt;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ae83411018959c33f20afe87c2c9adf4e" name="ae83411018959c33f20afe87c2c9adf4e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae83411018959c33f20afe87c2c9adf4e">&#9670;&#160;</a></span>FT_Library_weak_ptr</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="#ae83411018959c33f20afe87c2c9adf4e">FT_Library_weak_ptr</a> = std::weak_ptr&lt;FT_LibraryRec_&gt;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a name="doc-enum-members" id="doc-enum-members"></a><h2 id="header-doc-enum-members" class="groupheader">Enumeration Type Documentation</h2>
 <a id="ac7a8cd37a3c6d1f14de6ca721a363bc2" name="ac7a8cd37a3c6d1f14de6ca721a363bc2"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ac7a8cd37a3c6d1f14de6ca721a363bc2">&#9670;&#160;</a></span>bitmap_font_character_set</h2>

@@ -6,7 +6,7 @@ var indexSectionsWithContent =
   3: "bcfilmprstvx",
   4: "abcdefghilmnopqrstuvwx~",
   5: "abcdefghilmnoprstuvwxy",
-  6: "afglmntwx",
+  6: "afglmnstwx",
   7: "abdhklmost",
   8: "abcdefghijlmnoprstuvwxy",
   9: "cmrs",

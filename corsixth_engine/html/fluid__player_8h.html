@@ -96,19 +96,30 @@ $(function(){initNavTree('fluid__player_8h.html','',''); });
 <code>#include &lt;fluidsynth.h&gt;</code><br />
 <code>#include &lt;array&gt;</code><br />
 <code>#include &lt;atomic&gt;</code><br />
+<code>#include &lt;memory&gt;</code><br />
 <code>#include &lt;string&gt;</code><br />
 <code>#include &lt;thread&gt;</code><br />
+<code>#include &quot;<a class="el" href="th__sound_8h_source.html">th_sound.h</a>&quot;</code><br />
 </div>
 <p><a href="fluid__player_8h_source.html">Go to the source code of this file.</a></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Classes</h2></td></tr>
+<tr class="memitem:fluid_5Fplayer_5Fdeleter" id="r_fluid_5Fplayer_5Fdeleter"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classfluid__player__deleter.html">fluid_player_deleter</a></td></tr>
+<tr class="memitem:fluid_5Fsettings_5Fdeleter" id="r_fluid_5Fsettings_5Fdeleter"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classfluid__settings__deleter.html">fluid_settings_deleter</a></td></tr>
+<tr class="memitem:fluid_5Fsynth_5Fdeleter" id="r_fluid_5Fsynth_5Fdeleter"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classfluid__synth__deleter.html">fluid_synth_deleter</a></td></tr>
 <tr class="memitem:fluid_5Fplayer" id="r_fluid_5Fplayer"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classfluid__player.html">fluid_player</a></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-namespaces" class="groupheader"><a id="namespaces" name="namespaces"></a>
 Namespaces</h2></td></tr>
 <tr class="memitem:th" id="r_th"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceth.html">th</a></td></tr>
 <tr class="memitem:th_3A_3Afluid" id="r_th_3A_3Afluid"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceth_1_1fluid.html">th::fluid</a></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-typedef-members" class="groupheader"><a id="typedef-members" name="typedef-members"></a>
+Typedefs</h2></td></tr>
+<tr class="memitem:a3e69cfb73b6c47edc6ffcc9b8293dc17" id="r_a3e69cfb73b6c47edc6ffcc9b8293dc17"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3e69cfb73b6c47edc6ffcc9b8293dc17">fluid_player_unique_ptr</a></td></tr>
+<tr class="memitem:a2df17724518a288a3c0ddb08ad12a349" id="r_a2df17724518a288a3c0ddb08ad12a349"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2df17724518a288a3c0ddb08ad12a349">fluid_settings_unique_ptr</a></td></tr>
+<tr class="memitem:ac320595b78defc1fd8be7f1fd1bc854a" id="r_ac320595b78defc1fd8be7f1fd1bc854a"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac320595b78defc1fd8be7f1fd1bc854a">fluid_synth_unique_ptr</a></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
 Variables</h2></td></tr>
@@ -118,6 +129,55 @@ Variables</h2></td></tr>
 <tr class="memitem:aef2802f78973c9c816c9f9240732cfe4" id="r_aef2802f78973c9c816c9f9240732cfe4"><td class="memItemLeft" align="right" valign="top">constexpr int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceth_1_1fluid.html#aef2802f78973c9c816c9f9240732cfe4">th::fluid::frame_size</a> = sizeof(float) * <a class="el" href="namespaceth_1_1fluid.html#ad87a10fa38daff89deea80ff568c5ff4">audio_channels</a></td></tr>
 <tr class="memitem:a4fa8c0afd709d9ecdb01bc5e39493573" id="r_a4fa8c0afd709d9ecdb01bc5e39493573"><td class="memItemLeft" align="right" valign="top">constexpr int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceth_1_1fluid.html#a4fa8c0afd709d9ecdb01bc5e39493573">th::fluid::period_size</a> = 2048</td></tr>
 </table>
+<a name="doc-typedef-members" id="doc-typedef-members"></a><h2 id="header-doc-typedef-members" class="groupheader">Typedef Documentation</h2>
+<a id="a3e69cfb73b6c47edc6ffcc9b8293dc17" name="a3e69cfb73b6c47edc6ffcc9b8293dc17"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3e69cfb73b6c47edc6ffcc9b8293dc17">&#9670;&#160;</a></span>fluid_player_unique_ptr</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="#a3e69cfb73b6c47edc6ffcc9b8293dc17">fluid_player_unique_ptr</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<b>Initial value:</b><div class="fragment"><div class="line"> </div>
+<div class="line">    std::unique_ptr&lt;fluid_player_t, fluid_player_deleter&gt;</div>
+</div><!-- fragment -->
+</div>
+</div>
+<a id="a2df17724518a288a3c0ddb08ad12a349" name="a2df17724518a288a3c0ddb08ad12a349"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2df17724518a288a3c0ddb08ad12a349">&#9670;&#160;</a></span>fluid_settings_unique_ptr</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="#a2df17724518a288a3c0ddb08ad12a349">fluid_settings_unique_ptr</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<b>Initial value:</b><div class="fragment"><div class="line"> </div>
+<div class="line">    std::unique_ptr&lt;fluid_settings_t, fluid_settings_deleter&gt;</div>
+</div><!-- fragment -->
+</div>
+</div>
+<a id="ac320595b78defc1fd8be7f1fd1bc854a" name="ac320595b78defc1fd8be7f1fd1bc854a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac320595b78defc1fd8be7f1fd1bc854a">&#9670;&#160;</a></span>fluid_synth_unique_ptr</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="#ac320595b78defc1fd8be7f1fd1bc854a">fluid_synth_unique_ptr</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<b>Initial value:</b><div class="fragment"><div class="line"> </div>
+<div class="line">    std::unique_ptr&lt;fluid_synth_t, fluid_synth_deleter&gt;</div>
+</div><!-- fragment -->
+</div>
+</div>
 </div><!-- contents -->
 </div><!-- doc-content -->
 <div id="page-nav" class="page-nav-panel">
