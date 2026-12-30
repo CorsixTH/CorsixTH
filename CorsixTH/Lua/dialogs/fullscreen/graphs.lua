@@ -43,7 +43,7 @@ local colours = {
   reputation = {215, 12, 101}
 }
 
----@param ui: UI
+---@param ui UI
 function UIGraphs:UIGraphs(ui)
   self:UIFullscreen(ui)
   local gfx = ui.app.gfx
