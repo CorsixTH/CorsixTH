@@ -101,7 +101,7 @@ function UIBottomPanel:drawPanels()
   -- The dynamic info bar
   self:addPanel(12, 364, 0)
 
-  -- If there is a machine menu button, then lets adjust bottom panel width so it can fit
+  -- If there is a machine menu button, then let's adjust bottom panel width so it can fit
   if self:machineMenuButtonExists() then
     self.width = 676
     for x = 377, 660, 10 do

@@ -94,7 +94,8 @@ jobs:
           ant -buildfile LevelEdit/build.xml dist
           # Run codespell
           codespell --enable-colors --quiet-level 2 --skip="languages,corsix-th.6,*.dat" \
-            -L sav,unexpect,persistance,uint,inout,blong,exemple,manuel,que,master,slave,stdio,co-ordinate,fo \
+            --ignore-words=scripts/codespell-ignore-words.txt \
+            --builtin=clear,rare,informal,usage,code,names \
             AnimView CorsixTH CorsixTH/Lua/languages/english.lua LevelEdit libs
           # Cmake file linter
           gersemi --diff AnimView/CMakeLists.txt CMakeLists.txt CorsixTH/CMakeLists.txt \
