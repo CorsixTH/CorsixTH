@@ -70,6 +70,12 @@ tree of items and select one item from it.</h3>
  (inherited from <a href="_0_1_window.html">Window</a>)
  </li>
  <li class="self">
+ <a href="_0_1_tree_control.html#_0_1_tree_control_1collapse_selected_node">collapseSelectedNode</a>()
+ </li>
+ <li class="self">
+ <a href="_0_1_tree_control.html#_0_1_tree_control_1confirm_selection">confirmSelection</a>()
+ </li>
+ <li class="self">
  <a href="_0_1_tree_control.html#_0_1_tree_control_1draw">draw</a>(<span class="p">canvas</span>, <span class="p">x</span>, <span class="p">y</span>)
  (overrides <a href="_0_1_window.html#_0_1_window_1draw">Window:draw</a>)
  </li>
@@ -77,7 +83,13 @@ tree of items and select one item from it.</h3>
  <a href="_0_1_tree_control.html#_0_1_tree_control_1draw_extra_on_row">drawExtraOnRow</a>(<span class="p">canvas</span>, <span class="p">node</span>, <span class="p">x</span>, <span class="p">y</span>)
  </li>
  <li class="self">
+ <a href="_0_1_tree_control.html#_0_1_tree_control_1expand_selected_node">expandSelectedNode</a>()
+ </li>
+ <li class="self">
  <a href="_0_1_tree_control.html#_0_1_tree_control_1expand_to_path">expandToPath</a>(<span class="p">path</span>)
+ </li>
+ <li class="self">
+ <a href="_0_1_tree_control.html#_0_1_tree_control_1get_first_visible_node">getFirstVisibleNode</a>()
  </li>
  <li class="inherited">
  <a href="_0_1_window.html#_0_1_window_1get_real_x_y">getRealXY</a>()
@@ -206,6 +218,27 @@ tree of items and select one item from it.</h3>
  </li>
  <li class="self">
  <a href="_0_1_tree_control.html#_0_1_tree_control_1scroll_to_node">scrollToNode</a>(<span class="p">node</span>)
+ </li>
+ <li class="self">
+ <a href="_0_1_tree_control.html#_0_1_tree_control_1select_first_node">selectFirstNode</a>()
+ </li>
+ <li class="self">
+ <a href="_0_1_tree_control.html#_0_1_tree_control_1select_last_node">selectLastNode</a>()
+ </li>
+ <li class="self">
+ <a href="_0_1_tree_control.html#_0_1_tree_control_1select_next_node">selectNextNode</a>()
+ </li>
+ <li class="self">
+ <a href="_0_1_tree_control.html#_0_1_tree_control_1select_next_page_node">selectNextPageNode</a>()
+ </li>
+ <li class="self">
+ <a href="_0_1_tree_control.html#_0_1_tree_control_1select_node">selectNode</a>(<span class="p">node</span>)
+ </li>
+ <li class="self">
+ <a href="_0_1_tree_control.html#_0_1_tree_control_1select_prev_node">selectPrevNode</a>()
+ </li>
+ <li class="self">
+ <a href="_0_1_tree_control.html#_0_1_tree_control_1select_prev_page_node">selectPrevPageNode</a>()
  </li>
  <li class="inherited">
  <a href="_0_1_window.html#_0_1_window_1send_to_bottom">sendToBottom</a>(<span class="p">window</span>)
@@ -435,6 +468,21 @@ tree of items and select one item from it.</h3>
  </p>
  </div>
  <div class="method">
+ <h5><a name="_0_1_tree_control_1collapse_selected_node">function TreeControl:collapseSelectedNode()</a></h5>
+ <p>
+ Collapse the selected node, or move the selection to its parent when it
+is already collapsed.<br/><br/>
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/tree_ctrl.lua#L759">line 759 of Lua/dialogs/tree_ctrl.lua</a>.
+ </p>
+ </div>
+ <div class="method">
+ <h5><a name="_0_1_tree_control_1confirm_selection">function TreeControl:confirmSelection()</a></h5>
+ <p>
+ Trigger the select callback for the currently selected node.<br/><br/>
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/tree_ctrl.lua#L797">line 797 of Lua/dialogs/tree_ctrl.lua</a>.
+ </p>
+ </div>
+ <div class="method">
  <h5><a name="_0_1_tree_control_1draw">function TreeControl:draw(<span class="p">canvas</span>, <span class="p">x</span>, <span class="p">y</span>)</a></h5>
  <p>
  <strong>Parameters:</strong>
@@ -462,7 +510,7 @@ tree of items and select one item from it.</h3>
  </table>
  </p><p>
  <strong>Overrides:</strong> <a href="_0_1_window.html#_0_1_window_1draw">Window:draw</a>.<br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/tree_ctrl.lua#L760">line 760 of Lua/dialogs/tree_ctrl.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/tree_ctrl.lua#L930">line 930 of Lua/dialogs/tree_ctrl.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -499,7 +547,15 @@ or additional flavour to it.<br/><br/>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/tree_ctrl.lua#L755">line 755 of Lua/dialogs/tree_ctrl.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/tree_ctrl.lua#L925">line 925 of Lua/dialogs/tree_ctrl.lua</a>.
+ </p>
+ </div>
+ <div class="method">
+ <h5><a name="_0_1_tree_control_1expand_selected_node">function TreeControl:expandSelectedNode()</a></h5>
+ <p>
+ Expand the selected node, or move the selection to its first child when
+it is already expanded.<br/><br/>
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/tree_ctrl.lua#L780">line 780 of Lua/dialogs/tree_ctrl.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -520,7 +576,14 @@ or additional flavour to it.<br/><br/>
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/tree_ctrl.lua#L721">line 721 of Lua/dialogs/tree_ctrl.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/tree_ctrl.lua#L891">line 891 of Lua/dialogs/tree_ctrl.lua</a>.
+ </p>
+ </div>
+ <div class="method">
+ <h5><a name="_0_1_tree_control_1get_first_visible_node">function TreeControl:getFirstVisibleNode()</a></h5>
+ <p>
+ Get the first node in the on-screen display order.<br/><br/>
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/tree_ctrl.lua#L804">line 804 of Lua/dialogs/tree_ctrl.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -703,6 +766,83 @@ or additional flavour to it.<br/><br/>
  </table>
  </p><p>
  <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/tree_ctrl.lua#L684">line 684 of Lua/dialogs/tree_ctrl.lua</a>.
+ </p>
+ </div>
+ <div class="method">
+ <h5><a name="_0_1_tree_control_1select_first_node">function TreeControl:selectFirstNode()</a></h5>
+ <p>
+ Select the topmost visible row.<br/><br/>
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/tree_ctrl.lua#L813">line 813 of Lua/dialogs/tree_ctrl.lua</a>.
+ </p>
+ </div>
+ <div class="method">
+ <h5><a name="_0_1_tree_control_1select_last_node">function TreeControl:selectLastNode()</a></h5>
+ <p>
+ Select the bottommost visible row.<br/><br/>
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/tree_ctrl.lua#L819">line 819 of Lua/dialogs/tree_ctrl.lua</a>.
+ </p>
+ </div>
+ <div class="method">
+ <h5><a name="_0_1_tree_control_1select_next_node">function TreeControl:selectNextNode()</a></h5>
+ <p>
+ Move the selection one row down.<br/><br/>
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/tree_ctrl.lua#L749">line 749 of Lua/dialogs/tree_ctrl.lua</a>.
+ </p>
+ </div>
+ <div class="method">
+ <h5><a name="_0_1_tree_control_1select_next_page_node">function TreeControl:selectNextPageNode()</a></h5>
+ <p>
+ Move the selection one page down.<br/><br/>
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/tree_ctrl.lua#L861">line 861 of Lua/dialogs/tree_ctrl.lua</a>.
+ </p>
+ </div>
+ <div class="method">
+ <h5><a name="_0_1_tree_control_1select_node">function TreeControl:selectNode(<span class="p">node</span>)</a></h5>
+ <p>
+ Select the given node as if the user had clicked on it, scrolling the tree
+so that the node becomes visible.<br/><br/>
+ <strong>Parameters:</strong>
+ <table class="params">
+ <tr>
+ <th class="n">Name</th>
+ <th class="t">Type</th>
+ <th>Description</th>
+ </tr>
+ <tr>
+ <td class="n">node</td>
+ <td class="t">TreeNode?</td>
+ <td class="d">The node to select, or nil to keep the tree as is.</td>
+ </tr>
+ </table>
+ <strong>&nbsp;Returns:</strong>
+ <table class="return">
+ <tr>
+ <th class="n"></th>
+ <th class="t">Type</th>
+ <th>Description</th>
+ </tr>
+ <tr>
+ <td class="n"></td>
+ <td class="t">boolean</td>
+ <td class="d">True if a node was selected.</td>
+ </tr>
+ </table>
+ </p><p>
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/tree_ctrl.lua#L714">line 714 of Lua/dialogs/tree_ctrl.lua</a>.
+ </p>
+ </div>
+ <div class="method">
+ <h5><a name="_0_1_tree_control_1select_prev_node">function TreeControl:selectPrevNode()</a></h5>
+ <p>
+ Move the selection one row up.<br/><br/>
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/tree_ctrl.lua#L733">line 733 of Lua/dialogs/tree_ctrl.lua</a>.
+ </p>
+ </div>
+ <div class="method">
+ <h5><a name="_0_1_tree_control_1select_prev_page_node">function TreeControl:selectPrevPageNode()</a></h5>
+ <p>
+ Move the selection one page up.<br/><br/>
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/tree_ctrl.lua#L838">line 838 of Lua/dialogs/tree_ctrl.lua</a>.
  </p>
  </div>
  <div class="method">

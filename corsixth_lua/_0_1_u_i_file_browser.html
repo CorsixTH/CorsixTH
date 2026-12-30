@@ -26,6 +26,7 @@
 <div class="class_info">
  <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/resizables/file_browser.lua#L160">line 160 of Lua/dialogs/resizables/file_browser.lua</a>.
  <br/><strong>Inheritance:</strong> <a href="_0_1_u_i_file_browser.html">UIFileBrowser</a>
+ » <a href="_0_1_u_i_path_browser.html">UIPathBrowser</a>
  » <a href="_0_1_u_i_resizable.html">UIResizable</a>
  » <a href="_0_1_window.html">Window</a>
  <br/><strong>Subclasses:</strong> <a href="_0_1_u_i_choose_font.html">UIChooseFont</a>, <a href="_0_1_u_i_choose_soundfont.html">UIChooseSoundfont</a>, <a href="_0_1_u_i_load_game.html">UILoadGame</a>, <a href="_0_1_u_i_load_map.html">UILoadMap</a>, <a href="_0_1_u_i_save_game.html">UISaveGame</a>, <a href="_0_1_u_i_save_map.html">UISaveMap</a>
@@ -104,12 +105,24 @@
  (inherited from <a href="_0_1_window.html">Window</a>)
  </li>
  <li class="inherited">
+ <a href="_0_1_u_i_path_browser.html#_0_1_u_i_path_browser_1collapse_selected_node">collapseSelectedNode</a>()
+ (inherited from <a href="_0_1_u_i_path_browser.html">UIPathBrowser</a>)
+ </li>
+ <li class="inherited">
+ <a href="_0_1_u_i_path_browser.html#_0_1_u_i_path_browser_1confirm_selection">confirmSelection</a>()
+ (inherited from <a href="_0_1_u_i_path_browser.html">UIPathBrowser</a>)
+ </li>
+ <li class="inherited">
  <a href="_0_1_u_i_resizable.html#_0_1_u_i_resizable_1create_options_element">createOptionsElement</a>(<span class="p">option_label</span>, <span class="p">option_tooltip</span>, <span class="p">setting_label</span>, <span class="p">setting_tooltip</span>, <span class="p">setting_colours</span>, <span class="p">unicode</span>, <span class="p">callback</span>, <span class="p">toggle_state</span>, <span class="p">default_value</span>, <span class="p">reset_func</span>)
  (inherited from <a href="_0_1_u_i_resizable.html">UIResizable</a>)
  </li>
  <li class="inherited">
  <a href="_0_1_u_i_resizable.html#_0_1_u_i_resizable_1draw">draw</a>(<span class="p">canvas</span>, <span class="p">x</span>, <span class="p">y</span>)
  (inherited from <a href="_0_1_u_i_resizable.html">UIResizable</a>)
+ </li>
+ <li class="inherited">
+ <a href="_0_1_u_i_path_browser.html#_0_1_u_i_path_browser_1expand_selected_node">expandSelectedNode</a>()
+ (inherited from <a href="_0_1_u_i_path_browser.html">UIPathBrowser</a>)
  </li>
  <li class="inherited">
  <a href="_0_1_window.html#_0_1_window_1get_real_x_y">getRealXY</a>()
@@ -224,6 +237,10 @@
  (inherited from <a href="_0_1_u_i_resizable.html">UIResizable</a>)
  </li>
  <li class="inherited">
+ <a href="_0_1_u_i_path_browser.html#_0_1_u_i_path_browser_1register_key_handlers">registerKeyHandlers</a>()
+ (inherited from <a href="_0_1_u_i_path_browser.html">UIPathBrowser</a>)
+ </li>
+ <li class="inherited">
  <a href="_0_1_window.html#_0_1_window_1remove_all_panels">removeAllPanels</a>()
  (inherited from <a href="_0_1_window.html">Window</a>)
  </li>
@@ -234,6 +251,30 @@
  <li class="inherited">
  <a href="_0_1_window.html#_0_1_window_1remove_window">removeWindow</a>(<span class="p">window</span>)
  (inherited from <a href="_0_1_window.html">Window</a>)
+ </li>
+ <li class="inherited">
+ <a href="_0_1_u_i_path_browser.html#_0_1_u_i_path_browser_1select_first_node">selectFirstNode</a>()
+ (inherited from <a href="_0_1_u_i_path_browser.html">UIPathBrowser</a>)
+ </li>
+ <li class="inherited">
+ <a href="_0_1_u_i_path_browser.html#_0_1_u_i_path_browser_1select_last_node">selectLastNode</a>()
+ (inherited from <a href="_0_1_u_i_path_browser.html">UIPathBrowser</a>)
+ </li>
+ <li class="inherited">
+ <a href="_0_1_u_i_path_browser.html#_0_1_u_i_path_browser_1select_next_node">selectNextNode</a>()
+ (inherited from <a href="_0_1_u_i_path_browser.html">UIPathBrowser</a>)
+ </li>
+ <li class="inherited">
+ <a href="_0_1_u_i_path_browser.html#_0_1_u_i_path_browser_1select_next_page_node">selectNextPageNode</a>()
+ (inherited from <a href="_0_1_u_i_path_browser.html">UIPathBrowser</a>)
+ </li>
+ <li class="inherited">
+ <a href="_0_1_u_i_path_browser.html#_0_1_u_i_path_browser_1select_prev_node">selectPrevNode</a>()
+ (inherited from <a href="_0_1_u_i_path_browser.html">UIPathBrowser</a>)
+ </li>
+ <li class="inherited">
+ <a href="_0_1_u_i_path_browser.html#_0_1_u_i_path_browser_1select_prev_page_node">selectPrevPageNode</a>()
+ (inherited from <a href="_0_1_u_i_path_browser.html">UIPathBrowser</a>)
  </li>
  <li class="inherited">
  <a href="_0_1_window.html#_0_1_window_1send_to_bottom">sendToBottom</a>(<span class="p">window</span>)
@@ -364,6 +405,7 @@
  (*)
  </li>
  <li><span class="p">esc_closes</span>
+ (*)
  </li>
  <li><span class="p">extra_height</span>
  (*)
@@ -396,13 +438,16 @@
  (*)
  </li>
  <li><span class="p">modal_class</span>
+ (*)
  </li>
  <li><span class="p">mode</span>
+ (*)
  </li>
  <li><span class="p">modern_ui</span>
  (*)
  </li>
  <li><span class="p">on_top</span>
+ (*)
  </li>
  <li><span class="p">panel_sprites</span>
  (*)
@@ -518,7 +563,7 @@
  <h5><a name="_0_1_u_i_file_browser_1button_back">function UIFileBrowser:buttonBack()</a></h5>
  <p>
  <strong>Overrides:</strong> <a href="_0_1_u_i_resizable.html#_0_1_u_i_resizable_1button_back">UIResizable:buttonBack</a>.<br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/resizables/file_browser.lua#L260">line 260 of Lua/dialogs/resizables/file_browser.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/resizables/file_browser.lua#L247">line 247 of Lua/dialogs/resizables/file_browser.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -539,7 +584,7 @@
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/resizables/file_browser.lua#L254">line 254 of Lua/dialogs/resizables/file_browser.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/resizables/file_browser.lua#L241">line 241 of Lua/dialogs/resizables/file_browser.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -560,7 +605,7 @@
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/resizables/file_browser.lua#L243">line 243 of Lua/dialogs/resizables/file_browser.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/resizables/file_browser.lua#L230">line 230 of Lua/dialogs/resizables/file_browser.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -582,7 +627,7 @@ updating inputs, override it for a proper implementation in the derived class.<b
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/resizables/file_browser.lua#L248">line 248 of Lua/dialogs/resizables/file_browser.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/resizables/file_browser.lua#L235">line 235 of Lua/dialogs/resizables/file_browser.lua</a>.
  </p>
  </div>
 </div>
