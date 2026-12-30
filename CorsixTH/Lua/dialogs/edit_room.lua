@@ -991,6 +991,7 @@ function UIEditRoom:_enterWindowsPhase()
   self.ui:tutorialStep(3, {9, 10}, 11)
   self.desc_text = _S.place_objects_window.place_windows
   self.confirm_button:enable(true)
+  self.ui.hospital:adviseRoomBuild("windows")
 end
 
 function UIEditRoom:_enterObjectsPhase()
@@ -1218,8 +1219,9 @@ function UIEditRoom:setBlueprintRect(x, y, w, h)
       self.ui:tutorialStep(3, {4, 5, 8}, 6)
     elseif not is_valid then
       self.ui:tutorialStep(3, {4, 6, 8}, 5)
-    else
+    else -- Valid and buildable
       self.ui:tutorialStep(3, {4, 5, 6}, 8)
+      self.ui.hospital:adviseRoomBuild("walls")
     end
   end
 
@@ -1657,6 +1659,7 @@ function UIEditRoom:checkEnableConfirm()
 
   if confirm then
     self.ui:tutorialStep(3, {13, 14}, 15)
+    self.ui.hospital:adviseRoomBuild("objects")
   else
     self.ui:tutorialStep(3, {14, 15}, 13)
   end
