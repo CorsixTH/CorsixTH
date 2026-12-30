@@ -43,6 +43,11 @@ jobs:
           sudo luarocks install luacheck
           # Required for lua unit tests
           sudo luarocks install busted
+          # Install lua-language-server for checks
+          mkdir -p /opt/luals
+          wget https://github.com/LuaLS/lua-language-server/releases/download/3.19.4/lua-language-server-3.19.4-linux-x64.tar.gz
+          tar -xzf lua-language-server-3.19.4-linux-x64.tar.gz -C /opt/luals
+          echo "/opt/luals/bin" >> "$GITHUB_PATH"
       - name: Install docs and static analysis requirements
         if: matrix.static_analysis
         run: |
@@ -73,6 +78,8 @@ jobs:
           find CorsixTH -name '*.lua' -print0 | xargs -0 -I{} luac5.1 -p {}
           # Run lua lint check
           luacheck --quiet --codes --exclude-files '**/*.d.lua' --ranges CorsixTH
+          # Run lua-language-server checks
+          lua-language-server --check=. --checklevel=Error
           # Run lua unit tests
           busted --verbose --directory=CorsixTH/Luatest
       - name: Run simple code tests
