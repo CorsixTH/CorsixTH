@@ -169,7 +169,7 @@ end
 --- adjacent to a given (x, y) coordinate - no diagonals
 --- @param x (integer) the x coordinate to obtain adjacent tiles from
 --- @param y (integer) the y coordinate to obtain adjacent tiles from
---- @return ({x=integer, y=integer}[]) Table containing coordinates
+--- @return ({x: integer, y: integer}[]) Table containing coordinates
 function EntityMap:getAdjacentSquares(x, y)
   local adjacent_squares = {}
   if x and y then

@@ -1624,11 +1624,7 @@ end
 
 --- Limit input handled by textbox to specific classes of characters
 --- For types, it is one of, or an table of any number of input types
----@param types (string|table)
----|"alpha" # Letters (lower and uppercase)
----|"numbers" # 0-9
----|"misc" # other characters, currently space and hyphen
----|"all" # experimental category that allows, theoretically, all input
+---@param types (TextboxInputTypes|TextboxInputTypes[])
 ---@return HotkeyBox
 function HotkeyBox:allowedInput(types)
   if type(types) ~= "table" then types = {types} end

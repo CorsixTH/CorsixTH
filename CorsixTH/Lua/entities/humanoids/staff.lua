@@ -24,6 +24,17 @@ local util = require("utility")
 local AnnouncementPriority = _G["AnnouncementPriority"] --[[@as AnnouncementPriority]]
 local Humanoid = cth_require("entities.humanoid")
 
+---@alias StaffCriteriaType
+---|"Doctor"
+---|"Nurse"
+---|"Handyman"
+---|"Psychiatrist"
+---|"Researcher"
+---|"Surgeon"
+---|"Receptionist"
+---|"Junior"
+---|"Consultant"
+
 --! A Doctor, Nurse, Receptionist, Handyman, or Surgeon
 class "Staff" (Humanoid)
 

@@ -316,7 +316,7 @@ end
 local no_staff = {} --- Constant denoting 'no staff at all' in a room.
 
 --- Get the type and number of maximum staff for the room.
---- @return ({"Nurse" | "Doctor" | "Researcher" : integer}) Type and number of maximum staff.
+--- @return (table<StaffCriteriaType, integer>) Type and number of maximum staff.
 function Room:getMaximumStaffCriteria()
   -- Some rooms have dynamic criteria (i.e. dependent upon the number of items
   -- in the room), so this method is provided for such rooms to override it.
@@ -324,7 +324,7 @@ function Room:getMaximumStaffCriteria()
 end
 
 --- Get the type and number of required staff for the room.
---- @return ({"Nurse" | "Doctor" | "Researcher" : integer}) Type and number of required staff.
+--- @return (table<StaffCriteriaType, integer>) Type and number of required staff.
 function Room:getRequiredStaffCriteria()
   return self.room_info.required_staff or no_staff
 end
