@@ -993,7 +993,7 @@ install = {
   cancel = "취소",
   exit = "종료",
   th_directory = "CorsixTH 를 실행하기 위해서는 테마병원 원본 (또는 데모) 게임 데이터가 필요합니다. 아래의 선택 버튼을 눌러서 테마 병원 설치 디렉토리를 지정하세요.",
-  title = "--------------------------------- CorsixTH 설치 ---------------------------------",
+  title = "CorsixTH 설치",
 }
 place_objects_window = {
   drag_blueprint = "마음에 드는 크기가 될 때까지 청사진을 드래그 하세요",

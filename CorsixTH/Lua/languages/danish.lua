@@ -107,7 +107,7 @@ letter = {
 
 
 install = {
-  title = "--------------------------------- CorsixTH Installation ---------------------------------",
+  title = "CorsixTH Installation",
   th_directory = "CorsixTH kræver en original installation af Theme Hospital for at fungere. Angiv placeringen af spillet her.",
   exit = "Afslut",
 }

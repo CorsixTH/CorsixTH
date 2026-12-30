@@ -246,7 +246,7 @@ letter = {
 }
 
 install = {
-  title = "--------------------------------- CorsixTH Setup ---------------------------------",
+  title = "CorsixTH Setup",
   th_directory = "CorsixTH behöver en kopia av filerna från det ursprungliga spelet (eller dess demo) för att kunna köras. Använd väljaren nedan för att lokalisera mappen där Theme Hospital installerats.",
   ok = "OK",
   exit = "Avsluta",

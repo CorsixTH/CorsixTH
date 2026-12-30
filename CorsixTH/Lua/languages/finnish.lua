@@ -388,7 +388,7 @@ letter = {
 
 -- 8. Installation
 install = {
-  title         = "-------------------------------- CorsixTH asennus --------------------------------",
+  title         = "CorsixTH asennus",
   th_directory  = "CorsixTH tarvitsee kopion alkuperäisen Theme Hospital -pelin (tai demon) tiedostoista toimiakseen. Ole hyvä ja käytä alla olevaa valitsinta Theme Hospital-pelin asennushakemiston etsimiseen.",
   exit          = "Sulje",
 }

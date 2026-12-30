@@ -107,7 +107,7 @@ warnings = {
 }
 install = {
   th_directory = "CorsixTH'nin çalışabilmesi için orijinal Theme Hospital oyununun (veya demosunun) veri dosyalarının bir kopyasına ihtiyacı vardır. Lütfen aşağıdaki seçiciyi kullanarak Theme Hospital kurulum dizinini belirtin.",
-  title = "--------------------------------- CorsixTH Kurulumu ---------------------------------",
+  title = "orsixTH Kurulumu",
   exit = "Çıkış",
   cancel = "İptal",
   ok = "Tamam",

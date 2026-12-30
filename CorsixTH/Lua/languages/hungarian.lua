@@ -91,7 +91,7 @@ letter = {
 }
 
 install = {
-  title       = "--------------------------------- CorsixTH Beállítások ---------------------------------",
+  title       = "CorsixTH Beállítások",
   th_directory      = "CorsixTH-nak a futáshoz szüksége van az eredeti (teljes vagy demó) játék adatfájljaira. Kérlek az alábbi választómenü segítségével keresd ki a Theme Hospital telepítőfájljait tartalmazó könyvtárat.",
   exit        = "Kilépés",
 }

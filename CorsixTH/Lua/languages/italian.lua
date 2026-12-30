@@ -251,7 +251,7 @@ letter = {
 }
 
 install = {
-  title = "----------------------------- Installazione CorsixTH -----------------------------",
+  title = "Installazione CorsixTH",
   th_directory = "CorsixTH ha bisogno di una copia dei file dati di Theme Hospital (o della demo) per essere eseguito. Per favore indica la posizione della cartella HOSP nell'installazione di Theme Hospital.",
   ok = "Ok",
   exit = "Esci",

@@ -2244,7 +2244,7 @@ letter = {
   campaign_level_missing = "Sorry, maar het volgende level van deze campagne lijkt te ontbreken. (Naam: %s)",
 }
 install = {
-  title = "--------------------------------- CorsixTH Setup ---------------------------------",
+  title = "CorsixTH Setup",
   th_directory = "CorsixTH heeft de databestanden van de originele Theme Hospital (of de demo) nodig om te kunnen draaien. Geef hieronder aan waar Theme Hospital staat geïnstalleerd.",
   exit = "Afsluiten",
   ok = "OK",

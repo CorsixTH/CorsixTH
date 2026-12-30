@@ -329,7 +329,7 @@ letter = {
 }
 
 install = {
-  title = "----------------------- Configuraçäo do CorsixTH -----------------------",
+  title = "Configuraçäo do CorsixTH",
   th_directory = "O CorsixTH precisa de uma cópia dos arquivos de dados do Theme Hospital original (ou a demo) para executar. Utilize o seletor abaixo para localizar o diretório onde o jogo Theme Hospital está instalado.",
   ok = "OK",
   exit = "Sair",

@@ -372,7 +372,7 @@ letter = {
 }
 
 install = {
-  title = "--------------------------------- CorsixTH Setup ---------------------------------",
+  title = "CorsixTH Setup",
   th_directory = "CorsixTH needs a copy of the data files from the original Theme Hospital game (or demo) in order to run. Please use the below selector to locate the Theme Hospital install directory.",
   ok = "OK",
   exit = "Exit",

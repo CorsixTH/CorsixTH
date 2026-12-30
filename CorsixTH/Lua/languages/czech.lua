@@ -3342,7 +3342,7 @@ introduction_texts = {
 }
 install = {
   th_directory = "CorsixTH potřebuje kopii datových souborů z původní hry Theme Hospital (nebo alespoň z demoverze), aby mohla běžet. Prosím, použijte okno níže k nalezení instalačního adresáře Theme Hospital.",
-  title = "-------------------------------- Nastavení CorsixTH --------------------------------",
+  title = "Nastavení CorsixTH",
   exit = "Odejít",
   ok = "OK",
   cancel = "Zrušit",
