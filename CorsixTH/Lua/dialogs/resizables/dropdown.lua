@@ -149,16 +149,40 @@ function UIDropdown:beginDrag(x, y)
   return false
 end
 
---! Let dropdown close when clicked outside of
+function UIDropdown:hitTestParentButton(x, y)
+  local btn = self.parent_button
+  if not (btn and btn.enabled) then
+    return false
+  end
+  local s = self.apply_ui_scale and TheApp.gfx:getUIScale() or 1
+  return btn:hitTest(x + self.x * s, y + self.y * s)
+end
+
+--! Let dropdown close when clicked outside of, but not on the parent button
 --!param button (button) mouseclick
 --!param x (coord) x coordinate
 --!param y (coord) y coordinate
 --!return continue triggering parent function
 function UIDropdown:onMouseDown(button, x, y)
   if not self:hitTest(x, y) then
-    self:close()
+    if not self:hitTestParentButton(x, y) then
+      self:close()
+    else
+      -- hold the button even when cursor is dragged around
+      self.parent_button.panel_lowered_active = true
+    end
     return false
   end
+  return UIResizable.onMouseDown(self, button, x, y)
+end
+
+--! Let dropdown close when the click ends
+--!param button (button) mouseclick
+--!param x (coord) x coordinate
+--!param y (coord) y coordinate
+--!return continue triggering parent function
+function UIDropdown:onMouseUp(button, x, y)
+  self.parent_button.panel_lowered_active = nil
   return UIResizable.onMouseDown(self, button, x, y)
 end
 
