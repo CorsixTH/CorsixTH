@@ -9,7 +9,19 @@
     "CorsixTH/CorsixTH/Lua/?/init.lua"
   ],
   "runtime.pathStrict": true,
-  "diagnostics": {
-    "unusedLocalExclude": ["_*"]
+  "diagnostics.unusedLocalExclude": ["_*"],
+  "diagnostics.groupSeverity": {
+    "ambiguity": "Error",
+    "await": "Error",
+    "duplicate": "Error"
+  },
+  "diagnostics.severity": {
+    "circle-doc-class": "Error",
+    "doc-field-no-class": "Error",
+    "duplicate-doc-alias": "Error",
+    "duplicate-doc-field": "Error",
+    "duplicate-doc-param": "Error",
+    "undefined-doc-class": "Error",
+    "unknown-cast-variable": "Error"
   }
 }
