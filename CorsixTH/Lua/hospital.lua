@@ -236,6 +236,9 @@ function Hospital:Hospital(world, avail_rooms, name)
   -- All payment that goes through an insurance company a given month is paid two
   -- months later. For example diagnoses in April are paid the 1st of July
   self.insurance_balance = {{0, 0, 0}, {0, 0, 0}, {0, 0, 0}}
+  -- What each insurance company paid at the end of the last months, the latest
+  -- first (at most INSURANCE_HISTORY months), for the bank manager's graphs
+  self.insurance_paid = {{}, {}, {}}
 
   -- Initialize diseases
   local diseases = TheApp.diseases
@@ -566,6 +569,9 @@ function Hospital:afterLoad(old, new)
     self.emergency_count = 0
     self.emergency_cured = 0
     self.emergency_visitors = 0
+  end
+  if old < 276 then
+    self.insurance_paid = {{}, {}, {}}
   end
 
   -- Update other objects in the hospital (added in version 106).
@@ -1153,18 +1159,7 @@ function Hospital:onEndMonth()
   end
   self.player_salary = self.player_salary + math.ceil(month_incr)
 
-  -- TODO: do you get interest on the balance owed?
-  for i, company in ipairs(self.insurance_balance) do
-    -- Get the amount that is about to be paid to the player
-    local payout_amount = company[3]
-    if payout_amount > 0 then
-      local str = _S.transactions.insurance_colon .. " " .. self.insurance[i]
-      self:receiveMoney(payout_amount, str)
-    end
-    -- Shift the amounts to the left
-    table.remove(company, 3)
-    table.insert(company, 1, 0) -- The new month have no payments yet
-  end
+  self:payInsuranceCompanies()
 
   -- Check for equipment getting available
   self.research:checkAutomaticDiscovery(self.world:date():monthOfGame())
@@ -1622,6 +1617,53 @@ function Hospital:getTreatmentPrice(disease)
   else
     return math.ceil(price * percentage)
   end
+end
+
+-- How many months of payments each insurance company keeps for the bank
+-- manager's graph (Hospital.insurance_paid). The graph shows them and the
+-- three payments to come.
+local INSURANCE_HISTORY = 9
+
+--- At the end of a month every insurance company pays what it owes for the
+--- month before last (Hospital.insurance_balance). The payment is kept for
+--- the bank manager's graph (Hospital.insurance_paid).
+function Hospital:payInsuranceCompanies()
+  -- TODO: do you get interest on the balance owed?
+  for i, company in ipairs(self.insurance_balance) do
+    -- Get the amount that is about to be paid to the player
+    local payout_amount = company[3]
+    if payout_amount > 0 then
+      local str = _S.transactions.insurance_colon .. " " .. self.insurance[i]
+      self:receiveMoney(payout_amount, str)
+    end
+    -- Keep it for the bank manager's graph
+    local paid = self.insurance_paid[i]
+    table.insert(paid, 1, payout_amount)
+    paid[INSURANCE_HISTORY + 1] = nil
+    -- Shift the amounts to the left
+    table.remove(company, 3)
+    table.insert(company, 1, 0) -- The new month have no payments yet
+  end
+end
+
+--- The bank manager's graph of an insurance company: twelve months, one a
+--- point, the oldest first. The first nine are what it paid at the end of the
+--- nine months before this one (nil where not known yet, such as early in a
+--- game). The last three are what it owes, to be paid at the end of this
+--- month, the next one and the one after.
+---@param company integer The insurance company (1 to 3)
+---@return (number?)[] points Twelve amounts, the oldest first
+---@return integer now The index of this month among the points (10)
+function Hospital:insuranceGraph(company)
+  local points = {}
+  local paid = self.insurance_paid[company]
+  local history = INSURANCE_HISTORY
+  for back = 1, history do
+    points[history + 1 - back] = paid[back]
+  end
+  local owed = self.insurance_balance[company]
+  points[history + 1], points[history + 2], points[history + 3] = owed[3], owed[2], owed[1]
+  return points, history + 1
 end
 
 function Hospital:addInsuranceMoney(company, amount)
