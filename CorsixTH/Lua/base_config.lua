@@ -160,6 +160,10 @@ local configuration = {
     RestSofa = 8,
     RestGame = 60,
     RestSnooker = 40,
+    -- Add to happiness for a drink
+    DrinkHappy = 5,
+    -- Add to happiness for a toilet visit
+    ToiletHappy = 15,
   },
 
   towns = {

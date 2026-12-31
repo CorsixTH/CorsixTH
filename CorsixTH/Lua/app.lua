@@ -33,8 +33,8 @@ local util = require("utility")
 -- and add compatibility code in afterLoad functions
 -- Recommended: Also replace/Update the summary comment
 
--- Add emergency related end game criteria
-local SAVEGAME_VERSION = 275
+-- Add patient happiness level config values for toilet visit and drinks machine use
+local SAVEGAME_VERSION = 276
 
 --- Controls the main CorsixTH application
 class "App"
