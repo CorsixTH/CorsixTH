@@ -22,5 +22,5 @@ SOFTWARE. --]]
 ---@class SerializeOptions
 ---@field detect_cycles? boolean End recursive serialization when a cycle is detected (default: true)
 ---@field max_depth? integer End recursive serialization at the given depth, nil for unlimited (default: nil)
----@field long_bracket_level_start? integer When escaping strings use this number of long brackets (defualt: 0)
+---@field long_bracket_level_start? integer When escaping strings use this number of long brackets (default: 0)
 local SerializeOptions = {}

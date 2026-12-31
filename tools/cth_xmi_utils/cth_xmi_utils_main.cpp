@@ -15,7 +15,7 @@ bool ishelp(const char* txt) {
 }
 
 void help() {
-  std::printf("Covert xmi files to midi files with:\n");
+  std::printf("Convert xmi files to midi files with:\n");
   std::printf("    cth_xmi_utils xmi2mid <input> <output>\n");
   exit(1);
 }

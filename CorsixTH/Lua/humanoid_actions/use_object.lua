@@ -29,8 +29,8 @@ class "UseObjectAction" (HumanoidAction)
 ---@class UseObjectAction: HumanoidAction
 ---@field do_walk (boolean) Whether to first walk in and last walk out the object.
 ---@field after_walk_in (function) Called after the walk-in phase.
----@field old_tile_x (integer) Temporary stored orginal position
----@field old_tile_y (integer) Temporary stored orginal position
+---@field old_tile_x (integer) Temporary stored original position
+---@field old_tile_y (integer) Temporary stored original position
 ---@field destroy_user_after_use (boolean) Destroy the entity after using the object.
 ---@overload fun(object: Object): UseObjectAction
 local UseObjectAction = _G["UseObjectAction"] ---@type UseObjectAction

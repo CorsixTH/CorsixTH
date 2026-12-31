@@ -44,7 +44,7 @@ SOFTWARE. --]]
 ---@field id string Id of the room.
 ---@field vip_must_visit boolean Whether the VIP should visit the room.
 ---@field level_config_id integer Id of the room in the level config.
----@field class string Name of the class implenting the room.
+---@field class string Name of the class implementing the room.
 ---@field name THStringProxy Short name of the room.
 ---@field long_name THStringProxy Long name of the room.
 ---@field tooltip THStringProxy Tooltip of the room.

@@ -216,7 +216,7 @@ function CallsDispatcher.getPriorityForVaccination(patient, nurse)
   assert(class.is(nurse, Nurse))
   --Lower the priority "score" the more urgent it is
   --The closest nurse to the patient has the highest priority for vaccination
-  --Any nurse who cannot reach the paitient suffers a priority penalty
+  --Any nurse who cannot reach the patient suffers a priority penalty
   local score = 0
   local nil_penalty = 10000
   local x, y = patient.tile_x, patient.tile_y

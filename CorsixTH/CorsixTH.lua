@@ -55,7 +55,7 @@ _G['corsixth'] = {}
 
 --! Loads and runs a lua file.
 -- Similar to the built in require function with three important differences:
---  * This function searches for --[[persistance: comments and maps the
+--  * This function searches for --[[persistable: comments and maps the
 --    following function into the persistence table.
 --  * This function only searches in the Lua code directory
 --  * This function is only able to load lua source files (not C modules or

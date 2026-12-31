@@ -33,7 +33,7 @@ local UINewGame = _G["UINewGame"] ---@type UINewGame
 ---@alias UINewGameColours
 ---| "bg"
 ---| "button"
----| "settng"
+---| "setting"
 ---| "setting_active"
 ---| "scrollbar"
 ---| "title"
