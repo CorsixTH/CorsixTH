@@ -41,7 +41,7 @@ bootstrap_font.bmp : a homemade bitmap font which can be used for drawing text
 **Adding main menu backgrounds**
 
 We support loading PNG images into CorsixTH, and main menu backgrounds should be added as such.\
-Naming format cosists of `mainmenu_option_width_height.png` (case sensitive) where:
+Naming format consists of `mainmenu_option_width_height.png` (case sensitive) where:
 - option: id of the background (used to identify it)
 - width: the width of the image in pixels
 - height: the height of the image in pixels

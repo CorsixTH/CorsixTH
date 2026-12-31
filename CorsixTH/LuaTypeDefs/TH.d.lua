@@ -260,7 +260,7 @@ local THResolutionScaleMode = { none = 0, integer = 1, nearest = 2, linear = 3 }
 local THRenderTargetCreationParams = {}
 
 ---@class THRenderTarget
----@overload fun(parms: THRenderTargetCreationParams): THRenderTarget
+---@overload fun(params: THRenderTargetCreationParams): THRenderTarget
 local THRenderTarget = {}
 
 ---@param params THRenderTargetCreationParams

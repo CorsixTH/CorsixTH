@@ -23,7 +23,7 @@ require("corsixth")
 require("class_test_base")
 
 require("utility")
-require("persistance")
+require("persistence")
 
 -- Load the modules world.lua depends on in the same order as app.lua does.
 -- world.lua also reads the global _A (the app) while loading, so provide a

@@ -809,7 +809,7 @@ function Patient:handleToiletNeed()
 end
 
 --! Process specific objects near the patient and their effect on happiness factors.
---!return (number) Quanitity of vomit inducing litter
+--!return (number) Quantity of vomit inducing litter
 function Patient:_dailyObjectHappinessEffects()
   -- It is nice to see plants, but dead plants make you unhappy.
   local plant = util.getRandomEntryFromArray(self:findObjectsInSquare(2, "plant"))

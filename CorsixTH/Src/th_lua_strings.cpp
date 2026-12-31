@@ -39,14 +39,14 @@ SOFTWARE.
     at persist-time.
 
     First note that such a proxy must be a userdata (in order to have custom
-    persistance behaviour and a full complement of metamethods). At the same
+    persistence behaviour and a full complement of metamethods). At the same
     time, there is no C data which the userdata needs to hold, so the C part
     of the userdata can be empty. The Lua part of the userdata needs to hold
     the current proxied value and the instructions for recreating the value.
     When the proxied value is a table, then in addition, the Lua part of the
     userdata needs to store a cache of proxies for its children to avoid the
     situation of regularly creating new proxies for children. Due to how the
-    persistance library deals with userdata, the Lua parts of these userdata
+    persistence library deals with userdata, the Lua parts of these userdata
     cannot be held in the userdata's environment table, so instead the idiom
     of inside-out objects needs to be used. The principle idea of inside-out
     objects is that environment(obj).field becomes metatable(obj).field[obj]

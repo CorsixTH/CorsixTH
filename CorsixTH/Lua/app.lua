@@ -245,7 +245,7 @@ function App:init()
   self:initGamelogFile()
 
   -- Prereq 2: Load and initialise the graphics subsystem
-  cth_require("persistance")
+  cth_require("persistence")
   local Graphics = cth_require("graphics")
 
   local gfx_set = good_install_folder and (self.using_demo_files and "demo" or "full") or "base"
@@ -2225,14 +2225,14 @@ function App:afterLoad()
   --[[Information only:
   if old < 166 then
     Graphics set type was introduced at this version.
-    Nothing to do here as it is handled by persistance.
+    Nothing to do here as it is handled by persistence.
     However, it introduces compatibility limitations between the demo and full game
     and should be noted.
   end
 
   if old < 272 then
     From this version, saves made with Lua 5.3 or later keep integers and
-    floats apart. Nothing to do here as it is handled by persistance.
+    floats apart. Nothing to do here as it is handled by persistence.
     Numbers in older saves may still be floats where an integer is expected.
     Saves from this version cannot be loaded by older versions.
   end
