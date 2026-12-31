@@ -76,13 +76,13 @@
               been added. Currently this is limited to within rooms only</li>
           <li>Support added for midi devices</li>
           <li>Added automatic detection for music folders in
-              CorsixTH&apos;s own directories (game and config)</li>
+              CorsixTH's own directories (game and config)</li>
           <li>Added unicode font support out of the box for Windows users
               (for real this time)</li>
           <li>Falling is now enabled for everyone</li>
           <li>Multiple new cheats added</li>
           <li>Newspaper headlines now in lose movies</li>
-          <li>Movies can now be paused with &apos;P&apos;</li>
+          <li>Movies can now be paused with 'P'</li>
           <li>Research Policy window now plays its background sound effect</li>
           <li>You can now view adviser message history. This can be opened from
               the charts menu or with a hotkey (default Ctrl + H)</li>
@@ -93,7 +93,7 @@
           <li>Screenshots are now in png format and timestamped. Bye bye
               bitmap!</li>
           <li>The staff management window can now be ordered by attribute</li>
-          <li>Windows can be removed during a room&apos;s build phase using
+          <li>Windows can be removed during a room's build phase using
               right click</li>
           <li>Active graph is now remembered in the graph window</li>
           <li>Windows installer is now DPI aware, and ensures Start Menu
@@ -133,7 +133,7 @@
           <li>Adjusted margins on the text area of the fax</li>
           <li>Changed message drawer so only one fax of each type will
               populate it</li>
-          <li>Prevented some &apos;fullscreen&apos; windows from being unpaused
+          <li>Prevented some 'fullscreen' windows from being unpaused
               while present e.g. fax</li>
           <li>Patients can now be vaccinated in epidemics without
               activating vaccination mode</li>
@@ -191,9 +191,9 @@
         </ul>
         <p>Bug Fixes from RC1:</p>
         <ul>
-          <li>Fixed regression where a machine&apos;s maximum strength never
+          <li>Fixed regression where a machine's maximum strength never
               decreased</li>
-          <li>Fixed regression where patient&apos;s dying moods were no longer
+          <li>Fixed regression where patient's dying moods were no longer
               shown</li>
           <li>Fixed regression where loading a save failed if the a window with
               a staff profile photo was open (such as Staff Management)</li>
@@ -218,7 +218,7 @@
           <li>Fixed regression with in game menu bar and dynamic info panel
               having unreadable text with unicode fonts when not using direct
               zoom</li>
-          <li>Fixed a misfire of the new fax sound when a message wasn&apos;t to be
+          <li>Fixed a misfire of the new fax sound when a message wasn't to be
               shown yet in the bottom panel</li>
           <li>Fixed the adviser history window breaking when deleting messages</li>
           <li>Fixed regression where fully rested staff would not answer calls
@@ -282,13 +282,13 @@
               been added. Currently this is limited to within rooms only</li>
           <li>Support added for midi devices</li>
           <li>Added automatic detection for music folders in
-              CorsixTH&apos;s own directories (game and config)</li>
+              CorsixTH's own directories (game and config)</li>
           <li>Added unicode font support out of the box for Windows users
               (for real this time)</li>
           <li>Falling is now enabled for everyone</li>
           <li>Multiple new cheats added</li>
           <li>Newspaper headlines now in lose movies</li>
-          <li>Movies can now be paused with &apos;P&apos;</li>
+          <li>Movies can now be paused with 'P'</li>
           <li>Research Policy window now plays its background sound effect</li>
           <li>You can now view adviser message history. This can be opened from
               the charts menu or with a hotkey (default Ctrl + H)</li>
@@ -299,7 +299,7 @@
           <li>Screenshots are now in png format and timestamped. Bye bye
               bitmap!</li>
           <li>The staff management window can now be ordered by attribute</li>
-          <li>Windows can be removed during a room&apos;s build phase using
+          <li>Windows can be removed during a room's build phase using
               right click</li>
           <li>Active graph is now remembered in the graph window</li>
           <li>Windows installer is now DPI aware, and ensures Start Menu
@@ -339,7 +339,7 @@
           <li>Adjusted margins on the text area of the fax</li>
           <li>Changed message drawer so only one fax of each type will
               populate it</li>
-          <li>Prevented some &apos;fullscreen&apos; windows from being unpaused
+          <li>Prevented some 'fullscreen' windows from being unpaused
               while present e.g. fax</li>
           <li>Patients can now be vaccinated in epidemics without
               activating vaccination mode</li>
@@ -421,7 +421,7 @@
           <li>Improved measurement on the progress report chart columns</li>
           <li>Annual rewards and trophies now have more robust evaluation
               criteria</li>
-          <li>A patient&apos;s treatment cost is now decided at the point they agree
+          <li>A patient's treatment cost is now decided at the point they agree
               to pay</li>
           <li>VIPs now walk slower, as in the original game</li>
           <li>Gamelogs now include the date and time of the crash in their file
@@ -440,7 +440,7 @@
         </ul>
         <p>Translations:</p>
         <ul>
-          <li>The original game&apos;s numerals for the money bar can now be
+          <li>The original game's numerals for the money bar can now be
               toggled by translators using the isArabicNumerals flag. This setting
               is set to off currently for CJK languages</li>
           <li>Reworded cheat failure messages, some translations still require
@@ -482,7 +482,7 @@
               the room and patient</li>
           <li>Fixed a scenario where clicking on a staff member in an exploding
               room caused a game crash</li>
-          <li>Fixed some anomalies in the original campaign&apos;s map files</li>
+          <li>Fixed some anomalies in the original campaign's map files</li>
           <li>And more... Check out the project changelog for the full list</li>
         </ul>
       </description>
@@ -507,7 +507,7 @@
         <ul>
           <li>Custom level/campaign creators can now use an existing level file
               as an overlay to copy and extend their level file with the
-              #overlay variable. See the &apos;Custom Level&apos; Wiki page
+              #overlay variable. See the 'Custom Level' Wiki page
               for more information.</li>
         </ul>
         <p>Changes:</p>
@@ -522,7 +522,7 @@
         </ul>
         <p>Bug Fixes:</p>
         <ul>
-          <li>Fixed some anomalies in the original campaign&apos;s map files</li>
+          <li>Fixed some anomalies in the original campaign's map files</li>
         </ul>
         <p>Regressions from 0.69.0 Beta 1:</p>
         <ul>
@@ -558,7 +558,7 @@
           <li>Improved measurement on the progress report chart columns</li>
           <li>Annual rewards and trophies now have more robust evaluation
               criteria</li>
-          <li>A patient&apos;s treatment cost is now decided at the point they agree
+          <li>A patient's treatment cost is now decided at the point they agree
               to pay</li>
           <li>VIPs now walk slower, as in the original game</li>
           <li>Gamelogs now include the date and time of the crash in their file
@@ -574,7 +574,7 @@
         </ul>
         <p>Translations:</p>
         <ul>
-          <li>The original game&apos;s numerals for the money bar can now be
+          <li>The original game's numerals for the money bar can now be
               toggled by translators using the isArabicNumerals flag. This setting
               is set to off currently for CJK languages</li>
           <li>Reworded cheat failure messages, some translations still require
@@ -641,7 +641,7 @@
           <li>[Experimental] Right mouse panning can now be used instead of
               using the middle mouse button. Enable it in the configuration
               file</li>
-          <li>[Experimental] We&apos;re closer to fully implementing falling
+          <li>[Experimental] We're closer to fully implementing falling
               actions! Get a sneak peek and get the chance to push people over
               by enabling it in the configuration file/debug menu</li>
         </ul>
@@ -692,7 +692,7 @@
         <ul>
           <li>Swing (double) doors will no longer crash your game if you built
               rooms that used them while paused</li>
-          <li>Fixed a bug for NVIDIA users who didn&apos;t like graphical
+          <li>Fixed a bug for NVIDIA users who didn't like graphical
               corruption when playing fullscreen at non-native resolutions</li>
           <li>Games should no longer crash irrecoverably because you have a
               4k monitor :)</li>
@@ -725,7 +725,7 @@
           <li>Continue Game now properly targets files explicitly ending in
               the .sav format</li>
           <li>Tooltips for language menu now align with list items. Please note we
-              are aware of an issue where some languages don&apos;t show a
+              are aware of an issue where some languages don't show a
               tooltip</li>
           <li>Fixed an instance where information boxes could load pink from
               older savegames</li>
@@ -769,7 +769,7 @@
         <p>Bug Fixes:</p>
         <ul>
           <li>Tooltips for language menu now align with list items. Please note we
-             are aware of an issue where some languages don&apos;t show a tooltip</li>
+             are aware of an issue where some languages don't show a tooltip</li>
         </ul>
       </description>
     </release>
@@ -791,7 +791,7 @@
         <li>More cheats!</li>
         <li>[Experimental] Right mouse panning can now be used instead of using the
             middle mouse button. Enable it in the configuration file</li>
-        <li>[Experimental] We&apos;re closer to fully implementing falling actions!
+        <li>[Experimental] We're closer to fully implementing falling actions!
             Get a sneak peek and get the chance to push people over by enabling it
             in the configuration file/debug menu</li>
       </ul>
@@ -837,7 +837,7 @@
       <ul>
         <li>Swing (double) doors will no longer crash your game if you built rooms
             that used them while paused</li>
-        <li>Fixed a bug for NVIDIA users who didn&apos;t like graphical corruption
+        <li>Fixed a bug for NVIDIA users who didn't like graphical corruption
             when playing fullscreen at non-native resolutions</li>
         <li>Games should no longer crash irrecoverably because you have a 4k monitor
             :) </li>
@@ -888,7 +888,7 @@
               going to rest</li>
           <li>Staff members now have a maximum salary, which can be configured
               in custom levels</li>
-          <li>The game will now always use the GP&apos;s choice of next
+          <li>The game will now always use the GP's choice of next
               diagnosis room for the patient, if available.</li>
           <li>Queueing patients are now shown when hovering a door</li>
           <li>Epidemics can no longer fail because an infected patient left
@@ -919,7 +919,7 @@
           <li>Handymen will no longer try to repair machinery while a patient
               is using it</li>
           <li>Psychiatrist couch has less chance of causing blocked paths</li>
-          <li>Roujin&apos;s challenge is now properly applied (read:
+          <li>Roujin's challenge is now properly applied (read:
               harder)</li>
           <li>Serious Radiation is no longer contagious</li>
           <li>Room blueprints can no longer go beyond external walls</li>
@@ -961,7 +961,7 @@
               going to rest</li>
           <li>Staff members now have a maximum salary, which can be configured
               in custom levels</li>
-          <li>The game will now always use the GP&apos;s choice of next
+          <li>The game will now always use the GP's choice of next
               diagnosis room for the patient, if available.</li>
           <li>Queueing patients are now shown when hovering a door</li>
           <li>Epidemics can no longer fail because an infected patient left
@@ -989,7 +989,7 @@
           <li>Handymen will no longer try to repair machinery while a patient
               is using it</li>
           <li>Psychiatrist couch has less chance of causing blocked paths</li>
-          <li>Roujin&apos;s challenge is now properly applied (read:
+          <li>Roujin's challenge is now properly applied (read:
               harder)</li>
           <li>Serious Radiation is no longer contagious</li>
           <li>Room blueprints can no longer go beyond external walls</li>
