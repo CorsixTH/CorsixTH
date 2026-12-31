@@ -24,7 +24,7 @@
  <h2 class="class">UIBankManager Class</h2>
 <h3 class="class">Bank manager (for loans / insurance companies) and bank statement fullscreen windows.</h3> 
 <div class="class_info">
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/fullscreen/bank_manager.lua#L25">line 25 of Lua/dialogs/fullscreen/bank_manager.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/fullscreen/bank_manager.lua#L26">line 26 of Lua/dialogs/fullscreen/bank_manager.lua</a>.
  <br/><strong>Inheritance:</strong> <a href="_0_1_u_i_bank_manager.html">UIBankManager</a>
  » <a href="_0_1_u_i_fullscreen.html">UIFullscreen</a>
  » <a href="_0_1_window.html">Window</a>
@@ -75,6 +75,9 @@
  <a href="_0_1_u_i_bank_manager.html#_0_1_u_i_bank_manager_1draw">draw</a>(<span class="p">canvas</span>, <span class="p">x</span>, <span class="p">y</span>)
  (overrides <a href="_0_1_u_i_fullscreen.html#_0_1_u_i_fullscreen_1draw">UIFullscreen:draw</a>)
  </li>
+ <li class="self">
+ <a href="_0_1_u_i_bank_manager.html#_0_1_u_i_bank_manager_1draw_graph">drawGraph</a>(<span class="p">canvas</span>, <span class="p">x</span>, <span class="p">y</span>)
+ </li>
  <li class="inherited">
  <a href="_0_1_window.html#_0_1_window_1get_real_x_y">getRealXY</a>()
  (inherited from <a href="_0_1_window.html">Window</a>)
@@ -102,6 +105,15 @@
  <li class="inherited">
  <a href="_0_1_window.html#_0_1_window_1get_windows">getWindows</a>(<span class="p">window_class</span>)
  (inherited from <a href="_0_1_window.html">Window</a>)
+ </li>
+ <li class="self">
+ <a href="_0_1_u_i_bank_manager.html#_0_1_u_i_bank_manager_1graph_points">graphPoints</a>()
+ </li>
+ <li class="self">
+ <a href="_0_1_u_i_bank_manager.html#_0_1_u_i_bank_manager_1graph_step">graphStep</a>(<span class="p">top</span>)
+ </li>
+ <li class="self">
+ <a href="_0_1_u_i_bank_manager.html#_0_1_u_i_bank_manager_1graph_tooltip">graphTooltip</a>(<span class="p">x</span>)
  </li>
  <li class="self">
  <a href="_0_1_u_i_bank_manager.html#_0_1_u_i_bank_manager_1hide_statistics">hideStatistics</a>()
@@ -361,6 +373,8 @@
  </li>
  <li><span class="p">showingStatistics</span>
  </li>
+ <li><span class="p">small_font</span>
+ </li>
  <li><span class="p">smiles</span>
  </li>
  <li><span class="p">smilesclk</span>
@@ -424,7 +438,7 @@
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/fullscreen/bank_manager.lua#L32">line 32 of Lua/dialogs/fullscreen/bank_manager.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/fullscreen/bank_manager.lua#L33">line 33 of Lua/dialogs/fullscreen/bank_manager.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -450,20 +464,20 @@
  </table>
  </p><p>
  <strong>Overrides:</strong> <a href="_0_1_u_i_fullscreen.html#_0_1_u_i_fullscreen_1after_load">UIFullscreen:afterLoad</a>.<br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/fullscreen/bank_manager.lua#L118">line 118 of Lua/dialogs/fullscreen/bank_manager.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/fullscreen/bank_manager.lua#L123">line 123 of Lua/dialogs/fullscreen/bank_manager.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_u_i_bank_manager_1close">function UIBankManager:close()</a></h5>
  <p>
  <strong>Overrides:</strong> <a href="_0_1_window.html#_0_1_window_1close">Window:close</a>.<br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/fullscreen/bank_manager.lua#L338">line 338 of Lua/dialogs/fullscreen/bank_manager.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/fullscreen/bank_manager.lua#L344">line 344 of Lua/dialogs/fullscreen/bank_manager.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_u_i_bank_manager_1decrease_loan">function UIBankManager:decreaseLoan()</a></h5>
  <p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/fullscreen/bank_manager.lua#L453">line 453 of Lua/dialogs/fullscreen/bank_manager.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/fullscreen/bank_manager.lua#L576">line 576 of Lua/dialogs/fullscreen/bank_manager.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -494,19 +508,128 @@
  </table>
  </p><p>
  <strong>Overrides:</strong> <a href="_0_1_u_i_fullscreen.html#_0_1_u_i_fullscreen_1draw">UIFullscreen:draw</a>.<br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/fullscreen/bank_manager.lua#L234">line 234 of Lua/dialogs/fullscreen/bank_manager.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/fullscreen/bank_manager.lua#L239">line 239 of Lua/dialogs/fullscreen/bank_manager.lua</a>.
+ </p>
+ </div>
+ <div class="method">
+ <h5><a name="_0_1_u_i_bank_manager_1draw_graph">function UIBankManager:drawGraph(<span class="p">canvas</span>, <span class="p">x</span>, <span class="p">y</span>)</a></h5>
+ <p>
+ Draw the chosen company's graph.<br/><br/>
+ <strong>Parameters:</strong>
+ <table class="params">
+ <tr>
+ <th class="n">Name</th>
+ <th class="t">Type</th>
+ <th>Description</th>
+ </tr>
+ <tr>
+ <td class="n">canvas</td>
+ <td class="t">Surface</td>
+ <td class="d"></td>
+ </tr>
+ <tr>
+ <td class="n">x</td>
+ <td class="t">number</td>
+ <td class="d">Left of the window on the screen</td>
+ </tr>
+ <tr>
+ <td class="n">y</td>
+ <td class="t">number</td>
+ <td class="d">Top of the window on the screen</td>
+ </tr>
+ </table>
+ </p><p>
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/fullscreen/bank_manager.lua#L482">line 482 of Lua/dialogs/fullscreen/bank_manager.lua</a>.
+ </p>
+ </div>
+ <div class="method">
+ <h5><a name="_0_1_u_i_bank_manager_1graph_points">function UIBankManager:graphPoints()</a></h5>
+ <p>
+ The graph's points for the chosen company.<br/><br/>
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/fullscreen/bank_manager.lua#L465">line 465 of Lua/dialogs/fullscreen/bank_manager.lua</a>.
+ </p>
+ </div>
+ <div class="method">
+ <h5><a name="_0_1_u_i_bank_manager_1graph_step">function UIBankManager.graphStep(<span class="p">top</span>)</a></h5>
+ <p>
+ A round amount for one row of the graph (100, 200, 250, 500, 1000 ...),
+so that `top` fits in its rows.<br/><br/>
+ <strong>Parameters:</strong>
+ <table class="params">
+ <tr>
+ <th class="n">Name</th>
+ <th class="t">Type</th>
+ <th>Description</th>
+ </tr>
+ <tr>
+ <td class="n">top</td>
+ <td class="t">number</td>
+ <td class="d">The largest amount on the graph</td>
+ </tr>
+ </table>
+ <strong>&nbsp;Returns:</strong>
+ <table class="return">
+ <tr>
+ <th class="n"></th>
+ <th class="t">Type</th>
+ <th>Description</th>
+ </tr>
+ <tr>
+ <td class="n"></td>
+ <td class="t">number</td>
+ <td class="d">step</td>
+ </tr>
+ </table>
+ </p><p>
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/fullscreen/bank_manager.lua#L451">line 451 of Lua/dialogs/fullscreen/bank_manager.lua</a>.
+ <br/><strong>Note:</strong> Is a function rather than a method. 
+ </p>
+ </div>
+ <div class="method">
+ <h5><a name="_0_1_u_i_bank_manager_1graph_tooltip">function UIBankManager:graphTooltip(<span class="p">x</span>)</a></h5>
+ <p>
+ The tooltip over the graph: the month under the mouse and what the
+company paid then or will pay.<br/><br/>
+ <strong>Parameters:</strong>
+ <table class="params">
+ <tr>
+ <th class="n">Name</th>
+ <th class="t">Type</th>
+ <th>Description</th>
+ </tr>
+ <tr>
+ <td class="n">x</td>
+ <td class="t">number</td>
+ <td class="d">Mouse position in the window, scaled</td>
+ </tr>
+ </table>
+ <strong>&nbsp;Returns:</strong>
+ <table class="return">
+ <tr>
+ <th class="n"></th>
+ <th class="t">Type</th>
+ <th>Description</th>
+ </tr>
+ <tr>
+ <td class="n"></td>
+ <td class="t">string</td>
+ <td class="d"></td>
+ </tr>
+ </table>
+ </p><p>
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/fullscreen/bank_manager.lua#L534">line 534 of Lua/dialogs/fullscreen/bank_manager.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_u_i_bank_manager_1hide_statistics">function UIBankManager:hideStatistics()</a></h5>
  <p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/fullscreen/bank_manager.lua#L377">line 377 of Lua/dialogs/fullscreen/bank_manager.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/fullscreen/bank_manager.lua#L383">line 383 of Lua/dialogs/fullscreen/bank_manager.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_u_i_bank_manager_1increase_loan">function UIBankManager:increaseLoan()</a></h5>
  <p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/fullscreen/bank_manager.lua#L440">line 440 of Lua/dialogs/fullscreen/bank_manager.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/fullscreen/bank_manager.lua#L563">line 563 of Lua/dialogs/fullscreen/bank_manager.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -542,7 +665,7 @@
  </table>
  </p><p>
  <strong>Overrides:</strong> <a href="_0_1_window.html#_0_1_window_1on_mouse_move">Window:onMouseMove</a>.<br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/fullscreen/bank_manager.lua#L323">line 323 of Lua/dialogs/fullscreen/bank_manager.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/fullscreen/bank_manager.lua#L329">line 329 of Lua/dialogs/fullscreen/bank_manager.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -550,43 +673,43 @@
  <p>
  Animation function.<br/><br/>
  <strong>Overrides:</strong> <a href="_0_1_window.html#_0_1_window_1on_tick">Window:onTick</a>.<br/>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/fullscreen/bank_manager.lua#L154">line 154 of Lua/dialogs/fullscreen/bank_manager.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/fullscreen/bank_manager.lua#L159">line 159 of Lua/dialogs/fullscreen/bank_manager.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_u_i_bank_manager_1open_town_map">function UIBankManager:openTownMap()</a></h5>
  <p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/fullscreen/bank_manager.lua#L471">line 471 of Lua/dialogs/fullscreen/bank_manager.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/fullscreen/bank_manager.lua#L594">line 594 of Lua/dialogs/fullscreen/bank_manager.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_u_i_bank_manager_1return_from_graph">function UIBankManager:returnFromGraph()</a></h5>
  <p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/fullscreen/bank_manager.lua#L429">line 429 of Lua/dialogs/fullscreen/bank_manager.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/fullscreen/bank_manager.lua#L551">line 551 of Lua/dialogs/fullscreen/bank_manager.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_u_i_bank_manager_1show_graph">function UIBankManager:showGraph()</a></h5>
  <p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/fullscreen/bank_manager.lua#L401">line 401 of Lua/dialogs/fullscreen/bank_manager.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/fullscreen/bank_manager.lua#L407">line 407 of Lua/dialogs/fullscreen/bank_manager.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_u_i_bank_manager_1show_graph1">function UIBankManager:showGraph1()</a></h5>
  <p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/fullscreen/bank_manager.lua#L414">line 414 of Lua/dialogs/fullscreen/bank_manager.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/fullscreen/bank_manager.lua#L422">line 422 of Lua/dialogs/fullscreen/bank_manager.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_u_i_bank_manager_1show_graph2">function UIBankManager:showGraph2()</a></h5>
  <p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/fullscreen/bank_manager.lua#L419">line 419 of Lua/dialogs/fullscreen/bank_manager.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/fullscreen/bank_manager.lua#L427">line 427 of Lua/dialogs/fullscreen/bank_manager.lua</a>.
  </p>
  </div>
  <div class="method">
  <h5><a name="_0_1_u_i_bank_manager_1show_graph3">function UIBankManager:showGraph3()</a></h5>
  <p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/fullscreen/bank_manager.lua#L424">line 424 of Lua/dialogs/fullscreen/bank_manager.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/fullscreen/bank_manager.lua#L432">line 432 of Lua/dialogs/fullscreen/bank_manager.lua</a>.
  </p>
  </div>
  <div class="method">
@@ -606,7 +729,7 @@
  </tr>
  </table>
  </p><p>
- <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/fullscreen/bank_manager.lua#L346">line 346 of Lua/dialogs/fullscreen/bank_manager.lua</a>.
+ <strong>Declared on:</strong> <a href="http://www.github.com/CorsixTH/CorsixTH/blob/master/CorsixTH/Lua/dialogs/fullscreen/bank_manager.lua#L352">line 352 of Lua/dialogs/fullscreen/bank_manager.lua</a>.
  </p>
  </div>
 </div>
