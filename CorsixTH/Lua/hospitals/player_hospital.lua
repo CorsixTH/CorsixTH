@@ -55,6 +55,9 @@ function PlayerHospital:PlayerHospital(world, avail_rooms, name)
     first_epidemic = false, -- Whether the first time advice about epidemics has been given
     first_earthquake = false, -- Whether the first time advice about earthquakes has been given
     machine_repair = false, -- Whether the first time advice on how to repair a machine has been given
+    build_room_size = false, -- Whether the first time advice on building rooms larger than the minimum has been given
+    build_room_windows = false, -- Whether the first time advice on building rooms with optional windows has been given
+    build_room_objects = false, -- Whether the first time advice on building rooms with optional items has been given
   }
 
   self.win_declined = false -- Has not yet declined the level win fax
@@ -926,6 +929,22 @@ end
 function PlayerHospital:adviceEpidemicCoverUp()
   self:giveAdvice({_A.information.epidemic,
       _A.information.initial_general_advice.epidemic_spreading})
+end
+
+--- Give advice on building rooms that will give staff happiness
+---@param phase "walls" | "windows" | "objects" The player's progress in editing the room
+function PlayerHospital:adviseRoomBuild(phase)
+  if self.world.ui.start_tutorial then return end
+  if phase == "walls" and not self.adviser_data.build_room_size then
+    self:giveAdvice({_A.information.larger_rooms})
+    self.adviser_data.build_room_size = true
+  elseif phase == "windows" and not self.adviser_data.build_room_windows then
+    self:giveAdvice({_A.information.place_windows})
+    self.adviser_data.build_room_windows = true
+  elseif phase == "objects" and not self.adviser_data.build_room_objects then
+    self:giveAdvice({_A.information.extra_items})
+    self.adviser_data.build_room_objects = true
+  end
 end
 
 function PlayerHospital:afterLoad(old, new)
