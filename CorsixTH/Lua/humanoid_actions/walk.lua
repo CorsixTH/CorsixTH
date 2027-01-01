@@ -466,7 +466,11 @@ local function action_walk_start(action, humanoid)
   -- Possible future optimisation: when walking from somewhere inside the hospital
   -- to somewhere outside the hospital (or from one building to another?), do
   -- pathfinding in two steps, with the building door as a middle node
-  local path_x, path_y = humanoid.world:getPath(humanoid.tile_x, humanoid.tile_y, action.x, action.y)
+  local path_x, path_y
+  -- Do not walk into tiles that should be avoided
+  if not humanoid.world.map.th:getCellFlags(action.x, action.y).avoidTile then
+    path_x, path_y = humanoid.world:getPath(humanoid.tile_x, humanoid.tile_y, action.x, action.y)
+  end
   if not path_x or #path_x == 1 then
     -- Finishing an action from within the start handler is a very bad idea, as
     -- it is normal when ordering several actions to setNextAction the first
