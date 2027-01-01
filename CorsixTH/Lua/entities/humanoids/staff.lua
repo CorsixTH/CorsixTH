@@ -561,10 +561,19 @@ function Staff:isIdle()
     -- In the corridor and not on_call (e.g. watering or going to room).
     if class.is(self, Handyman) then return not self.on_call end
 
-    -- The staff is free, unless going back to the training/research.
+    -- The staff is free, unless on the way into the training/research room. Having
+    -- it as the last room is not enough: a doctor who was sent out of it would
+    -- never get a call again. A room that is being edited has no door on the map.
     room = self.last_room
-    if room and (room.room_info.id == "training" or room.room_info.id == "research") then
-      return false
+    local door = room and room.door
+    if door and door.tile_x and door.tile_y and
+        (room.room_info.id == "training" or room.room_info.id == "research") then
+      local x, y = room:getEntranceXY(true)
+      for _, action in ipairs(self.action_queue or {}) do
+        if action.name == "walk" and action.is_entering and action.x == x and action.y == y then
+          return false
+        end
+      end
     end
 
     return true
