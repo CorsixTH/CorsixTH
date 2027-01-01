@@ -370,12 +370,10 @@ options_window = {
   option_on = "On",
   option_off = "Off",
   capture_mouse = "Cattura Mouse",
-  check_for_updates_on = "Attiv.",
   check_for_updates = "Cerca aggiornamenti",
   customise = "Personalizza",
   folder = "Cartelle",
   language = "Lingua del gioco",
-  hotkey = "Scorciatoie",
   back = "Indietro",
   check_for_updates_off = "Disabilitato",
   hotkey = "Scorciatoie",
@@ -424,8 +422,6 @@ accessibility_window = {
 }
 
 tooltip.accessibility_window = {
-  scrollspeed = "Imposta la velocità di scorrimento con il mouse tra 1 (più bassa) e 10 (più veloce). Il default è 2.",
-  shift_scrollspeed = "Imposta la velocità di scorrimento con il tasto MAIUSC premuto tra 1 (più bassa) e 10 (più veloce). Il default è 4.",
   scrollspeed = "Imposta la velocità di scorrimento tra 1 (minimo) e 10 (massimo). Il valore predefinito è 2.",
   shift_scrollspeed = "Imposta la velocità di scorrimento mentre si tiene premuto il tasto Maiusc. Da 1 (minimo) a 10 (massimo). Il valore predefinito è 4.",
   apply_shift_scrollspeed = "Applica la velocità di scorrimento dello spostamento selezionata.",
