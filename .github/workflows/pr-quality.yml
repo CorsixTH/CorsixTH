@@ -1,0 +1,40 @@
+# Scans pull requests and moves non-compliant ones to draft with reason(s)
+name: PR submission checks
+
+on:
+  pull_request_target:
+    types: [opened, reopened, edited, ready_for_review, synchronize]
+  issue_comment:
+    types: [created, edited, deleted]
+
+# Also uses Actions Policies to allow pull_request_target and issue_comment
+# events. pull_request_target always runs the workflow from the base
+# repository's default branch (master), never the contributor's PR branch.
+permissions:
+  contents: write  # Required for converting PRs to draft
+  issues: write # Manage labels and comments
+  pull-requests: write # Modify PR statuses (along with contents)
+
+concurrency:
+  group: pr-template-${{ github.event.pull_request.number || github.event.issue.number }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    # Only run on non-draft PR events or comments
+    if: >-
+      (github.event_name == 'pull_request_target' && github.event.pull_request.draft == false) ||
+      (github.event_name == 'issue_comment' && github.event.issue.pull_request != null)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Validate PR
+        uses: actions/github-script@v9
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          script: |
+            const validate = require('./scripts/pr-quality.js');
+            await validate({ github, context });
