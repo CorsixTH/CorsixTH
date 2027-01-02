@@ -918,7 +918,7 @@ function UIEditRoom:_enterWaitingClearAreaPhase()
     end
   end
   if waiting then
-    -- Some humanoids within the area, so lets some wait
+    -- Some humanoids within the area, so let's wait a bit
     self.ui:setCursor(self.ui.waiting_cursor)
     self.check_for_clear_area_timer = 1
   end

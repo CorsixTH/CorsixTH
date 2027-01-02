@@ -104,7 +104,7 @@ function GeneralDiagRoom:commandEnteringPatient(patient)
         staff:finishAction(staff_idle)
       end
 
-      -- Patient uses trolley (trolly animation with patient and doctor)
+      -- Patient uses trolley (trolley animation with patient and doctor)
       local use_trolley = MultiUseObjectAction(trolley, staff)
           :disableTruncate()
           :setMustHappen(true)

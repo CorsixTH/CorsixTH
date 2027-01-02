@@ -102,7 +102,7 @@ end
 function Handyman:releaseHandymanFromTask(reset_action_queue)
   self:setDynamicInfoText("")
   self:unassignTask()
-  -- Lets find another task
+  -- Let's find another task
   if reset_action_queue then
     self:setNextAction(AnswerCallAction())
   else

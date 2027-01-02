@@ -997,7 +997,7 @@ end
 
   Markers can be set using a variety of different arguments:
   * set{Patient/Staff}Marker(anim_number, position)
-  * set{Patient/Staff}Marker(anim_number, {position1, position2, ..., positionN})
+  * set{Patient/Staff}Marker(anim_number, {position1, position2, ...})
   * set{Patient/Staff}Marker(anim_number, start_position, end_position)
   * set{Patient/Staff}Marker(anim_number, keyframe_1, keyframe_1_position, keyframe_2, ...)
 

@@ -322,7 +322,7 @@ function LoadGame(data)
   TheApp:afterLoad()
   TheApp.world:resetAnimations()
   TheApp.ui:onChangeResolution()
-  -- Check if the blueish tone should be applied.
+  -- Check if the bluish tone should be applied.
   -- Note: Blue filter control should be handled from world or ui, however when
   -- loading a game we should let persistence do it.
   TheApp.world:updateUserActionsAllowed()

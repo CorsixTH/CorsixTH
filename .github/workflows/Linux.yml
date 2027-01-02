@@ -58,7 +58,7 @@ jobs:
           # Required for LDocGen
           sudo luarocks install lpeg
           sudo apt-get install doxygen yamllint
-          sudo pip3 install -I codespell==2.2 gersemi==0.26
+          sudo pip3 install -I codespell==2.4 gersemi==0.26
           sudo luarocks install luafilesystem
       - name: Install CMake 3.16
         if: matrix.cmake
@@ -100,10 +100,11 @@ jobs:
           ! grep -IrnP '\t' CorsixTH/Lua
           # Build and package LevelEdit
           ant -buildfile LevelEdit/build.xml dist
-          # Run codespell (temporarily not a failure, Nov 2023)
+          # Run codespell
           codespell --enable-colors --quiet-level 2 --skip="languages,corsix-th.6,*.dat" \
-            -L sav,unexpect,persistance,defin,uint,inout,currenty,blong,falsy,manuel \
-            AnimView CorsixTH CorsixTH/Lua/languages/english.lua LevelEdit libs || true
+            --ignore-words=scripts/codespell-ignore-words.txt \
+            --builtin=clear,rare,informal,usage,code,names \
+            AnimView CorsixTH CorsixTH/Lua/languages/english.lua LevelEdit libs
           # Cmake file linter
           gersemi --diff AnimView/CMakeLists.txt CMakeLists.txt CorsixTH/CMakeLists.txt \
             CorsixTH/Src/CMakeLists.txt CorsixTH/SrcUnshared/CMakeLists.txt \

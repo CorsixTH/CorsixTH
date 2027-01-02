@@ -460,7 +460,7 @@ describe("reputation.lua: ", function()
     --! A neutral account sitting at a given weight. Built through the real
     --! restoration path so the credit matches the weight, rather than forcing
     --! one without the other and landing on the 1000 clamp.
-    local function accountAt(weight)
+    local function accountAt(weight) -- codespell:ignore accountat
       return ReputationAccount(ReputationAccount.accountingForRating(
           ReputationAccount.rating_neutral, weight - ReputationAccount.start_weight))
     end
@@ -469,7 +469,7 @@ describe("reputation.lua: ", function()
     --! Because credit is integral, one credit is worth 500/weight points, and
     --! the answer can only be that close.
     local function movedBy(weight, points)
-      local account = accountAt(weight)
+      local account = accountAt(weight) -- codespell:ignore accountat
       local before = account:rating()
       account:applyDelta(ReputationAccount.pointsToCredit(points, weight), 0)
       return account:rating() - before
