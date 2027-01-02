@@ -1306,7 +1306,6 @@ tooltip = {
   },
   options_window = {
     language_dropdown_item = "Kies %s als taal",
-    language = "De taal waarin het spel wordt weergeven",
     select_language = "Selecteer de taal waarin je het spel wilt spelen",
     language = "Kies %s als taal",
     back = "Sluit het instellingenvenster",
@@ -1580,6 +1579,7 @@ adviser = {
     only_researchers = "Artsen kunnen alleen in het laboratorium werken als ze onderzoekers zijn.",
     nurses_cannot_work_in_room = "Zusters kunnen niet werken in de %s",
     doctors_cannot_work_in_room = "Artsen kunnen niet werken in de %s",
+    not_enough_lecture_chairs = "Elke student-arts heeft een collegestoel nodig om te zitten!",
   },
   room_forbidden_non_reachable_parts = "Als je de kamer hier bouwt zijn andere delen van het ziekenhuis onbereikbaar.",
   research = {
@@ -1808,9 +1808,6 @@ adviser = {
     norest_on_cheat = "Oh nee! Het lijkt erop dat je personeel te veel cafeïne heeft geconsumeerd en nu geen behoefte meer heeft aan rust.",
     norest_off_cheat = "Oef! Het lijkt erop dat die buzz eindelijk is verdwenen. Het personeel zal nu goed rusten.",
   },
-  staff_place_advice = {
-    not_enough_lecture_chairs = "Elke student-arts heeft een collegestoel nodig om te zitten!",
-  }
 }
 room_descriptions = {
   ultrascan = {

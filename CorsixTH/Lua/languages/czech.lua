@@ -2796,13 +2796,11 @@ errors = {
   could_not_find_first_campaign_level = "Nelze načíst první úroveň kampaně %s",
   save_to_tmp = "Soubor %s nemohl být použit, hra byla proto uložena do %s, důvodem je: %s",
   dialog_empty_queue = "Postava aktuálně nemá nic na práci ve své řadě úloh, a tak neví, co má dělat dále. Zkontrolujte příkazové okno pro více informací. Jednáme s tímto potížistou. Chcete ho z nemocnice vyhodit?",
-  compatibility_error = {
-    new_in_old = "Pozor! Tato hra byla uložena v novější verzi CorsixTH a není s nainstalovanou verzí kompatibilní. Pro hraní aktualizujte na novější verzi CorsixTH.",
-  },
   cannot_restart_missing_files = "Tato úroveň nemůže být restartována, protože chybí soubory %s nebo %s.",
   missing_th_data_file = "Varování: Nepovedlo se najít soubor %s, data ze hry Theme Hospital nejsou kompletní.",
   missing_level_file = "CHYBA: Nepovedlo se najít soubor vybrané úrovně.",
   compatibility_error = {
+    new_in_old = "Pozor! Tato hra byla uložena v novější verzi CorsixTH a není s nainstalovanou verzí kompatibilní. Pro hraní aktualizujte na novější verzi CorsixTH.",
     demo_in_full = "Nelze otevřít hru z demo verze, když máte nastavené soubory z plné verze hry Theme Hospital. Můžete však vybrat adresář obsahující demo verzi v Nastavení > Umístění složek > Data TH.",
     full_in_demo = "Nelze otevřít hru z plné verze, když máte nastavené soubory z demo verze hry Theme Hospital. Můžete však vybrat adresář obsahující plnou verzi v Nastavení > Umístění složek > Data TH.",
   },

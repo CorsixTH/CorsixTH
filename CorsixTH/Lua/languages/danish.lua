@@ -1576,7 +1576,6 @@ tooltip = {
     repay_5000         = "Tilbagebetal 5000 til banken",
     borrow_5000        = "Lån 5000 af banken",
     interest_payment   = "Månedlige renteomkostninger",
-    inflation_rate     = "Årlig inflation",
     inflation_rate     = "Inflationsrate",
     close              = "Luk banken",
     insurance_owed     = "Penge %s skylder dig", -- %s (name of debitor)

@@ -24,8 +24,8 @@ require("class_test_base")
 require("utility")
 require("announcer")
 require("entity")
-require("entities/object")
-require("entities/machine")
+require("entities.object")
+require("entities.machine")
 
 describe("object.lua: ", function()
   local stub_world = {map = {}}

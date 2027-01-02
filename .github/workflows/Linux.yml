@@ -49,8 +49,8 @@ jobs:
           sudo luarocks install busted
           # Install lua-language-server for checks
           mkdir -p /opt/luals
-          wget https://github.com/LuaLS/lua-language-server/releases/download/3.19.4/lua-language-server-3.19.4-linux-x64.tar.gz
-          tar -xzf lua-language-server-3.19.4-linux-x64.tar.gz -C /opt/luals
+          wget https://github.com/LuaLS/lua-language-server/releases/download/4.0.11-preview/lua-language-server-4.0.11-preview-linux-x64-full.tar.gz
+          tar -xzf lua-language-server-4.0.11-preview-linux-x64-full.tar.gz -C /opt/luals
           echo "/opt/luals/bin" >> "$GITHUB_PATH"
       - name: Install docs and static analysis requirements
         if: matrix.static_analysis
@@ -80,7 +80,7 @@ jobs:
         run: find CorsixTH -name '*.lua' -print0 | xargs -0 -I{} luac5.1 -p {}
       - name: Run luals checks
         if: matrix.static_analysis
-        run: lua-language-server --check=. --checklevel=Error
+        run: luals --check=. --check-level=Error
       - name: Run luacheck static analysis
         if: matrix.static_analysis
         run: luacheck --quiet --codes --exclude-files '**/*.d.lua' --ranges CorsixTH
