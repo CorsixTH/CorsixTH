@@ -3269,3 +3269,12 @@ function World:isNearRat(x, y)
   end
   return false
 end
+
+--- Check validity of dropping litter
+--- @param x (integer) the queried tile's x coordinate.
+--- @param y (integer) the queried tile's y coordinate.
+--- @return (boolean) true If this is a tile a Patient can drop litter at
+function World:canLitterHere(x, y)
+  return not self:getRoom(x, y) and not self:getObjects(x, y) and
+      self.map.th:getCellFlags(x, y).buildable
+end

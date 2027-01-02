@@ -2700,6 +2700,17 @@ function Hospital:resetDeathCount()
   self.statistics.deaths = 0
 end
 
+function Hospital:newLitter()
+  if not self.hospital_littered then
+    self.hospital_littered = true
+
+    -- A callout is only needed if there are no handymen employed
+    if self:countStaffOfCategory("Handyman", 1) == 0 then
+      self:giveAdvice({_A.staff_advice.need_handyman_litter})
+    end
+  end
+end
+
 ---- Stubs section - these functions have nothing to do here, are overridden in a derived class.
 
 --! Give advice to the user about the need to buy the first reception desk.
